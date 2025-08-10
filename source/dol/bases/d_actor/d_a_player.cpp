@@ -6239,7 +6239,7 @@ void dAcPy_c::finalizeState_Balloon() {
 }
 
 void dAcPy_c::executeState_Balloon() {
-    if (isStatus(STATUS_57) && mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+    if (isStatus(STATUS_57) && mFader_c::mFader->isHidden()) {
         SndSceneMgr::sInstance->moveMissFin();
     }
     sLib::calcTimer(&m_12b8);
@@ -6252,7 +6252,7 @@ void dAcPy_c::executeState_Balloon() {
     mAngle.y = 0;
     switch (mSubstate) {
         case 2:
-            if (mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+            if (mFader_c::mFader->isHidden()) {
                 mSubstate = 0;
                 mSubstateTimer = dGameCom::rndInt(5) * 30;
             }
@@ -8300,7 +8300,7 @@ void dAcPy_c::executeState_DemoInDoor() {
         door = (daEnDoor_c *) fManager_c::searchBaseByID(mRelatedActorID);
     }
     if (door == nullptr) {
-        if (!mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+        if (!mFader_c::mFader->isHidden()) {
             searchDoorActor();
         } else {
             changeNormalAction();
@@ -8309,7 +8309,7 @@ void dAcPy_c::executeState_DemoInDoor() {
     }
     switch (mDemoSubstate) {
         case 0:
-            if (mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+            if (mFader_c::mFader->isHidden()) {
                 door->mMayOpen = true;
                 if (door->mDoorStatus == daEnDoor_c::DOOR_STATUS_WAIT) {
                     door->mDoorStatus = daEnDoor_c::DOOR_STATUS_OPEN_IN;

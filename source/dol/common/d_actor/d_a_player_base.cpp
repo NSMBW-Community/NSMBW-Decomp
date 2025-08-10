@@ -2742,7 +2742,7 @@ void daPlBase_c::initializeState_DemoNone() {
 void daPlBase_c::finalizeState_DemoNone() {}
 
 void daPlBase_c::executeState_DemoNone() {
-    if (mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+    if (mFader_c::mFader->isHidden()) {
         if (isDemoMode()) {
             offDemo();
         }
@@ -2803,7 +2803,7 @@ void daPlBase_c::executeState_DemoStartWait() {
     if (dScStage_c::m_gameMode == dInfo_c::GAME_MODE_TITLE) {
         changeDemoState(StateID_DemoNone, false);
     } else {
-        if (mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+        if (mFader_c::mFader->isHidden()) {
             bgCheck(0);
             changeDemoState(StateID_DemoNone, false);
         }
@@ -2824,7 +2824,7 @@ void daPlBase_c::initializeState_DemoWait() {
 void daPlBase_c::finalizeState_DemoWait() {}
 
 void daPlBase_c::executeState_DemoWait() {
-    if (mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+    if (mFader_c::mFader->isHidden()) {
         switch ((DemoWaitSubstate_e) mDemoSubstate) {
             case DEMO_WAIT_DELAY:
                 if (daPyDemoMng_c::mspInstance->checkDemoNo(mPlayerNo)) {
@@ -2904,7 +2904,7 @@ void daPlBase_c::executeDemoInDokan(u8 dir) {
     // 3: Finalize the transition
     switch (mDemoSubstate) {
         case 0:
-            if (!mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+            if (!mFader_c::mFader->isHidden()) {
                 break;
             }
             if (!daPyDemoMng_c::mspInstance->checkDemoNo(mPlayerNo)) {
@@ -3478,7 +3478,7 @@ void daPlBase_c::executeState_DemoInWaterTank() {
     // 1: Wait for animation end, then change to normal action
     switch (mDemoSubstate) {
         case 0:
-            if (!mFader_c::mFader->isStatus(mFaderBase_c::HIDDEN)) {
+            if (!mFader_c::mFader->isHidden()) {
                 break;
             }
             if (!daPyDemoMng_c::mspInstance->checkDemoNo(mPlayerNo)) {

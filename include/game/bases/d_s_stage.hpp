@@ -49,6 +49,7 @@ public:
     u8 mCurrGotoNo;
 
     u8 getCurrWorld() const { return mCurrWorld; }
+    u8 getCurrCourse() const { return mCurrCourse; }
     u8 getCurrArea() const { return mCurrAreaNo; }
 
     static dScStage_c *getInstance() { return m_instance; }
