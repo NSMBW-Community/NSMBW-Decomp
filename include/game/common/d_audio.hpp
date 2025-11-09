@@ -229,10 +229,20 @@ public:
 template <int T>
 class NMSndObjectCmn : public NMSndObjectBase {
 public:
-    class SoundHandlePrm;
+    class SoundHandlePrm : public nw4r::snd::SoundHandle {
+    public:
+        SoundHandlePrm() : m_04(1.0f) {}
 
-    NMSndObjectCmn() {}
-    virtual ~NMSndObjectCmn() {}
+        float m_04;
+    };
+
+    NMSndObjectCmn() :
+        NMSndObjectBase(NMSndObjectBase::OBJ_TYPE_0, SndAudioMgr::sInstance->mArcPlayer),
+        m_64(1.0f), m_68(0), m_6c(1.0f), m_70(0.0f) {
+        SetPlayableSoundCount(0, T);
+        mTotalCount = T + 2;
+        m_58 = 1;
+    }
 
     virtual void calc(const nw4r::math::VEC2 &pos);
     virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
@@ -240,6 +250,13 @@ public:
     virtual nw4r::snd::SoundHandle *holdSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
     virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4);
     virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5);
+
+    float m_64;
+    int m_68;
+    float m_6c;
+    float m_70;
+    SoundHandlePrm mParams[T + 2];
+    nw4r::math::VEC2 mPos;
 };
 
 class SndObjctPly : public NMSndObject<4> {
@@ -429,6 +446,12 @@ public:
     nw4r::snd::SoundHandle *startSound(u32 soundID, const mVec3_c &pos, int remPlayer) {
         return SndObjctCmnEmy::startSound(soundID, dAudio::cvtSndObjctPos(pos), remPlayer);
     }
+    nw4r::snd::SoundHandle *holdSound(u32 soundID, int id, const nw4r::math::VEC2 &pos, int remPlayer) {
+        return SndObjctCmnEmy::holdSound(soundID, id, pos, remPlayer);
+    }
+    nw4r::snd::SoundHandle *holdSound(u32 soundID, int id, const mVec3_c &pos, int remPlayer) {
+        return SndObjctCmnEmy::holdSound(soundID, id, dAudio::cvtSndObjctPos(pos), remPlayer);
+    }
 };
 
 class SndObjctEmy_c : public SndObjctEmy {
@@ -500,6 +523,11 @@ public:
     template <class TVec>
     void holdMapSound(int id, const TVec &pos, int playerNo) const {
         holdObjSound(dAudio::g_pSndObjMap, id, pos, playerNo);
+    }
+
+    template <class TVec>
+    void holdEmySound(int id, const TVec &pos, int playerNo) const {
+        holdObjSound(dAudio::g_pSndObjEmy, id, pos, playerNo);
     }
 
 private:
