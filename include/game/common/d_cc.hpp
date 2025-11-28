@@ -63,8 +63,8 @@ enum CC_KIND_e {
     CC_KIND_ITEM,
     CC_KIND_TAMA,
     CC_KIND_KILLER,
-    CC_KIND_GOAL_POLE,
-    CC_KIND_COUNT = CC_KIND_GOAL_POLE // Goal pole is special and doesn't count
+    CC_KIND_COUNT,
+    CC_KIND_GOAL_POLE = CC_KIND_COUNT ///< [Unsure why this goes above the count]
 };
 
 /// @unofficial
