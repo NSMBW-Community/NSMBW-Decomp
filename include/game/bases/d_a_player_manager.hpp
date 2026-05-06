@@ -1,11 +1,23 @@
 #pragma once
 #include <game/bases/d_a_player.hpp>
+#include <game/bases/d_a_player_demo_manager.hpp>
+#include <game/bases/d_a_player_effect_manager.hpp>
+#include <game/bases/d_attention.hpp>
 #include <game/bases/d_player_model_manager.hpp>
 #include <game/bases/d_a_yoshi.hpp>
+#include <game/bases/d_multi_manager.hpp>
 #include <constants/game_constants.h>
 
 class daPyMng_c {
 public:
+    static daYoshi_c *createYoshi(mVec3_c &, int, dAcPy_c *);
+    static void initGame();
+    static void initStage();
+
+    static void checkCorrectCreateInfo();
+    static void setDefaultParam();
+    static void checkBonusNoCap();
+
     static void changeItemKinopioPlrNo(int &);
     static int getPlayerIndex(PLAYER_TYPE_e); ///< @unofficial
     static dAcPy_c *getPlayer(int);
@@ -33,7 +45,6 @@ public:
     static bool isCreateBalloon(int plrNo);
     static int getYoshiColor(u8 plrNo);
     static int getYoshiFruit(u8 plrNo);
-    static daYoshi_c *createYoshi(mVec3_c &, int, dAcPy_c *);
 
     static bool isItemKinopio(int plrNo) {
         bool res = false;
@@ -51,21 +62,38 @@ public:
     static int getPlayerMode(int plrNo) { return mPlayerMode[plrNo]; }
     static nw4r::math::VEC3 getPlayerSetPos(u8 file, u8 gotoNo);
 
+    static int m_playerID[PLAYER_COUNT];
+    static int m_yoshiID[PLAYER_COUNT];
+    static int mCourseInList[PLAYER_COUNT];
+    static int m_yoshiFruit[PLAYER_COUNT];
+    static int mPlayerEntry[PLAYER_COUNT];
+    static PLAYER_TYPE_e mPlayerType[PLAYER_COUNT];
+    static PLAYER_POWERUP_e mPlayerMode[PLAYER_COUNT];
+    static u32 mCreateItem[PLAYER_COUNT];
+    static int mRest[PLAYER_COUNT];
+    static int mCoin[PLAYER_COUNT];
+    static int m_quakeTimer[PLAYER_COUNT];
+    static u32 m_quakeEffectFlag[PLAYER_COUNT];
+
+    static daPyDemoMng_c mDemoManager;
+    static dMultiMng_c mMultiManager;
+    static dAttention_c mAttention;
+    static dPyEffectMng_c mEffectMng;
+
     static int mNum;
-    static u32 mPauseDisable;
     static u8 mActPlayerInfo;
+    static u32 mPauseDisable;
     static int mPauseEnableInfo;
     static u32 mStopTimerInfo;
-    static PLAYER_TYPE_e mPlayerType[4];
-    static PLAYER_POWERUP_e mPlayerMode[4];
+    static u32 mStopTimerInfoOld;
+    static int mQuakeTrigger;
+    static int mBgmState;
     static PLAYER_POWERUP_e mKinopioMode;
     static int mKinopioCarryCount;
-    static u32 mCreateItem[4];
-    static int mPlayerEntry[4];
-    static int mRest[4];
     static u32 mCtrlPlrNo;
-    static s16 m_star_time[4];
-    static s16 m_star_count[4];
+    static s16 m_star_time[PLAYER_COUNT];
+    static s16 m_star_count[PLAYER_COUNT];
+    static int mBonusNoCap;
     static int mAllBalloon;
     static int mTimeUpPlayerNum;
 };

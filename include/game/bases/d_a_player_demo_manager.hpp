@@ -11,6 +11,10 @@ public:
         MODE_2
     };
 
+    daPyDemoMng_c();
+    ~daPyDemoMng_c();
+
+    void initStage();
     void setCourseOutList(s8 playerNo);
     void clearDemoNo(s8 playerNo);
     bool checkDemoNo(s8 playerNo);

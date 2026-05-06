@@ -34,6 +34,8 @@ public:
 
     static void createReplayDataHeap(EGG::Heap *heap, ulong size, int options);
 
+    static bool getCourseIn();
+
     char pad[0x1198];
     u8 mCurrWorld;
     u8 mCurrCourse;

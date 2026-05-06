@@ -233,6 +233,14 @@
             }
         },
         {
+            "source": "dol/bases/d_a_player_manager.cpp",
+            "nonMatching": true,
+            "memoryRanges": {
+                ".text": "0x58220-0x5ac30",
+                ".bss": "0x3790-0x4630"
+            }
+        },
+        {
             "source": "dol/bases/d_actor.cpp",
             "memoryRanges": {
                 ".text": "0x5d990-0x5f940",
