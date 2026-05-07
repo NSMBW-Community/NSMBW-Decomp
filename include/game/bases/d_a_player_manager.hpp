@@ -202,6 +202,8 @@ public:
     static bool isSingleplayer() { return getEntryNum() == 1; }
     static bool isMultiplayer() { return getEntryNum() > 1; }
 
+    static bool isSingleScroll() { return getScrollNum() == 1; }
+
     static bool isItemKinopio(int plrNo) {
         bool res = false;
         daPlBase_c *player = getPlayer(plrNo);
