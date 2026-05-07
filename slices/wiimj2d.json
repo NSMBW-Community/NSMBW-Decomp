@@ -5,22 +5,105 @@
         "moduleNum": 0,
         "defaultCompilerFlags": "-proc gekko -fp hard -O4 -inline noauto -Cpp_exceptions off -enum int -RTTI off -ipa file -enc SJIS",
         "sections": {
-            ".init":                { "index": 0,  "align": 16, "addr": "0x80004000", "size": "0x26bc" },
-            "extab":                { "index": 7,  "align": 16, "addr": "0x800066c0", "size": "0x48" },
-            "extabindex":           { "index": 8,  "align": 16, "addr": "0x80006720", "size": "0x5c" },
-            ".text":                { "index": 1,  "align": 16, "addr": "0x80006780", "size": "0x2e7544" },
-            ".ctors$10":            { "index": 9,  "align": 4,  "addr": "0x802edce0", "size": "0x4" },
-            ".ctors":               { "index": 9,  "align": 4,  "addr": "0x802edce0", "size": "0x2d0", "offset": "0x4" },
-            ".dtors$10":            { "index": 10, "align": 4,  "addr": "0x802edfc0", "size": "0x4" },
-            ".dtors$15":            { "index": 10, "align": 4,  "addr": "0x802edfc0", "size": "0x4", "offset": "0x4" },
-            ".dtors":               { "index": 10, "align": 4,  "addr": "0x802edfc0", "size": "0x4", "offset": "0x8" },
-            ".rodata":              { "index": 11, "align": 8,  "addr": "0x802edfe0", "size": "0x106b0" },
-            ".data":                { "index": 12, "align": 8,  "addr": "0x802fe6a0", "size": "0x532d0" },
-            ".bss":                 { "index": -1, "align": 8,  "addr": "0x80351980", "size": "0xd5ff0" },
-            ".sdata":               { "index": 13, "align": 8,  "addr": "0x80427980", "size": "0x251c" },
-            ".sbss":                { "index": -1, "align": 8,  "addr": "0x80429ea0", "size": "0x14a4" },
-            ".sdata2":              { "index": 14, "align": 8,  "addr": "0x8042b360", "size": "0x4b44" },
-            ".sbss2":               { "index": -1, "align": 8,  "addr": "0x8042fec0", "size": "0x5c" }
+            ".init": {
+                "index": 0,
+                "align": 16,
+                "addr": "0x80004000",
+                "size": "0x26bc"
+            },
+            "extab": {
+                "index": 7,
+                "align": 16,
+                "addr": "0x800066c0",
+                "size": "0x48"
+            },
+            "extabindex": {
+                "index": 8,
+                "align": 16,
+                "addr": "0x80006720",
+                "size": "0x5c"
+            },
+            ".text": {
+                "index": 1,
+                "align": 16,
+                "addr": "0x80006780",
+                "size": "0x2e7544"
+            },
+            ".ctors$10": {
+                "index": 9,
+                "align": 4,
+                "addr": "0x802edce0",
+                "size": "0x4"
+            },
+            ".ctors": {
+                "index": 9,
+                "align": 4,
+                "addr": "0x802edce0",
+                "size": "0x2d0",
+                "offset": "0x4"
+            },
+            ".dtors$10": {
+                "index": 10,
+                "align": 4,
+                "addr": "0x802edfc0",
+                "size": "0x4"
+            },
+            ".dtors$15": {
+                "index": 10,
+                "align": 4,
+                "addr": "0x802edfc0",
+                "size": "0x4",
+                "offset": "0x4"
+            },
+            ".dtors": {
+                "index": 10,
+                "align": 4,
+                "addr": "0x802edfc0",
+                "size": "0x4",
+                "offset": "0x8"
+            },
+            ".rodata": {
+                "index": 11,
+                "align": 8,
+                "addr": "0x802edfe0",
+                "size": "0x106b0"
+            },
+            ".data": {
+                "index": 12,
+                "align": 8,
+                "addr": "0x802fe6a0",
+                "size": "0x532d0"
+            },
+            ".bss": {
+                "index": -1,
+                "align": 8,
+                "addr": "0x80351980",
+                "size": "0xd5ff0"
+            },
+            ".sdata": {
+                "index": 13,
+                "align": 8,
+                "addr": "0x80427980",
+                "size": "0x251c"
+            },
+            ".sbss": {
+                "index": -1,
+                "align": 8,
+                "addr": "0x80429ea0",
+                "size": "0x14a4"
+            },
+            ".sdata2": {
+                "index": 14,
+                "align": 8,
+                "addr": "0x8042b360",
+                "size": "0x4b44"
+            },
+            ".sbss2": {
+                "index": -1,
+                "align": 8,
+                "addr": "0x8042fec0",
+                "size": "0x5c"
+            }
         }
     },
     "deadstrip": [
@@ -295,10 +378,23 @@
             }
         },
         {
+            "source": "dol/common/d_bg.cpp",
+            "nonMatching": true,
+            "memoryRanges": {
+                ".text": "0x70850-0x77a00",
+                ".ctors": "0xb0-0xb4",
+                ".rodata": "0x1978-0x1be0",
+                ".data": "0x11040-0x11140",
+                ".sdata": "0x2d0-0x2d8",
+                ".sbss": "0x208-0x218",
+                ".sdata2": "0xc90-0xdd0"
+            }
+        },
+        {
             "source": "dol/common/d_cc.cpp",
             "memoryRanges": {
                 ".text": "0x85a80-0x87500",
-                ".ctors": "0xc0-c4",
+                ".ctors": "0xc0-0xc4",
                 ".rodata": "0x2408-0x2418",
                 ".data": "0x12a00-0x12a60",
                 ".sbss": "0x2a0-0x2b0",
