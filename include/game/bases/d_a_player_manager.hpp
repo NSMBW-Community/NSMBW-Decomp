@@ -1,7 +1,7 @@
 #pragma once
 #include <game/bases/d_a_player.hpp>
 #include <game/bases/d_a_player_demo_manager.hpp>
-#include <game/bases/d_a_player_effect_manager.hpp>
+#include <game/bases/d_player_effect_manager.hpp>
 #include <game/bases/d_attention.hpp>
 #include <game/bases/d_player_model_manager.hpp>
 #include <game/bases/d_a_yoshi.hpp>
@@ -13,9 +13,17 @@ public:
     static daYoshi_c *createYoshi(mVec3_c &, int, dAcPy_c *);
     static void initGame();
     static void initStage();
+    static void exitStage();
+    static void courseIn();
+    static void setDefaultParam();
+    static mVec3_c getPlayerSetPos(u8 file, u8 gotoNo);
+    static int getPlayerCreateAction();
+    static bool create(int num, mVec3_c *pos, int createAction, u8 dir);
+    static void createCourseInit();
+
+    static void decideCtrlPlrNo();
 
     static void checkCorrectCreateInfo();
-    static void setDefaultParam();
     static void checkBonusNoCap();
 
     static void changeItemKinopioPlrNo(int &);
@@ -60,7 +68,6 @@ public:
     static int getRest(PLAYER_TYPE_e plrNo) { return mRest[plrNo]; }
     static PLAYER_TYPE_e getPlayerType(int plrNo) { return mPlayerType[plrNo]; }
     static int getPlayerMode(int plrNo) { return mPlayerMode[plrNo]; }
-    static nw4r::math::VEC3 getPlayerSetPos(u8 file, u8 gotoNo);
 
     static int m_playerID[PLAYER_COUNT];
     static int m_yoshiID[PLAYER_COUNT];
@@ -81,6 +88,7 @@ public:
     static dPyEffectMng_c mEffectMng;
 
     static int mNum;
+    static int mScore;
     static u8 mActPlayerInfo;
     static u32 mPauseDisable;
     static int mPauseEnableInfo;

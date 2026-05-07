@@ -31,7 +31,8 @@ public:
     u16 mFlags;
     char mPad2[0x6];
     u8 mInitialNextGotoID;
-    char mPad3[0x2];
+    bool mIsAmbush;
+    char mPad3[0x1];
 };
 
 /// @unofficial

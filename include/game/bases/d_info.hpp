@@ -90,7 +90,7 @@ public:
     int mCourseSelectIndexInPage;
     u8 pad11[0x706];
     int m_af4;
-    u8 pad12[0x8];
+    u8 pad12[0x6];
     bool mFukidashiActionPerformed[4][0x16];
     u32 pad13;
 

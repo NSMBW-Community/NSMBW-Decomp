@@ -34,7 +34,7 @@ public:
 
     static void createReplayDataHeap(EGG::Heap *heap, ulong size, int options);
 
-    static bool getCourseIn();
+    static NOINLINE bool getCourseIn() { return m_isCourseIn; }
 
     char pad[0x1198];
     u8 mCurrWorld;
@@ -42,6 +42,7 @@ public:
     u8 mCurrFile;
     u8 mCurrAreaNo;
     u8 mCurrLayer;
+    u8 mCurrGotoNo;
 
     u8 getCurrWorld() const { return mCurrWorld; }
     u8 getCurrArea() const { return mCurrAreaNo; }
@@ -58,6 +59,7 @@ public:
 
     static const char mCdArcName[];
 
+    static bool m_isCourseIn; ///< Whether the game is transitioning from a stage scene to a non-stage scene.
     static bool m_isCourseOut; ///< Whether the game is transitioning from a stage scene to a non-stage scene.
     static dOtehonClear_c *m_OtehonClear_p;
     static bool m_KoopaJrEscape;
