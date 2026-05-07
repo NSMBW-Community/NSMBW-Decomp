@@ -1,7 +1,7 @@
 #pragma once
 
 #include <types.h>
-#include <game/mLib/m_3d.hpp>
+#include <game/SMachine/m_3d.hpp>
 #include <lib/egg/core/eggHeap.h>
 
 class dPanelObjMgr_c {
