@@ -216,6 +216,7 @@ public:
     float getScaleFactor() { return 1.0f / mDispScale; }
     void setZoomPos(mVec3_c pos) { mZoomPos = pos; }
 
+    float getZoom() { return 1.0f / mZoomDenom; }
     float getLiquidHeight() const { return mMoreFloats7[5]; }
 
     float getL() { return mL; }
@@ -241,7 +242,12 @@ public:
     float getPrevSomeSizeX() { return mPrevSomeSize.x; }
     float getPrevSomeSizeY() { return mPrevSomeSize.y; }
 
+    float get_900acX() { return m_900ac.x; }
+    float get_900acY() { return m_900ac.y; }
+
     float getSomeScale() { return mSomeScale; }
+
+    float getZoomDenom() { return mZoomDenom; }
 
     float getLoopOffsetX() { return mLoopOffsetX; }
 
