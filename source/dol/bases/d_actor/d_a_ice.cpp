@@ -1465,7 +1465,7 @@ void daIce_c::executeState_Land() {
 
     calcSpeedY();
     posMove();
-    dBc_c::Flag_e isFootEnm = mBc.checkFootEnm();
+    u32 isFootEnm = mBc.checkFootEnm();
     if (isFootEnm) {
         mPos += mBc.mPushForce;
         mSpeed.y = 0.0f;
@@ -2109,7 +2109,7 @@ void daIce_c::executeState_Carry() {
     getManager(); // [Unused return value]
     if (player->isStatus(daPlBase_c::STATUS_46) || delta.y > 0.0f) {
         mSpeed.y = 3.0f;
-        bool headRes = mBc.checkHead(0);
+        u32 headRes = mBc.checkHead(0);
         mSpeed.y = 0.0f;
         if (headRes) {
             mDirection = dir ^ 1;
