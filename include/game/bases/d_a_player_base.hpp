@@ -1247,7 +1247,7 @@ public:
     float mPrevWaterHeight;
     int mWaterDepth;
     float mSinkSandHeight;
-    bool mIsBgDamage;
+    u8 mIsBgDamage;
     s8 mBgDamageType;
     u8 mWaterType; ///< Value is a dBc_c::WATER_TYPE_e.
     mVec3_c mAirWaterHitPos;

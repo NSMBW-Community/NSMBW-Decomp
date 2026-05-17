@@ -102,7 +102,6 @@ public:
 
     /// @brief Stores the color and fruit count of a player's Yoshi for the next scene.
     static void setCarryOverYoshiInfo(u8 plrNo, u8 yoshiColor, int fruitCount);
-
     static int getYoshiColor(u8 plrNo);
     static int getYoshiFruit(u8 plrNo);
 
