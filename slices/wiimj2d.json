@@ -497,6 +497,13 @@
             }
         },
         {
+            "source": "dol/common/d_player_model.cpp",
+            "nonMatching": true,
+            "memoryRanges": {
+                ".text": "0xcc740-0xceca0"
+            }
+        },
+        {
             "source": "dol/common/d_player_model_base.cpp",
             "memoryRanges": {
                 ".text": "0xceca0-0xd0630",
