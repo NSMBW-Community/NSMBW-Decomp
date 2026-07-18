@@ -12,4 +12,6 @@ public:
     dMarioMdl_c(u8 modelType);
 
     void setHeadID(HeadType_e type);
+
+    u8 mPad[0x668];
 };
