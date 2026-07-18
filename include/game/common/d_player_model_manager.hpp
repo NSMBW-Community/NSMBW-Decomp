@@ -39,6 +39,13 @@ public:
     float mData[4];
 };
 
+class dKinopioMdl_c : public dPyMdlBase_c {
+public:
+    dKinopioMdl_c(u8 modelType);
+
+    u8 mPad[0x670];
+};
+
 class dPyMdlBase_HIO_c {
 public:
     u8 changeHioType(u8 hioType);
@@ -80,7 +87,8 @@ public:
         MODEL_TYPE_LUIGI,
         MODEL_TYPE_YELLOW_TOAD,
         MODEL_TYPE_BLUE_TOAD,
-        MODEL_TYPE_ITEM_KINOPIO
+        MODEL_TYPE_ITEM_KINOPIO,
+        MODEL_TYPE_YOSHI
     };
 
     enum SceneType_e {
@@ -88,14 +96,16 @@ public:
     };
 
     dPyMdlMng_c(ModelType_e modelType);
+
     virtual ~dPyMdlMng_c();
-    void calc(mMtx_c &);
-    void calc(mVec3_c, mAng3_c, mVec3_c);
+    void construct(u8 modelType);
+    void create(u8 playerNo, u8 powerup, SceneType_e sceneType);
+
+    void play();
+    void calc(mMtx_c &mtx);
+    void calc(mVec3_c pos, mAng3_c rot, mVec3_c scale);
     void calc2();
     void draw();
-    void play();
-
-    void create(u8 playerNo, u8 powerup, SceneType_e sceneType);
 
     static dPyAnm_HIO_c &getHIO(u8 anmID) {
         return m_hio.mPyAnm.mAnm[anmID];
@@ -170,7 +180,7 @@ public:
     }
 
     dPyMdlBase_c *mpMdl;
-    u8 mPad[0x4];
+    u32 m_0c;
 
     static dPyMdlBase_HIO_c *getHIO() {
         return &m_hio;

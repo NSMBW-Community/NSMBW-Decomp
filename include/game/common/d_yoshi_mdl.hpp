@@ -6,6 +6,8 @@ class dYoshiMdl_c : public dPyMdlBase_c {
 public:
     enum YoshiColor_e {};
 
+    dYoshiMdl_c(u8 modelType);
+
     YoshiColor_e getColor() { return mColor; }
 
     u8 mPad[0x40];

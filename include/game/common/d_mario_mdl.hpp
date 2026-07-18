@@ -9,5 +9,7 @@ public:
         TYPE_1
     };
 
+    dMarioMdl_c(u8 modelType);
+
     void setHeadID(HeadType_e type);
 };
