@@ -30,4 +30,5 @@ public:
     bool setRideOnPlayer(daPlBase_c *player, RideType_e rideType);
     void getMouthMtx(mMtx_c *mtx);
     daPlBase_c *getPlayerRideOn() const;
+    void setTongueHitEffect(mVec3_c &pos);
 };
