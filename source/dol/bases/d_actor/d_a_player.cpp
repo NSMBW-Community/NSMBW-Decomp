@@ -17,7 +17,7 @@
 #include <game/common/d_water_entry_manager.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/common/d_save_mng.hpp>
-#include <game/common/d_yoshi_mdl.hpp>
+#include <game/common/d_yoshi_model.hpp>
 #include <game/SMachine/m_fader.hpp>
 #include <constants/sound_list.h>
 

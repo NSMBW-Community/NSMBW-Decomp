@@ -117,7 +117,7 @@ enum AnmID_e {
     PLAYER_ANIM_RS_EAT_SUCCESS,
     PLAYER_ANIM_RS_EAT_FAIL,
     PLAYER_ANIM_RS_EAT_SUCCESSB,
-    PLAYER_ANIM_RS_EAT_SUCCESS_DUPLICATE,
+    PLAYER_ANIM_RS_EAT_SUCCESSB_DUPLICATE,
     PLAYER_ANIM_CARRY_P_START,
     PLAYER_ANIM_CARRY_P_WAIT,
     PLAYER_ANIM_CARRY_P_WALK,
@@ -314,6 +314,8 @@ public:
 
     u32 get151CheckVal() { return 2; }
     bool isStarAnm() const { return m_17c & 0x100; }
+    bool isFlag20() const { return m_17c & 0x20; }
+    int getPrevAnmID() const { return mPrevAnmID; }
 
     m3d::anmChr_c &getFootAnm() { return mAnms[0]; }
     m3d::anmChr_c &getBodyAnm() { return mAnms[1]; }
@@ -356,7 +358,7 @@ public:
     s16 mAngY;
     s16 mAngZ;
     u32 m_204;
-    u32 m_208;
+    int m_208;
 
     static const float scWaterCrouchAnmSpeed;
     static const float scFireShootFrame;

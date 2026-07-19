@@ -1,6 +1,6 @@
 #pragma once
 #include <game/common/d_actor/d_a_player_base.hpp>
-#include <game/common/d_yoshi_mdl.hpp>
+#include <game/common/d_yoshi_model.hpp>
 
 class daYoshi_c : public daPlBase_c {
 public:
