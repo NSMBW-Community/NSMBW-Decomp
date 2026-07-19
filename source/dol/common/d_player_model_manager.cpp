@@ -1,5 +1,6 @@
 #include <game/common/d_player_model_manager.hpp>
 #include <game/common/d_mario_mdl.hpp>
+#include <game/common/d_kinopio_mdl.hpp>
 #include <game/common/d_yoshi_mdl.hpp>
 
 dPyMdlBase_HIO_c dPyMdlMng_c::m_hio = dPyMdlBase_HIO_c();

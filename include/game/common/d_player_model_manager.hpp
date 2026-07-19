@@ -39,13 +39,6 @@ public:
     float mData[4];
 };
 
-class dKinopioMdl_c : public dPyMdlBase_c {
-public:
-    dKinopioMdl_c(u8 modelType);
-
-    u8 mPad[0x670];
-};
-
 class dPyMdlBase_HIO_c {
 public:
     dPyMdlBase_HIO_c();

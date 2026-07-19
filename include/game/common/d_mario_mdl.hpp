@@ -1,8 +1,9 @@
 #pragma once
 
-#include <game/common/d_player_model_base.hpp>
+#include <game/common/d_player_model.hpp>
+#include <game/common/d_3d.hpp>
 
-class dMarioMdl_c : public dPyMdlBase_c {
+class dMarioMdl_c : public dPlayerMdl_c {
 public:
     enum HeadType_e {
         TYPE_0,
@@ -12,6 +13,21 @@ public:
     dMarioMdl_c(u8 modelType);
 
     void setHeadID(HeadType_e type);
+    void initialize() override;
+    void play() override;
+    void _calc() override;
+    void draw() override;
+    void setColorType(u8 type) override;
+    void setTexAnmType(dPyMdlBase_c::TexAnmType_e type) override; // useless override
+    bool setPersonalAnm(int anmID, nw4r::g3d::ResAnmChr *outAnmChr, int) override;
+    void updateBonusCap() override;
+    void setBodyID(BodyType_e mode) override;
+    float getAimMotionShareScale() override;
+    void createPlayerModel() override;
 
-    u8 mPad[0x668];
+    u32 m_820;
+    m3d::smdl_c mCapModels[2];
+    m3d::anmTexPat_c mCapPatAnm;
+    u32 m_868;
+    u32 m_86c;
 };
