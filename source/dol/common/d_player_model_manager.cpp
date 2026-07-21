@@ -1,5 +1,5 @@
 #include <game/common/d_player_model_manager.hpp>
-#include <game/common/d_mario_mdl.hpp>
+#include <game/common/d_mario_model.hpp>
 #include <game/common/d_kinopio_mdl.hpp>
 #include <game/common/d_yoshi_model.hpp>
 

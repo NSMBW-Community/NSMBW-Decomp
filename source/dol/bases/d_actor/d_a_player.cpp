@@ -13,7 +13,7 @@
 #include <game/common/d_info.hpp>
 #include <game/common/d_next.hpp>
 #include <game/common/d_mask_manager.hpp>
-#include <game/common/d_mario_mdl.hpp>
+#include <game/common/d_mario_model.hpp>
 #include <game/common/d_water_entry_manager.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/common/d_save_mng.hpp>
