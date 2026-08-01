@@ -415,7 +415,6 @@
         },
         {
             "source": "dol/common/d_enemy/d_enemy_toride_kokoopa.cpp",
-            "nonMatching": true,
             "memoryRanges": {
                 ".text": "0xa1f90-0xaa030",
                 ".ctors": "0xf0-0xf4",
