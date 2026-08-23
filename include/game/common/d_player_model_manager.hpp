@@ -46,6 +46,10 @@ public:
 
     enum ScaleIndex_e {};
 
+    float get_04() {
+        return m_04;
+    }
+
     float get_08(ScaleIndex_e index) {
         return m_08[index];
     }
@@ -310,9 +314,9 @@ public:
 
     mAng3_c getAng() const {
         return mAng3_c(
-            mpMdl->m_1f8,
-            mpMdl->m_1fa,
-            mpMdl->m_1fc
+            mpMdl->m_1fc,
+            mpMdl->m_1fe,
+            mpMdl->m_200
         );
     }
     void setAng(mAng3_c v) { mpMdl->setAng(v); }
