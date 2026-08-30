@@ -738,6 +738,8 @@ public:
 
     mVec3_c getCarryPos();
 
+    daPyLabel::Type_e getPlayerType() const { return mPlayerType; }
+
     mMtx_c getCarryMtx() {
         mMtx_c mtx;
         mtx.trans(getCarryPos());
@@ -896,7 +898,6 @@ public:
     dPropelParts_c mPropelParts;
     dPlayerOrchestra_c mPlayerOrchestra;
 
-    ACTOR_PARAM_CONFIG(PlayerNo, 0, 4);
     ACTOR_PARAM_CONFIG(CreateAction, 16, 8);
 
     static const float data_802f5a0c[];

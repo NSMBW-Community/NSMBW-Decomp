@@ -530,7 +530,9 @@ public:
         STATUS_FOLLOW_MAME_KURIBO, ///< Mini Goombas are attached to the player.
         STATUS_IS_PENGUIN, ///< The player is in the penguin suit.
         STATUS_HIP_ATTACK, ///< The player is in the ground pound action and is not yet about to stand back up.
-        STATUS_B3 = 0xb3, ///< @todo Yoshi only?
+        STATUS_B0 = 0xb0, /// [Yoshi only?]
+        STATUS_B2 = 0xb2, /// [Yoshi only?]
+        STATUS_B3, /// [Yoshi only?]
         STATUS_ABOUT_TO_BE_DELETED = 0xb5,
         STATUS_ITEM_KINOPIO_DISPLAY_OUT,
         STATUS_B7,
@@ -550,7 +552,8 @@ public:
         STATUS_C5,
         STATUS_C8 = 0xc8,
         STATUS_C9,
-        STATUS_CA
+        STATUS_CA,
+        STATUS_CB
     };
 
     class jmpInf_c {
@@ -1308,6 +1311,7 @@ public:
     daPyLabel::Type_e mPlayerType;
 
     ACTOR_PARAM_CONFIG(Direction, 24, 1);
+    ACTOR_PARAM_CONFIG(PlayerNo, 0, 4);
 
     static const float sc_DirSpeed[];
     static const float sc_JumpSpeed;

@@ -244,7 +244,8 @@ public:
         MODEL_TYPE_LUIGI,
         MODEL_TYPE_YELLOW_TOAD,
         MODEL_TYPE_BLUE_TOAD,
-        MODEL_TYPE_ITEM_KINOPIO
+        MODEL_TYPE_ITEM_KINOPIO,
+        MODEL_TYPE_YOSHI
     };
 
     enum SceneType_e {
@@ -296,6 +297,18 @@ public:
 
     int getAnm() const {
         return mpMdl->mCurrAnmID;
+    }
+
+    int getPrevAnm() const {
+        return mpMdl->mPrevAnmID;
+    }
+
+    m3d::anmChr_c &getAnm1() const {
+        return mpMdl->mAnm;
+    }
+
+    m3d::anmChr_c &getAnm2() const {
+        return mpMdl->mAnm2;
     }
 
     float getLastFrame() const {
