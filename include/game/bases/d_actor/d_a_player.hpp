@@ -732,8 +732,6 @@ public:
 
     mVec3_c getCarryPos();
 
-    daPyLabel::Type_e getPlayerType() const { return mPlayerType; }
-
     mMtx_c getCarryMtx() {
         mMtx_c mtx;
         mtx.trans(getCarryPos());
@@ -741,6 +739,7 @@ public:
         return mtx;
     }
 
+    daPyLabel::Type_e getPlayerType() const { return mPlayerType; }
     daPyLabel::Mode_e getPowerupCopy() { return mPowerupCopy; }
 
     bool isClimbing() {
@@ -755,6 +754,7 @@ public:
         return sc_DirSpeed[mDirection];
     }
 
+    daPyLabel::Type_e mPlayerType;
     int mIsRescueKinopio;
     daPyLabel::Mode_e mPowerupCopy;
     daPyLabel::Mode_e mPowerupCopy2;

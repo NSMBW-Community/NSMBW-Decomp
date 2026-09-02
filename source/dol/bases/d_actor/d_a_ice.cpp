@@ -173,7 +173,7 @@ int daIce_c::preExecute() {
             mBgCtr.entry();
         }
     }
-    if (!mBreakRequested && isQuakeDamage() && dQuake_c::m_instance->mFlags & 6) {
+    if (!mBreakRequested && isQuakeDamage() && dQuake_c::getInstance()->mFlags & 6) {
         quakeDamage();
         return NOT_READY;
     }

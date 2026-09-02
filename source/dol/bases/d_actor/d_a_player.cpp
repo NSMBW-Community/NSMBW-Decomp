@@ -1319,7 +1319,7 @@ void dAcPy_c::initializeState_CannonJump() {
         onStatus(STATUS_7A);
     }
     clearNowBgCross();
-    dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_5, 0, false);
+    dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_5, 0, false);
     startVoicePlayer(SndObjctPly::VOICE_CANNON_SHOT_S, SOUND_OFF_CHECK_YES);
     mPyMdlMng.setAnm(PLAYER_ANIM_SHOOT);
     mKey.onStatus(dAcPyKey_c::STATUS_DISABLE_LR);
@@ -2687,7 +2687,7 @@ void dAcPy_c::setSpinLiftUpReserve() {
                 mPyMdlMng.mpMdl->mpSpinLiftParentMdl = player->getModel();
             }
             changeState(StateID_LiftUp, 0);
-            dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_7, 0, false);
+            dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_7, 0, false);
             actor->setSpinLiftUpActor(this);
         }
         clearSpinLiftUpReserve();
@@ -6135,7 +6135,7 @@ void dAcPy_c::setBreakBalloonJump(u8 playerNo, short angle) {
     offStatus(STATUS_DISABLE_STATE_CHANGE);
     startVoicePlayer(SndObjctPly::VOICE_HUKKATSU, SOUND_OFF_CHECK_YES);
     startSoundPlayer(SE_PLY_BALLOON_BRAKE, SOUND_OFF_CHECK_YES);
-    dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+    dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
     mJumpDaiFallTimer = 30;
     mTimer_ce8 = 30;
     mCcRevDisabledTimer = 30;
@@ -6429,7 +6429,7 @@ bool dAcPy_c::setBalloonInDispOutBase(int i, int j) {
     }
     if (i == 2 || i == 0) {
         startVoicePlayer(SndObjctPly::VOICE_SCROLL_OUT, SOUND_OFF_CHECK_YES);
-        dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+        dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
     }
     return true;
 }
@@ -6468,7 +6468,7 @@ void dAcPy_c::initializeState_IceDamage() {
     onStatus(STATUS_DISABLE_STATE_CHANGE);
     dActor_c *ice = dActor_c::construct(fProf::PLAYER_ICE, this, 0, &mPos, nullptr, 0);
     mIceActorID = ice->mUniqueID;
-    dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+    dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
     mPyMdlMng.setAnm(PLAYER_ANIM_JUMP, 0.0f, 0.0f, 0.0f);
     mPyMdlMng.mpMdl->setFrame(0.0f);
 }
@@ -6970,7 +6970,7 @@ bool dAcPy_c::setEatSpitOut(dActor_c *eatingActor) {
     daYoshi_c *yoshi = (daYoshi_c *) eatingActor;
     if (isState(StateID_PlayerEat)) {
         setNoHitPlayer(yoshi, 10);
-        dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+        dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
         mDirection = yoshi->mDirection;
         mAngle.y = getMukiAngle(mDirection);
         if (m_1298 == 1) {
@@ -7937,7 +7937,7 @@ void dAcPy_c::initializeState_DemoDown() {
             stopOtherDownDemo();
             break;
     }
-    dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+    dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
 }
 
 void dAcPy_c::finalizeState_DemoDown() {
@@ -8081,7 +8081,7 @@ void dAcPy_c::initializeState_DemoFireDown() {
     setZPosition(3000.0f);
     startSoundPlayer(SE_PLY_SPLASH_LAVA, SOUND_OFF_CHECK_YES);
     startSoundPlayer(SE_PLY_DOWN, SOUND_OFF_CHECK_YES);
-    dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+    dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
     stopOtherDownDemo();
 }
 
@@ -8963,7 +8963,7 @@ void dAcPy_c::executeState_DemoCannonWarp() {
                 mSpeed.x = mSpeedF * mAng(mAngle.y).sin();
                 mSpeed.z = mSpeedF * mAng(mAngle.y).cos();
                 mAmiRelated2 = 1.0f;
-                dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_5, 0, false);
+                dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_5, 0, false);
                 startVoicePlayer(SndObjctPly::VOICE_CANNON_SHOT, SOUND_OFF_CHECK_YES);
             }
             break;
@@ -9397,7 +9397,7 @@ void dAcPy_c::setFireBallDamage(u8 type) {
             startVoicePlayer(SndObjctPly::VOICE_HIP_ATTACKED, SOUND_OFF_CHECK_YES);
             break;
     }
-    dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_7, 0, false);
+    dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_7, 0, false);
 }
 
 namespace {
@@ -9614,7 +9614,7 @@ bool dAcPy_c::ccCheckStamp(dCc_c *self, dCc_c *other) {
             if (
                 self->getCenterPosY() > other->getUnderPos() &&
                 (!selfPlayer->isNowBgCross(BGC_FOOT) || selfPlayer->isOnSinkSand()) &&
-                yoshi->m_50 == 0
+                yoshi->mPlayerRideOn == BASE_ID_NULL
             ) {
                 return yoshi->setRideOnPlayer(selfPlayer, daYoshi_c::RIDE_TYPE_0);
             }
@@ -9693,7 +9693,7 @@ void dAcPy_c::ccCallBack(dCc_c *self, dCc_c *other) {
         if (ccCheckStamp(self, other)) {
             return;
         }
-        if (yoshi->m_50 == 0) {
+        if (yoshi->mPlayerRideOn == BASE_ID_NULL) {
             return;
         }
 
@@ -11393,7 +11393,7 @@ bool dAcPy_c::setDamage(dActor_c *actor, daPlBase_c::DamageType_e damageType) {
     }
 
     if (setDamage2(actor, damageType)) {
-        dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+        dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
         return true;
     }
 
@@ -11406,7 +11406,7 @@ bool dAcPy_c::setForcedDamage(dActor_c *actor, daPlBase_c::DamageType_e damageTy
     }
 
     if (setDamage2(actor, damageType)) {
-        dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
+        dQuake_c::getInstance()->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
         return true;
     }
 

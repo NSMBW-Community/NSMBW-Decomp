@@ -450,7 +450,8 @@ public:
         STATUS_49,
         STATUS_4A,
         STATUS_RIDE_YOSHI, ///< The player is riding Yoshi.
-        STATUS_JUMP_DAI_COOLDOWN = 0x4d, ///< The player recently failed to perform a big jump because of a ceiling.
+        STATUS_4C,
+        STATUS_JUMP_DAI_COOLDOWN, ///< The player recently failed to perform a big jump because of a ceiling.
         STATUS_4E,
         STATUS_4F,
         STATUS_50,
@@ -544,10 +545,13 @@ public:
         STATUS_FOLLOW_MAME_KURIBO, ///< Mini Goombas are attached to the player.
         STATUS_IS_PENGUIN, ///< The player is in the penguin suit.
         STATUS_HIP_ATTACK, ///< The player is in the ground pound action and is not yet about to stand back up.
-        STATUS_B0 = 0xb0, /// [Yoshi only?]
-        STATUS_B2 = 0xb2, /// [Yoshi only?]
+        STATUS_AF, /// [Yoshi only?]
+        STATUS_B0, /// [Yoshi only?]
+        STATUS_B1, /// [Yoshi only?]
+        STATUS_B2, /// [Yoshi only?]
         STATUS_B3, /// [Yoshi only?]
-        STATUS_ABOUT_TO_BE_DELETED = 0xb5,
+        STATUS_B4, /// [Yoshi only?]
+        STATUS_ABOUT_TO_BE_DELETED,
         STATUS_ITEM_KINOPIO_DISPLAY_OUT,
         STATUS_B7,
         STATUS_B8,
@@ -564,6 +568,7 @@ public:
         STATUS_CAN_WATER_SLIDE, ///< The player can slide on water because of the penguin suit.
         STATUS_C4,
         STATUS_C5,
+        STATUS_C6,
         STATUS_C8 = 0xc8,
         STATUS_C9,
         STATUS_CA,
@@ -1104,7 +1109,6 @@ public:
 
     float getDirSpeed() const { return sc_DirSpeed[mDirection]; }
 
-    daPyLabel::Type_e getPlayerType() const { return mPlayerType; }
     u8 getDirection() const { return mDirection; }
     daPyLabel::Mode_e getPowerup() const { return mPowerup; }
 
@@ -1321,8 +1325,6 @@ public:
     float m_1134;
     float m_1138;
     float m_113c;
-
-    daPyLabel::Type_e mPlayerType;
 
     ACTOR_PARAM_CONFIG(Direction, 24, 1);
     ACTOR_PARAM_CONFIG(PlayerNo, 0, 4);
