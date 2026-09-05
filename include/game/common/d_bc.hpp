@@ -46,6 +46,8 @@ public:
     sBcMany mWall;
 };
 
+class dBg_ctr_c;
+
 class dBc_c {
 public:
     enum Flag_e {
