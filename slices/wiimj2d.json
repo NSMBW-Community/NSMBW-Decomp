@@ -677,6 +677,19 @@
             }
         },
         {
+            "source": "dol/bases/d_actor/d_a_farBG.cpp",
+            "nonMatching": true,
+            "memoryRanges": {
+                ".text": "0x10f450-0x113e30",
+                ".sdata2": "0x23e0-0x2460",
+                ".sbss": "0x738-0x748",
+                ".bss": "0x23db0-0x23ec0",
+                ".data": "0x25758-0x259c0",
+                ".rodata": "0x6ed8-0x6f28",
+                ".sdata": "0x1c78-0x1ca0"
+            }
+        },
+        {
             "source": "dol/bases/d_actor/d_a_ice.cpp",
             "memoryRanges": {
                 ".text": "0x114ec0-0x11cc70",
