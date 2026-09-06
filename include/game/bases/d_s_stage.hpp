@@ -7,6 +7,7 @@
 #include <game/common/d_otehon_clear.hpp>
 #include <game/SMachine/m_vec.hpp>
 #include <constants/game_constants.h>
+#include <lib/egg/gfxe/eggScreen.h>
 #include <lib/egg/gfxe/eggLookAtCamera.h>
 #include <lib/egg/gfxe/eggScreen.h>
 
