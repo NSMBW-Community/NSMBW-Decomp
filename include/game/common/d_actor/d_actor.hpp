@@ -1,6 +1,7 @@
 #pragma once
 
 #include <game/common/d_base_actor.hpp>
+#include <game/common/d_bg_ctr.hpp>
 #include <game/SMachine/m_3d.hpp>
 #include <game/common/d_cc.hpp>
 #include <game/common/d_bc.hpp>
