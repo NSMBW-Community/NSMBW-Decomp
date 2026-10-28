@@ -1141,7 +1141,7 @@ void daIce_c::setCarry(dActor_c *actor) {
     mCarriedByPlrNo = mPlayerNo;
     mBgCtr.mpCarryActor = actor;
     carryFukidashiCancel(17, mCarriedByPlrNo);
-    dGameCom::hideFukidashiForSession(mCarriedByPlrNo, 17);
+    dGameCom::onFuKiDaShiFlag(mCarriedByPlrNo, 17);
     changeState(StateID_Carry);
 }
 
