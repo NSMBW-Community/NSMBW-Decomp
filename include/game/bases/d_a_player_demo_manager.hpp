@@ -17,6 +17,7 @@ public:
     void init();
     void initStage();
     void initCourseIn();
+    void update();
     void setCourseOutList(s8 playerNo);
     void clearDemoNo(s8 playerNo);
     bool checkDemoNo(s8 playerNo);

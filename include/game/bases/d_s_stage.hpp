@@ -1,5 +1,6 @@
 #pragma once
 #include <game/bases/d_scene.hpp>
+#include <game/bases/d_game_display.hpp>
 #include <game/bases/d_info.hpp>
 #include <game/bases/d_fader.hpp>
 #include <game/bases/d_otehon_clear.hpp>
@@ -33,6 +34,8 @@ public:
     static void setNextScene(ProfileName, int, Exit_e, dFader_c::fader_type_e);
 
     static void createReplayDataHeap(EGG::Heap *heap, ulong size, int options);
+
+    static dGameDisplay_c *getGameDisplay();
 
     static NOINLINE bool getCourseIn() { return m_isCourseIn; }
 

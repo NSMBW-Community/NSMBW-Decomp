@@ -18,6 +18,7 @@ public:
     dPyEffectMng_c();
     ~dPyEffectMng_c();
 
+    void update();
     void setEffect(dPyEffect_c::Type_e type, mVec3_c &, float, u8 layer);
 
     u8 mPad[0xc5c];

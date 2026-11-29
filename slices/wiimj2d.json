@@ -238,7 +238,11 @@
             "memoryRanges": {
                 ".text": "0x58220-0x5ac30",
                 ".rodata": "0x1498-0x1638",
-                ".bss": "0x3790-0x4630"
+                ".bss": "0x3790-0x4640",
+                ".data": "0xb388-0xb3b8",
+                ".sdata": "0x280-0x290",
+                ".sbss": "0xe0-0x138",
+                ".sdata2": "0x9e8-0xa20"
             }
         },
         {

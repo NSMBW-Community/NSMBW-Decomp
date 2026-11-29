@@ -7864,7 +7864,7 @@ void dAcPy_c::initPlayerDownCommon() {
     if (!isItemKinopio()) {
         daPyMng_c::decRest(mPlayerNo);
         if (m_7c) {
-            SndSceneMgr::sInstance->fn_8019be60(1);
+            SndSceneMgr::sInstance->offGameStateBit(SndSceneMgr::GAME_STATE_0);
         }
     }
     mDemoSubstateTimer = 30;
@@ -8203,7 +8203,7 @@ void dAcPy_c::executeState_DemoEatDie() {
 
 void dAcPy_c::releaseEatDie() {
     if (!isItemKinopio() && m_7c) {
-        SndSceneMgr::sInstance->fn_8019bd90(1);
+        SndSceneMgr::sInstance->onGameStateBit(SndSceneMgr::GAME_STATE_0);
     }
     changeNormalAction();
     checkDisplayOutDead();
@@ -8604,7 +8604,7 @@ void dAcPy_c::exeDemoOutDoor_MoveInter() {
     bool hasNonEnteredPlayer = false;
     int count = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        dAcPy_c *player = daPyMng_c::getCtrlPlayer(i);
+        daPlBase_c *player = daPyMng_c::getCtrlPlayer(i);
         if (player == nullptr || player == this) {
             continue;
         }
@@ -10891,7 +10891,7 @@ int dAcPy_c::doDelete() {
 void dAcPy_c::setSceneChangeInfo() {
     if (isItemKinopio()) {
         if (dScStage_c::getExitMode() == dScStage_c::EXIT_3) {
-            dAcPy_c *ctrlPlayer = daPyMng_c::getCtrlPlayer(mPlayerNo);
+            daPlBase_c *ctrlPlayer = daPyMng_c::getCtrlPlayer(mPlayerNo);
             if (
                 ctrlPlayer != nullptr &&
                 !ctrlPlayer->isStatus(STATUS_GOAL_POLE_TOUCHED) &&

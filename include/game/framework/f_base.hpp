@@ -184,6 +184,7 @@ protected:
 
 public:
     fBaseID_e getID() const { return mUniqueID; }
+    bool isDeleteRequested() const { return mDeleteRequested; }
 
     /// @brief Requests deletion of the base.
     /// @details Calling this function multiple times has no effect.

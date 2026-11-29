@@ -3956,9 +3956,9 @@ void daPlBase_c::executeDemoGoal_KimePose() {
             if (pl->isItemKinopio()) {
                 if (mKimePoseMode == KIME_POSE_PENGUIN || mKimePoseMode == KIME_POSE_NO_HAT) {
                     if (pl->mPowerup == POWERUP_NONE) {
-                        dScoreMng_c::m_instance->fn_800e25a0(8, mPlayerNo, 1);
+                        dScoreMng_c::m_instance->Pl_Score_Set(8, mPlayerNo, 1);
                     } else {
-                        dScoreMng_c::m_instance->fn_800e25a0(9, mPlayerNo, 1);
+                        dScoreMng_c::m_instance->Pl_Score_Set(9, mPlayerNo, 1);
                     }
                 }
             } else {

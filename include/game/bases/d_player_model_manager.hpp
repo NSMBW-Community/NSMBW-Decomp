@@ -240,7 +240,14 @@ enum AnmID_e {
 
 class dPyMdlMng_c {
 public:
-    enum ModelType_e {};
+    enum ModelType_e {
+        MODEL_TYPE_MARIO,
+        MODEL_TYPE_LUIGI,
+        MODEL_TYPE_YELLOW_TOAD,
+        MODEL_TYPE_BLUE_TOAD,
+        MODEL_TYPE_RESCUE_TOAD
+    };
+
     enum SceneType_e {
         SCENE_TYPE_0
     };
