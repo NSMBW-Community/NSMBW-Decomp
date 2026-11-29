@@ -11,8 +11,8 @@
 #include <constants/sound_list.h>
 
 namespace {
-    static int scCoinMax = 99;
     static int scRestMax = 99;
+    static int scCoinMax = 99;
     static int scScoreMax = 999999999;
 }
 
@@ -102,15 +102,11 @@ daYoshi_c *daPyMng_c::createYoshi(mVec3_c &pos, int color, dAcPy_c *player) {
 
 void daPyMng_c::initGame() {
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        mPlayerMode[i] = POWERUP_NONE;
-        mCreateItem[i] = 0;
+        setPlayerEntry(i, 0);
+        setPlayerType(i, daPyCom_c::sc_PLAYER_ORDER[i]);
+        setPlayerMode(getPlayerType(i), POWERUP_NONE);
+        setCreateItem(getPlayerType(i), CREATE_ITEM_NONE);
     }
-
-    for (int i = 0; i < PLAYER_COUNT; i++) {
-        mPlayerType[i] = daPyCom_c::sc_PLAYER_ORDER[i];
-        mPlayerEntry[i] = 0;
-    }
-
     mActPlayerInfo |= 1;
     setDefaultParam();
     mBonusNoCap = 0;
@@ -124,11 +120,11 @@ void daPyMng_c::initStage() {
     mActPlayerInfo = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
         setPlayer(i, nullptr);
-        m_star_time[i] = 0;
-        m_star_count[i] = 0;
+        setStarTime(i, 0);
+        setStarCount(i, 0);
     }
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerEntry[i]) {
+        if (getPlayerEntry(i)) {
             addNum(i);
         }
     }
@@ -138,7 +134,7 @@ void daPyMng_c::initStage() {
             dInfo_c::m_instance->mCyuukan.mIsKinopioInChuukan
         ) {
             for (int i = 0; i < PLAYER_COUNT; i++) {
-                if (!mPlayerEntry[i]) {
+                if (!getPlayerEntry(i)) {
                     fn_8005f570(POWERUP_NONE, i);
                     break;
                 }
@@ -173,10 +169,14 @@ void daPyMng_c::courseIn() {
 
 void daPyMng_c::setDefaultParam() {
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        mRest[mPlayerType[i]] = 5;
-        mCoin[mPlayerType[i]] = 0;
         m_playerID[i] = BASE_ID_NULL;
+    }
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         m_yoshiID[i] = BASE_ID_NULL;
+    }
+    for (int i = 0; i < PLAYER_COUNT; i++) {
+        setRest(getPlayerType(i), 5);
+        setCoin(getPlayerType(i), 0);
     }
     mScore = 0;
 }
@@ -207,11 +207,10 @@ int daPyMng_c::getPlayerCreateAction() {
 }
 
 bool daPyMng_c::create(int num, mVec3_c *pos, int createAction, u8 dir) {
-    if (mPlayerEntry[num]) {
-        u32 param = 0;
-        param |= ACTOR_PARAM_GEN_MASKED(dAcPy_c, CreateAction, createAction);
-        param |= ACTOR_PARAM_GEN_MASKED(dAcPy_c, PlayerNo, num);
-        param |= ACTOR_PARAM_GEN_MASKED(dAcPy_c, Direction, dir);
+    if (getPlayerEntry(num)) {
+        u32 param = ACTOR_PARAM_GEN_MASKED(dAcPy_c, PlayerNo, num) |
+                    ACTOR_PARAM_GEN_MASKED(dAcPy_c, CreateAction, createAction) |
+                    ACTOR_PARAM_GEN_MASKED(dAcPy_c, Direction, dir);
         dActor_c::construct(fProf::PLAYER, param, pos, nullptr, 0);
         return true;
     }
@@ -241,11 +240,9 @@ void daPyMng_c::createCourseInit() {
         mVec3_c v = getPlayerSetPos(stage->mCurrFile, stage->mCurrGotoNo);
         v.x = 504.0f;
         for (int i = 0; i < PLAYER_COUNT; i++) {
-            mVec3_c pos;
-            pos.x = v.x + staffOffsetX[i];
-            pos.y = v.y + staffOffsetY[i];
-            pos.z = v.z;
-            u8 dir = (staffOffsetX[i] < 0.0f) ? 0 : 1;
+            float offX = staffOffsetX[i];
+            mVec3_c pos(v.x + offX, v.y + staffOffsetY[i], v.z);
+            u8 dir = (offX < 0.0f) ? 0 : 1;
             create(i, &pos, playerCreateAction, dir);
         }
         return;
@@ -296,7 +293,7 @@ void daPyMng_c::createCourseInit() {
 
     int playerCount = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerEntry[i] && !isCreateBalloon(i)) {
+        if (getPlayerEntry(i) && !isCreateBalloon(i)) {
             playerCount++;
         }
     }
@@ -327,7 +324,7 @@ bool daPyMng_c::fn_8005f4d0(mVec3_c *pos, PLAYER_POWERUP_e powerup, int dir) {
         dAcPy_c *player = getPlayer(i);
         if (player == nullptr) {
             fn_8005f570(powerup, i);
-            daPyMng_c::create(i, pos, l_createAction[dir], 0);
+            create(i, pos, l_createAction[dir], 0);
             return true;
         }
     }
@@ -335,9 +332,9 @@ bool daPyMng_c::fn_8005f4d0(mVec3_c *pos, PLAYER_POWERUP_e powerup, int dir) {
 }
 
 void daPyMng_c::fn_8005f570(PLAYER_POWERUP_e powerup, int plrNo) {
-    mActPlayerInfo |= plrNoFlag(plrNo);
-    mCreateItem[mPlayerType[plrNo]] = 8;
-    mPlayerEntry[plrNo] = 1;
+    setPlayer(plrNo);
+    setPlayerEntry(plrNo, 1);
+    setCreateItem(getPlayerType(plrNo), CREATE_ITEM_KINOPIO);
     mKinopioMode = powerup;
 }
 
@@ -346,7 +343,13 @@ void daPyMng_c::update() {
 
     dGameDisplay_c *gameDisplay = dScStage_c::getGameDisplay();
     if (gameDisplay != nullptr) {
-        int rest[PLAYER_COUNT] = { mRest[0], mRest[1], mRest[2], mRest[3] };
+        int rest[PLAYER_COUNT] = {
+            getRest(PLAYER_MARIO),
+            getRest(PLAYER_LUIGI),
+            getRest(PLAYER_YELLOW_TOAD),
+            getRest(PLAYER_BLUE_TOAD)
+        };
+
         gameDisplay->setPlayNum(rest);
         gameDisplay->setCoinNum(getCoinAll());
         gameDisplay->setScore(mScore);
@@ -438,7 +441,7 @@ dAcPy_c *daPyMng_c::getPlayer(int plrNo) {
 
 void daPyMng_c::decideCtrlPlrNo() {
     for (u8 i = 0; i < PLAYER_COUNT; i++) {
-        if (mActPlayerInfo & (1 << i)) {
+        if (checkPlayer(i)) {
             mCtrlPlrNo = i;
             break;
         }
@@ -521,10 +524,10 @@ dPyMdlMng_c::ModelType_e daPyMng_c::getCourseInPlayerModelType(u8 plrNo) {
         dPyMdlMng_c::MODEL_TYPE_BLUE_TOAD
     };
 
-    if (mCreateItem[mPlayerType[plrNo]] & 8) {
-        return dPyMdlMng_c::MODEL_TYPE_RESCUE_TOAD;
+    if (getCreateItem(getPlayerType(plrNo)) & CREATE_ITEM_KINOPIO) {
+        return dPyMdlMng_c::MODEL_TYPE_ITEM_KINOPIO;
     } else {
-        return scModelTypeDt[mPlayerType[plrNo]];
+        return scModelTypeDt[getPlayerType(plrNo)];
     }
 }
 
@@ -544,7 +547,7 @@ int daPyMng_c::getYoshiFruit(u8 plrNo) {
 u8 daPyMng_c::getActScrollInfo() {
     u8 res = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerEntry[i]) {
+        if (getPlayerEntry(i)) {
             dAcPy_c *player = getPlayer(i);
             if (player != nullptr) {
                 if (player->mScrollMode != 1) {
@@ -561,7 +564,7 @@ u8 daPyMng_c::getActScrollInfo() {
 int daPyMng_c::getScrollNum() {
     u8 num = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerEntry[i]) {
+        if (getPlayerEntry(i)) {
             dAcPy_c *player = getPlayer(i);
             if (player != nullptr) {
                 if (player->mScrollMode != 1) {
@@ -619,7 +622,7 @@ void daPyMng_c::decNum() {
 int daPyMng_c::getNumInGame() {
     u8 num = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerEntry[i] && mRest[mPlayerType[i]] > 0) {
+        if (getPlayerEntry(i) && getRest(getPlayerType(i)) > 0) {
             num++;
         }
     }
@@ -629,7 +632,7 @@ int daPyMng_c::getNumInGame() {
 int daPyMng_c::getEntryNum() {
     u8 num = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerEntry[i]) {
+        if (getPlayerEntry(i)) {
             num++;
         }
     }
@@ -661,7 +664,7 @@ daPlBase_c *daPyMng_c::getItemKinopio() {
 
 int daPyMng_c::getPlayerIndex(PLAYER_TYPE_e type) {
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerType[i] == type) {
+        if (getPlayerType(i) == type) {
             return i;
         }
     }
@@ -684,7 +687,7 @@ int daPyMng_c::getCourseInListPlrNo(int plrNo) {
 int daPyMng_c::getCoinAll() {
     int total = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        total += mCoin[mPlayerType[i]];
+        total += getCoin(getPlayerType(i));
     }
     return total;
 }
@@ -702,7 +705,7 @@ void daPyMng_c::incCoin(int plrNo) {
                 dBgParameter_c::ms_Instance_p->yMid()
             );
             for (int i = 0; i < PLAYER_COUNT; i++) {
-                if (mPlayerEntry[i]) {
+                if (getPlayerEntry(i)) {
                     flags |= dAudio::getRemotePlayer(i);
                 }
             }
@@ -712,7 +715,7 @@ void daPyMng_c::incCoin(int plrNo) {
 
         dAcPy_c *player;
         for (int i = 0; i < PLAYER_COUNT; i++) {
-            if (mPlayerEntry[i]) {
+            if (getPlayerEntry(i)) {
                 player = getPlayer(i);
                 if (player != nullptr && !player->isStatus(daPlBase_c::STATUS_OUT_OF_PLAY)) {
                     dScoreMng_c::m_instance->Pl_Score_Set(8, i, idk);
@@ -723,10 +726,10 @@ void daPyMng_c::incCoin(int plrNo) {
         }
 
         for (int i = 0; i < PLAYER_COUNT; i++) {
-            mCoin[mPlayerType[i]] = 0;
+            setCoin(getPlayerType(i), 0);
         }
     } else {
-        mCoin[mPlayerType[plrNo]]++;
+        incCoin(getPlayerType(plrNo));
     }
 }
 
@@ -741,16 +744,16 @@ void daPyMng_c::addRest(int plrNo, int add, bool withSound) {
         dAudio::SoundEffectID_t(SE_SYS_ONE_UP_RC).playMapSound(screenMid, dAudio::getRemotePlayer(plrNo));
     }
 
-    int newRest = mRest[mPlayerType[plrNo]] + add;
+    int newRest = getRest(getPlayerType(plrNo)) + add;
     if (newRest >= scRestMax) {
         newRest = scRestMax;
     }
-    mRest[mPlayerType[plrNo]] = newRest;
+    setRest(getPlayerType(plrNo), newRest);
 }
 
 void daPyMng_c::incRestAll(bool withSound) {
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerEntry[i]) {
+        if (getPlayerEntry(i)) {
             addRest(i, 1, withSound);
         }
     }
@@ -759,12 +762,12 @@ void daPyMng_c::incRestAll(bool withSound) {
 int daPyMng_c::decRest(int plrNo) {
     changeItemKinopioPlrNo(plrNo);
     SndAudioMgr::sInstance->startSystemSe(SE_SYS_ONE_DOWN, dAudio::getRemotePlayer(plrNo));
-    int newRest = mRest[mPlayerType[plrNo]];
-    if (mRest[mPlayerType[plrNo]] <= 0) {
+    int newRest = getRest(getPlayerType(plrNo));
+    if (getRest(getPlayerType(plrNo)) <= 0) {
         newRest = 0;
     } else {
-        mRest[mPlayerType[plrNo]] = newRest - 1;
-        if (mPlayerType[plrNo] == 0) {
+        setRest(getPlayerType(plrNo), newRest - 1);
+        if (getPlayerType(plrNo) == 0) {
             mBonusNoCap = 0;
         }
         newRest--;
@@ -842,7 +845,7 @@ void daPyMng_c::stopYoshiBGM() {
 
 void daPyMng_c::checkLastAlivePlayer() {
     if (isEntryNumGt1()) {
-        if (mNum <= 1) {
+        if (getNum() <= 1) {
             if (!(mBgmState & 4)) {
                 mBgmState |= 4;
                 SndSceneMgr::sInstance->onGameStateBit(SndSceneMgr::GAME_STATE_10);
@@ -985,7 +988,7 @@ void daPyMng_c::setCombiHipAttackEffect() {
 
 void daPyMng_c::checkBonusNoCap() {
     mBonusNoCap = 0;
-    if (mRest[0] >= 99) {
+    if (getRest(PLAYER_MARIO) >= 99) {
         mBonusNoCap = 1;
     }
 }
@@ -1011,7 +1014,7 @@ void daPyMng_c::initYoshiPriority(daPlBase_c *yoshi) {
 }
 
 void daPyMng_c::setYoshiPriority(daPlBase_c *yoshi) {
-    u8 prevLayer = yoshi->mPlayerLayer;
+    const u8 prevLayer = yoshi->mPlayerLayer;
     yoshi->mPlayerLayer = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
         if (m_yoshiID[i] != yoshi->getID()) {
@@ -1037,11 +1040,11 @@ bool daPyMng_c::isEffectStop(int plrNo) {
 }
 
 bool daPyMng_c::isAcceptQuake(int plrNo) {
-    return mActPlayerInfo & plrNoFlag(plrNo);
+    return checkPlayer(plrNo);
 }
 
 bool daPyMng_c::isCreateBalloon(int plrNo) {
-    if (mCreateItem[mPlayerType[plrNo]] & 4 || mRest[mPlayerType[plrNo]] <= 0) {
+    if (getCreateItem(getPlayerType(plrNo)) & CREATE_ITEM_BUBBLE || getRest(getPlayerType(plrNo)) <= 0) {
         return true;
     } else {
         return false;
@@ -1049,28 +1052,35 @@ bool daPyMng_c::isCreateBalloon(int plrNo) {
 }
 
 void daPyMng_c::checkCorrectCreateInfo() {
+    PLAYER_POWERUP_e mode;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayerType[i] < 0 || mPlayerType[i] >= PLAYER_COUNT) {
-            mPlayerType[i] = PLAYER_MARIO;
+        if (getPlayerType(i) < 0 || getPlayerType(i) >= PLAYER_COUNT) {
+            setPlayerType(i, PLAYER_MARIO);
         }
-        if (mPlayerMode[mPlayerType[i]] < 0 || mPlayerMode[mPlayerType[i]] >= POWERUP_COUNT) {
-            mPlayerMode[mPlayerType[i]] = POWERUP_NONE;
+
+        mode = getPlayerMode(getPlayerType(i));
+        if (mode < 0 || mode >= POWERUP_COUNT) {
+            setPlayerMode(getPlayerType(i), POWERUP_NONE);
         }
-        if (mCreateItem[mPlayerType[i]] & 0b1110) {
-            mCreateItem[mPlayerType[i]] &= 1;
+
+        if (getCreateItem(getPlayerType(i)) & (CREATE_ITEM_YOSHI | CREATE_ITEM_BUBBLE | CREATE_ITEM_KINOPIO)) {
+            // [Bug: This was probably meant to keep only CREATE_ITEM_STAR_POWER,
+            // but it masks the power-up instead of the create item flags]
+            setCreateItem(getPlayerType(i), mode & 1);
         }
-        if (mRest[mPlayerType[i]] < 0 || mRest[mPlayerType[i]] > scRestMax) {
-            mRest[mPlayerType[i]] = 5;
+
+        if (getRest(getPlayerType(i)) < 0 || getRest(getPlayerType(i)) > scRestMax) {
+            setRest(getPlayerType(i), 5);
         }
     }
 
-    if (mKinopioMode < 0 || mKinopioMode >= POWERUP_COUNT) {
+    if (getKinopioMode() < 0 || getKinopioMode() >= POWERUP_COUNT) {
         mKinopioMode = POWERUP_NONE;
     }
 
     if (getCoinAll() > scCoinMax) {
         for (int i = 0; i < PLAYER_COUNT; i++) {
-            mCoin[mPlayerType[i]] = 0;
+            setCoin(getPlayerType(i), 0);
         }
     }
 

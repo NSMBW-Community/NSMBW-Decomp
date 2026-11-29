@@ -91,16 +91,52 @@ public:
         return res;
     }
 
-    static int getNum() { return mNum; }
-    static u32 plrNoFlag(u8 plrNo) { return (1 << plrNo); }
-    static bool checkPlayer(u8 plrNo) { return mActPlayerInfo & plrNoFlag(plrNo); }
-    static void setPlayer(u8 plrNo) { mActPlayerInfo |= plrNoFlag(plrNo); }
-    static u32 getActPlayerInfo() { return mActPlayerInfo; }
-    static int getRest(PLAYER_TYPE_e plrNo) { return mRest[plrNo]; }
-    static PLAYER_TYPE_e getPlayerType(int plrNo) { return mPlayerType[plrNo]; }
-    static int getPlayerMode(int plrNo) { return mPlayerMode[plrNo]; }
     static int getPlayerEntry(int plrNo) { return mPlayerEntry[plrNo]; }
+    static void setPlayerEntry(int plrNo, int entry) { mPlayerEntry[plrNo] = entry; }
+    static PLAYER_TYPE_e getPlayerType(int plrNo) { return mPlayerType[plrNo]; }
+    static void setPlayerType(int plrNo, PLAYER_TYPE_e plrType) { mPlayerType[plrNo] = plrType; }
 
+    static PLAYER_POWERUP_e getPlayerMode(int plrType) { return mPlayerMode[plrType]; }
+    static void setPlayerMode(PLAYER_TYPE_e plrType, PLAYER_POWERUP_e mode) { mPlayerMode[plrType] = mode; }
+    static u32 getCreateItem(PLAYER_TYPE_e plrType) { return mCreateItem[plrType]; }
+    static void setCreateItem(PLAYER_TYPE_e plrType, u32 item) { mCreateItem[plrType] = item; }
+    static int getRest(PLAYER_TYPE_e plrType) { return mRest[plrType]; }
+    static void setRest(PLAYER_TYPE_e plrType, int rest) { mRest[plrType] = rest; }
+    static int getCoin(PLAYER_TYPE_e plrType) { return mCoin[plrType]; }
+    static void setCoin(PLAYER_TYPE_e plrType, int coin) { mCoin[plrType] = coin; }
+    static void incCoin(PLAYER_TYPE_e plrType) { mCoin[plrType]++; }
+
+    static int getNum() { return mNum; }
+    static u32 getCtrlPlrNo() { return mCtrlPlrNo; }
+
+    static u32 plrNoFlag(u8 plrNo) { return (1 << plrNo); }
+
+    static bool checkPlayer(int plrNo) { return mActPlayerInfo & plrNoFlag(plrNo); }
+    static void setPlayer(int plrNo) { mActPlayerInfo |= plrNoFlag(plrNo); }
+
+    static s16 getStarTime(int plrNo) { return m_star_time[plrNo]; }
+    static void setStarTime(int plrNo, s16 time) { m_star_time[plrNo] = time; }
+    static s16 getStarCount(int plrNo) { return m_star_count[plrNo]; }
+    static void setStarCount(int plrNo, s16 count) { m_star_count[plrNo] = count; }
+
+    static PLAYER_POWERUP_e getKinopioMode() { return mKinopioMode; }
+    static int getTimeUpPlayerNum() { return mTimeUpPlayerNum; }
+    static void incTimeUpPlayerNum() { mTimeUpPlayerNum++; }
+    static void setAllBalloon() { mAllBalloon = true; }
+    static void onPauseEnable(int plrNo) { mPauseEnableInfo |= (1 << plrNo); }
+    static void offPauseEnable(int plrNo) { mPauseEnableInfo &= ~(1 << plrNo); }
+    static void setPauseDisable() { mPauseDisable = true; }
+    static void onStopTimer(int plrNo) { mStopTimerInfo |= (1 << plrNo); }
+    static void offStopTimer(int plrNo) { mStopTimerInfo &= ~(1 << plrNo); }
+    static int getKinopioCarryCount() { return mKinopioCarryCount; }
+    static void incKinopioCarryCount() { mKinopioCarryCount++; }
+
+    static daPyDemoMng_c mDemoManager;
+    static dMultiMng_c mMultiManager;
+    static dAttention_c mAttention;
+    static dPyEffectMng_c mEffectMng;
+
+private:
     static fBaseID_e m_playerID[PLAYER_COUNT];
     static fBaseID_e m_yoshiID[PLAYER_COUNT];
     static int mCourseInList[PLAYER_COUNT];
@@ -113,11 +149,6 @@ public:
     static int mCoin[PLAYER_COUNT];
     static int m_quakeTimer[PLAYER_COUNT];
     static u32 m_quakeEffectFlag[PLAYER_COUNT];
-
-    static daPyDemoMng_c mDemoManager;
-    static dMultiMng_c mMultiManager;
-    static dAttention_c mAttention;
-    static dPyEffectMng_c mEffectMng;
 
     static int mNum;
     static u32 mCtrlPlrNo;

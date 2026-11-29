@@ -589,7 +589,7 @@ void dActor_c::killActor(s8 playerId, int noScore) {
     mVec3_c centerOffs = mCenterOffs;
 
     mNoRespawn = true;
-    for (int i = 0; i < daPyMng_c::mNum; i++) {
+    for (int i = 0; i < daPyMng_c::getNum(); i++) {
         dAcPy_c *player = daPyMng_c::getPlayer(i);
         if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == this) {
             player->cancelCarry(this);

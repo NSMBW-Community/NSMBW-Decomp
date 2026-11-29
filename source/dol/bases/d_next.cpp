@@ -196,7 +196,7 @@ void dNext_c::execute() {
         return;
     }
 
-    if (daPyMng_c::mNum > 1 && mMultiplayerDelay > 0) {
+    if (daPyMng_c::getNum() > 1 && mMultiplayerDelay > 0) {
         mMultiplayerDelay--;
         return;
     }

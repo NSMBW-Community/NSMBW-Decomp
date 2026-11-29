@@ -2591,8 +2591,8 @@ void daPlBase_c::onDemo() {
     }
     daPlBase_c *pl = daPyMng_c::getPlayer(mPlayerNo);
     if (pl != nullptr && !pl->isItemKinopio()) {
-        daPyMng_c::mPauseEnableInfo &= ~(1 << mPlayerNo);
-        daPyMng_c::mStopTimerInfo |= (1 << mPlayerNo);
+        daPyMng_c::offPauseEnable(mPlayerNo);
+        daPyMng_c::onStopTimer(mPlayerNo);
     }
     mIsDemoMode = true;
 }
@@ -2603,15 +2603,15 @@ void daPlBase_c::offDemo() {
     }
     daPlBase_c *pl = daPyMng_c::getPlayer(mPlayerNo);
     if (pl != nullptr && !pl->isItemKinopio()) {
-        daPyMng_c::mPauseEnableInfo |= (1 << mPlayerNo);
-        daPyMng_c::mStopTimerInfo &= ~(1 << mPlayerNo);
+        daPyMng_c::onPauseEnable(mPlayerNo);
+        daPyMng_c::offStopTimer(mPlayerNo);
     }
     mIsDemoMode = false;
 }
 
 void daPlBase_c::changeNextScene(int param1) {
     onStatus(STATUS_64);
-    daPyMng_c::mPauseDisable = true;
+    daPyMng_c::setPauseDisable();
     daPyDemoMng_c::mspInstance->setCourseOutList(mPlayerNo);
     if (mPlayerNo == daPyDemoMng_c::mspInstance->m_70) {
         dNext_c::m_instance->mStartSceneChange = true;
@@ -3212,7 +3212,7 @@ void daPlBase_c::initDemoOutDokanUD(u8 dir) {
         mDokanOffsetY = -10.0f;
     }
     mDokanShiftXEpsilon = 0.0f;
-    if (mDokanMode == DEMO_DOKAN_NORMAL && daPyMng_c::mNum == 1) {
+    if (mDokanMode == DEMO_DOKAN_NORMAL && daPyMng_c::getNum() == 1) {
         stopOther();
     }
     initDemoOutDokan();
@@ -3282,7 +3282,7 @@ void daPlBase_c::initDemoOutDokanLR(u8 dir) {
         mpMdlMng->setAnm(PLAYER_ANIM_LOW_WALK_START);
     }
     onStatus(STATUS_PROPEL_NO_ROLL);
-    if (mDokanMode == DEMO_DOKAN_NORMAL && daPyMng_c::mNum == 1) {
+    if (mDokanMode == DEMO_DOKAN_NORMAL && daPyMng_c::getNum() == 1) {
         stopOther();
     }
     if (isStatus(STATUS_SWIM) || mKind == STAGE_ACTOR_YOSHI) {
@@ -5710,7 +5710,7 @@ void daPlBase_c::underOverCheck() {
         cond = 1;
     }
     if (!dBg_c::m_bg_p->mAutoscrolls[0].mActive) {
-        if (dBg_c::m_bg_p->m_90009 == 1 || dBg_c::m_bg_p->m_90009 == 3 || daPyMng_c::mNum > 1) {
+        if (dBg_c::m_bg_p->m_90009 == 1 || dBg_c::m_bg_p->m_90009 == 3 || daPyMng_c::getNum() > 1) {
             cond = true;
         }
     }
@@ -5751,7 +5751,7 @@ void daPlBase_c::checkDispOver() {
 
 void daPlBase_c::checkDisplayOutDead() {
     float offset = 20.0f;
-    if (daPyMng_c::mNum > 1 || dBg_c::m_bg_p->m_90009 == 1 || dBg_c::m_bg_p->m_90009 == 3) {
+    if (daPyMng_c::getNum() > 1 || dBg_c::m_bg_p->m_90009 == 1 || dBg_c::m_bg_p->m_90009 == 3) {
         offset = 64.0f;
     }
 
@@ -5788,7 +5788,7 @@ void daPlBase_c::checkDisplayOutDead() {
     if (!isStatus(STATUS_B8)) {
         if (dBg_c::m_bg_p->mAutoscrolls[0].mActive && dBg_c::m_bg_p->m_9008e != 4) {
             offset = -(mWallBcData.mOffset / 4096.0f - 1.0f + getVisSizeX());
-        } else if (daPyMng_c::mNum > 1) {
+        } else if (daPyMng_c::getNum() > 1) {
             offset = 16.0f;
         }
     }

@@ -245,7 +245,7 @@ public:
         MODEL_TYPE_LUIGI,
         MODEL_TYPE_YELLOW_TOAD,
         MODEL_TYPE_BLUE_TOAD,
-        MODEL_TYPE_RESCUE_TOAD
+        MODEL_TYPE_ITEM_KINOPIO
     };
 
     enum SceneType_e {
