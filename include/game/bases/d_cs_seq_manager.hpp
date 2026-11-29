@@ -75,11 +75,15 @@ public:
         CUTSCENE_CMD_28 = 28,
         CUTSCENE_CMD_29 = 29,
         CUTSCENE_CMD_56 = 56,
+        CUTSCENE_CMD_60 = 60,
         CUTSCENE_CMD_78 = 78,
         CUTSCENE_CMD_86 = 86,
         CUTSCENE_CMD_87 = 87,
         CUTSCENE_CMD_89 = 89,
         CUTSCENE_CMD_91 = 91,
+        CUTSCENE_CMD_96 = 96,
+        CUTSCENE_CMD_97 = 97,
+        CUTSCENE_CMD_98 = 98,
         CUTSCENE_CMD_136 = 136,
     };
 

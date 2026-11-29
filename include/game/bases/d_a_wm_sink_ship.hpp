@@ -1,6 +1,6 @@
 #pragma once
 #include <game/bases/d_heap_allocator.hpp>
-#include <game/mLib/m_3d/mdl.hpp>
+#include <game/mLib/m_3d/smdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 
 /// @brief The unused sunken ship world map actor.

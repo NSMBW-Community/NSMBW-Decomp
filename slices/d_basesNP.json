@@ -190,6 +190,16 @@
             }
         },
         {
+            "source": "d_basesNP/bases/d_a_wm_start.cpp",
+            "memoryRanges": {
+                ".text": "0x179ff0-0x17aff0",
+                ".ctors": "0x434-0x438",
+                ".rodata": "0x8fd8-0x9000",
+                ".data": "0x47450-0x47530",
+                ".bss": "0x102c8-0x102d8"
+            }
+        },
+        {
             "source": "d_basesNP/bases/d_s_autoselect.cpp",
             "memoryRanges": {
                 ".text": "0x1b13f0-0x1b14a0",
