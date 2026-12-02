@@ -233,6 +233,19 @@
             }
         },
         {
+            "source": "dol/bases/d_a_player_manager.cpp",
+            "memoryRanges": {
+                ".text": "0x58220-0x5ac30",
+                ".ctors": "0x88-0x8c",
+                ".data": "0xb388-0xb3b8",
+                ".rodata": "0x1498-0x1638",
+                ".bss": "0x3790-0x4640",
+                ".sdata": "0x280-0x290",
+                ".sbss": "0xe0-0x138",
+                ".sdata2": "0x9e8-0xa20"
+            }
+        },
+        {
             "source": "dol/bases/d_actor.cpp",
             "memoryRanges": {
                 ".text": "0x5d990-0x5f940",

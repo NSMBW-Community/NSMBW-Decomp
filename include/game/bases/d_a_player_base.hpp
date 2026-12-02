@@ -1297,6 +1297,8 @@ public:
 
     PLAYER_TYPE_e mPlayerType;
 
+    ACTOR_PARAM_CONFIG(Direction, 24, 1);
+
     static const float sc_DirSpeed[];
     static const float sc_JumpSpeed;
     static const float sc_JumpSpeedNuma1;

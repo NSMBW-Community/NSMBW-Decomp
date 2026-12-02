@@ -3,10 +3,21 @@
 
 class SndSceneMgr {
 public:
+    enum ESnd_GameState {
+        GAME_STATE_0 = BIT_FLAG(0),
+        GAME_STATE_2 = BIT_FLAG(2),
+        GAME_STATE_9 = BIT_FLAG(9),
+        GAME_STATE_10 = BIT_FLAG(10),
+    };
+
+    enum ESnd_GameFx {};
+
+    void startMiss();
     void moveMissFin();
-    void FUN_8019d5b0(u8); ///< @unofficial
-    void fn_8019be60(int); ///< @unofficial
-    void fn_8019bd90(int); ///< @unofficial
+    void onGameStateBit(ESnd_GameState bit);
+    void offGameStateBit(ESnd_GameState bit);
+    void setFxMode(ESnd_GameFx mode);
+    void onPowerImpact();
 
     u8 mPad1[0x10];
     int m_10;

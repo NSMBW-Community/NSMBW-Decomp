@@ -7,11 +7,12 @@
 #include <game/framework/f_manager.hpp>
 #include <game/framework/f_line_mg.hpp>
 
-#define ACTOR_PARAM_CONFIG(name, offset, size) static const u16 PARAM_##name = ((offset << 8) | size)
-#define ACTOR_PARAM_LOCAL(param, name) ((param >> (PARAM_##name >> 8)) & ((1 << (PARAM_##name & 0xff)) - 1))
-#define ACTOR_PARAM(name) ACTOR_PARAM_LOCAL(mParam, name)
-#define ACTOR_PARAM_GEN(cls, name, value) ((value) << (cls::PARAM_##name >> 8))
-#define ACTOR_PARAM_GEN_MASKED(cls, name, value) ((value & ((1 << (cls::PARAM_##name & 0xff)) - 1)) << (cls::PARAM_##name >> 8))
+#define ACTOR_PARAM_CONFIG(name, offset, size) typedef ParamBits<offset, size> PARAM_##name;
+#define ACTOR_PARAM_EXTERNAL(cls, param, name) cls::PARAM_##name::decode(param)
+#define ACTOR_PARAM_LOCAL(param, name) PARAM_##name::decode(param)
+#define ACTOR_PARAM(name) PARAM_##name::decode(mParam)
+#define ACTOR_PARAM_GEN(cls, name, value) cls::PARAM_##name::encode(value)
+#define ACTOR_PARAM_GEN_MASKED(cls, name, value) cls::PARAM_##name::encodeMasked(value)
 
 /// @brief The base class for all scenes, actors and various other processes.
 /// @ingroup framework
@@ -54,6 +55,19 @@ public:
         DISABLE_EXECUTE      = BIT_FLAG(1), ///< Execution is disabled.
         ROOT_DISABLE_DRAW    = BIT_FLAG(2), ///< Drawing is disabled, and this is a root base.
         DISABLE_DRAW         = BIT_FLAG(3) ///< Drawing is disabled.
+    };
+
+    template <int Offset, int Size>
+    struct ParamBits {
+        static u32 encodeMasked(u32 value) {
+            return (value & ((1 << Size) - 1)) << Offset;
+        }
+        static u32 encode(u32 value) {
+            return value << Offset;
+        }
+        static u32 decode(u32 param) {
+            return (param >> Offset) & ((1 << Size) - 1);
+        }
     };
 
     /// @brief The base's unique identifier.
@@ -183,6 +197,7 @@ protected:
 
 public:
     fBaseID_e getID() const { return mUniqueID; }
+    bool isDeleteRequested() const { return mDeleteRequested; }
 
     /// @brief Requests deletion of the base.
     /// @details Calling this function multiple times has no effect.

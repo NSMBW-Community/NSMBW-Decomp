@@ -39,6 +39,8 @@ public:
     float ySize() const { return size().y; }
     float xEnd() const { return xStart() + xSize(); }
     float yEnd() const { return yStart() - ySize(); }
+    float xMid() const { return xStart() + xSize() / 2.0f; }
+    float yMid() const { return yStart() - ySize() / 2.0f; }
 
     void getBounds(float &startX, float &startY, float &endX, float &endY) const {
         startX = xStart();

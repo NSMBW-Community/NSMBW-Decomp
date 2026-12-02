@@ -82,7 +82,7 @@ enum PLAYER_CREATE_ITEM_e {
     CREATE_ITEM_STAR_POWER  = BIT_FLAG(0), ///< Gives the player Star Power.
     CREATE_ITEM_YOSHI       = BIT_FLAG(1), ///< Spawns a Yoshi along with the player.
     CREATE_ITEM_BUBBLE      = BIT_FLAG(2), ///< Spawns the player inside a bubble.
-    CREATE_ITEM_RESCUE_TOAD = BIT_FLAG(3) ///< Spawns a Rescue Toad instead of the regular player character.
+    CREATE_ITEM_KINOPIO     = BIT_FLAG(3) ///< Spawns a Rescue Toad instead of the regular player character.
 };
 
 /// @brief The identifiers for each powerup.

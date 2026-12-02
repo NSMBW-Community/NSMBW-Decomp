@@ -6,6 +6,10 @@ public:
     virtual ~dStageTimer_c() {}
 
     int mTimeValue;
+    u16 mStartTime;
+    bool mIsAmbush;
+    bool mIsTimerLow;
+    bool mIsPaused;
 
     short convertToIGT() const {
         return (mTimeValue + 4095) >> 12;

@@ -175,7 +175,7 @@ bool dCourseSelectGuide_c::createLayout() {
     mExtension = Remocon::EXTENSION_UNKNOWN;
     mInitialized = true;
 
-    mWorldNo = dScWMap_c::getWorldNo();
+    mWorldNo = dScWMap_c::getInstance()->getWorldNo();
     mCourseNo = -10;
     mCourseType = dWmLib::COURSE_TYPE_INVALID;
 

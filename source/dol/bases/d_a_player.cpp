@@ -6169,7 +6169,7 @@ void dAcPy_c::setDrawBalloonInPlayer(mVec3_c &pos) {
 }
 
 bool dAcPy_c::isNotBalloonCourse() {
-    return daPyMng_c::mRest[daPyMng_c::mPlayerType[mPlayerNo]] <= 0;
+    return daPyMng_c::getRest(daPyMng_c::getPlayerType(mPlayerNo)) <= 0;
 }
 
 void dAcPy_c::initializeState_Balloon() {
@@ -6204,10 +6204,10 @@ void dAcPy_c::initializeState_Balloon() {
     }
     m_12b8 = 0;
     daPyMng_c::decNum(mPlayerNo);
-    if (daPyMng_c::mNum == 0) {
+    if (daPyMng_c::getNum() == 0) {
         onStatus(STATUS_57);
         mAllBalloonFadeTimer = 210;
-        daPyMng_c::mAllBalloon = true;
+        daPyMng_c::setAllBalloon();
     }
     if (mPlayerType == PLAYER_MARIO && mPyMdlMng.mpMdl->m_151 == 0) {
         ((dMarioMdl_c *) mPyMdlMng.mpMdl)->setHeadID(dMarioMdl_c::TYPE_0);
@@ -6237,7 +6237,7 @@ void dAcPy_c::finalizeState_Balloon() {
     setScrollMode(0);
     mDamageInvulnTimer = 127;
     offZPosSetNone();
-    daPyMng_c::mPauseEnableInfo |= 1 << mPlayerNo;
+    daPyMng_c::onPauseEnable(mPlayerNo);
 }
 
 void dAcPy_c::executeState_Balloon() {
@@ -6293,14 +6293,14 @@ void dAcPy_c::executeState_Balloon() {
             break;
         case 4:
             mPlayerOrchestra.update();
-            daPyMng_c::mPauseEnableInfo &= ~(1 << mPlayerNo);
+            daPyMng_c::offPauseEnable(mPlayerNo);
             if (isNotBalloonCourse()) {
                 break;
             }
             startPlayerVoice(VOICE_CONTINUE_COURSE, 0);
             mSubstate = 0;
             mSubstateTimer = 60;
-            daPyMng_c::mPauseEnableInfo |= 1 << mPlayerNo;
+            daPyMng_c::onPauseEnable(mPlayerNo);
     }
 }
 
@@ -6312,7 +6312,7 @@ void dAcPy_c::setBalloonHelpVoice() {
 }
 
 bool dAcPy_c::setBalloonInNextgoto() {
-    if (daPyMng_c::isEntryNum1() || isStatus(STATUS_53)) {
+    if (daPyMng_c::isSingleplayer() || isStatus(STATUS_53)) {
         return false;
     }
     changeDemoState(StateID_DemoNone, true);
@@ -6321,7 +6321,7 @@ bool dAcPy_c::setBalloonInNextgoto() {
 }
 
 bool dAcPy_c::setBalloonInDamage() {
-    if (daPyMng_c::mNum == 0 || daPyMng_c::isEntryNum1() || isStatus(STATUS_53)) {
+    if (daPyMng_c::getNum() == 0 || daPyMng_c::isSingleplayer() || isStatus(STATUS_53)) {
         return false;
     }
     changeDemoState(StateID_DemoNone, false);
@@ -6342,7 +6342,7 @@ bool dAcPy_c::setBalloonButtonA() {
     if (dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE) {
         return false;
     }
-    if (daPyMng_c::isEntryNum1()) {
+    if (daPyMng_c::isSingleplayer()) {
         return false;
     }
     if (
@@ -6785,10 +6785,10 @@ void dAcPy_c::initializeState_CarryPlayer() {
     mSubstateTimer = 55;
     mSubstate = 0;
     if (isItemKinopio()) {
-        if (daPyMng_c::mKinopioCarryCount < 2) {
-            daPyMng_c::mKinopioCarryCount++;
+        if (daPyMng_c::getKinopioCarryCount() < 2) {
+            daPyMng_c::incKinopioCarryCount();
         }
-        if (daPyMng_c::mKinopioCarryCount >= 2) {
+        if (daPyMng_c::getKinopioCarryCount() >= 2) {
             dGameCom::hideFukidashiForSession(mPlayerNo, 8);
         }
     }
@@ -7081,7 +7081,7 @@ void dAcPy_c::executeState_PlayerEat() {
     if (mSubstateValue != 0) {
         mSubstateValue--;
     }
-    if (mKey.triggerShakeJump() && yoshi->fn_8014f030(this)) {
+    if (mKey.triggerShakeJump() && yoshi->setFocedEatOutAction(this)) {
         m_1298 = 1;
     }
 }
@@ -7787,7 +7787,7 @@ void dAcPy_c::initDemo_DownFall() {
             startPlayerVoice(VOICE_DAMAGE_LAST_2, 0);
             break;
         case DEMO_DOWN_ARG_TIME_UP:
-            if (daPyMng_c::mTimeUpPlayerNum >= 2) {
+            if (daPyMng_c::getTimeUpPlayerNum() >= 2) {
                 startPlayerVoice(VOICE_TIMEUP_MULTI, 0);
             } else {
                 startPlayerVoice(VOICE_TIMEUP, 0);
@@ -7835,7 +7835,7 @@ void dAcPy_c::checkRest() {
     onStatus(STATUS_ALL_DOWN_FADE);
     bool allDown = true;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (daPyMng_c::mPlayerEntry[i] && daPyMng_c::mRest[daPyMng_c::mPlayerType[i]] != 0) {
+        if (daPyMng_c::getPlayerEntry(i) && daPyMng_c::getRest(daPyMng_c::getPlayerType(i)) != 0) {
             allDown = false;
             break;
         }
@@ -7849,7 +7849,7 @@ void dAcPy_c::checkRest() {
 
 void dAcPy_c::initPlayerDownCommon() {
     m_7c = 0;
-    if (daPyMng_c::decNum(mPlayerNo) && daPyMng_c::mNum == 0) {
+    if (daPyMng_c::decNum(mPlayerNo) && daPyMng_c::getNum() == 0) {
         m_7c = 1;
     }
     changeState(StateID_None);
@@ -7864,7 +7864,7 @@ void dAcPy_c::initPlayerDownCommon() {
     if (!isItemKinopio()) {
         daPyMng_c::decRest(mPlayerNo);
         if (m_7c) {
-            SndSceneMgr::sInstance->fn_8019be60(1);
+            SndSceneMgr::sInstance->offGameStateBit(SndSceneMgr::GAME_STATE_0);
         }
     }
     mDemoSubstateTimer = 30;
@@ -7936,7 +7936,7 @@ void dAcPy_c::initializeState_DemoDown() {
             break;
         }
         case DEMO_DOWN_ARG_TIME_UP:
-            daPyMng_c::mTimeUpPlayerNum++;
+            daPyMng_c::incTimeUpPlayerNum();
             stopOtherDownDemo();
             break;
     }
@@ -8203,7 +8203,7 @@ void dAcPy_c::executeState_DemoEatDie() {
 
 void dAcPy_c::releaseEatDie() {
     if (!isItemKinopio() && m_7c) {
-        SndSceneMgr::sInstance->fn_8019bd90(1);
+        SndSceneMgr::sInstance->onGameStateBit(SndSceneMgr::GAME_STATE_0);
     }
     changeNormalAction();
     checkDisplayOutDead();
@@ -8527,7 +8527,7 @@ void dAcPy_c::initializeState_DemoOutDoor() {
     }
     mPyMdlMng.setAnm(PLAYER_ANIM_WAIT);
     mAngle.x = 0;
-    if (daPyMng_c::mNum == 1) {
+    if (daPyMng_c::getNum() == 1) {
         stopOther();
     }
     mVec3_c pos(mWarpPos.x, mWarpPos.y, 0.0f);
@@ -8604,11 +8604,11 @@ void dAcPy_c::exeDemoOutDoor_MoveInter() {
     bool hasNonEnteredPlayer = false;
     int count = 0;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        dAcPy_c *player = daPyMng_c::getCtrlPlayer(i);
+        daPlBase_c *player = daPyMng_c::getCtrlPlayer(i);
         if (player == nullptr || player == this) {
             continue;
         }
-        if (daPyMng_c::mActPlayerInfo & (1 << (u8) i)) {
+        if (daPyMng_c::checkPlayer(i)) {
             if (!player->isStatus(STATUS_64)) {
                 hasNonEnteredPlayer = true;
             }
@@ -9125,7 +9125,7 @@ void dAcPy_c::setCreateAction(int action) {
     if (daPyMng_c::isCreateBalloon(mPlayerNo) && setBalloonInNextgoto()) {
         return;
     }
-    if (daPyMng_c::mCreateItem[daPyMng_c::mPlayerType[mPlayerNo]] & 2) {
+    if (daPyMng_c::getCreateItem(daPyMng_c::getPlayerType(mPlayerNo)) & CREATE_ITEM_YOSHI) {
         daYoshi_c *yoshi = daPyMng_c::createYoshi(mPos, daPyMng_c::getYoshiColor(mPlayerNo), this);
         if (yoshi != nullptr) {
             yoshi->mFruitCount = daPyMng_c::getYoshiFruit(mPlayerNo);
@@ -9611,7 +9611,7 @@ bool dAcPy_c::ccCheckStamp(dCc_c *self, dCc_c *other) {
                 (!selfPlayer->isNowBgCross(BGC_FOOT) || selfPlayer->isOnSinkSand()) &&
                 yoshi->m_94 == 0
             ) {
-                return yoshi->fn_8014eb70(selfPlayer, 0);
+                return yoshi->setRideOnPlayer(selfPlayer, daYoshi_c::RIDE_TYPE_0);
             }
         }
         if (selfPlayer->isEnableStampPlayerJump(self, other)) {
@@ -10861,15 +10861,18 @@ dAcPy_c::dAcPy_c() : mPyMdlMng(daPyMng_c::getCourseInPlayerModelType(ACTOR_PARAM
     mPyMdlMng.mpMdl->mpOwner = this;
     mPlayerNo = ACTOR_PARAM(PlayerNo);
     mPlayerType = daPyMng_c::getPlayerType(mPlayerNo);
-    mPowerup = daPyMng_c::mPlayerMode[daPyMng_c::getPlayerType(mPlayerNo)];
+    mPowerup = daPyMng_c::getPlayerMode(daPyMng_c::getPlayerType(mPlayerNo));
     mIsRescueKinopio = 0;
-    if (daPyMng_c::mCreateItem[daPyMng_c::getPlayerType(mPlayerNo)] & 8) {
+    if (daPyMng_c::getCreateItem(daPyMng_c::getPlayerType(mPlayerNo)) & CREATE_ITEM_KINOPIO) {
         mIsRescueKinopio = 1;
         dInfo_c::m_instance->m_6c = true;
         mPlayerType = PLAYER_BLUE_TOAD;
-        mPowerup = daPyMng_c::mKinopioMode;
-        daPyMng_c::mPlayerEntry[mPlayerNo] = 0;
-        daPyMng_c::mCreateItem[daPyMng_c::getPlayerType(mPlayerNo)] &= ~CREATE_ITEM_RESCUE_TOAD;
+        mPowerup = daPyMng_c::getKinopioMode();
+        daPyMng_c::setPlayerEntry(mPlayerNo, FALSE);
+        daPyMng_c::setCreateItem(
+            daPyMng_c::getPlayerType(mPlayerNo),
+            daPyMng_c::getCreateItem(daPyMng_c::getPlayerType(mPlayerNo)) & ~CREATE_ITEM_KINOPIO
+        );
     }
     daPyMng_c::setPlayer(mPlayerNo, this);
     mPlayerLayer = mPlayerNo;
@@ -10890,15 +10893,15 @@ int dAcPy_c::doDelete() {
 
 void dAcPy_c::setSceneChangeInfo() {
     if (isItemKinopio()) {
-        if (dScStage_c::getExitMode() == dScStage_c::EXIT_3) {
-            dAcPy_c *ctrlPlayer = daPyMng_c::getCtrlPlayer(mPlayerNo);
+        if (dScStage_c::getInstance()->getExitMode() == dScStage_c::EXIT_3) {
+            daPlBase_c *ctrlPlayer = daPyMng_c::getCtrlPlayer(mPlayerNo);
             if (
                 ctrlPlayer != nullptr &&
                 !ctrlPlayer->isStatus(STATUS_GOAL_POLE_TOUCHED) &&
                 !isStatus(STATUS_OUT_OF_PLAY) &&
                 !isStatus(STATUS_ITEM_KINOPIO_DISPLAY_OUT)
             ) {
-                daPyMng_c::fn_8005f570(mPowerup, mPlayerNo);
+                daPyMng_c::setItemKinopioInfo(mPowerup, mPlayerNo);
             }
         }
         return;
@@ -10907,7 +10910,7 @@ void dAcPy_c::setSceneChangeInfo() {
     PLAYER_POWERUP_e powerup = mPowerup;
     u32 createItem = CREATE_ITEM_NONE;
 
-    switch (dScStage_c::getExitMode()) {
+    switch (dScStage_c::getInstance()->getExitMode()) {
         case dScStage_c::EXIT_3: {
             if (!isStatus(STATUS_55) || isNotBalloonCourse()) {
                 if (isStatus(STATUS_53)) {
@@ -10928,8 +10931,8 @@ void dAcPy_c::setSceneChangeInfo() {
             break;
         }
         case dScStage_c::EXIT_2:
-            powerup = daPyMng_c::mPlayerMode[daPyMng_c::getPlayerType(mPlayerNo)];
-            createItem = daPyMng_c::mCreateItem[daPyMng_c::getPlayerType(mPlayerNo)];
+            powerup = daPyMng_c::getPlayerMode(daPyMng_c::getPlayerType(mPlayerNo));
+            createItem = daPyMng_c::getCreateItem(daPyMng_c::getPlayerType(mPlayerNo));
             break;
         case dScStage_c::EXIT_1:
             powerup = POWERUP_NONE;
@@ -10938,11 +10941,11 @@ void dAcPy_c::setSceneChangeInfo() {
             break;
     }
 
-    daPyMng_c::mPlayerEntry[mPlayerNo] = 1;
-    daPyMng_c::mPlayerMode[daPyMng_c::getPlayerType(mPlayerNo)] = powerup;
-    daPyMng_c::mCreateItem[daPyMng_c::getPlayerType(mPlayerNo)] = createItem;
-    daPyMng_c::m_star_time[mPlayerNo] = mStarTimer;
-    daPyMng_c::m_star_count[mPlayerNo] = mStarCount;
+    daPyMng_c::setPlayerEntry(mPlayerNo, TRUE);
+    daPyMng_c::setPlayerMode(daPyMng_c::getPlayerType(mPlayerNo), powerup);
+    daPyMng_c::setCreateItem(daPyMng_c::getPlayerType(mPlayerNo), createItem);
+    daPyMng_c::setStarTime(mPlayerNo, mStarTimer);
+    daPyMng_c::setStarCount(mPlayerNo, mStarCount);
 }
 
 int dAcPy_c::create() {
@@ -10974,13 +10977,13 @@ int dAcPy_c::create() {
     calcModel();
     mPc.set(this, 1);
     if (dScStage_c::m_miniGame == 0 && dScStage_c::m_instance->mCurrCourse != STAGE_PEACH_CASTLE) {
-        if ((daPyMng_c::mCreateItem[daPyMng_c::mPlayerType[mPlayerNo]] & CREATE_ITEM_STAR_POWER)) {
+        if (daPyMng_c::getCreateItem(daPyMng_c::getPlayerType(mPlayerNo)) & CREATE_ITEM_STAR_POWER) {
             setStar(STAR_SET_2, 660);
         } else {
-            if (daPyMng_c::m_star_time[mPlayerNo] != 0) {
-                setStar(STAR_SET_2, daPyMng_c::m_star_time[mPlayerNo]);
+            if (daPyMng_c::getStarTime(mPlayerNo) != 0) {
+                setStar(STAR_SET_2, daPyMng_c::getStarTime(mPlayerNo));
             }
-            mStarCount = daPyMng_c::m_star_count[mPlayerNo];
+            mStarCount = daPyMng_c::getStarCount(mPlayerNo);
         }
     }
     if (!isItemKinopio() && dScStage_c::m_gameMode == dInfo_c::GAME_MODE_NORMAL) {
@@ -11902,7 +11905,7 @@ bool dAcPy_c::searchKinopioNearPlayer(float *dist) {
     dAcPy_c *player;
     float closest = 1600.0f;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (!(daPyMng_c::mActPlayerInfo & (1 << (u8) i))) {
+        if (!daPyMng_c::checkPlayer(i)) {
             continue;
         }
         player = daPyMng_c::getPlayer(i);
