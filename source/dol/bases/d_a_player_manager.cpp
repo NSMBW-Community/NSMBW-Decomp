@@ -236,7 +236,7 @@ void daPyMng_c::createCourseInit() {
         playerCreateAction != NEXT_GOTO_TYPE_BOSS
     ) {
         // Entrance types where the players spawn in a demo state
-        daPyDemoMng_c::mspInstance->fn_8005d280();
+        daPyDemoMng_c::mspInstance->copyCourseOutList_to_DemoList();
         mVec3_c setPos = getPlayerSetPos(stage->mCurrFile, stage->mCurrGotoNo);
         u8 dir = (setPos.x <= dGameCom::getDispCenterX()) ? DIR_LR_R : DIR_LR_L;
         for (int i = 0; i < PLAYER_COUNT; i++) {

@@ -29,7 +29,7 @@ public:
     int getControlDemoPlayerNum() const;
     int getNextDemoNo();
     void releaseDemoMode(int);
-    void fn_8005d280();
+    void copyCourseOutList_to_DemoList();
 
     void setBossDownPlayerNo(int plNo);
     void setBossDown(daPlBase_c *player) {
