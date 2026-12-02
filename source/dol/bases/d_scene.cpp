@@ -35,9 +35,7 @@ dScene_c::dScene_c() {
 }
 
 dScene_c::~dScene_c() {
-    if (dWarningManager_c::m_WarningForbid > 0) {
-        dWarningManager_c::m_WarningForbid--;
-    }
+    dWarningManager_c::subWarningForbid();
     dAudio::deleteSndObjctCmn();
 }
 

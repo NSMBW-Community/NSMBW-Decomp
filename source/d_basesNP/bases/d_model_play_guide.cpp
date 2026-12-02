@@ -47,7 +47,7 @@ int dModelPlayGuide_c::preExecute() {
         return NOT_READY;
     }
 
-    return !dWarningManager_c::isWarning();
+    return !dWarningManager_c::getInstance()->isWarning();
 }
 
 int dModelPlayGuide_c::execute() {

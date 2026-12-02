@@ -98,8 +98,10 @@ public:
     static void createInstance(EGG::Heap *heap);
     static void deleteInstance();
 
+    static dCd_c *getInstance() { return m_instance; }
+
     static dCdFile_c *getFileP(int idx) {
-        dCdFile_c *file = &m_instance->mFiles[idx];
+        dCdFile_c *file = &getInstance()->mFiles[idx];
         if (file->mpAreas != nullptr) {
             return file;
         }

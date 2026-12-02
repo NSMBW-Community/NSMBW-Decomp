@@ -1,5 +1,6 @@
 #pragma once
 #include <game/bases/d_scene.hpp>
+#include <game/bases/d_cd.hpp>
 #include <game/bases/d_game_display.hpp>
 #include <game/bases/d_info.hpp>
 #include <game/bases/d_fader.hpp>
@@ -37,7 +38,7 @@ public:
 
     static dGameDisplay_c *getGameDisplay();
 
-    static NOINLINE bool getCourseIn() { return m_isCourseIn; }
+    static bool getCourseIn() { return m_isCourseIn; }
 
     char pad[0x1198];
     u8 mCurrWorld;
@@ -51,7 +52,7 @@ public:
     u8 getCurrArea() const { return mCurrAreaNo; }
 
     static dScStage_c *getInstance() { return m_instance; }
-    static NOINLINE Exit_e getExitMode() { return m_exitMode; }
+    static Exit_e getExitMode() { return m_exitMode; }
 
     static float getLoopPosX(float x);
     static u32 m_exeFrame;
