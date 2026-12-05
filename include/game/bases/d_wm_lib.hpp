@@ -51,9 +51,15 @@ namespace dWmLib {
     int GetCourseTypeFromCourseNo(int courseNo);
     int GetCourseNoFromPointName(const char *pointName);
     bool isKoopaShipAnchor();
+
+    int getZoromeTime();
+
     u8 getStartPointKinokoHouseKindNum();
+    void setStartPointKinokoHouseKindNum(u8 kindNum);
     bool isStartPointKinokoHouseStar();
     bool isStartPointKinokoHouseRed();
+    bool isStartPointKinokoHouse1up();
+
     void GetStartPointNameFromRouteName(const char *routeName, char *pointName);
     void GetEndPointNameFromRouteName(const char *routeName, char *pointName);
 
@@ -74,6 +80,8 @@ namespace dWmLib {
     bool IsCourseOmoteClearSimple(int world, int course);
     bool IsCourseUraClearSimple(int world, int course);
     bool IsCourseUraOtasukeClearSimple(int world, int course);
+
+    bool IsSingleEntry();
 
     int getPointDir(const mVec3_c &v1, const mVec3_c &v2);
     int getEnemyRevivalCount(int, int);

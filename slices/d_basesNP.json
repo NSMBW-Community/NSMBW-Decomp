@@ -180,6 +180,26 @@
             }
         },
         {
+            "source": "d_basesNP/bases/d_a_wm_sink_ship.cpp",
+            "memoryRanges": {
+                ".text": "0x179380-0x1797e0",
+                ".ctors": "0x42c-0x430",
+                ".rodata": "0x8f98-0x8fa8",
+                ".data": "0x47180-0x47258",
+                ".bss": "0x10290-0x102a0"
+            }
+        },
+        {
+            "source": "d_basesNP/bases/d_a_wm_start.cpp",
+            "memoryRanges": {
+                ".text": "0x179ff0-0x17aff0",
+                ".ctors": "0x434-0x438",
+                ".rodata": "0x8fd8-0x9000",
+                ".data": "0x47450-0x47530",
+                ".bss": "0x102c8-0x102d8"
+            }
+        },
+        {
             "source": "d_basesNP/bases/d_s_autoselect.cpp",
             "memoryRanges": {
                 ".text": "0x1b13f0-0x1b14a0",
