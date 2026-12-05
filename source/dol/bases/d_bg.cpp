@@ -1268,12 +1268,14 @@ void dBg_c::calcScroll(const mVec3_c &pos, int param_2) {
         m_90018 = mDispScale;
         mMoreFloats5[1] = mDispScale;
 
-        float width = lWidth * (1.0f / mDispScale);
-        float height = lHeight * (1.0f / mDispScale);
-        mSomeSize.x = width;
-        mSomeSize.y = height;
+        mSomeSize.set(
+            lWidth * (1.0f / mDispScale),
+            lHeight * (1.0f / mDispScale)
+        );
+        float width = mSomeSize.x;
+        float halfWidth = width * 0.5f;
 
-        float halfWidth = getSomeSizeX() * 0.5f;
+        float height = mSomeSize.y;
 
         float leftLimit = getLeftLimit();
         float rightLimit = getRightLimit() - width;
@@ -1287,9 +1289,10 @@ void dBg_c::calcScroll(const mVec3_c &pos, int param_2) {
 
         mSomeParameterPos = bgParam->pos();
 
-        float x = pos.x + mBounds4[0] - halfWidth;
+        float x = calcScrollPosX(getBounds4X(), pos.x, halfWidth);
+
         mPlayerPosY = pos.y;
-        float y = pos.y + getSomeSizeY() * 0.5f - mBounds4[1];
+        float y = calcScrollPosY(mPlayerPosY, getSomeSizeY(), mBounds4[1]);
 
         float bounds40 = mBounds4[0];
         float bounds41 = mBounds4[1];
@@ -1353,7 +1356,9 @@ void dBg_c::calcScroll(const mVec3_c &pos, int param_2) {
             }
         }
         if (mLimitRelated == 1 || mLimitRelated == 4) {
-            mSomePos.x = (maxLeft + getLoopOffsetX() * 0.5f) - getSomeSizeX() * 0.5f;
+            float loopX = maxLeft + getLoopOffsetX() * 0.5f;
+            loopX -= getSomeSizeX() * 0.5f;
+            mSomePos.x = loopX;
         }
         if (mLimitRelated == 6) {
             mSomePos.y = getD() + getSomeSizeY();
@@ -1400,7 +1405,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
     float fVar28;
 
     float invScale = 1.0f / getDispScale();
-    float zoom = 1.0f / mZoomDenom;
+    float zoom = 1.0f / getZoomDenom();
 
     float boundScale = 0.5f;
     float fVar14;
@@ -1413,12 +1418,8 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
     // someTmp2 = bdw / lWidth;
     // someTmp = bdh / lHeight;
     float someTmp, someTmp2;
-    float bdr = info->mBounds.getR();
-    float bdl = info->mBounds.getL();
-    float bdu = info->mBounds.getU();
-    float bdd = info->mBounds.getD();
-    someTmp2 = std::fabs(bdl - bdr) / lWidth;
-    someTmp = std::fabs(bdd - bdu) / lHeight;
+    someTmp2 = std::fabs(info->mBounds.getL() - info->mBounds.getR()) / lWidth;
+    someTmp = std::fabs(info->mBounds.getD() - info->mBounds.getU()) / lHeight;
 
     float spL = m_bg_p->getZoomSpreadLine();
     float spL2 = m_bg_p->getZoomSpreadLine2();
@@ -1442,10 +1443,14 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
     if (mLimitRelated == 1) {
         r.x = r.y;
         someTmp2 = someTmp;
+    } else {
+        r.x = r.x;
     }
     if (mLimitRelated >= 6 && mLimitRelated <= 7) {
         r.y = r.x - 1.0f;
         someTmp = someTmp2;
+    } else {
+        r.y = r.y;
     }
     if (mLimitRelated == 2) {
         if (mLimitRelated2 >= 5 && mLimitRelated2 <= 7 || mLimitRelated2 >= 1 && mLimitRelated2 <= 2) {
@@ -1475,7 +1480,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
         }
         someTmp = someTmp2 - 1.0f;
     }
-    someTmp2 = MAX(someTmp, someTmp2);
+    someTmp2 = MAX(someTmp2, someTmp);
     if ((daPyDemoMng_c::mspInstance->mFlags & 1) == 0) {
         switch (m_90024) {
             case 0:
@@ -1540,7 +1545,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
             calcArg = 0.1f;
             scale = 1.0f;
         }
-        float maxStep = (someTmp2 * someTmp2 * someTmp2) * 6.0f + 1.0f;
+        float maxStep = calcZoomStep(someTmp2);
         sLib::addCalc(&mMoreFloats5[1], fVar28, fVar25, scale * maxStep, calcArg);
         if (mMoreFloats5[1] > m_90018) {
             if (std::fabs(fVar28 - m_90018) > 0.1f) {
@@ -1557,7 +1562,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
             calcArg = 0.1f;
             scale = 1.0f;
         }
-        float maxStep = someTmp2 * someTmp2 * someTmp2 * 6.0f + 1.0f;
+        float maxStep = calcZoomStep(someTmp2);
         if (m_9001c == 0) {
             sLib::addCalc(&m_90018, fVar28, fVar25, scale * maxStep, calcArg);
         }
@@ -1714,18 +1719,15 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
     fVar17 = dVar12;
     calcLookatOffsLimit();
 
-    float x = (1.0f / getDispScale() - m_bg_p->getZoomTargetMin()) * 0.5f;
-    x += 1.0f;
+    float x = 1.0f + (1.0f / getDispScale() - m_bg_p->getZoomTargetMin()) * 0.5f;
     float fVar26 = getPrevSomePosY() - mBounds3[0] * x;
     float fVar27 = getPrevSomePosY() - getPrevSomeSizeY() + mBounds3[1] * x;
 
-    float fVar5 = getPrevSomePosY() - getPrevSomeSizeY() * 0.5f;
-    if (fVar26 < fVar5 + 16.0f) {
-      fVar26 = fVar5 + 16.0f;
+    if (fVar26 < getPrevCenterY() + 16.0f) {
+      fVar26 = getPrevCenterY() + 16.0f;
     }
-    float fVar3 = getPrevSomePosY() - getPrevSomeSizeY() * 0.5f;
-    if (fVar27 > fVar3 - 16.0f) {
-      fVar27 = fVar3 - 16.0f;
+    if (fVar27 > getPrevCenterY() - 16.0f) {
+      fVar27 = getPrevCenterY() - 16.0f;
     }
     if (tmp123123 > fVar26) {
         mMoreFloats5[4] = mMoreFloats5[4] + (tmp123123 - fVar26);

@@ -217,6 +217,7 @@ public:
     void setZoomPos(mVec3_c pos) { mZoomPos = pos; }
 
     float getZoom() { return 1.0f / mZoomDenom; }
+    float getPrevCenterY() { return getPrevSomePosY() - getPrevSomeSizeY() * 0.5f; }
     float getLiquidHeight() const { return mMoreFloats7[5]; }
 
     float getL() { return mL; }
@@ -250,6 +251,18 @@ public:
     float getZoomDenom() { return mZoomDenom; }
 
     float getLoopOffsetX() { return mLoopOffsetX; }
+
+    float getBounds4X() { return mBounds4[0]; }
+
+    float calcScrollPosX(float offs, float posX, float halfWidth) { return posX + offs - halfWidth; }
+    float calcScrollPosY(float posY, float sizeY, float offs) { return posY + sizeY * 0.5f - offs; }
+
+    float calcZoomStep(float v) {
+        float step = v * v * v;
+        step *= 6.0f;
+        step += 1.0f;
+        return step;
+    }
 
     dBgScrollLimit_c *getScrLim(int area, int group, int idx) { return &mScrLimit[area][group][idx]; }
     dBgSubstruct2_c * getData2(int idx, int i) { return &mData2[idx][i]; }
