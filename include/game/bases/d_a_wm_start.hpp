@@ -2,7 +2,6 @@
 #include <game/bases/d_heap_allocator.hpp>
 #include <game/mLib/m_3d/smdl.hpp>
 #include <game/mLib/m_3d/anm_tex_pat.hpp>
-#include <game/bases/d_wm_csvdata.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 
 /// @brief The start node world map actor.
@@ -11,7 +10,13 @@
 class daWmStart_c : public dWmObjActor_c {
 public:
     struct GlobalData_t {
-        float mUnk[4];
+        float mCameraParams[4]; ///< @todo Document this.
+    };
+
+    /// @brief The possible arrow directions.
+    enum ARROW_DIR_e {
+        RIGHT,
+        UP
     };
 
     daWmStart_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
@@ -27,10 +32,14 @@ public:
     void createModel(); ///< Initializes the resources for the actor.
     void calcModel(); ///< Updates the model's transformation matrix.
 
-    void FUN_808e7ed0();
-    void FUN_808e7b30();
+    /// @brief Assigns the start-node Toad House type if the last stage was cleared with matching timer digits (zorome).
+    void setupKinokoHouseKind();
+    void setupObjects(); ///< Spawns the attached Toad House and course node actors and sets their initial visibility.
 
-    void GetNodePos(const char* nodeName, mVec3_c &pos) {
+    /// @brief Computes the world position of a model node.
+    /// @param nodeName The node name to look up.
+    /// @param pos The vector receiving the node position.
+    void GetNodePos(const char *nodeName, mVec3_c &pos) const {
         nw4r::g3d::ResMdl resMdl = mModel.getResMdl();
         u32 nodeId = m3d::getNodeID(resMdl, nodeName);
         mModel.getNodeWorldMtxMultVecZero(nodeId, pos);
@@ -43,13 +52,13 @@ public:
     m3d::anmTexPat_c mAnimTexPat; ///< The texture animation.
 
     dWmObjActor_c *mpKinokoHouseObj; ///< The Toad House map object attached to this node.
-    dWmObjActor_c *mpCourseObj; ///< The course node object attached to this node.
+    dWmObjActor_c *mpCourseObj; ///< The course node map object attached to this node.
 
-    bool mUnk1EC;
-    mVec3_c mUnk1F0;
-    int mCutsceneTimer;
-    bool mUnk200;
+    bool mNewKinokoHouse; ///< Whether a new Toad House was triggered and awaits a cutscene reveal.
+    mVec3_c mCameraPos; ///< @todo Document this.
+    int mCutsceneTimer; ///< The countdown timer for active cutscene commands.
+    bool mIsKinokoKindSet; ///< Whether a start node Toad House type was assigned to the save data.
 
-    ACTOR_PARAM_CONFIG(UnkParam, 8, 4);
-    ACTOR_PARAM_CONFIG(VerticalArrow, 16, 4);
+    ACTOR_PARAM_CONFIG(CreateStartNode, 8, 4); ///< Whether the start node must be created on the map.
+    ACTOR_PARAM_CONFIG(ArrowDir, 16, 4); ///< The start node arrow orientation. Value is a ARROW_DIR_e.
 };

@@ -25,7 +25,7 @@ public:
     char pad3[0x18];
     u8 m_624;
     char pad4[0xf7];
-    float *m_71C;
+    const float *m_71C;
 
     static dWCamera_c *m_instance; ///< The instance of the camera.
 };
