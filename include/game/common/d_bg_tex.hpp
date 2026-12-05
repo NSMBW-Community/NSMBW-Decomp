@@ -12,6 +12,10 @@ class bgTex_c : public m3d::proc_c {
 public:
     bgTex_c();
     virtual ~bgTex_c() {}
+
+    virtual void drawOpa() override;
+    virtual void drawXlu() override;
+
     void create(u16, u16, u16, u16, int, int, EGG::Heap *, u16);
     void setOpaBuffer(u16, u16, u16);
     void setUnitChange(u16, u16, u16);
