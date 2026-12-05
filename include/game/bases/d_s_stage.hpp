@@ -63,7 +63,7 @@ public:
 
     static const char mCdArcName[];
 
-    static bool m_isCourseIn; ///< Whether the game is transitioning from a stage scene to a non-stage scene.
+    static bool m_isCourseIn; ///< Whether the game is transitioning from a non-stage scene to a stage scene.
     static bool m_isCourseOut; ///< Whether the game is transitioning from a stage scene to a non-stage scene.
     static dOtehonClear_c *m_OtehonClear_p;
     static bool m_KoopaJrEscape;

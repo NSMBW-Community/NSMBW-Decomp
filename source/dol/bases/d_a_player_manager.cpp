@@ -11,9 +11,9 @@
 #include <constants/sound_list.h>
 
 namespace {
-    static int scRestMax = 99;
-    static int scCoinMax = 99;
-    static int scScoreMax = 999999999;
+    static int scRestMax = MAX_LIVES;
+    static int scCoinMax = MAX_COINS;
+    static int scScoreMax = MAX_SCORE;
 }
 
 fBaseID_e daPyMng_c::m_playerID[PLAYER_COUNT];
@@ -184,7 +184,7 @@ void daPyMng_c::setDefaultParam() {
         m_yoshiID[i] = BASE_ID_NULL;
     }
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        setRest(getPlayerType(i), 5);
+        setRest(getPlayerType(i), STARTING_LIVES_COUNT);
         setCoin(getPlayerType(i), 0);
     }
     mScore = 0;
@@ -249,8 +249,8 @@ void daPyMng_c::createCourseInit() {
     decideCtrlPlrNo();
 
     if (dScStage_c::m_isStaffCredit) {
-        static const float scStaffCreditOffsetX[] = { -184.0f, 200.0f, -208.0f, 224.0f };
-        static const float scStaffCreditOffsetY[] = { -48.0f, -48.0f, 0.0f, 0.0f };
+        static const float scStaffCreditOffsetX[PLAYER_COUNT] = { -184.0f, 200.0f, -208.0f, 224.0f };
+        static const float scStaffCreditOffsetY[PLAYER_COUNT] = { -48.0f, -48.0f, 0.0f, 0.0f };
         mVec3_c setPos = getPlayerSetPos(stage->mCurrFile, stage->mCurrGotoNo);
         setPos.x = 504.0f;
         for (int i = 0; i < PLAYER_COUNT; i++) {
@@ -534,7 +534,7 @@ daPlBase_c *daPyMng_c::getCtrlPlayer(int plrNo) {
 }
 
 dPyMdlMng_c::ModelType_e daPyMng_c::getCourseInPlayerModelType(u8 plrNo) {
-    static const dPyMdlMng_c::ModelType_e scModelTypeDt[] = {
+    static const dPyMdlMng_c::ModelType_e scModelTypeDt[PLAYER_COUNT] = {
         dPyMdlMng_c::MODEL_TYPE_MARIO,
         dPyMdlMng_c::MODEL_TYPE_LUIGI,
         dPyMdlMng_c::MODEL_TYPE_YELLOW_TOAD,
@@ -713,9 +713,9 @@ void daPyMng_c::incCoin(int plrNo) {
     changeItemKinopioPlrNo(plrNo);
     dMultiMng_c::mspInstance->incCoin(plrNo);
     if (getCoinAll() >= scCoinMax) {
-        BOOL idk = TRUE;
+        BOOL playSound = TRUE;
         if (isMultiplayer()) {
-            idk = FALSE;
+            playSound = FALSE;
             u32 flags = 0;
             mVec2_c screenMid(
                 dBgParameter_c::ms_Instance_p->xMid(),
@@ -735,9 +735,9 @@ void daPyMng_c::incCoin(int plrNo) {
             if (getPlayerEntry(i)) {
                 player = getPlayer(i);
                 if (player != nullptr && !player->isStatus(daPlBase_c::STATUS_OUT_OF_PLAY)) {
-                    dScoreMng_c::m_instance->Pl_Score_Set(8, i, idk);
+                    dScoreMng_c::m_instance->Pl_Score_Set(8, i, playSound);
                 } else {
-                    addRest(i, 1, idk);
+                    addRest(i, 1, playSound);
                 }
             }
         }
@@ -963,7 +963,7 @@ void daPyMng_c::setHipAttackQuake(int quakeType, u8 plrNo) {
         }
 
         if (num != 0) {
-            static const dAudio::SoundEffectID_t quakeSe[] = {
+            static const dAudio::SoundEffectID_t quakeSe[PLAYER_COUNT - 1] = {
                 SE_PLY_HPDP_SPECIAL_TWO,
                 SE_PLY_HPDP_SPECIAL_THREE,
                 SE_PLY_HPDP_SPECIAL_FOUR
@@ -994,13 +994,13 @@ void daPyMng_c::setCombiHipAttackEffect() {
                     player = ((dAcPy_c *) player)->getRideYoshi();
                 }
                 if (player != nullptr) {
-                    mVec3_c pos;
-                    pos.x = player->mPos.x;
-                    pos.y = player->mPos.y;
-                    pos.z = player->mPos.z;
-                    mEf::createEffect("Wm_mr_vshipattack", 0, &pos, 0, 0);
-                    pos.z = 3800.0f;
-                    mEf::createEffect("Wm_mr_vshipattack_ind", 0, &pos, 0, 0);
+                    mVec3_c efPos;
+                    efPos.x = player->mPos.x;
+                    efPos.y = player->mPos.y;
+                    efPos.z = player->mPos.z;
+                    mEf::createEffect("Wm_mr_vshipattack", 0, &efPos, 0, 0);
+                    efPos.z = 3800.0f;
+                    mEf::createEffect("Wm_mr_vshipattack_ind", 0, &efPos, 0, 0);
                     dQuake_c::m_instance->startShock(i, dQuake_c::TYPE_3, 3, 18, false);
                 }
             }
@@ -1010,13 +1010,13 @@ void daPyMng_c::setCombiHipAttackEffect() {
 
 void daPyMng_c::checkBonusNoCap() {
     mBonusNoCap = FALSE;
-    if (getRest(PLAYER_MARIO) >= 99) {
+    if (getRest(PLAYER_MARIO) >= MAX_LIVES) {
         mBonusNoCap = TRUE;
     }
 }
 
 void daPyMng_c::initYoshiPriority(daPlBase_c *yoshi) {
-    bool yoshiOnLayer[4] = { false, false, false, false };
+    bool yoshiOnLayer[PLAYER_COUNT] = { false, false, false, false };
     for (int i = 0; i < PLAYER_COUNT; i++) {
         if (m_yoshiID[i] != yoshi->getID()) {
             dAcPy_c *player = (dAcPy_c *) fManager_c::searchBaseByID(m_yoshiID[i]);

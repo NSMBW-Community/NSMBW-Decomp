@@ -17,9 +17,13 @@
 
 #define MAX_AREAS 64 ///< The maximum number of areas per course file.
 
+#define MAX_COINS 99 ///< The maximum coin count.
+
 #define MAX_LIVES 99 ///< The maximum life count.
 
 #define MAX_MAP_ACTOR_COUNT 1000 ///< The maximum number of map actors that can exist simultaneously.
+
+#define MAX_SCORE 999999999 ///< The maximum possible score in the regular game mode.
 
 #define MAX_STOCK_ITEM 99 ///< The maximum inventory amount per item.
 
