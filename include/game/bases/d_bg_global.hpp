@@ -20,8 +20,8 @@ class dBgUnit_c {
 public:
     dBgUnit_c *GetBuffPos(u16, u16, int *, bool);
 
-    static bool fn_80081900(u16, u16 *); ///< @unofficial
-    static u16 cvtNum(u16); ///< @unofficial
+    static u16 getChangeUnitNumberTBL(u16);
+    static u16 getBitCheckDataTBL(u16);
 
     u16 mUnitNumber;
 };

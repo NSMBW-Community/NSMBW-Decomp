@@ -1,5 +1,6 @@
 #include <game/bases/d_bg.hpp>
 #include <game/bases/d_bg_global.hpp>
+#include <game/bases/d_bg_lib.hpp>
 #include <game/bases/d_bg_parameter.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/bases/d_res_mng.hpp>
@@ -151,7 +152,7 @@ u64 dBg_c::CvtBgCheckFromUnitNo(u16 num) {
     num &= 0x3FF;
 
     u64 data = getBgCheckBuff(num);
-    u64 maskedData = fn_80081960(data, oldNum);
+    u64 maskedData = dBgLib::ChangeCheckNo(data, oldNum);
 
     if (num > 256) {
         u32 top = maskedData >> 32;
@@ -170,14 +171,12 @@ dBgUnit_c *dBg_c::__GetUnitPointer(u16 x, u16 y, u8 layer, int *param_5, bool b)
     return bgUnit->GetBuffPos(x, y, param_5, b);
 }
 
-u16 fn_80081ab0(u16);
-
 u16 dBg_c::GetUnitNumber(u16 x, u16 y, u8 layer, bool p4) {
     dBgUnit_c *unit = __GetUnitPointer(x, y, layer, 0, false);
     u16 res = -1;
     if (unit != nullptr) {
         if (p4) {
-            res = fn_80081ab0(unit->mUnitNumber);
+            res = dBgLib::ChangeUnitNo(unit->mUnitNumber);
         } else {
             res = unit->mUnitNumber;
         }
@@ -207,8 +206,6 @@ u32 dBg_c::GetUnitKindInfo(u16 p1, u16 p2, u8 p3) {
     return GetBgCheckData(p1, p2, p3) & 0xFFFFFFFF;
 }
 
-u16 fn_800834b0(u16);
-
 void dBg_c::CoinGetCommon(u16 tileIndex, u16 cellIndex, int someCounter, u16* out1, u16* out2, u16* out3) {
     int file = dScStage_c::m_instance->mCurrFile;
 
@@ -217,7 +214,7 @@ void dBg_c::CoinGetCommon(u16 tileIndex, u16 cellIndex, int someCounter, u16* ou
     tmp += ((tileIndex >> 4) & 0x1F0);
 
     *out1 = dBgParameter_c::ms_Instance_p->getOneGetBuff(file, tmp, someCounter);
-    *out2 = fn_800834b0((tileIndex / 16) & 0x0F);
+    *out2 = dBgUnit_c::getBitCheckDataTBL((tileIndex / 16) & 0x0F);
     *out3 = tmp;
 }
 
@@ -246,10 +243,10 @@ void dBg_c::BgUnitChange(u16 p1, u16 p2, int p3, u16 p4) {
     dBgUnit_c *unit = __GetUnitPointer(p1, p2, p3, &idk, true);
     if (idk != 0) {
         u16 smth = 0;
-        if (dBgUnit_c::fn_80081900(unit->mUnitNumber, &smth)) {
+        if (dBgLib::OnlyGetUnitCheck(unit->mUnitNumber, &smth)) {
             CoinGetBitSet(p1, p2, p3);
         }
-        u16 n = dBgUnit_c::cvtNum(p4);
+        u16 n = dBgUnit_c::getChangeUnitNumberTBL(p4);
         if (n == 0xffff) {
             if (p4 == 138) {
                 unit->mUnitNumber &= 0x3ff;
@@ -484,7 +481,7 @@ void dBg_c::EntryWakuCoin(ulong p1, u16 p2, u16 p3, int p4) {
             thing->m_08 = 56;
         }
     }
-    fn_80077860(p2, p3, p4, 0);
+    BgUnitChange(p2, p3, p4, 0);
 }
 
 void dBg_c::SetWakuCoin() {
@@ -497,7 +494,7 @@ void dBg_c::SetWakuCoin() {
         if (--thing->m_08 != 0) {
             continue;
         }
-        fn_80077860(thing->m_00, thing->m_02, thing->m_04, thing->m_0c);
+        BgUnitChange(thing->m_00, thing->m_02, thing->m_04, thing->m_0c);
         mBgThingsRelated--;
 
         mVec2_c pos;
@@ -1906,7 +1903,7 @@ bool dBg_c::fn_8007bc40(const dBgSomeInfo_c *info, float f) {
 }
 
 mVec2_c dBg_c::fn_8007bd40(const dBgSomeInfo_c *info, float f1, float f2) {
-    mVec2_c result(0.0f, 0.0f);
+    mVec2_c result(1.0f, 1.0f);
 
     float layoutWidth = mVideo::getLayoutWidth();
     float layoutHeight = mVideo::getLayoutHeight();
@@ -1964,10 +1961,10 @@ void dBg_c::initScroll() {
     dScStage_c *stage = dScStage_c::m_instance;
     dBgParameter_c *bgParam = dBgParameter_c::getInstance();
 
-    float playerBoundL = -1e6f;
-    float playerBoundR = 1e6f;
-    float playerBoundU = 1e6f;
-    float playerBoundD = -1e6f;
+    float playerBoundL = 1e6f;
+    float playerBoundR = -1e6f;
+    float playerBoundU = -1e6f;
+    float playerBoundD = 1e6f;
 
     for (int i = 0; i < 4; i++) {
         mVec3_c pos = daPyMng_c::getPlayerSetPos(stage->mCurrFile, stage->mCurrGotoNo);

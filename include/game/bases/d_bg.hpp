@@ -12,6 +12,10 @@ class dProcShareProc_c : public d3d::proc_c {
 public:
     dProcShareProc_c() : idk(0) {}
     // virtual ~dProcShareProc_c() {}
+
+    virtual void drawOpa() override;
+    virtual void drawXlu() override;
+
     mAllocator_c mAlloc;
     u32 idk;
 };
@@ -109,7 +113,6 @@ public:
     void CreateBgCheckBuffer();
 
     unsigned long long CvtBgCheckFromUnitNo(u16);
-    static unsigned long long fn_80081960(unsigned long long, int);
     dBgUnit_c *__GetUnitPointer(u16 param_2, u16 param_3, u8 param_4, int *param_5, bool b);
 
     unsigned long long getBgCheckBuff(u16);
@@ -131,7 +134,6 @@ public:
     bgTex_c *__createBgTex(int, u16, u16, u16, u16, int, int);
     void EntryWakuCoin(ulong, u16, u16, int);
     void SetWakuCoin();
-    void fn_80077860(u16, u16, int, u16);
     void setWaterInWave(float, float, u8);
     void setBubble(float, float, u8, u8);
 

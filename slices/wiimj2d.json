@@ -65,7 +65,8 @@
         "setPosParam__Q23EGG14CoreControllerFff",
         "getFileSize__Q23EGG7DvdFileCFv",
         "isItemKinopio__7dAcPy_cFv",
-        "__dt__11SndObjctEmyFv"
+        "__dt__11SndObjctEmyFv",
+        "__dt__17dShareBgTexProc_cFv"
     ],
     "slices": [
         {
@@ -306,7 +307,6 @@
         },
         {
             "source": "dol/bases/d_bg.cpp",
-            "nonMatching": true,
             "memoryRanges": {
                 ".text": "0x70850-0x77a00",
                 ".ctors": "0xb0-0xb4",
