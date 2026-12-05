@@ -396,7 +396,7 @@ namespace dAudio {
     public:
         SoundEffectID_t(u32 soundID) : mID(soundID) {}
 
-        operator u32() const {
+        operator ulong() const {
             return mID;
         }
 

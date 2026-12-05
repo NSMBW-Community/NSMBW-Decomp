@@ -386,7 +386,7 @@ bool daIce_c::checkPlayerIn() {
     float boundBottom = mPos.y;
 
     dCc_c *playerColl;
-    dAcPy_c *player;
+    daPlBase_c *player;
     for (int i = 0; i < PLAYER_COUNT; i++) {
         player = daPyMng_c::getCtrlPlayer(i);
         if (player != nullptr && daPyMng_c::checkPlayer(i)) {

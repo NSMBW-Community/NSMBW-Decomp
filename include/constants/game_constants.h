@@ -17,9 +17,13 @@
 
 #define MAX_AREAS 64 ///< The maximum number of areas per course file.
 
+#define MAX_COINS 99 ///< The maximum coin count.
+
 #define MAX_LIVES 99 ///< The maximum life count.
 
 #define MAX_MAP_ACTOR_COUNT 1000 ///< The maximum number of map actors that can exist simultaneously.
+
+#define MAX_SCORE 999999999 ///< The maximum possible score in the regular game mode.
 
 #define MAX_STOCK_ITEM 99 ///< The maximum inventory amount per item.
 
@@ -82,7 +86,7 @@ enum PLAYER_CREATE_ITEM_e {
     CREATE_ITEM_STAR_POWER  = BIT_FLAG(0), ///< Gives the player Star Power.
     CREATE_ITEM_YOSHI       = BIT_FLAG(1), ///< Spawns a Yoshi along with the player.
     CREATE_ITEM_BUBBLE      = BIT_FLAG(2), ///< Spawns the player inside a bubble.
-    CREATE_ITEM_RESCUE_TOAD = BIT_FLAG(3) ///< Spawns a Rescue Toad instead of the regular player character.
+    CREATE_ITEM_KINOPIO     = BIT_FLAG(3) ///< Spawns a Rescue Toad instead of the regular player character.
 };
 
 /// @brief The identifiers for each powerup.

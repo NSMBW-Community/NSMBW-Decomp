@@ -143,7 +143,7 @@ sPhase_c::METHOD_RESULT_e myCreate_LogoScreen(void *thisPtr) {
 
 sPhase_c::METHOD_RESULT_e myCreate_ExtensionMng(void *) {
     dWarningManager_c::CreateWarningManager();
-    dWarningManager_c::addWarningForbid();
+    dWarningManager_c::getInstance()->addWarningForbid();
     return sPhase_c::OK;
 }
 
@@ -630,7 +630,7 @@ void dScBoot_c::finalizeState_ControllerInformationFadeIn() {
     dScene_c::m_isAutoFadeIn = true;
     dHbm::Manage_c::GetInstance()->mFlags &= ~0x40;
     dReset::Manage_c::GetInstance()->ActiveSaveWindow(false);
-    dWarningManager_c::subWarningForbid();
+    dWarningManager_c::getInstance()->subWarningForbid();
 }
 
 void dScBoot_c::initializeState_ControllerInformationSoundWait() {
@@ -891,7 +891,7 @@ void dScBoot_c::executeState_ErrorWindowOnStageWait() {
             dHbm::Manage_c::GetInstance()->mFlags &= ~0x40;
             mStateMgr.changeState(StateID_NandCommandEndWait);
         }
-    } else if (!dWarningManager_c::isWarningInline()) {
+    } else if (!dWarningManager_c::isWarning()) {
         dHbm::Manage_c::GetInstance()->mFlags &= ~0x40;
         mStateMgr.changeState(StateID_ErrorInfinityDisp);
     }

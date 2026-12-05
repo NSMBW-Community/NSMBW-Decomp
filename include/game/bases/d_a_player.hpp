@@ -865,7 +865,6 @@ public:
 
     ACTOR_PARAM_CONFIG(PlayerNo, 0, 4);
     ACTOR_PARAM_CONFIG(CreateAction, 16, 8);
-    ACTOR_PARAM_CONFIG(Direction, 24, 1);
 
     static const float data_802f5a0c[];
     static const float data_802f5a48[];

@@ -15,7 +15,7 @@ int dScRestartCrsin_c::create() {
         dGameCom::initGame();
     }
 
-    dWarningManager_c::m_WarningForbid++;
+    dWarningManager_c::addWarningForbid();
     dFader_c::setFader(dFader_c::FADER_FADE);
     dScene_c::setFadeInOutFrame(1);
 

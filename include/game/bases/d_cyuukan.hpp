@@ -33,10 +33,11 @@ public:
     /// @param idx The index of the checkpoint.
     s8 getPlrNo(int idx) const;
 
+    nw4r::math::VEC3 getPlayerSetPos() const { return mPlayerSetPos; }
     void setPos(nw4r::math::VEC3 pos) { mPlayerSetPos = pos; }
 
     int mActiveCheckpointIndex; ///< The active checkpoint index.
-    mVec3_c mPlayerSetPos; ///< Where the player should be set after respawning.
+    nw4r::math::VEC3 mPlayerSetPos; ///< Where the player should be set after respawning.
     u32 mAmbushType; ///< The ambush type of the current level.
     u8 mWorldNo; ///< The world in which the active checkpoint is located.
     u8 mCourseNo; ///< The course in which the active checkpoint is located.

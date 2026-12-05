@@ -20,7 +20,10 @@ public:
     enum FLAGS_e {
         FLAG_0 = BIT_FLAG(0),
         FLAG_1 = BIT_FLAG(1),
-        FLAG_2 = BIT_FLAG(2)
+        FLAG_2 = BIT_FLAG(2),
+        FLAG_3 = BIT_FLAG(3),
+        FLAG_4 = BIT_FLAG(4),
+        FLAG_5 = BIT_FLAG(5),
     };
 
     void startShock(s8, TYPE_SHOCK_e, int, int, bool);

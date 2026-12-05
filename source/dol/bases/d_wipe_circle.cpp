@@ -160,8 +160,8 @@ void dWipeCircle_c::CenterPosSet() {
                 dfukidashiInfo_c::c_KINOPIO_ICE_OFFSET_Y
             }
         };
-        int targetPlayerType = daPyMng_c::getPlayerType(targetPlayerNo);
-        int targetPlayerMode = daPyMng_c::getPlayerMode(targetPlayerType);
+        PLAYER_TYPE_e targetPlayerType = daPyMng_c::getPlayerType(targetPlayerNo);
+        PLAYER_POWERUP_e targetPlayerMode = daPyMng_c::getPlayerMode(targetPlayerType);
 
         mVec3_c targetPos;
         targetPos.x = targetPlayer->mPos.x;

@@ -11,6 +11,13 @@ public:
         MODE_2
     };
 
+    daPyDemoMng_c();
+    ~daPyDemoMng_c();
+
+    void init();
+    void initStage();
+    void initCourseIn();
+    void update();
     void setCourseOutList(s8 playerNo);
     void clearDemoNo(s8 playerNo);
     bool checkDemoNo(s8 playerNo);
@@ -22,6 +29,7 @@ public:
     int getControlDemoPlayerNum() const;
     int getNextDemoNo();
     void releaseDemoMode(int);
+    void copyCourseOutList_to_DemoList();
 
     void setBossDownPlayerNo(int plNo);
     void setBossDown(daPlBase_c *player) {

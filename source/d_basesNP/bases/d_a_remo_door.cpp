@@ -58,7 +58,7 @@ void daRemoDoor_c::initializeState_OpenReady() {}
 void daRemoDoor_c::finalizeState_OpenReady() {}
 void daRemoDoor_c::executeState_OpenReady() {
     // [Oversight: the player number check never fails]
-    if (daPyMng_c::mCtrlPlrNo < 4 && dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::mCtrlPlrNo) >= 0x2000) {
+    if (daPyMng_c::getCtrlPlrNo() < 4 && dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) >= 0x2000) {
         mStateMgr.changeState(StateID_Open);
     }
 }
@@ -78,8 +78,8 @@ void daRemoDoor_c::executeState_Open() {
     mAngle.y = newAngle;
 
     // [Oversight: the player number check never fails]
-    if (mAngle.y == mAng(0x8000) && daPyMng_c::mCtrlPlrNo < 4 &&
-        dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::mCtrlPlrNo) <= 0x1000) {
+    if (mAngle.y == mAng(0x8000) && daPyMng_c::getCtrlPlrNo() < 4 &&
+        dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) <= 0x1000) {
             mStateMgr.changeState(StateID_Close);
     }
 }

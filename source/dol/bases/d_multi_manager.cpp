@@ -74,7 +74,7 @@ void dMultiMng_c::setBattleCoin(int plrNo, int value) {
             case 20: popupType = dSmallScore_c::POPUP_TYPE_COIN_20; break;
         }
         if (popupType != dSmallScore_c::POPUP_TYPE_INVALID) {
-            dAcPy_c *player = daPyMng_c::getCtrlPlayer(plrNo);
+            daPlBase_c *player = daPyMng_c::getCtrlPlayer(plrNo);
             if (player == nullptr) {
                 return;
             }

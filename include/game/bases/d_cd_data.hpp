@@ -31,7 +31,8 @@ public:
     u16 mFlags;
     char mPad2[0x6];
     u8 mInitialNextGotoID;
-    char mPad3[0x2];
+    bool mIsAmbush;
+    char mPad3[0x1];
 };
 
 /// @unofficial
@@ -81,7 +82,8 @@ enum NextGotoType_e {
     NEXT_GOTO_TYPE_JUMP_L,
     NEXT_GOTO_TYPE_BOSS_JUMP_R,
     NEXT_GOTO_TYPE_BOSS_FALL,
-    NEXT_GOTO_TYPE_DOOR_ENTER
+    NEXT_GOTO_TYPE_DOOR_ENTER,
+    NEXT_GOTO_COUNT
 };
 
 /// @unofficial
@@ -89,6 +91,7 @@ enum NextGotoFlags_e {
     NEXT_GOTO_FLAG_RAIL_REVERSE = BIT_FLAG(0),
     NEXT_GOTO_FLAG_WATER_TANK = BIT_FLAG(2),
     NEXT_GOTO_FLAG_RAIL = BIT_FLAG(3),
+    NEXT_GOTO_FLAG_6 = BIT_FLAG(6),
     NEXT_GOTO_FLAG_ONLY_EXIT = BIT_FLAG(7)
 };
 
