@@ -18,7 +18,7 @@ public:
     dWmViewClip_c mViewClip; ///< The camera's view clip.
     float m_5EC;
     u32 m_5F0;
-    mVec3_c* m_5F4;
+    mVec3_c *m_5F4;
     char pad2[0xC];
     int m_604;
     int m_608;

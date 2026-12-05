@@ -33,7 +33,7 @@ public:
     int m_230;
     int m_234;
     u8 mPad4[0x64];
-    Sub29C* m_29c;
+    Sub29C *m_29c;
     u8 mPad5[0x5c];
     bool m_2fc;
 

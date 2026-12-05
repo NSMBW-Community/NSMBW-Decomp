@@ -1,12 +1,12 @@
 #include <game/bases/d_a_wm_start.hpp>
+#include <game/bases/d_a_wm_map.hpp>
+#include <game/bases/d_a_wm_player.hpp>
 #include <game/bases/d_cs_seq_manager.hpp>
 #include <game/bases/d_mj2d_data.hpp>
 #include <game/bases/d_res_mng.hpp>
 #include <game/bases/d_w_camera.hpp>
 #include <game/bases/d_wm_effect_manager.hpp>
 #include <game/bases/d_wm_lib.hpp>
-#include <game/bases/d_a_wm_map.hpp>
-#include <game/bases/d_a_wm_player.hpp>
 #include <game/sLib/s_GlobalData.hpp>
 
 ACTOR_PROFILE(WM_START, daWmStart_c, 0);
@@ -86,6 +86,7 @@ void daWmStart_c::setupObjects() {
 
         daWmMap_c::m_instance->mModels[daWmMap_c::m_instance->currIdx].setStartKinokoShadow(false);
 
+        // TODO add params for kinoko house
         u32 param = ACTOR_PARAM_GEN(dWmObjActor_c, CourseNo, dWmLib::c_StartPointKinokoHouseID);
         u32 kinokoHouseParam = ACTOR_PARAM_GEN(dWmObjActor_c, CourseNo, dWmLib::c_StartPointKinokoHouseID) | 0x10000;
 
@@ -347,5 +348,6 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
         default:
             mIsCutEnd = true;
+            break;
     }
 }
