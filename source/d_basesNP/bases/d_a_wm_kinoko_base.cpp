@@ -73,11 +73,11 @@ void daWmKinokoBase_c::createModel() {
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(mpResAnimNames[i]);
+        nw4r::g3d::ResAnmChr resAnmChr = mFallbackResFile.GetResAnmChr(mpResAnimNames[i]);
         mAnimChr[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
         mAnimChr[i].setAnm(mModel, resAnmChr, scPlayModes[i]);
         mAnimChr[i].setRate(0.0f);
-        mAnimChr[i].setFrame(mAnimChr[i].mFrameMax - 1.0f);
+        mAnimChr[i].setFrame(mAnimChr[0].mFrameMax - 1.0f); // [Bug? Should probably be mAnimChr[i]]
     }
 
     mAnimChrBlend.create(resMdl, 8, &mAllocator, nullptr);
