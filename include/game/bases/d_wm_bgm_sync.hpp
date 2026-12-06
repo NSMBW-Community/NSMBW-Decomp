@@ -15,6 +15,12 @@ public:
 
     float getAnmRate(float frameCount);
 
+    void setBgmData(const s16 *bgmData) {
+        m_18 = bgmData;
+        m_04 = bgmData[0] - 1;
+        m_08 = bgmData[1];
+    }
+
     int m_04;
     int m_08;
     bool m_0c;

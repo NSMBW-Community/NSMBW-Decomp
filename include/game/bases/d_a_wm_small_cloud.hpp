@@ -11,7 +11,10 @@ class daWmSmallCloud_c : public dWmObjActor_c {
 public:
     /// @brief The global configuration for the actor.
     struct GlobalData_t {
-        s16 mBgmValue[2][2]; ///< @todo Document this.
+        s16 mBgmValueW6_0; ///< @todo Document this.
+        s16 mBgmValueW6_1; ///< @todo Document this.
+        s16 mBgmValue_0; ///< @todo Document this.
+        s16 mBgmValue_1; ///< @todo Document this.
     };
 
     enum NODE_e {

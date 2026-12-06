@@ -11,10 +11,8 @@ ACTOR_PROFILE(WM_SMALLCLOUD, daWmSmallCloud_c, 0);
 
 template <>
 const daWmSmallCloud_c::GlobalData_t sGlobalData_c<daWmSmallCloud_c>::mData = {
-    {
-        { 8, 0 },
-        { 8, 0 },
-    }
+    8, 0,
+    8, 0
 };
 
 daWmSmallCloud_c::daWmSmallCloud_c() {}
@@ -29,15 +27,10 @@ int daWmSmallCloud_c::create() {
     dWmBgmSync_c *bgmSync = new dWmBgmSync_c();
     mpBgmSync = bgmSync;
 
-    // TODO fix constness, probably an inline for the bgm data
     if (dScWMap_c::m_WorldNo == WORLD_6) {
-        bgmSync->m_18 = GLOBAL_DATA.mBgmValue[0];
-        bgmSync->m_04 = GLOBAL_DATA.mBgmValue[0][0] - 1;
-        bgmSync->m_08 = GLOBAL_DATA.mBgmValue[0][1];
+        bgmSync->setBgmData(&GLOBAL_DATA.mBgmValueW6_0);
     } else {
-        bgmSync->m_18 = GLOBAL_DATA.mBgmValue[1];
-        bgmSync->m_04 = GLOBAL_DATA.mBgmValue[1][0] - 1;
-        bgmSync->m_08 = GLOBAL_DATA.mBgmValue[1][1];
+        bgmSync->setBgmData(&GLOBAL_DATA.mBgmValue_0);
     }
 
     createModel();
@@ -84,8 +77,8 @@ int daWmSmallCloud_c::doDelete() {
 
 void daWmSmallCloud_c::createModel() {
     mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
-    char buffer[15];
 
+    char buffer[10];
     sprintf(buffer, "CS_W%d", dScWMap_c::m_WorldNo + 1);
     mResFile = dResMng_c::m_instance->getRes(buffer, "g3d/model.brres");
 
@@ -99,24 +92,24 @@ void daWmSmallCloud_c::createModel() {
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl(resMdlNames[GetNodeIdx()]);
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const char *resAnmNames[NODE_COUNT] = {
-        resMdlNames[0],
-        resMdlNames[1],
-        resMdlNames[2],
-        resMdlNames[3]
-    };
-
     static const m3d::playMode_e playModes[ANIM_COUNT] = {
         m3d::FORWARD_LOOP
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
+        static const char *resAnmNames[NODE_COUNT] = {
+            resMdlNames[0],
+            resMdlNames[1],
+            resMdlNames[2],
+            resMdlNames[3]
+        };
+
         nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(resAnmNames[GetNodeIdx()]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
         mChrAnim[i].mPlayMode = playModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
-        mModel.setAnm(mChrAnim[i]);
+        mModel.setAnm(mChrAnim[0]); // [Bug? Should probably be mChrAnim[i]]
     }
 
     dWmActor_c::setSoftLight_Map(mModel);
@@ -135,7 +128,7 @@ void daWmSmallCloud_c::calcModel() {
 
 void daWmSmallCloud_c::FUN_808e7570() {
     mChrAnim[MOVE].setRate(1.0f);
-    mChrAnim[MOVE].setRate(0.0f);
+    mChrAnim[MOVE].setFrame(0.0f);
 
     getNodePos();
     init_exec();

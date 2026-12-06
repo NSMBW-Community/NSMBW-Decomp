@@ -191,7 +191,6 @@
         },
         {
             "source": "d_basesNP/bases/d_a_wm_small_cloud.cpp",
-            "nonMatching": true,
             "memoryRanges": {
                 ".text": "0x1797e0-0x179ff0",
                 ".ctors": "0x430-0x434",
