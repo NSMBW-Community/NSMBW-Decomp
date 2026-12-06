@@ -3,29 +3,45 @@
 #include <types.h>
 #include <game/mLib/m_angle.hpp>
 
+/// @brief Utility class for managing BGM-synchronized world map animations.
 class dWmBgmSync_c {
 public:
+    /// @brief Creates a new BGM sync object with default values.
     dWmBgmSync_c() :
-        m_04(0), m_08(0),
-        m_0c(false), m_0d(false), m_0e(false),
-        m_18(nullptr) {}
+        mBeatCount(0), mRemainingOffset(0),
+        mTriggered(false), mBgmAccent(false), mDisabled(false),
+        mpParam(nullptr) {}
 
-    virtual ~dWmBgmSync_c();
-    virtual void execute();
+    /// @brief The parameters for BGM synchronization.
+    /// @unofficial
+    struct SyncParam_s {
+        s16 mDuration; ///< The number of beats in one cycle.
+        s16 mOffset; ///< The number of beats to offset the trigger by.
+    };
 
-    float getAnmRate(float frameCount);
+    virtual ~dWmBgmSync_c() {} ///< Destroys the BGM sync object.
 
-    void setBgmData(const s16 *bgmData) {
-        m_18 = bgmData;
-        m_04 = bgmData[0] - 1;
-        m_08 = bgmData[1];
+    /// @brief Updates the BGM sync state, to be called every frame.
+    /// @return Whether the @ref mpParam "BGM sync parameters" are configured.
+    virtual bool execute();
+
+    float getAnmRate(float frameCount); ///< Calculates the animation rate of an animation of the given frame count.
+    float getTotalFrameBgmBeatTrigger(); ///< Calculates the number of frames in one cycle.
+
+    void initialize(const SyncParam_s *param) {
+        mpParam = param;
+        mBeatCount = param->mDuration - 1;
+        mRemainingOffset = param->mOffset;
     }
 
-    int m_04;
-    int m_08;
-    bool m_0c;
-    bool m_0d;
-    bool m_0e;
-    u8 mPad2[0x8];
-    const s16 *m_18;
+    int mBeatCount; ///< The current beat count.
+    int mRemainingOffset; ///< Counts down every beat before the first trigger to offset it by the configured amount.
+
+    bool mTriggered; ///< Whether the BGM sync has triggered this frame.
+    bool mBgmAccent; ///< Whether there was an accented beat this frame.
+    bool mDisabled; ///< Whether the BGM sync is disabled.
+
+    float mFrameCount; ///< The current frame of the animation.
+    float mFramesRemaining; ///< The number of frames remaining in the animation.
+    const SyncParam_s *mpParam; ///< A reference to the BGM sync parameters.
 };

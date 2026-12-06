@@ -11,10 +11,8 @@ class daWmSmallCloud_c : public dWmObjActor_c {
 public:
     /// @brief The global configuration for the actor.
     struct GlobalData_t {
-        s16 mBgmValueW6_0; ///< @todo Document this.
-        s16 mBgmValueW6_1; ///< @todo Document this.
-        s16 mBgmValue_0; ///< @todo Document this.
-        s16 mBgmValue_1; ///< @todo Document this.
+        dWmBgmSync_c::SyncParam_s mBgmParamW6; ///< The BGM sync parameters for World 6.
+        dWmBgmSync_c::SyncParam_s mBgmParam; ///< The BGM sync parameters for all other worlds.
     };
 
     enum NODE_e {

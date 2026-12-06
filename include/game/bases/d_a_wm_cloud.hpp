@@ -30,7 +30,7 @@ public:
     struct GlobalData_t {
         float mUnk; ///< @unused
         float mGroupNodeRadii[NODE_COUNT]; ///< The culling radius for each bone.
-        s16 mBgmValue[2]; ///< @todo Document this.
+        dWmBgmSync_c::SyncParam_s mBgmSyncParam; ///< The BGM sync parameters.
     };
 
     /// @brief The available animations for this actor.

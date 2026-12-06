@@ -11,8 +11,8 @@ ACTOR_PROFILE(WM_SMALLCLOUD, daWmSmallCloud_c, 0);
 
 template <>
 const daWmSmallCloud_c::GlobalData_t sGlobalData_c<daWmSmallCloud_c>::mData = {
-    8, 0,
-    8, 0
+    { 8, 0 },
+    { 8, 0 }
 };
 
 daWmSmallCloud_c::daWmSmallCloud_c() {}
@@ -28,9 +28,9 @@ int daWmSmallCloud_c::create() {
     mpBgmSync = bgmSync;
 
     if (dScWMap_c::m_WorldNo == WORLD_6) {
-        bgmSync->setBgmData(&GLOBAL_DATA.mBgmValueW6_0);
+        bgmSync->initialize(&GLOBAL_DATA.mBgmParamW6);
     } else {
-        bgmSync->setBgmData(&GLOBAL_DATA.mBgmValue_0);
+        bgmSync->initialize(&GLOBAL_DATA.mBgmParam);
     }
 
     createModel();
@@ -43,7 +43,7 @@ int daWmSmallCloud_c::create() {
 
 int daWmSmallCloud_c::execute() {
     mpBgmSync->execute();
-    if (mpBgmSync->m_0c) {
+    if (mpBgmSync->mTriggered) {
         float rate = mpBgmSync->getAnmRate(mChrAnim[MOVE].mFrameMax);
         mChrAnim[MOVE].setRate(rate);
     }

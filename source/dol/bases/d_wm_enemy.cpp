@@ -75,11 +75,11 @@ void dWmEnemy_c::initializeBase(const char **names, int count, bool cyclic) {
     }
     mEnWalk = enWalk;
     initShapeAngle();
+
     dWmBgmSync_c *bgmSync = new dWmBgmSync_c();
     mpBgmSync = bgmSync;
-    bgmSync->m_18 = mpUnkData->mBgmSyncValue;
-    bgmSync->m_04 = bgmSync->m_18[0] - 1;
-    bgmSync->m_08 = bgmSync->m_18[1];
+    bgmSync->initialize(&mpUnkData->mBgmSyncParam);
+
     mSeID = -1;
     mEfID = -1;
     mNotAnger = true;
@@ -102,7 +102,7 @@ mVec3_c dWmEnemy_c::getPointOffset(int index) {
 int dWmEnemy_c::execute() {
     if (mpBgmSync != nullptr) {
         mpBgmSync->execute();
-        if (mpBgmSync->m_0c) {
+        if (mpBgmSync->mTriggered) {
             updateBgmAnimRate();
         }
     }
@@ -133,7 +133,7 @@ void dWmEnemy_c::init_exec() {
 }
 
 void dWmEnemy_c::mode_exec() {
-    if (IsExecEnable() && mNotAnger && mpBgmSync->m_0d) {
+    if (IsExecEnable() && mNotAnger && mpBgmSync->mBgmAccent) {
         init_bgmDance();
     } else {
         if (IsNeedChasePlayer()) {
