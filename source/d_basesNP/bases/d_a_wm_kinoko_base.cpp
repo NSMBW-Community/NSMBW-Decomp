@@ -47,8 +47,6 @@ int daWmKinokoBase_c::execute() {
     return SUCCEEDED;
 }
 
-void daWmKinokoBase_c::vf_7c() {}
-
 int daWmKinokoBase_c::draw() {
     mModel.entry();
     return SUCCEEDED;
@@ -102,8 +100,6 @@ void daWmKinokoBase_c::createModel() {
     dWmActor_c::setSoftLight_MapObj(mModel);
     mAllocator.adjustFrmHeap();
 }
-
-void daWmKinokoBase_c::setResNames() {}
 
 void daWmKinokoBase_c::calcModel() {
     mVec3_c pos = mPos;
@@ -210,9 +206,3 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
             break;
     }
 }
-
-const char *daWmKinokoBase_c::getNodeName() {
-    return "";
-}
-
-void daWmKinokoBase_c::vf_78() {}

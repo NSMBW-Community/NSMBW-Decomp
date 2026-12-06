@@ -26,10 +26,10 @@ public:
 
     virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
 
-    virtual void vf_78(); ///< @unused
-    virtual void vf_7c(); ///< @unused
-    virtual void setResNames();
-    virtual const char *getNodeName();
+    virtual void vf_78() {} ///< @unused
+    virtual void vf_7c() {} ///< @unused
+    virtual void setResNames() {}
+    virtual const char *getNodeName() { return ""; }
 
     void createModel(); ///< Initializes the resources for the actor.
     void initState(); ///< Does nothing.
