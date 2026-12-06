@@ -79,7 +79,7 @@ public:
     m3d::smdl_c mModel; ///< The model.
     m3d::anmChr_c mChrAnim[ANIM_COUNT]; ///< The model animations.
     u32 mUnk250; ///< @unused
-    PROC_TYPE_e mCurrProc; ///< The current process type. See dWmObjActor_c::PROC_TYPE_e.
+    PROC_TYPE_e mCurrProc; ///< The current process type.
 
     /// @brief The bone indices, resolved from #sGroupNodeNames.
     /// @details A value of @p -1 indicates an unused or missing node.

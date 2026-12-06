@@ -99,7 +99,7 @@ public:
     m3d::anmChr_c mChrAnim[ANIM_COUNT]; ///< The model animations.
     m3d::anmTexSrt_c mSrtAnim[ANIM_COUNT]; ///< The texture animations.
     u32 mUnk250; ///< @unused
-    PROC_TYPE_e mCurrProc; ///< The current process type. See dWmObjActor_c::PROC_TYPE_e.
+    PROC_TYPE_e mCurrProc; ///< The current process type.
     int mStateTimer; ///< The timer for the current state.
     STATE_e mState; ///< The current cutscene state. See STATE_e.
     mVec3_c mInitialPos; ///< The initial position of the pipe.

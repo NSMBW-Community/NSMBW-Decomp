@@ -9,6 +9,7 @@
 /// @paramtable
 class daWmStart_c : public dWmObjActor_c {
 public:
+    /// @brief The global configuration for the actor.
     struct GlobalData_t {
         float mCameraParams[4]; ///< @todo Document this.
     };
