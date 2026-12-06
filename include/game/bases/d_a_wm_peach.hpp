@@ -51,7 +51,7 @@ public:
     m3d::mdl_c mModel; ///< The model.
     m3d::anmChr_c mChrAnim[ANIM_COUNT]; ///< The model animations.
     u32 mUnk250; ///< @unused
-    PROC_TYPE_e mCurrProc; ///< The current process type. See PROC_TYPE_e.
+    PROC_TYPE_e mCurrProc; ///< The current process type.
 
     static const char *smc_resAnmNames[ANIM_COUNT]; ///< The animation names.
 };

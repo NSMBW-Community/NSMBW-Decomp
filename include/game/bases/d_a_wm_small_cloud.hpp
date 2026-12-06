@@ -65,7 +65,7 @@ public:
     m3d::anmChr_c mChrAnim[ANIM_COUNT]; ///< The model animations.
 
     u32 mUnk1F0; ///< @unused
-    PROC_TYPE_e mCurrProc; ///< The current process type. See dWmObjActor_c::PROC_TYPE_e.
+    PROC_TYPE_e mCurrProc; ///< The current process type.
     dWmBgmSync_c *mpBgmSync; ///< The background music synchronization helper.
 
     ACTOR_PARAM_CONFIG(Type, 0, 8); ///< The cloud model type. Value is a MODEL_TYPE_e.
