@@ -11,8 +11,8 @@ ACTOR_PROFILE(WM_SMALLCLOUD, daWmSmallCloud_c, 0);
 
 template <>
 const daWmSmallCloud_c::GlobalData_t sGlobalData_c<daWmSmallCloud_c>::mData = {
-    { 8, 0 },
-    { 8, 0 }
+    .mBgmParamW6 = { 8, 0 },
+    .mBgmParam = { 8, 0 }
 };
 
 daWmSmallCloud_c::daWmSmallCloud_c() {}
@@ -37,7 +37,7 @@ int daWmSmallCloud_c::create() {
     mClipSphere.set(mPos, 400.0f);
 
     calcModel();
-    FUN_808e7570();
+    initState();
     return SUCCEEDED;
 }
 
@@ -59,7 +59,7 @@ int daWmSmallCloud_c::execute() {
         (this->*Proc_tbl[mCurrProc])();
     }
 
-    getNodePos();
+    calcNodePos();
     mModel.play();
     calcModel();
 
@@ -82,34 +82,34 @@ void daWmSmallCloud_c::createModel() {
     sprintf(buffer, "CS_W%d", dScWMap_c::m_WorldNo + 1);
     mResFile = dResMng_c::m_instance->getRes(buffer, "g3d/model.brres");
 
-    static const char *resMdlNames[NODE_COUNT] = {
+    static const char *scResMdlNames[MODEL_TYPE_COUNT] = {
         "CS_W7_MoveCloud01",
         "CS_W7_MoveCloud02",
         "CS_W7_MoveCloud03",
         "CS_W6aCloud"
     };
 
-    nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl(resMdlNames[GetNodeIdx()]);
+    nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl(scResMdlNames[GetCloudType()]);
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_LOOP
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        static const char *resAnmNames[NODE_COUNT] = {
-            resMdlNames[0],
-            resMdlNames[1],
-            resMdlNames[2],
-            resMdlNames[3]
+        static const char *scResAnmNames[MODEL_TYPE_COUNT] = {
+            scResMdlNames[0],
+            scResMdlNames[1],
+            scResMdlNames[2],
+            scResMdlNames[3]
         };
 
-        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(resAnmNames[GetNodeIdx()]);
+        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(scResAnmNames[GetCloudType()]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
-        mModel.setAnm(mChrAnim[0]); // [Bug? Should probably be mChrAnim[i]]
+        mModel.setAnm(mChrAnim[MOVE]); // [Bug? Should probably be mChrAnim[i]]
     }
 
     dWmActor_c::setSoftLight_Map(mModel);
@@ -126,15 +126,14 @@ void daWmSmallCloud_c::calcModel() {
     mModel.calc(false);
 }
 
-void daWmSmallCloud_c::FUN_808e7570() {
+void daWmSmallCloud_c::initState() {
     mChrAnim[MOVE].setRate(1.0f);
     mChrAnim[MOVE].setFrame(0.0f);
 
-    getNodePos();
+    calcNodePos();
     init_exec();
 
-    // TODO inline + node enum
-    if (GetNodeIdx() == W6_Cloud) {
+    if (GetCloudType() == W6_Cloud) {
         mModel.setPriorityDraw(0, 0);
         if (dWmLib::IsCourseClear(WORLD_6, STAGE_CASTLE)) {
             mVisible = true;
@@ -156,13 +155,13 @@ void daWmSmallCloud_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
     }
 }
 
-void daWmSmallCloud_c::getNodePos() {
-    static const char *scNodeNames[NODE_COUNT] = {
+void daWmSmallCloud_c::calcNodePos() {
+    static const char *scNodeNames[MODEL_TYPE_COUNT] = {
         "MoveCloud01",
         "MoveCloud02",
         "MoveCloud03",
         "CloudLarge"
     };
 
-    daWmMap_c::m_instance->GetNodePos(scNodeNames[GetNodeIdx()], mPos);
+    daWmMap_c::m_instance->GetNodePos(scNodeNames[GetCloudType()], mPos);
 }
