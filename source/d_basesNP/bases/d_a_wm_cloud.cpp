@@ -74,9 +74,7 @@ daWmCloud_c::~daWmCloud_c() {
 int daWmCloud_c::create() {
     dWmBgmSync_c *bgmSync = new dWmBgmSync_c();
     mpBgmSync = bgmSync;
-    bgmSync->m_18 = GLOBAL_DATA.mBgmValue;
-    bgmSync->m_04 = 7;
-    bgmSync->m_08 = 0;
+    bgmSync->initialize(&GLOBAL_DATA.mBgmSyncParam);
 
     createModel();
     mClipSphere.set(mPos, 2500.0f);
@@ -89,7 +87,7 @@ int daWmCloud_c::create() {
 
 int daWmCloud_c::execute() {
     mpBgmSync->execute();
-    if (mpBgmSync->m_0c) {
+    if (mpBgmSync->mTriggered) {
         float rate = mpBgmSync->getAnmRate(mChrAnim->mFrameMax);
         mChrAnim->setRate(rate);
     }
