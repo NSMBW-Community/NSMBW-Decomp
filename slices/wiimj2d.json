@@ -642,6 +642,18 @@
             }
         },
         {
+            "source": "dol/bases/d_wm_bgm_sync.cpp",
+            "memoryRanges": {
+                ".text": "0xfc630-0xfc8a0",
+                ".ctors": "0x1a0-0x1a4",
+                ".data": "0x23100-0x23138",
+                ".bss": "0x23250-0x23260",
+                ".sdata": "0x19e0-0x19f0",
+                ".sbss": "0x6a0-0x6a8",
+                ".sdata2": "0x20e0-0x2110"
+            }
+        },
+        {
             "source": "dol/bases/d_SelectCursor.cpp",
             "memoryRanges": {
                 ".data": "0x24348-0x24478",

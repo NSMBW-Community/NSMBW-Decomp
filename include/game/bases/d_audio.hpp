@@ -309,9 +309,12 @@ namespace dAudio {
     void setMainBgmNo(int);
     void setBgmMode(int);
     void updateBgmInfo();
+    u8 getBgmAccentSign();
     bool isBgmAccentSign(u8);
+    u8 getBgmBeatTrg();
     void pauseOffMove(int);
     void pauseMove(int);
+    u16 getBgmTempo();
 
     int getRemotePlayer(int);
     mVec2_c cvtSndObjctPos(const mVec2_c &);

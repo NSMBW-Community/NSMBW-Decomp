@@ -12,7 +12,7 @@
 *
 * Each bone listed in #sGroupNodeNames is treated as an independent visual group, and is
 * culled individually every frame. This allows the model to be partially rendered, improving performance.
-* 
+*
 * The bone indices are resolved during initialization via #initGroupNodeIds. Then on every frame the actor:
 * - Computes each bone’s world position.
 * - Builds a bounding sphere, using the radius from GlobalData_t::mGroupNodeRadii.
@@ -30,7 +30,7 @@ public:
     struct GlobalData_t {
         float mUnk; ///< @unused
         float mGroupNodeRadii[NODE_COUNT]; ///< The culling radius for each bone.
-        s16 mBgmValue[2];
+        dWmBgmSync_c::SyncParam_s mBgmSyncParam; ///< The BGM sync parameters.
     };
 
     /// @brief The available animations for this actor.
