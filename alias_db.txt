@@ -423,7 +423,6 @@ R_2_5_45fd8  = g_profile_WM_KOOPASHIP
 R_2_5_46378  = g_profile_WM_MANTA
 R_2_5_46490  = g_profile_WM_MAP
 R_2_5_467a4  = g_profile_WM_NOTE
-R_2_5_4728c  = g_profile_WM_SMALLCLOUD
 R_2_5_47530  = g_profile_WM_STOP
 R_2_5_475ec  = g_profile_WM_SUBPLAYER
 R_2_5_47a0c  = g_profile_WM_SWITCH
