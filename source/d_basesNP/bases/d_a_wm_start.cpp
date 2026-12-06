@@ -254,18 +254,18 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
                 break;
 
-            case dCsSeqMng_c::CUTSCENE_CMD_97:
+            case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
                 if (mpCourseObj != nullptr && mNewKinokoHouse) {
                     mVisible = false;
                     mpCourseObj->mVisible = true;
-                    dWmEffectManager_c::m_pInstance->playEffect(dWmEffectManager_c::WM_EFFECT_POINT_LIGHT, &mpCourseObj->mPos, nullptr, nullptr);
+                    dWmEffectManager_c::m_pInstance->createEffect(dWmEffectManager_c::WM_EFFECT_POINT_LIGHT, mpCourseObj->mPos, nullptr, nullptr);
                     mpKinokoHouseObj->mVisible = true;
                     mCutsceneTimer = 0;
                 }
 
                 break;
 
-            case dCsSeqMng_c::CUTSCENE_CMD_60:
+            case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
                 if (mpCourseObj != nullptr && !mNewKinokoHouse && IsCourseFirstClear()) {
                     mVisible = true;
                     mpCourseObj->mVisible = false;
@@ -307,7 +307,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_97:
+        case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
             if (mpCourseObj != nullptr && mNewKinokoHouse) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;
@@ -321,7 +321,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_60:
+        case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
             if (mpCourseObj != nullptr && IsCourseFirstClear()) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;
