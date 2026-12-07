@@ -570,7 +570,7 @@ u8 daPyMng_c::getActScrollInfo() {
         if (getPlayerEntry(i)) {
             dAcPy_c *player = getPlayer(i);
             if (player != nullptr) {
-                if (player->mScrollMode != 1) {
+                if (player->mScrollMode != dAcPy_c::SCROLL_MODE_NO_AFFECT) {
                     res |= (1 << i);
                 }
             } else {
@@ -587,7 +587,7 @@ int daPyMng_c::getScrollNum() {
         if (getPlayerEntry(i)) {
             dAcPy_c *player = getPlayer(i);
             if (player != nullptr) {
-                if (player->mScrollMode != 1) {
+                if (player->mScrollMode != dAcPy_c::SCROLL_MODE_NO_AFFECT) {
                     num++;
                 }
             } else {

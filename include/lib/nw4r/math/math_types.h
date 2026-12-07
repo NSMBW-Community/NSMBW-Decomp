@@ -294,6 +294,16 @@ struct QUAT : _QUAT {
     }
 };
 
+struct SEGMENT3 {
+    SEGMENT3() {}
+    SEGMENT3(const VEC3 &start, const VEC3 &end) : mStart(start), mEnd(end) {}
+
+    VEC3 mStart;
+    VEC3 mEnd;
+};
+
+float DistSqSegment3ToSegment3(const SEGMENT3 *seg1, const SEGMENT3 *seg2, float *a, float *b);
+
 /******************************************************************************
  *
  * VEC2 functions

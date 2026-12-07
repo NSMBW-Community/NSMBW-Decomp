@@ -188,6 +188,28 @@ public:
         LIFT_UP_OPT_1
     };
 
+    /// @unofficial
+    enum ScrollMode_e {
+        SCROLL_MODE_NORMAL,
+        SCROLL_MODE_NO_AFFECT,
+        SCROLL_MODE_VERTICAL,
+        SCROLL_MODE_DEATH,
+        SCROLL_MODE_CANNON,
+        SCROLL_MODE_5,
+        SCROLL_MODE_CLOUD
+    };
+
+    struct GlobalData_t {
+        float f1, f2, mSandSinkRate, f4, f5, f6, f7, f8;
+        mVec3_c mPos[3];
+        float mThrowSpeed1;
+        float mThrowSpeed2;
+        float mThrowSpeedMax;
+        float mSpitRelated[4];
+        float mVineSpeedRelated[4];
+        float mKaniSpeedRelated[4];
+    };
+
     dAcPy_c();
     virtual ~dAcPy_c();
 

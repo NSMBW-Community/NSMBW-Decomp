@@ -10,9 +10,15 @@ enum SensorFlags {
     SENSOR_TYPE_MASK = BIT_FLAG(0),
 };
 
+struct sBcOne;
+struct sBcMany;
+
 /// @unofficial
 class sBcSensorIf_c {
 public:
+    sBcOne *asOne() { return (sBcOne *) this; }
+    sBcMany *asMany() { return (sBcMany *) this; }
+
     u32 mFlags;
 };
 
@@ -130,9 +136,8 @@ public:
 
     bool setBgDamageFlag(int, float, float);
     void checkLink();
-    bool checkRide();
-    s16 getSakaAngle(u8);
-    s16 getSakaMoveAngle(u8);
+    u32 checkRidePlayer(dActor_c *player, u32 flags);
+    u32 checkRide();
 
     u32 checkFoot();
     u32 checkFootEnm();
@@ -143,6 +148,9 @@ public:
     int _checkFootSakaType(float x, float y, u32 *type, u32 *kind);
     u32 _checkFootSaka(u32 sensorFlags);
     u32 _checkSakaFly(u32 subkind, u32 sensorFlags);
+    bool _checkFootAttr(u32);
+    bool _checkFootAttr2(u32);
+    u16 getFootAttr();
 
     u32 checkHead(unsigned long);
     u32 _checkHeadOne(sBcOne *, u32);
@@ -151,18 +159,18 @@ public:
     u32 _checkHeadBlock(float x, float y, u32 sensorFlags);
     void _checkHeadRev(u32, float y, u32 sensorFlags);
     u32 _checkHeadSaka(u32 sensorFlags);
-    u32 _checkHeadAttr(u32);
+    void _checkHeadAttr(u32);
+    u16 getHeadAttr();
 
     u32 checkWall(float *);
     u32 checkWallEnm(float *);
     u32 checkWallCommon(int, int);
     u32 _checkWallOne(sBcOne *, int dir, u32);
     u32 _checkWallMany(sBcMany *, int dir, u32);
-    u32 _checkCancelWall(float x, float y);
+    bool _checkCancelWall(float x, float y);
     u32 _checkWall(float x, float y, u32 sensorFlags, int dir);
-
+    void _checkWallAttr(u32, int);
     u16 getWallAttr(int);
-    u16 getFootAttr();
 
     u32 checkPole(sBcMany *);
     u32 checkVine(sBcMany *);
@@ -172,26 +180,29 @@ public:
     bool hasSensorWall() { return mpSensorWall != nullptr; }
 
     bool checkRoofPlayer(const mVec3_c *, float *);
-    u32 getSakaDir();
     int checkDokanLR(mVec3_c *, u8, int *, float, float);
     int checkDokanDown(mVec3_c *, int *);
     int checkDokanUp(mVec3_c *, int *);
     void setRideOnObjBg(dBg_ctr_c *, const mVec3_c &);
     bool checkWallPlayer(const mVec3_c *, const mVec3_c *, float *);
     s8 getPlrNo(float y);
+    dActor_c *getActor(float y);
     u32 checkBgPlr(dActor_c *);
-    u16 getHeadAttr();
-    short getHeadSakaMoveAngle(u8 direction);
+    u32 checkBgPlrUD(dActor_c *);
     void clearBgcSaveAll();
     dBc_c *getLinkW(dBg_ctr_c *bgCtr);
     bool setWakuCoinAppear(u32 p1, u32 p2, u32 p3, mVec3_c *pos);
-    bool _checkFootAttr(u32);
-    bool _checkFootAttr2(u32);
+    int setFootAttr(u8 attr);
 
-    bool getSakaUpDown(u8 direction);
-    bool getSakaUpDown(u8 direction, u32 subkind);
-    short getSakaAngleBySpeed(float);
     int getSakaType();
+    u32 getSakaDir();
+    u32 getSakaUpDown(u8 dir);
+    u32 getSakaUpDown(u8 dir, u32 subkind);
+    s16 getSakaAngle(u8 dir);
+    s16 getSakaAngleBySpeed(float);
+    s16 getSakaMoveAngle(u8 dir);
+    s16 getHeadSakaAngle(u8 dir);
+    s16 getHeadSakaMoveAngle(u8 dir);
 
     void _attrNormal();
     void _attrNuma();
@@ -202,7 +213,8 @@ public:
     static int checkWaterDepth(float, float, u8, u8, float *);
     static WATER_TYPE_e checkWater(float, float, u8, float *);
     static bool checkManyPoint(float *, float);
-    static bool checkBg(float, float, u8, u8, unsigned long);
+    static bool checkBg(float x, float y, u8 layer, u8, u32 flags);
+    static bool checkObjBg(float x, float y, u8, u8 layer);
     static bool checkWireNet(float x, float y, unsigned char layer);
     static bool checkGround(const mVec3_c *, float *, u8, u8, s8);
     static bool checkGround(const mVec3_c *, float *, int *, u8, u8, s8);
@@ -211,6 +223,7 @@ public:
     static bool checkTenjou(const mVec3_c *, float *, u8, u8);
     static u32 checkWall(const mVec3_c *, const mVec3_c *, float *, u8, u8, dActor_c **);
     static int checkHitMameBlock(float x, float y, u8 layer);
+    static bool checkBgMameBlock(float x, float y, u8 layer);
     static u32 getUnitType(float x, float y, u8 layer);
     static u32 getUnitKind(float x, float y, u8 layer);
     static u32 _getUnitType(u16 x, u16 y, u8 layer);
@@ -220,6 +233,9 @@ public:
 
     u32 getFlags() const { return mFlags; }
     float get_4c() const { return m_4c; }
+
+    int getRidePlrNo() const { return mRidePlrNo; }
+    int getOwningPlrNo() const { return mOwningPlrNo; }
 
     u32 isWallR() { return mFlags & FLAG_WALL_R; }
     u32 isWallL() { return mFlags & FLAG_WALL_L; }
