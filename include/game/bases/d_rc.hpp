@@ -51,7 +51,7 @@ public:
     bool check2(unsigned long, unsigned long, unsigned long);
     bool isRideFlag(unsigned short);
 
-    const dRide_ctr_c *getRide() const;
+    dRide_ctr_c *getRide() const;
 
     dActor_c *mpOwner;
     mVec3_c *mpOwnerPos;
@@ -59,7 +59,7 @@ public:
     dRide_ctr_c *mpRide[2];
     dBc_c *mpBc;
     float m_1c[4];
-    short mRotation;
+    short mAngle;
     u8 mLineKind;
     u8 mRideType;
     u8 mFlags;

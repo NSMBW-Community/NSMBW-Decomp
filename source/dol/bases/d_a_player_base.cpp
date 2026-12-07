@@ -5786,7 +5786,7 @@ void daPlBase_c::checkDisplayOutDead() {
 
     offset = 0.0f;
     if (!isStatus(STATUS_B8)) {
-        if (dBg_c::m_bg_p->mAutoscrolls[0].mActive && dBg_c::m_bg_p->mLimitRelated != 4) {
+        if (dBg_c::m_bg_p->mAutoscrolls[0].mActive && dBg_c::m_bg_p->mZoomTargetType != 4) {
             offset = -(mWallBcData.mOffset / 4096.0f - 1.0f + getVisSizeX());
         } else if (daPyMng_c::getNum() > 1) {
             offset = 16.0f;

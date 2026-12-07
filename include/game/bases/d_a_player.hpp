@@ -152,6 +152,17 @@ public:
         QUAKE_MODE_0
     };
 
+    /// @unofficial
+    enum ScrollMode_e {
+        SCROLL_MODE_NORMAL,
+        SCROLL_MODE_NO_AFFECT,
+        SCROLL_MODE_VERTICAL,
+        SCROLL_MODE_DEATH,
+        SCROLL_MODE_CANNON,
+        SCROLL_MODE_5,
+        SCROLL_MODE_CLOUD
+    };
+
     struct GlobalData_t {
         float f1, f2, mSandSinkRate, f4, f5, f6, f7, f8;
         mVec3_c mPos[3];

@@ -132,7 +132,7 @@ void dAcPy_c::initializeState_SpinHipAttack() {
     }
     m_2e8 = 0x1000;
     mSubstateTimer = 10;
-    setScrollMode(2);
+    setScrollMode(SCROLL_MODE_VERTICAL);
 }
 
 void dAcPy_c::executeState_SpinHipAttack() {
@@ -235,7 +235,7 @@ void dAcPy_c::finalizeState_SpinHipAttack() {
     offStatus(STATUS_PRESS_ATTACH);
     offStatus(STATUS_CAN_LAND);
     mKey.offStatus(dAcPyKey_c::STATUS_FORCE_NO_JUMP);
-    setScrollMode(0);
+    setScrollMode(SCROLL_MODE_NORMAL);
 }
 
 void dAcPy_c::initializeState_Fall() {
@@ -4167,7 +4167,7 @@ bool dAcPy_c::setVineToKaniHangAction() {
 }
 
 void dAcPy_c::initializeState_Vine() {
-    setScrollMode(2);
+    setScrollMode(SCROLL_MODE_VERTICAL);
     onStatus(STATUS_VINE);
     mAccelY = 0.0f;
     mSpeedF = 0.0f;
@@ -4695,7 +4695,7 @@ void dAcPy_c::executeState_Hang() {
 
 void dAcPy_c::finalizeState_Hang() {
     m_1598 = 0.0f;
-    setScrollMode(0);
+    setScrollMode(SCROLL_MODE_NORMAL);
     offStatus(STATUS_HANG);
     offZPosSetNone();
 }
@@ -6215,7 +6215,7 @@ void dAcPy_c::initializeState_Balloon() {
     if (mPowerup != POWERUP_NONE && mPowerup != POWERUP_MINI_MUSHROOM) {
         mAmiRelated2 = 0.9f;
     }
-    setScrollMode(1);
+    setScrollMode(SCROLL_MODE_NO_AFFECT);
     setZPosition(8000.0f);
     mPlayerOrchestra.init(mPlayerNo);
 }
@@ -6234,7 +6234,7 @@ void dAcPy_c::finalizeState_Balloon() {
     mCc.mCcData.mStatus &= ~CC_STATUS_NO_PASS_INFO;
     daPyMng_c::addNum(mPlayerNo);
     mAmiRelated2 = 1.0f;
-    setScrollMode(0);
+    setScrollMode(SCROLL_MODE_NORMAL);
     mDamageInvulnTimer = 127;
     offZPosSetNone();
     daPyMng_c::onPauseEnable(mPlayerNo);
@@ -6613,12 +6613,12 @@ void dAcPy_c::executeState_RideYoshi() {
 
 void dAcPy_c::initializeState_Cloud() {
     daPlBase_c::initializeState_Cloud();
-    setScrollMode(6);
+    setScrollMode(SCROLL_MODE_CLOUD);
 }
 
 void dAcPy_c::finalizeState_Cloud() {
     daPlBase_c::finalizeState_Cloud();
-    setScrollMode(0);
+    setScrollMode(SCROLL_MODE_NORMAL);
     if (mSubstate == 7) {
         releaseCarryActor();
     } else if (mSubstate == 4 && mIsBeingDeleted == 0) {
@@ -7565,7 +7565,7 @@ void dAcPy_c::initializeState_Propel() {
     if (getCarryPropelActor() != nullptr) {
         mSubstateValue = 1;
     }
-    setScrollMode(2);
+    setScrollMode(SCROLL_MODE_VERTICAL);
 }
 
 void dAcPy_c::finalizeState_Propel() {
@@ -7586,7 +7586,7 @@ void dAcPy_c::finalizeState_Propel() {
     offStatus(STATUS_CAN_LAND);
     offStatus(STATUS_PROPEL_SLOW_FALL);
     offStatus(STATUS_92);
-    setScrollMode(0);
+    setScrollMode(SCROLL_MODE_NORMAL);
 }
 
 void dAcPy_c::executeState_Propel() {
@@ -7856,7 +7856,7 @@ void dAcPy_c::initPlayerDownCommon() {
     releaseCarryActor();
     resetMissSpin();
     endStar();
-    setScrollMode(3);
+    setScrollMode(SCROLL_MODE_DEATH);
     onStatus(STATUS_OUT_OF_PLAY);
     mDamageInvulnTimer = 0;
     mStarTimer = 0;
@@ -8715,7 +8715,7 @@ void dAcPy_c::executeState_DemoDokanCannon() {
             sLib::chase(&mPos.x, mWarpPos.x, scDokanInSpeedX);
             if (std::fabs(mPos.x - mWarpPos.x) <= scDokanInWidthX) {
                 if (m_68 != 2) {
-                    setScrollMode(4);
+                    setScrollMode(SCROLL_MODE_CANNON);
                 }
                 mDemoSubstate++;
             }
@@ -10643,8 +10643,8 @@ void dAcPy_c::clearJumpActionInfo(int) {
     if (!checkRes) {
         onStatus(STATUS_B7);
     }
-    if (mScrollMode == 4 || mScrollMode == 2) {
-        setScrollMode(0);
+    if (mScrollMode == SCROLL_MODE_CANNON || mScrollMode == SCROLL_MODE_VERTICAL) {
+        setScrollMode(SCROLL_MODE_NORMAL);
     }
     resetMissSpin();
 }
@@ -10965,9 +10965,9 @@ int dAcPy_c::create() {
     mRideActorID = BASE_ID_NULL;
     mRelatedActorID = BASE_ID_NULL;
     if (isItemKinopio()) {
-        setScrollMode(1);
+        setScrollMode(SCROLL_MODE_NO_AFFECT);
     } else {
-        setScrollMode(0);
+        setScrollMode(SCROLL_MODE_NORMAL);
     }
     mPc.m_30 = mPos;
     mPropelParts.create(this);
@@ -11022,7 +11022,7 @@ void dAcPy_c::postExecute(MAIN_STATE_e status) {
         if (ridePlayer != nullptr) {
             pos.x = ridePlayer->mPos.x;
         }
-        if (mScrollMode != 3) {
+        if (mScrollMode != SCROLL_MODE_DEATH) {
             if (m_60 != 0) {
                 bool notDone = false;
                 if (!sLib::chase(&mPc.m_30.x, pos.x, 3.0f)) {
@@ -11039,10 +11039,10 @@ void dAcPy_c::postExecute(MAIN_STATE_e status) {
                 sLib::addCalc(&mPc.m_30.y, pos.y, 0.25f, 6.0f, 0.1f);
             }
             if (isStatus(STATUS_5C)) {
-                setScrollMode(5);
+                setScrollMode(SCROLL_MODE_5);
             } else {
-                if (mScrollMode == 5) {
-                    setScrollMode(0);
+                if (mScrollMode == SCROLL_MODE_5) {
+                    setScrollMode(SCROLL_MODE_NORMAL);
                 }
             }
         }
@@ -11790,7 +11790,7 @@ void dAcPy_c::setScrollMode(s8 mode) {
     if (!isItemKinopio()) {
         mScrollMode = mode;
     } else {
-        mScrollMode = 1;
+        mScrollMode = SCROLL_MODE_NO_AFFECT;
     }
 }
 

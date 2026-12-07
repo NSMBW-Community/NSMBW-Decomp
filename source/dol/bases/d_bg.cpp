@@ -46,14 +46,14 @@ dBg_c::dBg_c() {
     m_bg_p = this;
     mBgCheckBuffer = nullptr;
 
-    mBounds4[0] = 0.0f;
-    mBounds4[1] = 0.0f;
-    mBounds4[2] = 0.0f;
-    mBounds4[3] = 0.0f;
+    mLookatRelated1[0] = 0.0f;
+    mLookatRelated1[1] = 0.0f;
+    mLookatRelated1[2] = 0.0f;
+    mLookatRelated1[3] = 0.0f;
 
-    mBounds3[0] = 0.0f;
-    mBounds3[1] = 0.0f;
-    mBounds3[2] = 0.0f;
+    mLookatRelated2[0] = 0.0f;
+    mLookatRelated2[1] = 0.0f;
+    mLookatRelated2[2] = 0.0f;
 
     mSomeSize.set(0.0f, 0.0f);
     mPrevSomeSize.set(0.0f, 0.0f);
@@ -66,7 +66,7 @@ dBg_c::dBg_c() {
     mSomeParameterPos.set(0.0f, 0.0f);
     mMoreFloats7[1] = 0.0f;
     mMoreFloats7[2] = 0.0f;
-    mMoreFloats[0] = 0.0f;
+    m_8fe04 = 0.0f;
     mMoreFloats7[3] = 0.0f;
     mMoreFloats7[4] = 0.0f;
     mMoreFloats7[5] = 0.0f;
@@ -114,13 +114,13 @@ dBg_c::dBg_c() {
     m_90084 = 0.0f;
     m_90088 = 0;
     m_9008a = 0;
-    mLimitRelated = 0;
-    mLimitRelated2 = 0;
+    mZoomTargetType = 0;
+    mZoomTargetSubtype = 0;
     m_90090 = 0;
     mScrollID = 0;
     m_90092 = 0;
     m_90093 = 0;
-    m_900b6 = 0;
+    mZoomCounter = 0;
     m_900b4 = 0;
 
     mCallbackFunc = &dBg_c::fn_8007ac40;
@@ -145,123 +145,124 @@ u64 *dBg_c::getpBgCheckBuff(u16 idx) {
     return &mBgCheckBuffer[idx];
 }
 
-u64 dBg_c::CvtBgCheckFromUnitNo(u16 num) {
-    u32 x = num >> 10;
+u64 dBg_c::CvtBgCheckFromUnitNo(u16 unitNo) {
+    int tileset = unitNo >> 10;
 
-    int oldNum = num;
-    num &= 0x3FF;
+    u16 fullUnitNo = unitNo;
+    unitNo &= 0x3FF;
 
-    u64 data = getBgCheckBuff(num);
-    u64 maskedData = dBgLib::ChangeCheckNo(data, oldNum);
+    u64 bgCheckVal = getBgCheckBuff(unitNo);
+    u64 bgCheck = dBgLib::ChangeCheckNo(bgCheckVal, fullUnitNo);
 
-    if (num > 256) {
-        u32 top = maskedData >> 32;
-        u32 bottom = maskedData & 0xFFFFFFFF;
-        if (maskedData & (1ULL << 42) && x != 0) {
-            top &= ~(1 << (42 - 32));
-            maskedData = ((u64) top << 32) | bottom;
+    if (unitNo > 256) {
+        u32 typeInfo = bgCheck >> 32;
+        u32 kindInfo = bgCheck & 0xFFFFFFFF;
+        if ((typeInfo & 0x400) && tileset != 0) {
+            typeInfo &= ~0x400;
+            bgCheck = ((u64) typeInfo << 32) | kindInfo;
         }
     }
-    return maskedData;
+    return bgCheck;
 }
 
 dBgUnit_c *dBg_c::__GetUnitPointer(u16 x, u16 y, u8 layer, int *param_5, bool b) {
-    int file = dScStage_c::m_instance->mCurrFile;
+    int file = dScStage_c::getInstance()->mCurrFile;
     dBgUnit_c *bgUnit = dBgGlobal_c::ms_pInstance->GetBgUnitP(file, layer);
     return bgUnit->GetBuffPos(x, y, param_5, b);
 }
 
-u16 dBg_c::GetUnitNumber(u16 x, u16 y, u8 layer, bool p4) {
-    dBgUnit_c *unit = __GetUnitPointer(x, y, layer, 0, false);
-    u16 res = -1;
+u16 dBg_c::GetUnitNumber(u16 x, u16 y, u8 layer, bool change) {
+    dBgUnit_c *unit = __GetUnitPointer(x, y, layer, nullptr, false);
+
+    u16 unitNumber = -1;
     if (unit != nullptr) {
-        if (p4) {
-            res = dBgLib::ChangeUnitNo(unit->mUnitNumber);
+        if (change) {
+            unitNumber = dBgLib::ChangeUnitNo(unit->mUnitNumber);
         } else {
-            res = unit->mUnitNumber;
+            unitNumber = unit->mUnitNumber;
         }
     }
-    return res;
+    return unitNumber;
 }
 
-u16 dBg_c::GetMaskedUnitNumber(u16 p1, u16 p2, u8 p3) {
-    u16 data = GetUnitNumber(p1, p2, p3, true);
-    if (data != (u16) -1) {
+u16 dBg_c::GetMaskedUnitNumber(u16 x, u16 y, u8 layer) {
+    u16 data = GetUnitNumber(x, y, layer, true);
+    if (data != 0xffff) {
         data &= 0x3ff;
     }
     return data;
 }
 
-u64 dBg_c::GetBgCheckData(u16 p1, u16 p2, u8 p3) {
-    int loopPos = dScStage_c::getLoopPosX(p1);
-    dBgUnit_c *data = __GetUnitPointer(loopPos, p2, p3, 0, false);
+u64 dBg_c::GetBgCheckData(u16 x, u16 y, u8 layer) {
+    dBgUnit_c *data = __GetUnitPointer(dScStage_c::getLoopPosX(x), y, layer, nullptr, false);
     return CvtBgCheckFromUnitNo(data->mUnitNumber);
 }
 
-u32 dBg_c::GetUnitTypeInfo(u16 p1, u16 p2, u8 p3) {
-    return GetBgCheckData(p1, p2, p3) >> 32;
+u32 dBg_c::GetUnitTypeInfo(u16 x, u16 y, u8 layer) {
+    return GetBgCheckData(x, y, layer) >> 32;
 }
 
-u32 dBg_c::GetUnitKindInfo(u16 p1, u16 p2, u8 p3) {
-    return GetBgCheckData(p1, p2, p3) & 0xFFFFFFFF;
+u32 dBg_c::GetUnitKindInfo(u16 x, u16 y, u8 layer) {
+    return GetBgCheckData(x, y, layer) & 0xFFFFFFFF;
 }
 
-void dBg_c::CoinGetCommon(u16 tileIndex, u16 cellIndex, int someCounter, u16* out1, u16* out2, u16* out3) {
-    int file = dScStage_c::m_instance->mCurrFile;
+void dBg_c::CoinGetCommon(u16 x, u16 y, int layer, u16 *flags, u16 *mask, u16 *index) {
+    int file = dScStage_c::getInstance()->mCurrFile;
 
-    int tmp = (cellIndex & 0xF00) << 2;
-    tmp += (cellIndex >> 4) & 0xF;
-    tmp += ((tileIndex >> 4) & 0x1F0);
+    int idx = ((y / 256) & 0x0F) << 10;
+    idx +=    ((y /  16) & 0x0F) << 0;
+    idx +=    ((x / 256) & 0x1F) << 4;
 
-    *out1 = dBgParameter_c::ms_Instance_p->getOneGetBuff(file, tmp, someCounter);
-    *out2 = dBgUnit_c::getBitCheckDataTBL((tileIndex / 16) & 0x0F);
-    *out3 = tmp;
+    *flags = dBgParameter_c::ms_Instance_p->getOneGetBuff(file, idx, layer);
+    *mask = dBgUnit_c::getBitCheckDataTBL((x / 16) & 0xF);
+    *index = idx;
 }
 
-void dBg_c::CoinGetBitSet(u16 p1, u16 p2, int p3) {
-    u16 c;
-    u16 a;
-    u16 b;
-    CoinGetCommon(p1, p2, p3, &a, &b, &c);
-    a |= b;
-    dBgParameter_c::ms_Instance_p->setOneGetBuff(dScStage_c::m_instance->mCurrFile, c, p3, a);
+void dBg_c::CoinGetBitSet(u16 x, u16 y, int layer) {
+    u16 index;
+    u16 flags;
+    u16 mask;
+    CoinGetCommon(x, y, layer, &flags, &mask, &index);
+    flags |= mask;
+    dBgParameter_c::ms_Instance_p->setOneGetBuff(dScStage_c::getInstance()->mCurrFile, index, layer, flags);
 }
 
-bool dBg_c::CoinGetBitCheck(u16 p1, u16 p2, int p3) {
-    u16 c;
-    u16 a;
-    u16 b;
-    CoinGetCommon(p1, p2, p3, &a, &b, &c);
-    return (a & b) != 0;
+bool dBg_c::CoinGetBitCheck(u16 x, u16 y, int layer) {
+    u16 index;
+    u16 flags;
+    u16 mask;
+    CoinGetCommon(x, y, layer, &flags, &mask, &index);
+    return (flags & mask) != 0;
 }
 
-void dBg_c::BgUnitChange(u16 p1, u16 p2, int p3, u16 p4) {
-    if (p4 == 2 && dPSwManager_c::ms_instance->checkSwitch(dPSwManager_c::SW_TYPE_0)) {
-        p4 = 4;
+void dBg_c::BgUnitChange(u16 x, u16 y, int layer, u16 unitNo) {
+    if (unitNo == 2 && dPSwManager_c::ms_instance->checkSwitch(dPSwManager_c::SW_TYPE_0)) {
+        unitNo = 4;
     }
     int idk;
-    dBgUnit_c *unit = __GetUnitPointer(p1, p2, p3, &idk, true);
+    dBgUnit_c *unit = __GetUnitPointer(x, y, layer, &idk, true);
     if (idk != 0) {
-        u16 smth = 0;
-        if (dBgLib::OnlyGetUnitCheck(unit->mUnitNumber, &smth)) {
-            CoinGetBitSet(p1, p2, p3);
+        u16 unused = 0;
+        if (dBgLib::OnlyGetUnitCheck(unit->mUnitNumber, &unused)) {
+            CoinGetBitSet(x, y, layer);
         }
-        u16 n = dBgUnit_c::getChangeUnitNumberTBL(p4);
-        if (n == 0xffff) {
-            if (p4 == 138) {
+
+        u16 unitNoChanged = dBgUnit_c::getChangeUnitNumberTBL(unitNo);
+        if (unitNoChanged == 0xffff) {
+            if (unitNo == 138) {
                 unit->mUnitNumber &= 0x3ff;
-            } else if (p4 == 139) {
+            } else if (unitNo == 139) {
                 unit->mUnitNumber |= 0x400;
             }
         } else {
-            unit->mUnitNumber = n;
-            mTex[p3]->setUnitChange(p1 / 16, p2 / 16, n);
+            unit->mUnitNumber = unitNoChanged;
+            mTex[layer]->setUnitChange(x / 16, y / 16, unitNoChanged);
         }
     }
 }
 
 bool dBg_c::CheckExistLayer(u8 layer) {
-    dScStage_c *stage = dScStage_c::m_instance;
+    dScStage_c *stage = dScStage_c::getInstance();
     dBgGlobal_c *g = dBgGlobal_c::ms_pInstance;
     switch (layer) {
         case 0:
@@ -283,19 +284,19 @@ bool dBg_c::CheckExistLayer(u8 layer) {
 void dBg_c::CreateBgCheckBuffer() {
     mBgCheckBuffer = new(m_FrmHeap_p, 4) u64[0x400];
 
-    int file = dScStage_c::m_instance->mCurrFile;
+    int file = dScStage_c::getInstance()->mCurrFile;
 
     char path[64];
-    char resName[64];
+    char arcName[64];
 
     for (int i = 0; i < 4; i++) {
         char *env = dBgGlobal_c::ms_pInstance->getEnvironment(file, i);
 
         if (env[0] != '\0') {
             sprintf(path, "BG_chk/d_bgchk_%s.bin", env);
-            sprintf(resName, "%s", env);
+            sprintf(arcName, "%s", env);
 
-            nw4r::g3d::ResFile data = dResMng_c::m_instance->getRes(resName, path);
+            nw4r::g3d::ResFile data = dResMng_c::m_instance->getRes(arcName, path);
             for (int j = 0; j < 0x100; j++) {
                 u64 *buff = getpBgCheckBuff(i * 0x100 + j);
                 *buff = data.ofs_to_ptr_raw<u64>(0)[j];
@@ -373,8 +374,9 @@ void dBg_c::RemoveBgTex() {
 
 bgTex_c *dBg_c::__createBgTex(int layer, u16 tw, u16 th, u16 w, u16 h, int i1, int i2) {
     bgTex_c *tex = nullptr;
-    dScStage_c *stage = dScStage_c::m_instance;
+    dScStage_c *stage = dScStage_c::getInstance();
     dBgGlobal_c *bgGlobal = dBgGlobal_c::ms_pInstance;
+
     dBgUnit_c *bgUnit = bgGlobal->GetBgUnitP(stage->mCurrFile, layer);
     if (bgUnit != nullptr) {
         tex = new(m_FrmHeap_p, 4) bgTex_c();
@@ -399,14 +401,14 @@ bgTex_c *dBg_c::__createBgTex(int layer, u16 tw, u16 th, u16 w, u16 h, int i1, i
             unitY = (y + th) * 16;
             while (x < tex->mXCount) {
                 unitX = (x + tw) * 16;
-                u16 unitNum = GetUnitNumber(unitX, unitY, layer, false);
-                if (unitNum == 0xffff) {
-                    unitNum = UNIT_0;
+                u16 unitNo = GetUnitNumber(unitX, unitY, layer, false);
+                if (unitNo == 0xffff) {
+                    unitNo = UNIT_0;
                 }
                 if (check && (
-                    unitNum >= UNIT_GRASS_L && unitNum <= UNIT_GRASS_R ||
-                    unitNum >= UNIT_FLOWER_1 && unitNum <= UNIT_FLOWER_3 ||
-                    unitNum >= UNIT_GRASS_FLOWER_1 && unitNum <= UNIT_GRASS_FLOWER_3
+                    unitNo >= UNIT_GRASS_L && unitNo <= UNIT_GRASS_R ||
+                    unitNo >= UNIT_FLOWER_1 && unitNo <= UNIT_FLOWER_3 ||
+                    unitNo >= UNIT_GRASS_FLOWER_1 && unitNo <= UNIT_GRASS_FLOWER_3
                 )) {
                     int grassIdx = mGrassCount;
                     int flowerIdx = mFlowerCount;
@@ -414,13 +416,13 @@ bgTex_c *dBg_c::__createBgTex(int layer, u16 tw, u16 th, u16 w, u16 h, int i1, i
                     animObj.mX = unitX + 8;
                     animObj.mY = -(float) (unitY + 16);
                     if (
-                        unitNum >= UNIT_GRASS_L && unitNum <= UNIT_GRASS_R ||
-                        unitNum >= UNIT_GRASS_FLOWER_1 && unitNum <= UNIT_GRASS_FLOWER_3
+                        unitNo >= UNIT_GRASS_L && unitNo <= UNIT_GRASS_R ||
+                        unitNo >= UNIT_GRASS_FLOWER_1 && unitNo <= UNIT_GRASS_FLOWER_3
                     ) {
-                        if (unitNum >= UNIT_GRASS_L && unitNum <= UNIT_GRASS_R) {
-                            animObj.mType = unitNum - UNIT_GRASS_L;
+                        if (unitNo >= UNIT_GRASS_L && unitNo <= UNIT_GRASS_R) {
+                            animObj.mType = unitNo - UNIT_GRASS_L;
                         } else {
-                            animObj.mType = unitNum - UNIT_GRASS_FLOWER_1 + 1; // use center grass style
+                            animObj.mType = unitNo - UNIT_GRASS_FLOWER_1 + 1; // use center grass style
                         }
                         dBgAnimObj_c animObjGrass = animObj;
                         mGrass[grassIdx] = animObjGrass;
@@ -430,13 +432,13 @@ bgTex_c *dBg_c::__createBgTex(int layer, u16 tw, u16 th, u16 w, u16 h, int i1, i
                         mGrassCount = grassIdx;
                     }
                     if (
-                        unitNum >= UNIT_FLOWER_1 && unitNum <= UNIT_FLOWER_3 ||
-                        unitNum >= UNIT_GRASS_FLOWER_1 && unitNum <= UNIT_GRASS_FLOWER_3
+                        unitNo >= UNIT_FLOWER_1 && unitNo <= UNIT_FLOWER_3 ||
+                        unitNo >= UNIT_GRASS_FLOWER_1 && unitNo <= UNIT_GRASS_FLOWER_3
                     ) {
-                        if (unitNum >= UNIT_FLOWER_1 && unitNum <= UNIT_FLOWER_3) {
-                            animObj.mType = unitNum - UNIT_FLOWER_1;
+                        if (unitNo >= UNIT_FLOWER_1 && unitNo <= UNIT_FLOWER_3) {
+                            animObj.mType = unitNo - UNIT_FLOWER_1;
                         } else {
-                            animObj.mType = unitNum - UNIT_GRASS_FLOWER_1;
+                            animObj.mType = unitNo - UNIT_GRASS_FLOWER_1;
                         }
                         dBgAnimObj_c animObjFlower = animObj;
                         mFlowers[flowerIdx] = animObjFlower;
@@ -446,9 +448,9 @@ bgTex_c *dBg_c::__createBgTex(int layer, u16 tw, u16 th, u16 w, u16 h, int i1, i
                         }
                         mFlowerCount = flowerIdx;
                     }
-                    unitNum = UNIT_0;
+                    unitNo = UNIT_0;
                 }
-                tex->setOpaBuffer(x, y, unitNum);
+                tex->setOpaBuffer(x, y, unitNo);
                 x++;
             }
         }
@@ -456,50 +458,50 @@ bgTex_c *dBg_c::__createBgTex(int layer, u16 tw, u16 th, u16 w, u16 h, int i1, i
     return tex;
 }
 
-void dBg_c::EntryWakuCoin(ulong p1, u16 p2, u16 p3, int p4) {
+void dBg_c::EntryWakuCoin(ulong p1, u16 x, u16 y, int layer) {
     if (mBgThingsRelated > 255) {
         return;
     }
     sBgThing *thing = nullptr;
     for (int i = 0; i < 256; i++) {
-        if (mBgThings[i].m_08 == 0) {
+        if (mBgThings[i].mSomeCounter == 0) {
             thing = &mBgThings[i];
             break;
         }
     }
-    thing->m_00 = p2;
-    thing->m_02 = p3;
-    thing->m_04 = p4;
+    thing->mX = x;
+    thing->mY = y;
+    thing->mLayer = layer;
     if (p1 == 42) {
-        thing->m_08 = 28;
-        thing->m_0c = 4;
+        thing->mSomeCounter = 28;
+        thing->mUnitNo = 4;
     } else {
-        thing->m_0c = 4;
+        thing->mUnitNo = 4;
         if (p1 == 40) {
-            thing->m_08 = 32;
+            thing->mSomeCounter = 32;
         } else {
-            thing->m_08 = 56;
+            thing->mSomeCounter = 56;
         }
     }
-    BgUnitChange(p2, p3, p4, 0);
+    BgUnitChange(x, y, layer, 0);
 }
 
 void dBg_c::SetWakuCoin() {
     for (int i = 0; i < 256; i++) {
         sBgThing *thing = &mBgThings[i];
-        if (thing->m_08 == 0) {
+        if (thing->mSomeCounter == 0) {
             continue;
         }
-        // thing->m_08--;
-        if (--thing->m_08 != 0) {
+        thing->mSomeCounter--;
+        if (thing->mSomeCounter != 0) {
             continue;
         }
-        BgUnitChange(thing->m_00, thing->m_02, thing->m_04, thing->m_0c);
+        BgUnitChange(thing->mX, thing->mY, thing->mLayer, thing->mUnitNo);
         mBgThingsRelated--;
 
         mVec2_c pos;
-        pos.x = thing->m_00;
-        pos.y = -thing->m_02;
+        pos.x = thing->mX;
+        pos.y = -thing->mY;
         dAudio::SoundEffectID_t(SE_OBJ_COIN_APP).playMapSound(pos, 0);
     }
 }
@@ -530,18 +532,17 @@ void dBg_c::setBubble(float x, float y, u8 type, u8 type2) {
 
 void dBg_c::InitWmSwitchPushed() {
     dInfo_c *info = dInfo_c::m_instance;
-    mTexMng.mWmSwitchRelated = false;
+    mTexMng.mIsWmSwitchPushed = false;
     if (info->mIsWmSwitchHit) {
-        mTexMng.mWmSwitchRelated = true;
+        mTexMng.mIsWmSwitchPushed = true;
     }
-    if ((dInfo_c::mGameFlag & 0x10) == 0) {
-        return;
+    if (dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_MULTIPLAYER_MODE) {
+        mTexMng.mIsWmSwitchPushed = true;
     }
-    mTexMng.mWmSwitchRelated = true;
 }
 
 bool dBg_c::IsWmSwitchPushed() {
-    return mTexMng.mWmSwitchRelated;
+    return mTexMng.mIsWmSwitchPushed;
 }
 
 dPanelObjMgr_c *dBg_c::getPanelObjMgr(int idx) {
@@ -551,13 +552,12 @@ dPanelObjMgr_c *dBg_c::getPanelObjMgr(int idx) {
 bool dBg_c::dBg_isFlyPlayer() {
     bool res = false;
     u8 scrInfo = daPyMng_c::getActScrollInfo();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *pl = daPyMng_c::getPlayer(i);
-        if (pl == nullptr || ((scrInfo & (1 << i)) == 0)) {
-            continue;
-        }
-        if (pl->mScrollMode == 2 || pl->mScrollMode == 6) {
-            res = true;
+        if (pl != nullptr && (scrInfo & (1 << i))) {
+            if (pl->mScrollMode == dAcPy_c::SCROLL_MODE_VERTICAL || pl->mScrollMode == dAcPy_c::SCROLL_MODE_CLOUD) {
+                res = true;
+            }
         }
     }
     return res;
@@ -566,13 +566,12 @@ bool dBg_c::dBg_isFlyPlayer() {
 int dBg_c::dBg_isCloudFlyPlayer() {
     int res = false;
     u8 scrInfo = daPyMng_c::getActScrollInfo();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *pl = daPyMng_c::getPlayer(i);
-        if (pl == nullptr || ((scrInfo & (1 << i)) == 0)) {
-            continue;
-        }
-        if (pl->mScrollMode == 6) {
-            res = true;
+        if (pl != nullptr && ((scrInfo & (1 << i)) != 0)) {
+            if (pl->mScrollMode == dAcPy_c::SCROLL_MODE_CLOUD) {
+                res = true;
+            }
         }
     }
     return res;
@@ -581,16 +580,15 @@ int dBg_c::dBg_isCloudFlyPlayer() {
 int dBg_c::dBg_isCloudFlyPlayerMulti() {
     bool res = false;
     u8 scrInfo = daPyMng_c::getActScrollInfo();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *pl = daPyMng_c::getPlayer(i);
-        if (pl == nullptr || ((scrInfo & (1 << i)) == 0)) {
-            continue;
-        }
-        if (pl->mScrollMode == 6) {
-            dBgParameter_c *param = dBgParameter_c::ms_Instance_p;
-            if (pl->mPc.m_30.y > param->mPos.y - 160.0f && mDispScale < 0.7f
-                || mDispScale >= 0.7f && pl->mPc.m_30.y > param->mPos.y - 48.0f) {
-                res = true;
+        if (pl != nullptr && (scrInfo & (1 << i))) {
+            if (pl->mScrollMode == dAcPy_c::SCROLL_MODE_CLOUD) {
+                dBgParameter_c *param = dBgParameter_c::ms_Instance_p;
+                if (pl->mPc.m_30.y > param->mPos.y - 160.0f && mDispScale < 0.7f
+                    || mDispScale >= 0.7f && pl->mPc.m_30.y > param->mPos.y - 48.0f) {
+                    res = true;
+                }
             }
         }
     }
@@ -598,19 +596,18 @@ int dBg_c::dBg_isCloudFlyPlayerMulti() {
 }
 
 u16 dBg_c::dBg_getUpLimitScroll(u8 layer) {
-    dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
-    u8 id = file->getAreaID(layer);
-    int scrollID = file->getAreaScroll(id);
+    dCdFile_c *file = dCd_c::getFileP(dScStage_c::getInstance()->mCurrFile);
+    int scrollID = file->getAreaScroll(file->getAreaID(layer));
     return file->getScrollDataP(scrollID)->mUpLimit;
 }
 
 int dBg_c::dBg_getScrlAreaDataSize(u8 layer) {
-    dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
+    dCdFile_c *file = dCd_c::getFileP(dScStage_c::getInstance()->mCurrFile);
     return file->mScrlAreaCount;
 }
 
 sScrollAreaData *dBg_c::dBg_getScrlAreaDataP(u8 layer, u8 idx) {
-    dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
+    dCdFile_c *file = dCd_c::getFileP(dScStage_c::getInstance()->mCurrFile);
     return file->getScrlAreaDataP(idx);
 }
 
@@ -649,7 +646,7 @@ float dBg_c::fn_80078860(float f) {
 
 float dBg_c::getMaxLeftPos() {
     float maxLeft = mL;
-    if (mLimitRelated != 1 && mLimitRelated != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
+    if (mZoomTargetType != 1 && mZoomTargetType != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
         maxLeft +=
             getZoomTargetMax_Common() * mVideo::getLayoutWidth() * 0.5f -
             1.0f / getDispScale()     * mVideo::getLayoutWidth() * 0.5f;
@@ -659,7 +656,7 @@ float dBg_c::getMaxLeftPos() {
 
 float dBg_c::getLeftLimit() {
     float maxLeft = mLLimit;
-    if (mLimitRelated != 1 && mLimitRelated != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
+    if (mZoomTargetType != 1 && mZoomTargetType != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
         maxLeft +=
             getZoomTargetMax_Common() * mVideo::getLayoutWidth() * 0.5f -
             1.0f / getDispScale()     * mVideo::getLayoutWidth() * 0.5f;
@@ -669,7 +666,7 @@ float dBg_c::getLeftLimit() {
 
 float dBg_c::getMaxRightPos() {
     float maxRight = mR;
-    if (mLimitRelated != 1 && mLimitRelated != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
+    if (mZoomTargetType != 1 && mZoomTargetType != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
         maxRight -=
             getZoomTargetMax_Common() * mVideo::getLayoutWidth() * 0.5f -
             1.0f / getDispScale()     * mVideo::getLayoutWidth() * 0.5f;
@@ -679,7 +676,7 @@ float dBg_c::getMaxRightPos() {
 
 float dBg_c::getRightLimit() {
     float maxRight = mRLimit;
-    if (mLimitRelated != 1 && mLimitRelated != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
+    if (mZoomTargetType != 1 && mZoomTargetType != 4 && 1.0f / getDispScale() < getZoomTargetMax_Common()) {
         maxRight -=
             getZoomTargetMax_Common() * mVideo::getLayoutWidth() * 0.5f -
             1.0f / getDispScale()     * mVideo::getLayoutWidth() * 0.5f;
@@ -710,12 +707,12 @@ float dBg_c::getZoomTargetMin_Common() {
         1.0f, 1.0f, 1.0f, 1.3571428f, 1.3571428f,
         1.3571428f, 1.2142857f, 1.2142857f
     };
-    if (mLimitRelated == 0 || mLimitRelated == 1 || mLimitRelated == 6 || mLimitRelated == 7) {
-        return zoomTargetMode1[mLimitRelated2];
-    } else if (mLimitRelated == 2) {
-        return zoomTargetMode2[mLimitRelated2];
+    if (mZoomTargetType == 0 || mZoomTargetType == 1 || mZoomTargetType == 6 || mZoomTargetType == 7) {
+        return zoomTargetMode1[mZoomTargetSubtype];
+    } else if (mZoomTargetType == 2) {
+        return zoomTargetMode2[mZoomTargetSubtype];
     } else {
-        return zoomTargetMode3[mLimitRelated2];
+        return zoomTargetMode3[mZoomTargetSubtype];
     }
 }
 
@@ -733,10 +730,10 @@ float dBg_c::getZoomTargetMid_Common() {
         1.3571428f, 1.3571428f, 1.3571428f, 1.3571428f,
         1.7142857f, 1.7142857f, 1.7142857f, 1.4642857f
     };
-    if (mLimitRelated == 0 || mLimitRelated == 1 || mLimitRelated == 6 || mLimitRelated == 7) {
-        return zoomTargetMode1[mLimitRelated2];
-    } else if (mLimitRelated == 2) {
-        return zoomTargetMode2[mLimitRelated2];
+    if (mZoomTargetType == 0 || mZoomTargetType == 1 || mZoomTargetType == 6 || mZoomTargetType == 7) {
+        return zoomTargetMode1[mZoomTargetSubtype];
+    } else if (mZoomTargetType == 2) {
+        return zoomTargetMode2[mZoomTargetSubtype];
     } else {
         return getZoomTargetMin_Common();
     }
@@ -757,10 +754,10 @@ float dBg_c::getZoomTargetMax_Common() {
         2.0f, 2.0f, 2.0f, 1.7142857f
     };
     float res;
-    if (mLimitRelated == 0 || mLimitRelated == 1 || mLimitRelated == 6 || mLimitRelated == 7) {
-        res = zoomTargetMode1[mLimitRelated2];
-    } else if (mLimitRelated == 2) {
-        res = zoomTargetMode2[mLimitRelated2];
+    if (mZoomTargetType == 0 || mZoomTargetType == 1 || mZoomTargetType == 6 || mZoomTargetType == 7) {
+        res = zoomTargetMode1[mZoomTargetSubtype];
+    } else if (mZoomTargetType == 2) {
+        res = zoomTargetMode2[mZoomTargetSubtype];
     } else {
         res = getZoomTargetMin_Common();
     }
@@ -801,10 +798,10 @@ float dBg_c::getZoomSpreadLine() {
         0.54, 0.54, 0.54, 0.72, 0.72, 0.72, 0.63, 0.62
     };
     float res = 0.0f;
-    if (mLimitRelated == 0 || mLimitRelated == 1 || mLimitRelated == 6 || mLimitRelated == 7) {
-        res = zoomSpreadMode1[mLimitRelated2];
-    } else if (mLimitRelated == 2) {
-        res = zoomSpreadMode2[mLimitRelated2];
+    if (mZoomTargetType == 0 || mZoomTargetType == 1 || mZoomTargetType == 6 || mZoomTargetType == 7) {
+        res = zoomSpreadMode1[mZoomTargetSubtype];
+    } else if (mZoomTargetType == 2) {
+        res = zoomSpreadMode2[mZoomTargetSubtype];
     }
     return res;
 }
@@ -817,10 +814,10 @@ float dBg_c::getZoomSpreadLine2() {
         0.54, 0.72, 0.73, 0.72, 0.98, 0.98, 0.98, 0.78
     };
     float res = 0.0f;
-    if (mLimitRelated == 0 || mLimitRelated == 1 || mLimitRelated == 6 || mLimitRelated == 7) {
-        res = zoomSpreadMode1[mLimitRelated2];
-    } else if (mLimitRelated == 2) {
-        res = zoomSpreadMode2[mLimitRelated2];
+    if (mZoomTargetType == 0 || mZoomTargetType == 1 || mZoomTargetType == 6 || mZoomTargetType == 7) {
+        res = zoomSpreadMode1[mZoomTargetSubtype];
+    } else if (mZoomTargetType == 2) {
+        res = zoomSpreadMode2[mZoomTargetSubtype];
     }
     return res;
 }
@@ -833,10 +830,10 @@ float dBg_c::getZoomShrinkLine() {
         0.39, 0.39, 0.39, 0.58, 0.58, 0.58, 0.49, 0.48
     };
     float res = 0.0f;
-    if (mLimitRelated == 0 || mLimitRelated == 1 || mLimitRelated == 6 || mLimitRelated == 7) {
-        res = zoomSpreadMode1[mLimitRelated2];
-    } else if (mLimitRelated == 2) {
-        res = zoomSpreadMode2[mLimitRelated2];
+    if (mZoomTargetType == 0 || mZoomTargetType == 1 || mZoomTargetType == 6 || mZoomTargetType == 7) {
+        res = zoomSpreadMode1[mZoomTargetSubtype];
+    } else if (mZoomTargetType == 2) {
+        res = zoomSpreadMode2[mZoomTargetSubtype];
     }
     return res;
 }
@@ -849,10 +846,10 @@ float dBg_c::getZoomShrinkLine2() {
         0.39, 0.58, 0.59, 0.58, 0.83, 0.83, 0.83, 0.62
     };
     float res = 0.0f;
-    if (mLimitRelated == 0 || mLimitRelated == 1 || mLimitRelated == 6 || mLimitRelated == 7) {
-        res = zoomSpreadMode1[mLimitRelated2];
-    } else if (mLimitRelated == 2) {
-        res = zoomSpreadMode2[mLimitRelated2];
+    if (mZoomTargetType == 0 || mZoomTargetType == 1 || mZoomTargetType == 6 || mZoomTargetType == 7) {
+        res = zoomSpreadMode1[mZoomTargetSubtype];
+    } else if (mZoomTargetType == 2) {
+        res = zoomSpreadMode2[mZoomTargetSubtype];
     }
     return res;
 }
@@ -868,13 +865,15 @@ void dBg_c::calcLookatOffs() {
 }
 
 void dBg_c::calcLookatOffsLimit() {
-    dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
+    dCdFile_c *file = dCd_c::getFileP(dScStage_c::getInstance()->mCurrFile);
+
     float scale = mDispScale;
     if (scale == 0.0f) {
         scale = 1.0f;
     }
-    mBounds4[2] = 32.0f / scale;
-    mBounds4[3] = 32.0f / scale;
+
+    mLookatRelated1[2] = 32.0f / scale;
+    mLookatRelated1[3] = 32.0f / scale;
     float smth1 = 80.0f;
     float smth2 = 72.0f;
     if (dBg_isCloudFlyPlayer() == 1 && (!mU8s[4] || mAutoscrolls[0].mActive)) {
@@ -890,10 +889,10 @@ void dBg_c::calcLookatOffsLimit() {
         smth1 += (int) file->getScrollDataP(mScrollID)->m_16;
         smth2 -= (int) file->getScrollDataP(mScrollID)->m_18;
     }
-    smth1 += mBounds3[3];
-    smth2 -= mBounds3[3];
-    sLib::addCalc(&mBounds3[0], smth1, 0.1f, 10.0f, 0.001f);
-    sLib::addCalc(&mBounds3[1], smth2, 0.1f, 10.0f, 0.001f);
+    smth1 += mLookatRelated2[3];
+    smth2 -= mLookatRelated2[3];
+    sLib::addCalc(&mLookatRelated2[0], smth1, 0.1f, 10.0f, 0.001f);
+    sLib::addCalc(&mLookatRelated2[1], smth2, 0.1f, 10.0f, 0.001f);
 }
 
 void dBg_c::calcLookatOffsX(dActor_c *actor) {
@@ -919,15 +918,15 @@ void dBg_c::calcLookatOffsX(dActor_c *actor) {
         deltaX = -1.6f;
     }
 
-    float b40 = mBounds4[0];
-    float b42 = mBounds4[2];
-    mBounds4[0] = b40 + deltaX;
+    float b40 = mLookatRelated1[0];
+    float b42 = mLookatRelated1[2];
+    mLookatRelated1[0] = b40 + deltaX;
     if (b40 + deltaX > b42) {
         deltaX = b42 - b40;
-        mBounds4[0] = b42;
-    } else if (b40 + deltaX < -mBounds4[3]) {
-        mBounds4[0] = -mBounds4[3];
-        deltaX = mBounds4[0] - b40;
+        mLookatRelated1[0] = b42;
+    } else if (b40 + deltaX < -mLookatRelated1[3]) {
+        mLookatRelated1[0] = -mLookatRelated1[3];
+        deltaX = mLookatRelated1[0] - b40;
     }
 
     m_8fda8 = deltaX;
@@ -942,25 +941,25 @@ void dBg_c::calcLookatOffsY(dActor_c *actor) {
     float tmp1 = pl->mPc.m_30.y;
     float deltaY = tmp1 - tmp2;
 
-    float halfHeight2 = h * 0.5f - mBounds3[0];
-    float halfHeight = h * 0.5f - mBounds3[1];
+    float halfHeight2 = h * 0.5f - mLookatRelated2[0];
+    float halfHeight = h * 0.5f - mLookatRelated2[1];
 
     if (deltaY > 0.0f) {
-        mBounds4[1] += deltaY;
-        if (mBounds4[1] >= halfHeight2) {
-            mBounds4[1] = halfHeight2;
+        mLookatRelated1[1] += deltaY;
+        if (mLookatRelated1[1] >= halfHeight2) {
+            mLookatRelated1[1] = halfHeight2;
         }
     } else if (deltaY < 0.0f) {
-        mBounds4[1] += deltaY;
-        if (mBounds4[1] <= -halfHeight) {
-            mBounds4[1] = -halfHeight;
+        mLookatRelated1[1] += deltaY;
+        if (mLookatRelated1[1] <= -halfHeight) {
+            mLookatRelated1[1] = -halfHeight;
         }
     } else {
-        if (mBounds4[1] >= halfHeight2) {
-            mBounds4[1] = halfHeight2;
+        if (mLookatRelated1[1] >= halfHeight2) {
+            mLookatRelated1[1] = halfHeight2;
         }
-        if (mBounds4[1] <= -halfHeight) {
-            mBounds4[1] = -halfHeight;
+        if (mLookatRelated1[1] <= -halfHeight) {
+            mLookatRelated1[1] = -halfHeight;
         }
     }
 }
@@ -1289,10 +1288,10 @@ void dBg_c::calcScroll(const mVec3_c &pos, int param_2) {
         float x = calcScrollPosX(getBounds4X(), pos.x, halfWidth);
 
         mPlayerPosY = pos.y;
-        float y = calcScrollPosY(mPlayerPosY, getSomeSizeY(), mBounds4[1]);
+        float y = calcScrollPosY(mPlayerPosY, getSomeSizeY(), mLookatRelated1[1]);
 
-        float bounds40 = mBounds4[0];
-        float bounds41 = mBounds4[1];
+        float bounds40 = mLookatRelated1[0];
+        float bounds41 = mLookatRelated1[1];
 
         if (dScStage_c::m_loopType != 2) {
             if (x < leftLimit) {
@@ -1352,16 +1351,16 @@ void dBg_c::calcScroll(const mVec3_c &pos, int param_2) {
                 sLib::chase(&mSomePos.y, y, 16.0f);
             }
         }
-        if (mLimitRelated == 1 || mLimitRelated == 4) {
+        if (mZoomTargetType == 1 || mZoomTargetType == 4) {
             float loopX = maxLeft + getLoopOffsetX() * 0.5f;
             loopX -= getSomeSizeX() * 0.5f;
             mSomePos.x = loopX;
         }
-        if (mLimitRelated == 6) {
+        if (mZoomTargetType == 6) {
             mSomePos.y = getD() + getSomeSizeY();
         }
-        mBounds4[0] = bounds40;
-        mBounds4[1] = bounds41;
+        mLookatRelated1[0] = bounds40;
+        mLookatRelated1[1] = bounds41;
         if (!mAutoscrolls[0].mActive) {
             mAutoscrolls[0].mPos.x = getSomePosX();
             mAutoscrolls[0].mPos.y = getSomePosY();
@@ -1430,27 +1429,27 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
 
     bool bVar7 = false;
     float scale;
-    if (mLimitRelated == 1) {
+    if (mZoomTargetType == 1) {
         scale = 1.2f;
     } else {
         scale = 0.9f;
     }
     someTmp *= scale;
     mVec2_c r = fn_8007bd40(info, zoom, scale);
-    if (mLimitRelated == 1) {
+    if (mZoomTargetType == 1) {
         r.x = r.y;
         someTmp2 = someTmp;
     } else {
         r.x = r.x;
     }
-    if (mLimitRelated >= 6 && mLimitRelated <= 7) {
+    if (mZoomTargetType >= 6 && mZoomTargetType <= 7) {
         r.y = r.x - 1.0f;
         someTmp = someTmp2;
     } else {
         r.y = r.y;
     }
-    if (mLimitRelated == 2) {
-        if (mLimitRelated2 >= 5 && mLimitRelated2 <= 7 || mLimitRelated2 >= 1 && mLimitRelated2 <= 2) {
+    if (mZoomTargetType == 2) {
+        if (mZoomTargetSubtype >= 5 && mZoomTargetSubtype <= 7 || mZoomTargetSubtype >= 1 && mZoomTargetSubtype <= 2) {
             if (invScale < m_bg_p->getZoomTargetMax() && someTmp2 > spL2) {
                 someTmp2 = spL2;
             }
@@ -1466,7 +1465,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
             }
         }
     }
-    if (mLimitRelated == 0 && mLimitRelated2 == 10) {
+    if (mZoomTargetType == 0 && mZoomTargetSubtype == 10) {
         if (dBg_isCloudFlyPlayerMulti() != 1) {
             float tmp = shL2 - 0.01f;
             if (someTmp2 > tmp || m_9095b != 0) {
@@ -1494,7 +1493,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
                     m_90024 = 2;
                 } else if (someTmp2 < shL) {
                     bVar7 = true;
-                    if (m_900b6 > 120) {
+                    if (mZoomCounter > 120) {
                         mMoreFloats5[0] = tgMin;
                         m_90024 = 0;
                     }
@@ -1505,7 +1504,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
             case 2:
                 if (someTmp2 < shL2) {
                     bVar7 = true;
-                    if (m_900b6 > 120) {
+                    if (mZoomCounter > 120) {
                         mMoreFloats5[0] = tgMid;
                         m_90024 = 1;
                     }
@@ -1523,9 +1522,9 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
             mMoreFloats5[2] = tgMin;
         }
         if (bVar7) {
-            m_900b6++;
+            mZoomCounter++;
         } else {
-            m_900b6 = 0;
+            mZoomCounter = 0;
         }
     } else {
         mMoreFloats5[0] = m_90018;
@@ -1619,7 +1618,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
         }
     }
     float w = cpy - f18;
-    if (mLimitRelated == 1 || mLimitRelated == 4) {
+    if (mZoomTargetType == 1 || mZoomTargetType == 4) {
         w = mLP + getLoopOffsetX() * 0.5f;
         w -= getPrevSomeSizeX() * 0.5f;
         if (
@@ -1631,7 +1630,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
         }
     }
     bool check = false;
-    if (mLimitRelated != 1 && mLimitRelated != 4 && fn_8007bc40(info, copy_90018)) {
+    if (mZoomTargetType != 1 && mZoomTargetType != 4 && fn_8007bc40(info, copy_90018)) {
         fn_8007ba70(info);
         check = true;
     }
@@ -1668,7 +1667,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
             boundScale = fnres2;
         } else if (m_9000a == 3 && (iVar9 & 0x10) == 0) {
             int rounded = fnres2 - mPrevSomePos.y;
-            mBounds3[3] = rounded;
+            mLookatRelated2[3] = rounded;
         }
     }
     float unused2;
@@ -1717,8 +1716,8 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
     calcLookatOffsLimit();
 
     float x = 1.0f + (1.0f / getDispScale() - m_bg_p->getZoomTargetMin()) * 0.5f;
-    float fVar26 = getPrevSomePosY() - mBounds3[0] * x;
-    float fVar27 = getPrevSomePosY() - getPrevSomeSizeY() + mBounds3[1] * x;
+    float fVar26 = getPrevSomePosY() - mLookatRelated2[0] * x;
+    float fVar27 = getPrevSomePosY() - getPrevSomeSizeY() + mLookatRelated2[1] * x;
 
     if (fVar26 < getPrevCenterY() + 16.0f) {
       fVar26 = getPrevCenterY() + 16.0f;
@@ -1770,7 +1769,7 @@ void dBg_c::fn_8007ac40(const dBgSomeInfo_c *info, int arg1) {
         fVar14 = upperBound;
     }
 
-    if (mLimitRelated == 6) {
+    if (mZoomTargetType == 6) {
         mMoreFloats5[4] = 0.0f;
         fVar14 = lowerBound;
     }
@@ -1998,12 +1997,12 @@ void dBg_c::initScroll() {
     mIdkF[3] = 0.0f;
     mVec3_c plPos = daPyMng_c::getPlayerSetPos(stage->mCurrFile, stage->mCurrGotoNo);
     mPlayerPosY = plPos.y;
-    mBounds3[0] = 80.0f;
-    mBounds3[1] = 72.0f;
-    mBounds3[3] = 0.0f;
+    mLookatRelated2[0] = 80.0f;
+    mLookatRelated2[1] = 72.0f;
+    mLookatRelated2[3] = 0.0f;
     calcLookatOffs();
     if (stage->mCurrWorld == WORLD_8 && stage->mCurrCourse == STAGE_7) {
-        mBounds4[1] += 4.0f;
+        mLookatRelated1[1] += 4.0f;
     }
     calcScroll(plPos, 1);
 
@@ -2103,10 +2102,8 @@ void dBg_c::initScroll() {
     m_900a6 = 0;
     m_900a7 = 0;
     m_900a8 = 0;
-    m_900ac.x = 0.0f;
-    m_900ac.y = 0.0f;
-    m_900b8 = 0.0f;
-    m_900bc = 0.0f;
+    m_900ac.set(0.0f, 0.0f);
+    m_900b8.set(0.0f, 0.0f);
 
     for (int i = 0; i < 20; i++) {
         mWaveX[i] = 0.0f;
@@ -2193,17 +2190,17 @@ void dBg_c::fn_8007ca90(dBgSomeInfo_c *info, int i1, int i2) {
         dAcPy_c *pl = daPyMng_c::getPlayer(i);
         pls[i] = pl;
         if (pl != nullptr) {
-            if (pl->mScrollMode == 1) {
+            if (pl->mScrollMode == dAcPy_c::SCROLL_MODE_NO_AFFECT) {
                 pls[i] = nullptr;
             }
-            if (pl->mScrollMode == 3) {
+            if (pl->mScrollMode == dAcPy_c::SCROLL_MODE_DEATH) {
                 count++;
             }
         }
         if (pls[i] != nullptr) {
             count2++;
         }
-        if (m_90009 == 1 && pl != nullptr && pl->mScrollMode == 3) {
+        if (m_90009 == 1 && pl != nullptr && pl->mScrollMode == dAcPy_c::SCROLL_MODE_DEATH) {
             pls[i] = nullptr;
         }
     }
@@ -2483,14 +2480,14 @@ void dBg_c::fn_8007cd70(dBgSomeInfo_c *info1, dBgSomeInfo_c *info2, int i1) {
     float h_lr = (l2 + r2) * 0.5f;
     float h_ud = (u2 + d2) * 0.5f;
     if (px <= m_bg_p->getLeftLimit() || px + sx >= m_bg_p->getRightLimit()) {
-        m_bg_p->m_900b8 = 0.0f;
+        m_bg_p->m_900b8.x = 0.0f;
     } else {
-        m_bg_p->m_900b8 = h_lr - tmpx;
+        m_bg_p->m_900b8.x = h_lr - tmpx;
     }
     if (py >= m_bg_p->getUpLimit() || py - sy <= m_bg_p->getDownLimit()) {
-        m_bg_p->m_900bc = 0.0f;
+        m_bg_p->m_900b8.y = 0.0f;
     } else {
-        m_bg_p->m_900bc = h_ud - tmpy;
+        m_bg_p->m_900b8.y = h_ud - tmpy;
     }
 }
 

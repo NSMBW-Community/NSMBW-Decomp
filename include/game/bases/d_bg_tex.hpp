@@ -39,5 +39,5 @@ public:
     void create(EGG::Heap *);
 
     u8 mPad[0x54];
-    bool mWmSwitchRelated;
+    bool mIsWmSwitchPushed;
 };

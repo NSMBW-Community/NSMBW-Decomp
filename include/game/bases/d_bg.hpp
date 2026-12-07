@@ -83,11 +83,11 @@ public:
 };
 
 struct sBgThing {
-    u16 m_00;
-    u16 m_02;
-    int m_04;
-    int m_08;
-    int m_0c;
+    u16 mX;
+    u16 mY;
+    int mLayer;
+    int mSomeCounter;
+    int mUnitNo;
 };;
 
 class dBg_c : public dBase_c {
@@ -96,7 +96,6 @@ class dBg_c : public dBase_c {
         dBg_autoScroll_c() {}
         ~dBg_autoScroll_c() {}
 
-        // char data[0x1c];
         mVec3_c mPos;
         float m_0c;
         float m_10;
@@ -254,7 +253,7 @@ public:
 
     float getLoopOffsetX() { return mLoopOffsetX; }
 
-    float getBounds4X() { return mBounds4[0]; }
+    float getBounds4X() { return mLookatRelated1[0]; }
 
     float calcScrollPosX(float offs, float posX, float halfWidth) { return posX + offs - halfWidth; }
     float calcScrollPosY(float posY, float sizeY, float offs) { return posY + sizeY * 0.5f - offs; }
@@ -271,26 +270,32 @@ public:
 
     typedef void (dBg_c::*callbackFunc)(const dBgSomeInfo_c *, int);
 
-    unsigned long long *mBgCheckBuffer;
+    u64 *mBgCheckBuffer;
     int mBgThingsRelated;
     sBgThing mBgThings[256];
     dBgScrollLimit_c mScrLimit[64][8][16];
     dBgSubstruct2_c mData2[64][20];
+
     int mGrassCount;
     int mFlowerCount;
     dBgAnimObj_c mGrass[100];
     dBgAnimObj_c mFlowers[100];
-    u8 mUnused1[56];
+
+    u8 mPad1[56];
+
     float m_8fda8;
-    u8 mUnused2[40];
-    float mBounds4[4];
-    float mBounds3[4];
+
+    u8 mPad2[40];
+
+    float mLookatRelated1[4];
+    float mLookatRelated2[4];
     float mL, mR, mU, mD;
-    float mMoreFloats[1];
+    float m_8fe04;
     mVec2_c mSomeSize;
     mVec2_c mPrevSomeSize;
     mVec2_c mSomePos;
     mVec2_c mPrevSomePos;
+
     float mMoreFloats6[2];
     float mLoopOffsetX;
     float mLoopOffsetY;
@@ -303,9 +308,11 @@ public:
     u8 mU8s[6];
     float mZoomDenom;
     u8 m_8ffbc;
+
     float mLLimit, mRLimit, mULimit, mDLimit;
     float mLLimitSingle, mRLimitSingle, mULimitSingle, mDLimitSingle;
     float mLLimitMulti, mRLimitMulti, mULimitMulti, mDLimitMulti;
+
     float mPlayerPosY;
     int mIdkI;
     float mIdkF[4];
@@ -319,34 +326,43 @@ public:
     u8 m_90024;
     float mMoreFloats5[5];
     dBg_autoScroll_c mAutoscrolls[2];
-    u8 mPad2[8];
+    u8 mPad3[8];
     int m_9007c, m_90080;
     float m_90084;
     short m_90088, m_9008a;
     u8 m_9008c, m_9008d;
-    u8 mLimitRelated;
-    u8 mLimitRelated2;
-    u8 m_90090, mScrollID, m_90092, m_90093;
+
+    u8 mZoomTargetType;
+    u8 mZoomTargetSubtype;
+    u8 m_90090;
+    u8 mScrollID;
+    u8 m_90092, m_90093;
     mVec3_c mZoomPos;
     float mZoomWeight;
     u8 mZoomRelated;
-    u8 m_900a5, m_900a6, m_900a7, m_900a8;
+    u8 m_900a5, m_900a6;
+
+    u8 m_900a7, m_900a8;
     mVec2_c m_900ac;
     u8 m_900b4;
-    short m_900b6;
-    float m_900b8, m_900bc;
+    short mZoomCounter;
+    mVec2_c m_900b8;
+
     float mWaveX[20];
     float mWaveY[20];
     u8 mWaveType[20];
     bool mWaveActive[20];
+
     float mBubbleX[200];
     float mBubbleY[200];
     u8 mBubbleType[200];
     u8 mBubbleType2[200];
+
     short m_90958;
     u8 m_9095a, m_9095b, m_9095c, m_9095d;
     float m_90960;
     float m_90964;
+
     dBgSomeInfo_c mSomeInfo1;
     dBgSomeInfo_c mSomeInfo2;
     bgTex_c *mTex[3];
