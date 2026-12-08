@@ -15,7 +15,7 @@ public:
     int createEffect(CourseSelectEffectID_e, const mVec3_c &, const mAng3_c *, const mVec3_c *);
     void endEffect(int);
 
-    static dWmEffectManager_c *GetInstance() { return m_pInstance; }
+    static dWmEffectManager_c *getInstance() { return m_pInstance; }
 
     static dWmEffectManager_c *m_pInstance;
 };

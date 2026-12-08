@@ -39,8 +39,8 @@ int daWmKinokoBase_c::execute() {
         daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
     }
 
-    mAnimChr[0].play();
-    mAnimChr[1].play();
+    mAnimChr[KINOKO_APPEAR].play();
+    mAnimChr[KINOKO_TRUNK_APPEAR].play();
     mModel.play();
 
     calcModel();
@@ -61,7 +61,7 @@ void daWmKinokoBase_c::createModel() {
 
     mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
     mResFile = dResMng_c::m_instance->getRes(mpResFileName, "g3d/model.brres");
-    mFallbackResFile = dResMng_c::m_instance->getRes("cobKinokoRed", "g3d/model.brres");
+    mAnimResFile = dResMng_c::m_instance->getRes("cobKinokoRed", "g3d/model.brres");
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl(mpResFileName);
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC | nw4r::g3d::ScnMdl::ANM_VIS);
@@ -71,30 +71,30 @@ void daWmKinokoBase_c::createModel() {
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        nw4r::g3d::ResAnmChr resAnmChr = mFallbackResFile.GetResAnmChr(mpResAnimNames[i]);
+        nw4r::g3d::ResAnmChr resAnmChr = mAnimResFile.GetResAnmChr(mpResAnimNames[i]);
         mAnimChr[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
         mAnimChr[i].setAnm(mModel, resAnmChr, scPlayModes[i]);
         mAnimChr[i].setRate(0.0f);
-        mAnimChr[i].setFrame(mAnimChr[0].mFrameMax - 1.0f); // [Bug? Should probably be mAnimChr[i]]
+        mAnimChr[i].setFrame(mAnimChr[KINOKO_APPEAR].mFrameMax - 1.0f); // [Bug? Should probably be mAnimChr[i]]
     }
 
-    mAnimChrBlend.create(resMdl, 8, &mAllocator, nullptr);
-    mAnimChrBlend.attach(0, &mAnimChr[0], 1.0f);
-    mAnimChrBlend.attach(1, &mAnimChr[1], 1.0f);
+    mAnimChrBlend.create(resMdl, 8, &mAllocator, nullptr); // [Oversight: count should be 2]
+    mAnimChrBlend.attach(0, &mAnimChr[KINOKO_APPEAR], 1.0f);
+    mAnimChrBlend.attach(1, &mAnimChr[KINOKO_TRUNK_APPEAR], 1.0f);
     mModel.setAnm(mAnimChrBlend, 1.0f);
 
-    dsChrLib::releaseAnim(&mAnimChr[0]);
-    dsChrLib::releaseAnim(&mAnimChr[1]);
+    dsChrLib::releaseAnim(&mAnimChr[KINOKO_APPEAR]);
+    dsChrLib::releaseAnim(&mAnimChr[KINOKO_TRUNK_APPEAR]);
 
-    dsChrLib::bindAnimToNode(&mModel, &mAnimChr[0], "kinoko", nw4r::g3d::AnmObjChr::BIND_ONE);
-    dsChrLib::bindAnimToNode(&mModel, &mAnimChr[1], "trunk", nw4r::g3d::AnmObjChr::BIND_ONE);
+    dsChrLib::bindAnimToNode(&mModel, &mAnimChr[KINOKO_APPEAR], "kinoko", nw4r::g3d::AnmObjChr::BIND_ONE);
+    dsChrLib::bindAnimToNode(&mModel, &mAnimChr[KINOKO_TRUNK_APPEAR], "trunk", nw4r::g3d::AnmObjChr::BIND_ONE);
 
     if (IsCourseClear() && !IsCourseFirstOmoteClear() && !IsCourseFirstUraClear()) {
-        mAnimChr[0].setFrame(0.0f);
+        mAnimChr[KINOKO_APPEAR].setFrame(0.0f);
     }
 
     if (dWmLib::IsAllComplete() && ACTOR_PARAM(CourseNo) != dWmLib::c_StartPointKinokoHouseID) {
-        mAnimChr[0].setFrame(mAnimChr->mFrameMax - 1.0f);
+        mAnimChr[KINOKO_APPEAR].setFrame(mAnimChr->mFrameMax - 1.0f);
     }
 
     dWmActor_c::setSoftLight_MapObj(mModel);
@@ -120,38 +120,41 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
 
     if (isFirstFrame) {
         switch (cutsceneCommandId) {
-
             case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
-                if ((!dWmLib::IsAllComplete() || ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID) && IsCourseFirstClear()) {
-                    mAnimChr[0].mPlayMode = m3d::FORWARD_ONCE;
-                    mAnimChr[0].setRate(-1.0f);
-                    mAnimChr[0].setFrame(mAnimChr[0].mFrameMax - 1.0f);
+                if (
+                    (!dWmLib::IsAllComplete() || ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID)
+                    && IsCourseFirstClear()
+                ) {
+                    mAnimChr[KINOKO_APPEAR].mPlayMode = m3d::FORWARD_ONCE;
+                    mAnimChr[KINOKO_APPEAR].setRate(-1.0f);
+                    mAnimChr[KINOKO_APPEAR].setFrame(mAnimChr[KINOKO_APPEAR].mFrameMax - 1.0f);
 
+                    // If the house is on the start node, make the trunk disappear too
                     if (ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID) {
-                        mAnimChr[1].mPlayMode = m3d::FORWARD_ONCE;
-                        mAnimChr[1].setRate(-1.0f);
-                        mAnimChr[1].setFrame(mAnimChr[1].mFrameMax - 1.0f);
+                        mAnimChr[KINOKO_TRUNK_APPEAR].mPlayMode = m3d::FORWARD_ONCE;
+                        mAnimChr[KINOKO_TRUNK_APPEAR].setRate(-1.0f);
+                        mAnimChr[KINOKO_TRUNK_APPEAR].setFrame(mAnimChr[KINOKO_TRUNK_APPEAR].mFrameMax - 1.0f);
                     }
 
-                    dWmEffectManager_c::GetInstance()->createEffect(dWmEffectManager_c::WM_EFFECT_KINOKO_HOUSE, &mModel, getNodeName(), nullptr, nullptr);
+                    dWmEffectManager_c::getInstance()->createEffect(dWmEffectManager_c::WM_EFFECT_KINOKO_HOUSE, &mModel, getNodeName(), nullptr, nullptr);
                     dWmSeManager_c::m_pInstance->sound(dWmSeManager_c::WM_SE_OBJ_CS_KINOHOUSE_DISAPP, mPos, 1);
                 }
 
                 break;
 
             case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
-                if (ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID && !IsCourseClear() && ACTOR_PARAM(UnkParam) != 0) {
-                    mAnimChr[0].setRate(1.0f);
-                    mAnimChr[0].setFrame(0.0f);
-                    mAnimChr[0].mPlayMode = m3d::FORWARD_ONCE;
+                if (ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID && !IsCourseClear() && ACTOR_PARAM(CreateStartKinokoHouse)) {
+                    mAnimChr[KINOKO_APPEAR].setRate(1.0f);
+                    mAnimChr[KINOKO_APPEAR].setFrame(0.0f);
+                    mAnimChr[KINOKO_APPEAR].mPlayMode = m3d::FORWARD_ONCE;
 
-                    mAnimChr[1].setRate(1.0f);
-                    mAnimChr[1].setFrame(0.0f);
-                    mAnimChr[1].mPlayMode = m3d::FORWARD_ONCE;
+                    mAnimChr[KINOKO_TRUNK_APPEAR].setRate(1.0f);
+                    mAnimChr[KINOKO_TRUNK_APPEAR].setFrame(0.0f);
+                    mAnimChr[KINOKO_TRUNK_APPEAR].mPlayMode = m3d::FORWARD_ONCE;
 
                     mVisible = true;
 
-                    dWmEffectManager_c::GetInstance()->createEffect(dWmEffectManager_c::WM_EFFECT_KINOKO_HOUSE, &mModel, getNodeName(), nullptr, nullptr);
+                    dWmEffectManager_c::getInstance()->createEffect(dWmEffectManager_c::WM_EFFECT_KINOKO_HOUSE, &mModel, getNodeName(), nullptr, nullptr);
                     dWmSeManager_c::m_pInstance->sound(dWmSeManager_c::WM_SE_OBJ_CS_KINOHOUSE_APP, mPos, 1);
                     dWmSeManager_c::m_pInstance->sound(dWmSeManager_c::WM_SE_OBJ_GEN_NEW_COURSE, mPos, 1);
                     mCutsceneTimer = 60;
@@ -167,13 +170,12 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
     }
 
     switch (cutsceneCommandId) {
-
         case dCsSeqMng_c::CUTSCENE_CMD_3:
             setCutEnd();
             break;
 
         case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
-            if (mAnimChr[0].isStop()) {
+            if (mAnimChr[KINOKO_APPEAR].isStop()) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;
                 } else {
@@ -185,7 +187,7 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
 
         case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
             if (IsCourseFirstClear()) {
-                if (mAnimChr[0].isStop()) {
+                if (mAnimChr[KINOKO_APPEAR].isStop()) {
                     if (ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID) {
                         mVisible = false;
                         dWmLib::clearZoromeTime();

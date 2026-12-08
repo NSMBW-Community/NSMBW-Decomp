@@ -45,13 +45,13 @@ int daWmStart_c::create() {
 
             if (dWmLib::isStartPointKinokoHouseStar()) {
                 u32 param = ACTOR_PARAM_GEN(dWmObjActor_c, CourseNo, dWmLib::c_StartPointKinokoHouseID);
-                mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_STAR, this, param, &kinokoHousePos, nullptr);
+                mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_STAR, this, param, &kinokoHousePos, nullptr);
             } else if (dWmLib::isStartPointKinokoHouseRed()) {
                 u32 param = ACTOR_PARAM_GEN(dWmObjActor_c, CourseNo, dWmLib::c_StartPointKinokoHouseID);
-                mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_RED, this, param, &kinokoHousePos, nullptr);
+                mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_RED, this, param, &kinokoHousePos, nullptr);
             } else if (dWmLib::isStartPointKinokoHouse1up()) {
                 u32 param = ACTOR_PARAM_GEN(dWmObjActor_c, CourseNo, dWmLib::c_StartPointKinokoHouseID);
-                mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, param, &kinokoHousePos, nullptr);
+                mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, param, &kinokoHousePos, nullptr);
             }
         } else {
             mpKinokoHouseObj = nullptr;
@@ -86,13 +86,13 @@ void daWmStart_c::setupObjects() {
 
         daWmMap_c::m_instance->mModels[daWmMap_c::m_instance->currIdx].setStartKinokoShadow(false);
 
-        // TODO add params for kinoko house
         u32 param = ACTOR_PARAM_GEN(dWmObjActor_c, CourseNo, dWmLib::c_StartPointKinokoHouseID);
-        u32 kinokoHouseParam = ACTOR_PARAM_GEN(dWmObjActor_c, CourseNo, dWmLib::c_StartPointKinokoHouseID) | 0x10000;
+        u32 kinokoHouseParam = ACTOR_PARAM_GEN(daWmKinokoBase_c, CourseNo, dWmLib::c_StartPointKinokoHouseID) |
+                               ACTOR_PARAM_GEN(daWmKinokoBase_c, CreateStartKinokoHouse, true);
 
         if (zoromeTime == 0) {
             if (dWmLib::IsSingleEntry()) {
-                mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, kinokoHouseParam, &kinokoHousePos, nullptr);
+                mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, kinokoHouseParam, &kinokoHousePos, nullptr);
                 mpCourseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_COURSE, this, param, &mPos, nullptr);
                 mpKinokoHouseObj->mVisible = false;
                 mpCourseObj->mVisible = false;
@@ -101,17 +101,17 @@ void daWmStart_c::setupObjects() {
                 mpCourseObj = nullptr;
             }
         } else if (zoromeTime == 9) {
-            mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_STAR, this, kinokoHouseParam, &kinokoHousePos, nullptr);
+            mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_STAR, this, kinokoHouseParam, &kinokoHousePos, nullptr);
             mpCourseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_COURSE, this, param, &mPos, nullptr);
             mpKinokoHouseObj->mVisible = false;
             mpCourseObj->mVisible = false;
         } else if (zoromeTime >= 3) {
-            mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_RED, this, kinokoHouseParam, &kinokoHousePos, nullptr);
+            mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_RED, this, kinokoHouseParam, &kinokoHousePos, nullptr);
             mpCourseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_COURSE, this, param, &mPos, nullptr);
             mpKinokoHouseObj->mVisible = false;
             mpCourseObj->mVisible = false;
         } else if (zoromeTime >= 1) {
-            mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, kinokoHouseParam, &kinokoHousePos, nullptr);
+            mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, kinokoHouseParam, &kinokoHousePos, nullptr);
             mpCourseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_COURSE, this, param, &mPos, nullptr);
             mpKinokoHouseObj->mVisible = false;
             mpCourseObj->mVisible = false;
@@ -122,15 +122,15 @@ void daWmStart_c::setupObjects() {
         daWmMap_c::m_instance->mModels[daWmMap_c::m_instance->currIdx].setStartKinokoShadow(true);
 
         if (dWmLib::isStartPointKinokoHouseStar()) {
-            mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_STAR, this, param, &kinokoHousePos, nullptr);
+            mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_STAR, this, param, &kinokoHousePos, nullptr);
             mpCourseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_COURSE, this, param, &mPos, nullptr);
             mVisible = false;
         } else if (dWmLib::isStartPointKinokoHouseRed()) {
-            mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_RED, this, param, &kinokoHousePos, nullptr);
+            mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_RED, this, param, &kinokoHousePos, nullptr);
             mpCourseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_COURSE, this, param, &mPos, nullptr);
             mVisible = false;
         } else if (dWmLib::isStartPointKinokoHouse1up()) {
-            mpKinokoHouseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, param, &kinokoHousePos, nullptr);
+            mpKinokoHouseObj = (daWmKinokoBase_c *) dWmActor_c::construct(fProf::WM_KINOKO_1UP, this, param, &kinokoHousePos, nullptr);
             mpCourseObj = (dWmObjActor_c *) dWmActor_c::construct(fProf::WM_COURSE, this, param, &mPos, nullptr);
             mVisible = false;
         }
