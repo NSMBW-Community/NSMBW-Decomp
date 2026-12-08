@@ -150,6 +150,16 @@
             }
         },
         {
+            "source": "d_basesNP/bases/d_a_wm_kinoko_1up.cpp",
+            "memoryRanges": {
+                ".text": "0x16b0f0-0x16b2d0",
+                ".ctors": "0x3fc-0x400",
+                ".rodata": "0x8ab8-0x8ac8",
+                ".data": "0x457a8-0x458b0",
+                ".bss": "0xfe70-0xfe80"
+            }
+        },
+        {
             "source": "d_basesNP/bases/d_a_wm_kinoko_base.cpp",
             "memoryRanges": {
                 ".text": "0x16b2d0-0x16bda0",
