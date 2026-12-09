@@ -444,8 +444,8 @@ bool dWmEnemy_c::procDemoLoseBase(short angle) {
     bool res = false;
     rotDirectionX(angle, false);
     if (_procDemoJumpBase()) {
-        dWmEffectManager_c::m_pInstance->playEffect(dWmEffectManager_c::WM_EFFECT_ENEMY_DEATH, &mPos, nullptr, nullptr);
-        dWmSeManager_c::m_pInstance->playSound(dWmSeManager_c::WM_SE_EMY_CS_ENEMY_BYE, mPos, 1);
+        dWmEffectManager_c::m_pInstance->createEffect(dWmEffectManager_c::WM_EFFECT_ENEMY_DEATH, mPos, nullptr, nullptr);
+        dWmSeManager_c::m_pInstance->sound(dWmSeManager_c::WM_SE_EMY_CS_ENEMY_BYE, mPos, 1);
         mPos.y -= 10000.0f;
         res = true;
         procDemoLoseEnd();

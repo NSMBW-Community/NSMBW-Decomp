@@ -3,6 +3,7 @@
 #include <game/mLib/m_3d/smdl.hpp>
 #include <game/mLib/m_3d/anm_tex_pat.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
+#include <game/bases/d_a_wm_kinoko_base.hpp>
 
 /// @brief The start node world map actor.
 /// @ingroup bases
@@ -52,7 +53,7 @@ public:
     m3d::smdl_c mModel; ///< The model.
     m3d::anmTexPat_c mAnimTexPat; ///< The texture animation.
 
-    dWmObjActor_c *mpKinokoHouseObj; ///< The Toad House map object attached to this node.
+    daWmKinokoBase_c *mpKinokoHouseObj; ///< The Toad House map object attached to this node.
     dWmObjActor_c *mpCourseObj; ///< The course node map object attached to this node.
 
     bool mNewKinokoHouse; ///< Whether a new Toad House was triggered and awaits a cutscene reveal.
