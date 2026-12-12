@@ -20,5 +20,5 @@ public:
     u32 mUnk290; ///< @unused
 
     static const char *scResAnimNames[ANIM_COUNT]; ///< The animation names.
-    static const char *scResFileName; ///< The resource file names.
+    static const char *scResFileName; ///< The resource file name.
 };

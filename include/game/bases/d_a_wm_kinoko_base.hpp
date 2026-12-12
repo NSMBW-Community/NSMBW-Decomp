@@ -36,7 +36,10 @@ public:
     virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
 
     virtual void vf_78() {} ///< @unused Does nothing.
-    virtual void vf_7c() {} ///< @unused Called every frame, does nothing.
+
+    /// @brief Optional per-frame hook called by execute().
+    /// @decompnote{No functionality in the base game; available for derived classes to override.}
+    virtual void vf_7c() {}
 
     /// @brief Sets the @ref mpResFileName "resource file" and @ref mpResAnimNames "model animations" to be used for the actor.
     virtual void setResNames() {}
@@ -44,7 +47,7 @@ public:
 
     void createModel(); ///< Initializes the resources for the actor.
     void calcModel(); ///< Updates the model's transformation matrix.
-    void initState(); ///< @unused Does nothing.
+    void initState(); ///< Sets up the actor's initial state.
 
     dHeapAllocator_c mAllocator; ///< The allocator.
     nw4r::g3d::ResFile mResFile; ///< The resource file.

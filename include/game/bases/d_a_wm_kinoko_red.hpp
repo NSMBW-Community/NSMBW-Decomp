@@ -18,5 +18,5 @@ public:
     virtual const char *getNodeName() { return "cobKinokoRed"; }
 
     static const char *scResAnimNames[ANIM_COUNT]; ///< The animation names.
-    static const char *scResFileName; ///< The resource file names.
+    static const char *scResFileName; ///< The resource file name.
 };
