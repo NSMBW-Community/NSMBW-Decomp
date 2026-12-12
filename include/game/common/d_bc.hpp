@@ -19,13 +19,13 @@ public:
     sBcOne *asOne() { return (sBcOne *) this; }
     sBcMany *asMany() { return (sBcMany *) this; }
 
-    u32 mFlags;
+    long mFlags;
 };
 
 struct sBcOne {
     operator sBcSensorIf_c *() const { return (sBcSensorIf_c *) this; }
 
-    u32 mFlags;
+    s32 mFlags;
     s32 mX, mY;
 };
 
@@ -33,7 +33,7 @@ class sBcMany {
 public:
     operator sBcSensorIf_c *() const { return (sBcSensorIf_c *) this; }
 
-    u32 mFlags;
+    s32 mFlags;
     s32 mInfMargin;
     s32 mSupMargin;
     s32 mOffset;
@@ -116,6 +116,10 @@ public:
 
     typedef void (dBc_c::*AttrFunc)();
 
+    typedef u32 (dBc_c::*checkObjFootFunc)(u32 flags, float);
+    typedef u32 (dBc_c::*checkObjHeadFunc)(u32 flags, float);
+    typedef u32 (dBc_c::*checkObjWallFunc)(u32 flags, int dir, float);
+
     dBc_c();
     virtual ~dBc_c();
 
@@ -136,13 +140,17 @@ public:
 
     bool setBgDamageFlag(int, float, float);
     void checkLink();
-    u32 checkRidePlayer(dActor_c *player, u32 flags);
     u32 checkRide();
+    u32 checkRidePlayer(dActor_c *player, u32 flags);
+    bool checkRideAgain(dActor_c *player, u32 flags);
 
     u32 checkFoot();
     u32 checkFootEnm();
     u32 _checkFootOne(sBcOne *, u32);
     u32 _checkFootMany(sBcMany *, u32);
+    u32 _checkObjFoot(u32, float);
+    u32 _checkObjFootLoop(u32, float);
+    bool _checkObjFootInternal(dBg_ctr_c *, mVec3_c *, mVec3_c *, float);
     u32 _checkFoot(float x, float y, u32 sensorFlags);
     u32 _checkFootBlock(float x, float y, u32 sensorFlags);
     int _checkFootSakaType(float x, float y, u32 *type, u32 *kind);
@@ -151,44 +159,57 @@ public:
     bool _checkFootAttr(u32);
     bool _checkFootAttr2(u32);
     u16 getFootAttr();
+    bool getFootOfs(mVec3_c *ofs);
 
     u32 checkHead(unsigned long);
     u32 _checkHeadOne(sBcOne *, u32);
     u32 _checkHeadMany(sBcMany *, u32);
+    u32 _checkObjHead(u32, float);
+    u32 _checkObjHeadLoop(u32, float);
     u32 _checkHead(float x, float y, u32 sensorFlags);
     u32 _checkHeadBlock(float x, float y, u32 sensorFlags);
     void _checkHeadRev(u32, float y, u32 sensorFlags);
     u32 _checkHeadSaka(u32 sensorFlags);
     void _checkHeadAttr(u32);
     u16 getHeadAttr();
+    bool getHeadOfs(mVec3_c *ofs);
 
     u32 checkWall(float *);
     u32 checkWallEnm(float *);
     u32 checkWallCommon(int, int);
     u32 _checkWallOne(sBcOne *, int dir, u32);
     u32 _checkWallMany(sBcMany *, int dir, u32);
+    u32 _checkObjWall(u32, int dir, float);
+    u32 _checkObjWallLoop(u32, int dir, float);
     bool _checkCancelWall(float x, float y);
     u32 _checkWall(float x, float y, u32 sensorFlags, int dir);
     void _checkWallAttr(u32, int);
     u16 getWallAttr(int);
+    bool getWallOfs(mVec3_c *ofs, int dir);
 
-    u32 checkPole(sBcMany *);
-    u32 checkVine(sBcMany *);
+    bool checkPole(sBcMany *);
+    bool checkVine(sBcMany *);
+
+    bool checkWallSegment(nw4r::math::SEGMENT3 *segment); /// @unofficial
+    bool checkHeadSegment(nw4r::math::SEGMENT3 *segment); /// @unofficial
 
     bool hasSensorFoot() { return mpSensorFoot != nullptr; }
     bool hasSensorHead() { return mpSensorHead != nullptr; }
     bool hasSensorWall() { return mpSensorWall != nullptr; }
 
     bool checkRoofPlayer(const mVec3_c *, float *);
-    int checkDokanLR(mVec3_c *, u8, int *, float, float);
-    int checkDokanDown(mVec3_c *, int *);
-    int checkDokanUp(mVec3_c *, int *);
+    bool checkDokanDown(mVec3_c *, int *);
+    bool checkDokanUp(mVec3_c *, int *);
+    bool checkDokanLR(mVec3_c *, u8, int *, float, float);
     void setRideOnObjBg(dBg_ctr_c *, const mVec3_c &);
     bool checkWallPlayer(const mVec3_c *, const mVec3_c *, float *);
+
     s8 getPlrNo(float y);
     dActor_c *getActor(float y);
     u32 checkBgPlr(dActor_c *);
+    u32 checkBgMameBlockPlr(u8 dir);
     u32 checkBgPlrUD(dActor_c *);
+    u32 checkBgPlrLR(dActor_c *);
     void clearBgcSaveAll();
     dBc_c *getLinkW(dBg_ctr_c *bgCtr);
     bool setWakuCoinAppear(u32 p1, u32 p2, u32 p3, mVec3_c *pos);
@@ -209,6 +230,7 @@ public:
     void _attrLeft();
     void _attrRight();
 
+    static void setObjBgCheckFunc(int loopType);
     static bool _isDifferentPos(float x, float y);
     static int checkWaterDepth(float, float, u8, u8, float *);
     static WATER_TYPE_e checkWater(float, float, u8, float *);
@@ -244,6 +266,10 @@ public:
     bool isFoot(); // { return mFlags & FLAG_FOOT; }
     u32 isHead() { return mFlags & FLAG_HEAD; }
     u32 isCollision() { return mFlags & (FLAG_WALL_L | FLAG_WALL_R | FLAG_FOOT | FLAG_HEAD); }
+
+    static void setCheckObjFootFunc(checkObjFootFunc func) { checkObjFoot = func; }
+    static void setCheckObjHeadFunc(checkObjHeadFunc func) { checkObjHead = func; }
+    static void setCheckObjWallFunc(checkObjWallFunc func) { checkObjWall = func; }
 
     static s16 toTile(float v) { return (s16) v & 0xfff0; }
     static u16 toTileU(float v) { return (u16) v & 0xfff0; }
@@ -321,10 +347,11 @@ public:
     char mPad9[0x2];
     u8 *mpLayer;
     u8 mLayer;
+    bool mRelatedDokan;
 
     static u16 gUnitX;
     static u16 gUnitY;
-    static Flag_e (dBc_c::*checkObjFoot)(u32 flags, float);
-    static Flag_e (dBc_c::*checkObjHead)(u32 flags, float);
-    static Flag_e (dBc_c::*checkObjWall)(u32 flags, int dir, float);
+    static checkObjFootFunc checkObjFoot;
+    static checkObjHeadFunc checkObjHead;
+    static checkObjWallFunc checkObjWall;
 };
