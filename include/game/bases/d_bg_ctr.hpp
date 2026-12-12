@@ -29,8 +29,13 @@ public:
 
     void addDokanMoveDiff(mVec3_c *);
 
+    bool fn_80080e40(dBc_c *bc, ulong, bool); ///< @unofficial
+    bool fn_80080670(float, mVec3_c *); ///< @unofficial
+    bool fn_80080900(nw4r::math::SEGMENT3 *, short *, bool); ///< @unofficial
+
     dActor_c *mpActor;
-    u8 mPad1[0x8];
+    dBg_ctr_c *mpNext;
+    dBg_ctr_c *mpPrev;
     dBc_c *mpTriggeredHead;
     dBc_c *mpTriggeredFoot;
     dBc_c *mpTriggeredWall;
@@ -43,14 +48,15 @@ public:
     CheckRevF *mpCheckRevFoot;
     CheckRevH *mpCheckRevHead;
     CheckRevW *mpCheckRevWall;
-    u8 mPad4[0x48];
+    mVec2_c m_58;
+    mVec2_c m_60[8];
     mVec2_c m_a0;
     mVec2_c m_ac;
-    u8 mPad5[0xc];
+    u8 mPad4[0xc];
     short *mRotation;
     short m_c0;
     short m_c2;
-    u8 mPad6[0x4];
+    u8 mPad5[0x4];
     int m_c8;
     u32 mFlags2;
     int mFlags;
@@ -60,4 +66,6 @@ public:
     u8 mAmiLine;
     u8 mLayer;
     int m_e0;
+
+    static dBg_ctr_c *mEntryN;
 };

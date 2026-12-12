@@ -33,6 +33,8 @@ public:
     u8 m_49;
     u8 mLayer;
     u8 m_4B;
+    u8 mPad[0x24];
+    s16 m_70;
 };
 
 class dRc_c {
