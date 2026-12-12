@@ -66,7 +66,8 @@ public:
     int mCurrentCourseNode;
     char pad2[0xc];
     int m_54;
-    u8 pad3[0x8];
+    u8 pad3[0x4];
+    int mStartPointKinokoHouseKind;
     int m_60;
     u8 pad4[0x8];
     bool m_6c;

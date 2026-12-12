@@ -45,7 +45,7 @@ public:
     nw4r::g3d::ResFile mResFile; ///< The resource file.
     m3d::mdl_c mModel; ///< The model.
     m3d::anmChr_c mChrAnim[ANIM_COUNT]; ///< The model animations.
-    m3d::anmChrBlend_c mChrBlendAnim; ///< The blended animation.
+    m3d::anmChrBlend_c mChrBlendAnim; ///< The model animation manager.
     int mUnk2B8; ///< @unused
 
     static const char *smc_doorNodeNames[]; ///< The node names for the door open/close animations. @hideinitializer

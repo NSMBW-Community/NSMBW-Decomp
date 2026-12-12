@@ -53,6 +53,7 @@ namespace dWmLib {
     bool isKoopaShipAnchor();
 
     int getZoromeTime();
+    void clearZoromeTime();
 
     u8 getStartPointKinokoHouseKindNum();
     void setStartPointKinokoHouseKindNum(u8 kindNum);
@@ -82,6 +83,7 @@ namespace dWmLib {
     bool IsCourseUraOtasukeClearSimple(int world, int course);
 
     bool IsSingleEntry();
+    bool IsAllComplete();
 
     int getPointDir(const mVec3_c &v1, const mVec3_c &v2);
     int getEnemyRevivalCount(int, int);

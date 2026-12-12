@@ -4,8 +4,10 @@
 
 class dWmSeManager_c {
 public:
-    /// @unofficial
-    enum EffectID_e {
+    enum CourseSelectSeID_e {
+        WM_SE_OBJ_GEN_NEW_COURSE = 31,
+        WM_SE_OBJ_CS_KINOHOUSE_APP = 37,
+        WM_SE_OBJ_CS_KINOHOUSE_DISAPP = 38,
         WM_SE_OBJ_CS_DOKAN = 45,
         WM_SE_OBJ_CS_DOOR_OPEN_PEACH = 49,
         WM_SE_OBJ_CS_DOOR_CLOSE_PEACH = 50,
@@ -24,7 +26,8 @@ public:
 
     /// @unofficial
     int playSound(int id, int, const mVec3_c &pos, int, int);
-    int playSound(int id, const mVec3_c &pos, int);
+
+    int sound(CourseSelectSeID_e id, const mVec3_c &pos, ulong);
     void endSound(int id);
 
     static dWmSeManager_c *m_pInstance;
