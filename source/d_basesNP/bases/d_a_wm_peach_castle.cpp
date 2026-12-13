@@ -48,7 +48,7 @@ void daWmPeachCastle_c::initState() {
     mModel.setAnm(mChrBlendAnim);
     initUnk();
     if (dWmObjActor_c::GetCurrentPlayResultStatus() != 8) {
-        dCsSeqMng_c::ms_instance->FUN_801017c0(dCsSeqMng_c::SMC_DEMO_CASTLE_CLR, this, daWmPlayer_c::ms_instance, 200);
+        dCsSeqMng_c::ms_instance->addScriptToQueue(dCsSeqMng_c::SMC_DEMO_CASTLE_CLR, this, daWmPlayer_c::ms_instance, 200);
     }
 }
 

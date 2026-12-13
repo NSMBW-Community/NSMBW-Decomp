@@ -50,7 +50,11 @@ namespace dWmLib {
 
     int GetCourseTypeFromCourseNo(int courseNo);
     int GetCourseNoFromPointName(const char *pointName);
+
+    bool hasKoopaShipStop();
     bool isKoopaShipAnchor();
+    bool isKoopaShipOnCurrentWorld();
+    bool isSpecialWorld();
 
     int getZoromeTime();
     void clearZoromeTime();
@@ -89,6 +93,7 @@ namespace dWmLib {
     int getEnemyRevivalCount(int, int);
 
     nw4r::math::VEC3 getModelNodePos(const m3d::bmdl_c *model, int nodeId);
+    nw4r::math::VEC3 getModelNodePos(const m3d::bmdl_c *model, const char *nodeName);
 
     static ForceInCourseList_t sc_ForceList[] = {
         {WORLD_7, "F7C0", WORLD_7, dCsvData_c::c_CASTLE_ID, 4, "W7C0", mVec3_c(2160.0f, -30.0f, -478.0f)}

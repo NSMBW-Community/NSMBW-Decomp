@@ -6,6 +6,7 @@ class dCsSeqMng_c {
 public:
     /// @unofficial
     enum CUTSCENE_e {
+        SMC_NONE = -1,
         SMC_DEMO_DEFAULT_CLR,
         SMC_DEMO_DEFAULT_FAIL,
         SMC_DEMO_ENEMY_CLR,
@@ -70,6 +71,7 @@ public:
         CUTSCENE_CMD_3 = 3,
         CUTSCENE_CMD_4 = 4,
         CUTSCENE_CMD_17 = 17,
+        CUTSCENE_CMD_18 = 18,
         CUTSCENE_CMD_19 = 19,
         CUTSCENE_CMD_20 = 20,
         CUTSCENE_CMD_27 = 27,
@@ -82,6 +84,7 @@ public:
         CUTSCENE_CMD_87 = 87,
         CUTSCENE_CMD_89 = 89,
         CUTSCENE_CMD_91 = 91,
+        CUTSCENE_CMD_95 = 95,
         CUTSCENE_CMD_96 = 96,
         CUTSCENE_CMD_KINOKO_HOUSE_APPEAR = 97,
         CUTSCENE_CMD_98 = 98,
@@ -89,7 +92,7 @@ public:
     };
 
     int GetCutName();
-    void FUN_801017c0(CUTSCENE_e cutscene, dWmDemoActor_c *, void *, int priority); ///< @unofficial
+    void addScriptToQueue(CUTSCENE_e cutscene, dWmDemoActor_c *, void *, int priority); ///< @unofficial
     bool FUN_80915600(); ///< @unofficial
 
     u8 mPad1[0x164];
@@ -98,5 +101,6 @@ public:
     dWmDemoActor_c *m_1ac;
     dWmDemoActor_c *m_1b0;
 
+    static dCsSeqMng_c *getInstance() { return ms_instance; }
     static dCsSeqMng_c *ms_instance;
 };

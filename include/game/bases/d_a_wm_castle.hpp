@@ -1,0 +1,64 @@
+#pragma once
+
+#include <game/bases/d_heap_allocator.hpp>
+#include <game/mLib/m_3d/anm_chr.hpp>
+#include <game/mLib/m_3d/smdl.hpp>
+#include <game/bases/d_cs_seq_manager.hpp>
+#include <game/bases/d_wm_obj_actor.hpp>
+
+/// @brief TBD
+/// @ingroup
+/// @paramtable
+class daWmCastle_c : public dWmObjActor_c {
+public:
+
+    /// @brief The available animations for this actor.
+    enum ANIM_e {
+        cobCastleOpen,
+        cobCastleClose,
+        cobCastleOut,
+        cobCastleShake,
+        ANIM_COUNT
+    };
+
+    typedef void (daWmCastle_c::*ProcFunc)();
+
+    daWmCastle_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
+    ~daWmCastle_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
+
+    virtual int create();
+    virtual int execute();
+    virtual int draw();
+    virtual int doDelete();
+
+    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+
+    void createModel(); ///< Initializes the resources for the actor.
+    void initState(); ///< Sets up the actor's initial state.
+
+    void calcModel(); ///< Updates the model's transformation matrix.
+
+    void init_exec(); ///< Process initialization function for the @ref dWmObjActor_c::PROC_TYPE_EXEC "exec" process type.
+    void mode_exec(); ///< Process function for the @ref dWmObjActor_c::PROC_TYPE_EXEC "exec" process type.
+
+    void FUN_808cd000();
+    void FUN_808cd0c0(float rate, float frame);
+    int FUN_808cd1b0(mVec3_c &nodePos);
+    mVec3_c FUN_808cd210();
+    static void FUN_808cd060(float rate, float frame);
+
+    u32 mUnk188; ///< @unused
+    dHeapAllocator_c mAllocator; ///< The allocator.
+    nw4r::g3d::ResFile mResFile; ///< The resource file.
+    m3d::smdl_c mModel; ///< The model.
+    m3d::anmChr_c mChrAnim[ANIM_COUNT]; ///< The model animations.
+    dCsSeqMng_c::CUTSCENE_e mCutsceneId;
+    PROC_TYPE_e mCurrProc; ///< The current process type.
+
+    bool mUnk2A0;
+    mVec3_c mSurrenderPos;
+    bool mHasSurrender;
+    int mCutsceneTimer;
+
+    static mVec3_c sUnkOffset;
+};
