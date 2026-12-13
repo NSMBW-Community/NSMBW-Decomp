@@ -120,6 +120,17 @@
             }
         },
         {
+            "source": "d_basesNP/bases/d_a_wm_castle.cpp",
+            "nonMatching": true,
+            "memoryRanges": {
+                ".text": "0x15ecc0-0x15fbe0",
+                ".ctors": "0x3c8-0x3cc",
+                ".rodata": "0x86e8-0x8728",
+                ".data": "0x43fd0-0x441b0",
+                ".bss": "0xfd48-0xfd60"
+            }
+        },
+        {
             "source": "d_basesNP/bases/d_a_wm_cloud.cpp",
             "memoryRanges": {
                 ".text": "0x15fbe0-0x1604a0",

@@ -7,6 +7,7 @@ class dCsSeqMng_c {
 public:
     /// @unofficial
     enum CUTSCENE_e {
+        SMC_NONE = -1,
         SMC_DEMO_DEFAULT_CLR,
         SMC_DEMO_DEFAULT_FAIL,
         SMC_DEMO_ENEMY_CLR,
@@ -79,5 +80,6 @@ public:
     dWmDemoActor_c *m_1ac;
     dWmDemoActor_c *m_1b0;
 
+    static dCsSeqMng_c *getInstance() { return ms_instance; }
     static dCsSeqMng_c *ms_instance;
 };
