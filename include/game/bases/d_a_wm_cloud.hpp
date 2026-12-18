@@ -5,6 +5,17 @@
 #include <game/mLib/m_3d/smdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 #include <game/bases/d_wm_bgm_sync.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+#define WM_CLOUD_NODE_COUNT 20
+
+/// @brief The global configuration for the actor.
+class daWmCloudAdjMembers_c {
+public:
+    float mUnk; ///< @unused
+    float mGroupNodeRadii[WM_CLOUD_NODE_COUNT]; ///< The culling radius for each bone.
+    dWmBgmSync_c::SyncParam_s mBgmSyncParam; ///< The BGM sync parameters.
+};
 
 /**
 * @brief The actor for the decorative clouds used in the World 7 map.
@@ -15,7 +26,7 @@
 *
 * The bone indices are resolved during initialization via #initGroupNodeIds. Then on every frame the actor:
 * - Computes each bone’s world position.
-* - Builds a bounding sphere, using the radius from GlobalData_t::mGroupNodeRadii.
+* - Builds a bounding sphere, using the radius from daWmCloudAdjMembers_c::mGroupNodeRadii.
 * - Tests the sphere against the camera frustum.
 * - Toggles visibility of the bone depending on the test result.
 *
@@ -24,14 +35,9 @@
 */
 class daWmCloud_c : public dWmObjActor_c {
 public:
-    static const int NODE_COUNT = 20;
+    SET_GLOBAL_DATA(daWmCloudAdjMembers_c);
 
-    /// @brief The global configuration for the actor.
-    struct GlobalData_t {
-        float mUnk; ///< @unused
-        float mGroupNodeRadii[NODE_COUNT]; ///< The culling radius for each bone.
-        dWmBgmSync_c::SyncParam_s mBgmSyncParam; ///< The BGM sync parameters.
-    };
+    static const int NODE_COUNT = WM_CLOUD_NODE_COUNT;
 
     /// @brief The available animations for this actor.
     enum ANIM_e {

@@ -19,7 +19,6 @@
 #include <game/bases/d_save_mng.hpp>
 #include <game/bases/d_yoshi_mdl.hpp>
 #include <game/mLib/m_fader.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <constants/sound_list.h>
 
 const float dAcPy_c::msc_JUMP_SPEED = daPlBase_c::sc_JumpSpeed;
@@ -2604,7 +2603,7 @@ bool dAcPy_c::isLiftUpExceptMame() {
 }
 
 float dAcPy_c::getLiftUpOffset() {
-    return m_1304 * sGlobalData_c<dAcPy_c>::mData.mPos[getTallType(-1)].y;
+    return m_1304 * GLOBAL_DATA.mPos[getTallType(-1)].y;
 }
 
 mVec3_c dAcPy_c::getCarryPos() {
@@ -2837,13 +2836,13 @@ void dAcPy_c::setThrowActor() {
             dAcPy_c *player = (dAcPy_c *) actor;
             player->changeState(StateID_RollSlip, 0);
 
-            player->mSpeed.y = sGlobalData_c<dAcPy_c>::mData.mThrowSpeed1;
+            player->mSpeed.y = GLOBAL_DATA.mThrowSpeed1;
             float speed = getDirSpeed();
-            speed *= sGlobalData_c<dAcPy_c>::mData.mThrowSpeed2;
+            speed *= GLOBAL_DATA.mThrowSpeed2;
             if (getDirSpeed() * mSpeedF >= 0.0f) {
                 speed += mSpeedF * 0.35f;
-                if (speed > sGlobalData_c<dAcPy_c>::mData.mThrowSpeedMax) {
-                    speed = sGlobalData_c<dAcPy_c>::mData.mThrowSpeedMax;
+                if (speed > GLOBAL_DATA.mThrowSpeedMax) {
+                    speed = GLOBAL_DATA.mThrowSpeedMax;
                 }
             }
             player->mSpeedF = speed;
@@ -3081,8 +3080,8 @@ void dAcPy_c::executeState_LiftUp() {
         } else if (checkJumpTrigger()) {
             sBcMany d1 = mWallBcData;
             sBcMany d2 = mHeadBcData;
-            fn_80143060(d1, d2, true);
-            if (!fn_80143220(d1, d2)) {
+            setCarryPlayerBcSub(d1, d2, true);
+            if (!checkCarryUpPlayerHeadBG(d1, d2)) {
                 return;
             }
             onStatus(STATUS_48);
@@ -4237,9 +4236,9 @@ void dAcPy_c::calcVineSpeed() {
             break;
         case 1:
             if (mKey.buttonDush()) {
-                speed = sGlobalData_c<dAcPy_c>::mData.mVineSpeedRelated[1];
+                speed = GLOBAL_DATA.mVineSpeedRelated[1];
             } else {
-                speed = sGlobalData_c<dAcPy_c>::mData.mVineSpeedRelated[0];
+                speed = GLOBAL_DATA.mVineSpeedRelated[0];
             }
             break;
     }
@@ -4266,9 +4265,9 @@ void dAcPy_c::calcVineSpeed() {
             break;
         case 1:
             if (mKey.buttonDush()) {
-                tmp = sGlobalData_c<dAcPy_c>::mData.mVineSpeedRelated[3];
+                tmp = GLOBAL_DATA.mVineSpeedRelated[3];
             } else {
-                tmp = sGlobalData_c<dAcPy_c>::mData.mVineSpeedRelated[2];
+                tmp = GLOBAL_DATA.mVineSpeedRelated[2];
             }
             break;
         case 2:
@@ -5018,9 +5017,9 @@ void dAcPy_c::setKaniMoveSpeed(bool b) {
             }
         } else {
             if (mKey.buttonDush()) {
-                f = sGlobalData_c<dAcPy_c>::mData.mKaniSpeedRelated[1];
+                f = GLOBAL_DATA.mKaniSpeedRelated[1];
             } else {
-                f = sGlobalData_c<dAcPy_c>::mData.mKaniSpeedRelated[0];
+                f = GLOBAL_DATA.mKaniSpeedRelated[0];
             }
         }
         scale = f * sc_DirSpeed[dir];
@@ -5998,7 +5997,7 @@ void dAcPy_c::initializeState_FlyDamage() {
     if (m_103c == 0 || m_103c == 1) {
         float speed1 = sc_DirSpeed[(m_103c ^ 1) & 1];
         float speed2 = getDirSpeed();
-        speed2 *= sGlobalData_c<dAcPy_c>::mData.f8;
+        speed2 *= GLOBAL_DATA.f8;
         mSpeedF = speed1 * speed2;
         mSpeed.y = 0.0f;
         mSubstate = 5;
@@ -6018,17 +6017,17 @@ void dAcPy_c::initializeState_FlyDamage() {
         switch (m_103c) {
             case 2:
             case 3:
-                mSpeedF = speed * sGlobalData_c<dAcPy_c>::mData.f5;
-                mSpeed.y = sGlobalData_c<dAcPy_c>::mData.f4;
+                mSpeedF = speed * GLOBAL_DATA.f5;
+                mSpeed.y = GLOBAL_DATA.f4;
                 break;
             case 4:
             case 5:
                 if (isNowBgCross(BGC_FOOT)) {
-                    mSpeedF = speed * sGlobalData_c<dAcPy_c>::mData.f7;
+                    mSpeedF = speed * GLOBAL_DATA.f7;
                 } else {
                     mSpeedF = speed;
                 }
-                mSpeed.y = sGlobalData_c<dAcPy_c>::mData.f6;
+                mSpeed.y = GLOBAL_DATA.f6;
                 break;
             case 6:
                 mSpeedF = speed;
@@ -6971,15 +6970,15 @@ bool dAcPy_c::setEatSpitOut(dActor_c *eatingActor) {
         mDirection = yoshi->mDirection;
         mAngle.y = getMukiAngle(mDirection);
         if (m_1298 == 1) {
-            mSpeed.y = sGlobalData_c<dAcPy_c>::mData.mSpitRelated[2];
+            mSpeed.y = GLOBAL_DATA.mSpitRelated[2];
             float f = getDirSpeed();
-            f *= sGlobalData_c<dAcPy_c>::mData.mSpitRelated[3];
+            f *= GLOBAL_DATA.mSpitRelated[3];
             mSpeedF = 0.5f * yoshi->getSpeedF() + f;
             setRideOffPlayerJump(mSpeed.y, mSpeedF);
         } else {
-            mSpeed.y = sGlobalData_c<dAcPy_c>::mData.mSpitRelated[0];
+            mSpeed.y = GLOBAL_DATA.mSpitRelated[0];
             float f = getDirSpeed();
-            f *= sGlobalData_c<dAcPy_c>::mData.mSpitRelated[1];
+            f *= GLOBAL_DATA.mSpitRelated[1];
             mSpeedF = 0.5f * yoshi->getSpeedF() + f;
             changeState(StateID_RollSlip, 0);
         }
@@ -10136,8 +10135,8 @@ void dAcPy_c::setBcData(int setInstant) {
     if (isStatus(STATUS_82)) {
         headData.mFlags |= 0x4000000;
     }
-    reviseBcDataCarryHardBlock(wallData, headData);
-    reviseBcDataCarryPlayer(wallData, headData);
+    setCarryBlockBcData(wallData, headData);
+    setCarryPlayerBcData(wallData, headData);
     if (isStatus(STATUS_PENGUIN_SWIM)) {
         float angY = mAngle.y.sin() * 19456.0f;
         mAng x = mAngle.x;
@@ -10200,7 +10199,7 @@ void dAcPy_c::setBcData(int setInstant) {
     }
 }
 
-void dAcPy_c::fn_80143060(sBcMany &data1, sBcMany &data2, bool mode) {
+void dAcPy_c::setCarryPlayerBcSub(sBcMany &data1, sBcMany &data2, bool mode) {
     dAcPy_c *carryPlayer = getCarryPlayer();
     if (carryPlayer == nullptr) {
         return;
@@ -10248,7 +10247,7 @@ void dAcPy_c::fn_80143060(sBcMany &data1, sBcMany &data2, bool mode) {
     }
 }
 
-bool dAcPy_c::fn_80143220(sBcMany &data1, sBcMany &data2) {
+bool dAcPy_c::checkCarryUpPlayerHeadBG(sBcMany &data1, sBcMany &data2) {
     dAcPy_c *carryPlayer = getCarryPlayer();
     if (carryPlayer == nullptr) {
         return false;
@@ -10276,7 +10275,7 @@ bool dAcPy_c::fn_80143220(sBcMany &data1, sBcMany &data2) {
     return false;
 }
 
-void dAcPy_c::reviseBcDataCarryPlayer(sBcMany &data1, sBcMany &data2) {
+void dAcPy_c::setCarryPlayerBcData(sBcMany &data1, sBcMany &data2) {
     dAcPy_c *ridePlayer = getRidePlayer();
     if (ridePlayer != nullptr && !ridePlayer->isMameAction()) {
         data2.mFlags = 0x9c0001;
@@ -10287,17 +10286,17 @@ void dAcPy_c::reviseBcDataCarryPlayer(sBcMany &data1, sBcMany &data2) {
     if (carryPlayer != nullptr) {
         mBc.mRidePlrNo = carryPlayer->getPlrNo();
         if (isStatus(STATUS_JUMP) && !isStatus(STATUS_48)) {
-            fn_80143060(data1, data2, false);
+            setCarryPlayerBcSub(data1, data2, false);
         } else {
-            fn_80143060(data1, data2, true);
-            if (fn_80143220(data1, data2)) {
+            setCarryPlayerBcSub(data1, data2, true);
+            if (checkCarryUpPlayerHeadBG(data1, data2)) {
                 onStatus(STATUS_47);
             }
         }
     }
 }
 
-void dAcPy_c::reviseBcDataCarryHardBlock(sBcMany &data1, sBcMany &data2) {
+void dAcPy_c::setCarryBlockBcData(sBcMany &data1, sBcMany &data2) {
     if (getCarryHardBlock()) {
         const sBcPlayerPointData *data = getBgPointData_Powerup(mPowerup, 0);
         if (data1.mOffset < data->mWall.mOffset) {
@@ -10650,7 +10649,7 @@ void dAcPy_c::clearJumpActionInfo(int) {
 }
 
 float dAcPy_c::getSandSinkRate() {
-    return sGlobalData_c<dAcPy_c>::mData.mSandSinkRate;
+    return GLOBAL_DATA.mSandSinkRate;
 }
 
 bool dAcPy_c::setPressBgDamage(int a, int b) {
@@ -10838,7 +10837,7 @@ STATE_DEFINE(dAcPy_c, DemoCannonWarp);
 ACTOR_PROFILE(PLAYER, dAcPy_c, 0);
 
 template <>
-const dAcPy_c::GlobalData_t sGlobalData_c<dAcPy_c>::mData = {
+const dAcPy_HIO_c mADJValue_c<dAcPy_HIO_c>::m_member = {
     0.0f, 0.0f,
     1.5f, 4.5f, 0.5f, 4.0f, 1.4f, 1.0f,
     {
@@ -10883,7 +10882,7 @@ dAcPy_c::~dAcPy_c() {
 }
 
 int dAcPy_c::doDelete() {
-    if (fn_801477c0() && !isItemKinopio()) {
+    if (isNoClear1_1() && !isItemKinopio()) {
         dGameCom::offFuKiDaShiFlag(mPlayerNo, 1);
     }
     setSceneChangeInfo();
@@ -11557,7 +11556,7 @@ void dAcPy_c::setPowerup(PLAYER_POWERUP_e powerup, int) {
     switch (mPowerup) {
         case POWERUP_PROPELLER_SHROOM:
             if (!isItemKinopio()) {
-                if (fn_801477c0()) {
+                if (isNoClear1_1()) {
                     dGameCom::offFuKiDaShiFlag(mPlayerNo, 1);
                 }
                 m_1580 = 0;
@@ -11889,7 +11888,7 @@ void dAcPy_c::updateItemGetEffect() {
     }
 }
 
-bool dAcPy_c::fn_801477c0() {
+bool dAcPy_c::isNoClear1_1() {
     if (dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_MULTIPLAYER_MODE) {
         return false;
     }
@@ -11989,7 +11988,7 @@ void dAcPy_c::managePropelFukidashi() {
                 m_1580 = 1;
                 m_1584 = 480;
             }
-        } else if (m_1584 == 0 && !fn_801477c0()) {
+        } else if (m_1584 == 0 && !isNoClear1_1()) {
             dGameCom::OnlyExitFuKiDaShi(mPlayerNo, 1, 0);
         } else if (!check) {
             dGameCom::OnlyExitFuKiDaShi(mPlayerNo, 1, 0);

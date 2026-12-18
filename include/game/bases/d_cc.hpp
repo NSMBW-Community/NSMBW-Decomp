@@ -1,6 +1,23 @@
 #pragma once
 #include <types.h>
 #include <game/mLib/m_vec.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+///< @unofficial
+class U32Holder {
+public:
+    U32Holder(u32 value) : mValue(value) {}
+
+    u32 mValue;
+};
+
+class dCc_ADJ_c {
+public:
+    u32 a;
+    U32Holder b;
+    U32Holder c;
+    bool d, e;
+};
 
 class dActor_c;
 
@@ -131,23 +148,8 @@ struct sCcDatNewF {
  */
 class dCc_c {
 public:
-    ///< @unofficial
-    class U32Holder {
-    public:
-        U32Holder(u32 value) : mValue(value) {}
+    SET_GLOBAL_DATA(dCc_ADJ_c);
 
-        u32 mValue;
-    };
-
-    ///< @unofficial
-    struct GlobalData_t {
-        u32 a;
-        U32Holder b;
-        U32Holder c;
-        bool d, e;
-    };
-
-public:
     dCc_c(); ///< Constructs a new collider.
     virtual ~dCc_c(); ///< Destroys the collider.
 

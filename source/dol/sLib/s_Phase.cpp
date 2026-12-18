@@ -1,17 +1,17 @@
 #include <game/sLib/s_Phase.hpp>
 
-sPhase_c::sPhase_c(phaseMethod *methodList, int count) :
+sPhase_c::sPhase_c(phaseMethod *methodList, u16 count) :
     mpMethodList(methodList),
     mPhaseLength(count),
     mCurrMethod(0) {
 }
 
-sPhase_c::METHOD_RESULT_e sPhase_c::callMethod(void *thisPtr) {
+sPhase_c::STATUS_e sPhase_c::callMethod(void *thisPtr) {
     if (mCurrMethod >= mPhaseLength) {
         return DONE;
     }
 
-    METHOD_RESULT_e result = OK;
+    STATUS_e result = OK;
     while (result == OK) {
         result = (mpMethodList[mCurrMethod])(thisPtr);
 

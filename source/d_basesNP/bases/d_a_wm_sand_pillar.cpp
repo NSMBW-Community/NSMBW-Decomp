@@ -1,4 +1,3 @@
-#include <game/sLib/s_GlobalData.hpp>
 #include <game/bases/d_a_wm_sand_pillar.hpp>
 #include <game/bases/d_wm_lib.hpp>
 #include <game/bases/d_cs_seq_manager.hpp>
@@ -18,7 +17,7 @@ STATE_DEFINE(daWmSandPillar_c, TopWaitFromTheStart);
 ACTOR_PROFILE(WM_SANDPILLAR, daWmSandPillar_c, 0);
 
 template <>
-const daWmSandPillar_c::GlobalData_t sGlobalData_c<daWmSandPillar_c>::mData = {
+const daWmSandPillarAdjMembers_c mADJValue_c<daWmSandPillarAdjMembers_c>::m_member = {
     .mStepInitialScale = { 0.01f, 0.01f, 0.01f },
     .mStepAccel = { 0.001f, 0.003f, 0.003f },
     .mStepMaxScale = { 0.03f, 0.05f, 0.05f },

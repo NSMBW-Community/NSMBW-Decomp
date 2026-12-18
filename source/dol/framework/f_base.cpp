@@ -9,8 +9,8 @@ u32 fBase_c::m_tmpCtParam;
 u8 fBase_c::m_tmpCtGroupType;
 fTrNdBa_c *fBase_c::m_tmpCtConnectParent;
 
-int (*fBase_c::sLoadAsyncCallback)();
-void (*fBase_c::sUnloadCallback)();
+int (*fBase_c::sLoadAsyncCallback)(fBase_c *);
+void (*fBase_c::sUnloadCallback)(fBase_c *);
 
 fBase_c::fBase_c() :
     mUniqueID(m_rootUniqueID),

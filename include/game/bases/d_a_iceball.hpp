@@ -3,6 +3,28 @@
 #include <game/bases/d_actor_state.hpp>
 #include <game/bases/d_circle_light_mask.hpp>
 #include <game/bases/d_heap_allocator.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+class daIceBallAdjMembers_c {
+public:
+    float calcExtraBoost(float speedDiff) const {
+        return speedDiff * mBoostExtraScale;
+    }
+
+    /// Up to this speed, the iceball's speed boost is calculated by multiplying
+    /// the player's speed by mMoveBoostScale.
+    float moveBoostThreshold;
+
+    /// Any speed between 0 and moveBoostThreshold is multiplied by this scale
+    /// to determine the iceball's speed boost on bounce.
+    float mMoveBoostScale;
+
+    /// If the player's speed on iceball bounce is over the boost threshold,
+    /// the extra speed is multiplied by this scale and added to the base speed boost.
+    float mBoostExtraScale;
+
+    float mLightRadius; ///< The radius of the iceball's light mask.
+};
 
 /// @brief An iceball, thrown by the player.
 /// @paramtable
@@ -10,29 +32,11 @@
 /// @ingroup bases
 class daIceBall_c : public dActorState_c {
 public:
+    SET_GLOBAL_DATA(daIceBallAdjMembers_c);
+
     enum CreateKind_e {
         CREATE_ALIVE, ///< Use #smc_MAX_ALIVE_ICEBALL_COUNT.
         CREATE_SPIN ///< Use #smc_MAX_ICEBALL_COUNT.
-    };
-
-    struct GlobalData_t {
-        float calcExtraBoost(float speedDiff) const {
-            return speedDiff * mBoostExtraScale;
-        }
-
-        /// Up to this speed, the iceball's speed boost is calculated by multiplying
-        /// the player's speed by mMoveBoostScale.
-        float moveBoostThreshold;
-
-        /// Any speed between 0 and moveBoostThreshold is multiplied by this scale
-        /// to determine the iceball's speed boost on bounce.
-        float mMoveBoostScale;
-
-        /// If the player's speed on iceball bounce is over the boost threshold,
-        /// the extra speed is multiplied by this scale and added to the base speed boost.
-        float mBoostExtraScale;
-
-        float mLightRadius; ///< The radius of the iceball's light mask.
     };
 
     daIceBall_c() {} ///< Creates a new iceball actor.

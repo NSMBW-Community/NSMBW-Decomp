@@ -3,11 +3,11 @@
 #include <game/bases/d_a_player_demo_manager.hpp>
 #include <game/bases/d_actor_manager.hpp>
 #include <game/bases/d_quake.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
-GLOBAL_DATA_DEF(dEnBoss_c, {
+template <>
+const dEnBossAdjMembers_c mADJValue_c<dEnBossAdjMembers_c>::m_member = {
     false
-});
+};
 
 STATE_VIRTUAL_DEFINE(dEnBoss_c, DemoWait);
 STATE_VIRTUAL_DEFINE_INH(dEnBoss_c, DieFumi, sStateID_c); // [Why is this not properly inherited?]
@@ -137,7 +137,7 @@ void dEnBoss_c::deadAllKill() {
 }
 
 void dEnBoss_c::fumiProc(dActor_c *actor) {
-    if (sGlobalData_c<dEnBoss_c>::mData.mInstantKill) {
+    if (GLOBAL_DATA.mInstantKill) {
         mpBossLife->mLife = 0;
     } else {
         mpBossLife->updateFumi();
@@ -171,7 +171,7 @@ bool dEnBoss_c::hitCallback_Fire(dCc_c *self, dCc_c *other) {
     int prevLives = getLife();
     int newLives = mpBossLife->updateFire();
 
-    if (sGlobalData_c<dEnBoss_c>::mData.mInstantKill) {
+    if (GLOBAL_DATA.mInstantKill) {
         mpBossLife->mLife = 0;
     }
 
@@ -210,7 +210,7 @@ bool dEnBoss_c::hitCallback_Shell(dCc_c *self, dCc_c *other) {
     int prevLives = getLife();
     int newLives = mpBossLife->updateShell();
 
-    if (sGlobalData_c<dEnBoss_c>::mData.mInstantKill) {
+    if (GLOBAL_DATA.mInstantKill) {
         mpBossLife->mLife = 0;
     }
 
@@ -251,7 +251,7 @@ bool dEnBoss_c::hitCallback_HipAttk(dCc_c *self, dCc_c *other) {
     tenmetsuReady();
     mpBossLife->updateHipAtk();
 
-    if (sGlobalData_c<dEnBoss_c>::mData.mInstantKill) {
+    if (GLOBAL_DATA.mInstantKill) {
         mpBossLife->mLife = 0;
     }
 
@@ -285,7 +285,7 @@ bool dEnBoss_c::hitCallback_Spin(dCc_c *self, dCc_c *other) {
     tenmetsuReady();
     mpBossLife->updateFumi();
 
-    if (sGlobalData_c<dEnBoss_c>::mData.mInstantKill) {
+    if (GLOBAL_DATA.mInstantKill) {
         mpBossLife->mLife = 0;
     }
 
@@ -320,7 +320,7 @@ bool dEnBoss_c::hitCallback_Star(dCc_c *self, dCc_c *other) {
     tenmetsuReady();
     mpBossLife->updateStar();
 
-    if (sGlobalData_c<dEnBoss_c>::mData.mInstantKill) {
+    if (GLOBAL_DATA.mInstantKill) {
         mpBossLife->mLife = 0;
     }
 
@@ -346,7 +346,7 @@ void dEnBoss_c::setDeathInfo_Quake(int) {
     tenmetsuReady();
     mpBossLife->updateQuake();
 
-    if (sGlobalData_c<dEnBoss_c>::mData.mInstantKill) {
+    if (GLOBAL_DATA.mInstantKill) {
         mpBossLife->mLife = 0;
     }
 

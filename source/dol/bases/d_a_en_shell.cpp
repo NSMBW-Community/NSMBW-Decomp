@@ -6,7 +6,6 @@
 #include <game/bases/d_enemy_manager.hpp>
 #include <game/bases/d_score_manager.hpp>
 #include <game/bases/d_res_mng.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <constants/sound_list.h>
 
 STATE_VIRTUAL_DEFINE(daEnShell_c, Sleep);
@@ -20,8 +19,8 @@ STATE_VIRTUAL_DEFINE(daEnShell_c, DieFall);
 static const float l_slide_throw_speed[] = { 2.5f, -2.5f };
 static const float l_slide_max_speed[] = { 3.0f, -3.0f };
 
-template<>
-const daEnShell_c::GlobalData_t sGlobalData_c<daEnShell_c>::mData = {
+template <>
+const daEnShellAdjM_c mADJValue_c<daEnShellAdjM_c>::m_member = {
     0xc00,
     0x1d00,
     1.5f,1.0f

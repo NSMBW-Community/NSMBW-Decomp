@@ -2,16 +2,19 @@
 
 #include <game/bases/d_actor_state.hpp>
 #include <game/bases/d_enemy_boss.hpp>
-#include <game/sLib/s_GlobalData.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+class daBossDemoAdjMembers_c {
+public:
+    bool mForceOtehonClear;
+};
 
 /// @brief Base class for boss battle cutscene managers.
 /// @statetable
 /// @ingroup bases
 class daBossDemo_c : public dActorState_c {
 public:
-    struct GlobalData_t {
-        bool mForceOtehonClear;
-    };
+    SET_GLOBAL_DATA(daBossDemoAdjMembers_c);
 
     daBossDemo_c() : dActorState_c() {} ///< @copydoc dActorState_c::dActorState_c
     ~daBossDemo_c() {} ///< @copydoc dActorState_c::~dActorState_c

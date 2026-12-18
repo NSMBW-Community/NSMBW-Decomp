@@ -192,19 +192,19 @@ void dSys_c::create() {
 
 namespace {
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_0(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_0(void *) {
     dDyl::InitAsync();
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_1(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_1(void *) {
     if (dDyl::InitAsyncIsDone()) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_4(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_4(void *) {
     dBase_c::initLoader();
     return sPhase_c::OK;
 }
@@ -277,7 +277,7 @@ void dSys_c::execute() {
 mDvd_toMainRam_c *dSystem::l_breffCommand;
 mDvd_toMainRam_c *dSystem::l_breftCommand;
 
-sPhase_c::METHOD_RESULT_e dSystem::createEffectManagerPhase1(void *) {
+sPhase_c::STATUS_e dSystem::createEffectManagerPhase1(void *) {
     if (l_breffCommand == nullptr) {
         l_breffCommand = mDvd_toMainRam_c::create("/Effect/effect_wnmario.breff", 0, s_EffectManagerHeap2);
         if (l_breffCommand == nullptr) {
@@ -296,7 +296,7 @@ sPhase_c::METHOD_RESULT_e dSystem::createEffectManagerPhase1(void *) {
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e dSystem::createEffectManagerPhase2(void *) {
+sPhase_c::STATUS_e dSystem::createEffectManagerPhase2(void *) {
     EffectManager_c::create(s_EffectManagerHeap1, s_EffectManagerHeap2);
     s_EffectManagerHeap2->dump();
     EffectManager_c::setResource(l_breffCommand->mpData, l_breftCommand->mpData);
@@ -310,7 +310,7 @@ sPhase_c::METHOD_RESULT_e dSystem::createEffectManagerPhase2(void *) {
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e dSystem::createFontManagerPhase(void *) {
+sPhase_c::STATUS_e dSystem::createFontManagerPhase(void *) {
     if (!dFontMng_c::create(s_FontManagerHeap)) {
         return sPhase_c::WAIT;
     }
@@ -322,7 +322,7 @@ sPhase_c::METHOD_RESULT_e dSystem::createFontManagerPhase(void *) {
 const char dSystem::sc_MessageManagerHeapName[] = MESSAGE_MANAGER_HEAP_NAME;
 EGG::Heap *dSystem::s_MessageManagerHeap;
 
-sPhase_c::METHOD_RESULT_e dSystem::createMessageManagerPhase(void *) {
+sPhase_c::STATUS_e dSystem::createMessageManagerPhase(void *) {
     if (s_MessageManagerHeap == nullptr) {
         s_MessageManagerHeap = mHeap::createFrmHeap(HEAP_SIZE_MESSAGE_MANAGER, mHeap::g_gameHeaps[mHeap::GAME_HEAP_MEM2], dSystem::sc_MessageManagerHeapName, 0x20, mHeap::OPT_THREAD_SAFE);
     }

@@ -4,6 +4,19 @@
 #include <game/bases/d_player_orchestra.hpp>
 #include <game/bases/d_propel_parts.hpp>
 #include <game/bases/d_pc.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+class dAcPy_HIO_c {
+public:
+    float f1, f2, mSandSinkRate, f4, f5, f6, f7, f8;
+    mVec3_c mPos[3];
+    float mThrowSpeed1;
+    float mThrowSpeed2;
+    float mThrowSpeedMax;
+    float mSpitRelated[4];
+    float mVineSpeedRelated[4];
+    float mKaniSpeedRelated[4];
+};
 
 class daYoshi_c;
 
@@ -13,6 +26,8 @@ class daYoshi_c;
  */
 class dAcPy_c : public daPlBase_c {
 public:
+    SET_GLOBAL_DATA(dAcPy_HIO_c);
+
     /// @unofficial
     enum SpinHipAttackSubstate_e {
         SPIN_HIP_ATTACK_ACTION_0,
@@ -161,17 +176,6 @@ public:
     enum LiftUpOpt_e {
         LIFT_UP_OPT_0,
         LIFT_UP_OPT_1
-    };
-
-    struct GlobalData_t {
-        float f1, f2, mSandSinkRate, f4, f5, f6, f7, f8;
-        mVec3_c mPos[3];
-        float mThrowSpeed1;
-        float mThrowSpeed2;
-        float mThrowSpeedMax;
-        float mSpitRelated[4];
-        float mVineSpeedRelated[4];
-        float mKaniSpeedRelated[4];
     };
 
     dAcPy_c();
@@ -516,7 +520,7 @@ public:
 
     daYoshi_c *getRideYoshi();
     bool isNotBalloonCourse();
-    bool fn_801477c0(); ///< @unofficial
+    bool isNoClear1_1();
     void setSceneChangeInfo();
     bool updateRopeAngle();
     void setRopeSwingAnm(float, float);
@@ -696,10 +700,10 @@ public:
     void setCcData();
     void setCcDataDirect();
 
-    void fn_80143060(sBcMany &data1, sBcMany &data2, bool); ///< @unofficial
-    bool fn_80143220(sBcMany &data1, sBcMany &data2); ///< @unofficial
-    void reviseBcDataCarryPlayer(sBcMany &data1, sBcMany &data2); ///< @unofficial
-    void reviseBcDataCarryHardBlock(sBcMany &data1, sBcMany &data2); ///< @unofficial
+    void setCarryPlayerBcSub(sBcMany &data1, sBcMany &data2, bool);
+    bool checkCarryUpPlayerHeadBG(sBcMany &data1, sBcMany &data2);
+    void setCarryPlayerBcData(sBcMany &data1, sBcMany &data2);
+    void setCarryBlockBcData(sBcMany &data1, sBcMany &data2);
 
     void setStarBase(StarSet_e, int);
 

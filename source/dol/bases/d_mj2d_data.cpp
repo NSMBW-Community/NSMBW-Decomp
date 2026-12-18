@@ -149,7 +149,7 @@ void dMj2dGame_c::setDeathCount(int world, int level, bool isSwitchPressed, u8 c
 
     // [Hardcoded check for World 3-4]
     if (isSwitchPressed && world == WORLD_3 && level == STAGE_4) {
-        setSwitchDeathCount(count);
+        setDeathCountW3_4Ura(count);
     } else {
         mDeathCount[world][level] = count;
     }
@@ -158,17 +158,17 @@ void dMj2dGame_c::setDeathCount(int world, int level, bool isSwitchPressed, u8 c
 int dMj2dGame_c::getDeathCount(int world, int level, bool isSwitchPressed) const {
     // [Hardcoded check for World 3-4]
     if (isSwitchPressed && world == WORLD_3 && level == STAGE_4) {
-        return getSwitchDeathCount();
+        return getDeathCountW3_4Ura();
     }
 
     return mDeathCount[world][level];
 }
 
-void dMj2dGame_c::setSwitchDeathCount(u8 count) {
+void dMj2dGame_c::setDeathCountW3_4Ura(u8 count) {
     mDeathCountSwitch = count;
 }
 
-int dMj2dGame_c::getSwitchDeathCount() const {
+int dMj2dGame_c::getDeathCountW3_4Ura() const {
     return mDeathCountSwitch;
 }
 

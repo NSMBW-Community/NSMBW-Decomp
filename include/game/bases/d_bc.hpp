@@ -97,7 +97,7 @@ public:
     virtual ~dBc_c();
 
     void init();
-    void set(dActor_c *, const sBcSensorIf_c *, const sBcSensorIf_c *, const sBcSensorIf_c *); ///< @unofficial
+    void set(dActor_c *, const void *, const void *, const void *);
 
     void checkLink();
     bool checkRide();

@@ -2,15 +2,26 @@
 #include <game/bases/d_base.hpp>
 #include <game/bases/d_2d.hpp>
 #include <game/bases/d_SmallScore.hpp>
-#include <game/sLib/s_GlobalData.hpp>
+#include <game/mLib/m_adj_value.hpp>
 #include <constants/game_constants.h>
+
+class dSSMAdjMembers_c {
+public:
+    u8 mUnk[12];
+    float mSmallScoreSize_4_3_X, mSmallScoreSize_4_3_Y;
+    float mSmallScoreSize_16_9_X, mSmallScoreSize_16_9_Y;
+    float mSmallGoalScoreSize_16_9_X, mSmallGoalScoreSize_16_9_Y;
+    float mSmallGoalScoreSize_4_3_X, mSmallGoalScoreSize_4_3_Y;
+    float mScissorSizeX, mScissorSizeY;
+};
 
 /// @brief A manager for the small score popups.
 /// @details See also dSmallScore_c.
 /// @ingroup bases
 class dSmallScoreManager_c : public dBase_c {
-
 public:
+    SET_GLOBAL_DATA(dSSMAdjMembers_c);
+
     dSmallScoreManager_c(); ///< @copydoc fBase_c::fBase_c
     virtual ~dSmallScoreManager_c(); ///< @copydoc fBase_c::~fBase_c
 
@@ -57,16 +68,6 @@ private:
 
 public:
     static dSmallScoreManager_c *m_instance; ///< The instance of the small score manager.
-
-    /// @unofficial
-    struct GlobalData_t {
-        u8 mUnk[12];
-        float mSmallScoreSize_4_3_X, mSmallScoreSize_4_3_Y;
-        float mSmallScoreSize_16_9_X, mSmallScoreSize_16_9_Y;
-        float mSmallGoalScoreSize_16_9_X, mSmallGoalScoreSize_16_9_Y;
-        float mSmallGoalScoreSize_4_3_X, mSmallGoalScoreSize_4_3_Y;
-        float mScissorSizeX, mScissorSizeY;
-    };
 
     static const float c_SMALL_SCORE_SIZE_4_3_X, c_SMALL_SCORE_SIZE_4_3_Y;
     static const float c_SMALL_SCORE_SIZE_16_9_X, c_SMALL_SCORE_SIZE_16_9_Y;

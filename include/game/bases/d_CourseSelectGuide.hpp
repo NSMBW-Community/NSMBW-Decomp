@@ -8,10 +8,18 @@
 #include <game/bases/d_s_world_map_static.hpp>
 #include <game/bases/d_game_key.hpp>
 #include <game/bases/d_info.hpp>
-#include <game/sLib/s_GlobalData.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+class dCSGAdjMembers_c {
+public:
+    short mDispWaitTimer; ///< @copydoc dCourseSelectGuide_c::c_DISP_WAIT_TIMER
+    short mUnk; ///< @unused
+};
 
 /// @brief The world map HUD.
 class dCourseSelectGuide_c {
+public:
+    SET_GLOBAL_DATA(dCSGAdjMembers_c);
 
     /// @brief The text boxes used in the layout.
     /// @unofficial
@@ -101,11 +109,6 @@ class dCourseSelectGuide_c {
     };
 
 public:
-    /// @unofficial
-    struct GlobalData_t {
-        short mDispWaitTimer; ///< @copydoc dCourseSelectGuide_c::c_DISP_WAIT_TIMER
-        short mUnk; ///< @unused
-    };
 
     dCourseSelectGuide_c(); ///< Constructs a new course select guide instance.
     virtual ~dCourseSelectGuide_c(); ///< Destroys the instance.

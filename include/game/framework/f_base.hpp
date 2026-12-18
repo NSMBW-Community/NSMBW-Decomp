@@ -290,8 +290,8 @@ private:
     static fBase_c *fBase_make(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType);
 
 protected:
-    static int (*sLoadAsyncCallback)(); ///< See [Unused Content](#unused-content). @unused
-    static void (*sUnloadCallback)(); ///< See [Unused Content](#unused-content). @unused
+    static int (*sLoadAsyncCallback)(fBase_c *); ///< See [Unused Content](#unused-content). @unused
+    static void (*sUnloadCallback)(fBase_c *); ///< See [Unused Content](#unused-content). @unused
 
 private:
     static fBaseID_e m_rootUniqueID; ///< Unique ID counter for base construction. See #mUniqueID.

@@ -6,16 +6,16 @@
 #include <game/bases/d_multi_manager.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/bases/d_wm_lib.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 STATE_VIRTUAL_DEFINE(daBossDemo_c, Ready);
 STATE_VIRTUAL_DEFINE(daBossDemo_c, BattleStDemo);
 STATE_VIRTUAL_DEFINE(daBossDemo_c, BattleIn);
 STATE_VIRTUAL_DEFINE(daBossDemo_c, BattleEdDemo);
 
-GLOBAL_DATA_DEF(daBossDemo_c, {
+template <>
+const daBossDemoAdjMembers_c mADJValue_c<daBossDemoAdjMembers_c>::m_member = {
     false
-});
+};
 
 int daBossDemo_c::create() {
     if (dActorMng_c::m_instance->mpCurrBossDemo != nullptr) {

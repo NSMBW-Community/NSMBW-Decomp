@@ -5,13 +5,17 @@
 #include <game/bases/d_audio.hpp>
 #include <game/bases/d_heap_allocator.hpp>
 #include <constants/sound_list.h>
+#include <game/mLib/m_adj_value.hpp>
+
+class dEnBossAdjMembers_c {
+public:
+    bool mInstantKill;
+};
 
 /// @brief The base class for boss enemies.
 class dEnBoss_c : public dEn_c {
 public:
-    struct GlobalData_t {
-        bool mInstantKill;
-    };
+    SET_GLOBAL_DATA(dEnBossAdjMembers_c);
 
     dEnBoss_c();
     virtual ~dEnBoss_c();

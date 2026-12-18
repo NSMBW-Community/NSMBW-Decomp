@@ -3,6 +3,14 @@
 #include <game/mLib/m_3d/smdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 #include <game/bases/d_wm_bgm_sync.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+/// @brief The global configuration for the actor.
+class daWmSmallCloudAdjMembers_c {
+public:
+    dWmBgmSync_c::SyncParam_s mBgmParamW6; ///< The BGM sync parameters for World 6.
+    dWmBgmSync_c::SyncParam_s mBgmParam; ///< The BGM sync parameters for all other worlds.
+};
 
 /**
 * @brief The actor for small moving clouds on the World 6 and World 7 maps.
@@ -14,11 +22,7 @@
 */
 class daWmSmallCloud_c : public dWmObjActor_c {
 public:
-    /// @brief The global configuration for the actor.
-    struct GlobalData_t {
-        dWmBgmSync_c::SyncParam_s mBgmParamW6; ///< The BGM sync parameters for World 6.
-        dWmBgmSync_c::SyncParam_s mBgmParam; ///< The BGM sync parameters for all other worlds.
-    };
+    SET_GLOBAL_DATA(daWmSmallCloudAdjMembers_c);
 
     /// @brief The possible cloud models.
     enum MODEL_TYPE_e {

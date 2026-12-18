@@ -29,10 +29,10 @@ public:
 /// @brief System initialization and management functions.
 /// @ingroup bases
 namespace dSystem {
-    sPhase_c::METHOD_RESULT_e createFontManagerPhase(void *);
-    sPhase_c::METHOD_RESULT_e createMessageManagerPhase(void *);
-    sPhase_c::METHOD_RESULT_e createEffectManagerPhase1(void *);
-    sPhase_c::METHOD_RESULT_e createEffectManagerPhase2(void *);
+    sPhase_c::STATUS_e createFontManagerPhase(void *);
+    sPhase_c::STATUS_e createMessageManagerPhase(void *);
+    sPhase_c::STATUS_e createEffectManagerPhase1(void *);
+    sPhase_c::STATUS_e createEffectManagerPhase2(void *);
     void createEffectManagerHeap(EGG::Heap *heap1, EGG::Heap *heap2);
 
     void fixArena();

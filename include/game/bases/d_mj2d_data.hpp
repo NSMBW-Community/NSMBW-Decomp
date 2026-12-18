@@ -234,12 +234,10 @@ private:
     void versionUpdate();
 
     /// @brief Sets the death count for World 3-4 for the worldmap switch-enabled variant.
-    /// @unofficial
-    void setSwitchDeathCount(u8 count);
+    void setDeathCountW3_4Ura(u8 count);
 
     /// @brief Gets the death count for World 3-4 for the worldmap switch-enabled variant.
-    /// @unofficial
-    int getSwitchDeathCount() const;
+    int getDeathCountW3_4Ura() const;
 
     u8 mRevision[2]; ///< The save data version and subversion. See ::SAVE_REVISION_MAJOR and ::SAVE_REVISION_MINOR.
 

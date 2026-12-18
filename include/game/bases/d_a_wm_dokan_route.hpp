@@ -4,6 +4,23 @@
 #include <game/mLib/m_3d/anm_tex_srt.hpp>
 #include <game/mLib/m_3d/mdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+#define WM_DOKAN_NODE_COUNT 6
+
+/// @brief The global configuration for the actor.
+class daWmDokanRouteAdjMembers_c {
+public:
+    float mScaleMultiplier; ///< The scale multiplier to be applied to all pipes.
+    struct {
+        mVec3_c mPosOffset; ///< The offset from the pipe's bone position.
+        float mAnmRate; ///< The animation speed multiplier.
+        s16 mInitialDelay; ///< The initial delay before the pipe begins moving, in frames.
+        s16 mAnimDuration; ///< The total duration of the animation, in frames. This also controls the pipe's length.
+        s16 mDecelDuration; ///< The duration of the animation's deceleration phase, in frames.
+        s16 mDirection; ///< The direction of the pipe. Value is a DIR_e.
+    } mNodeConfigs[WM_DOKAN_NODE_COUNT]; ///< The configuration for each hardcoded pipe instance.
+};
 
 /**
 * @brief The actor for World Map pipes used in course unlock paths.
@@ -14,20 +31,9 @@
 */
 class daWmDokanRoute_c : public dWmObjActor_c {
 public:
-    static const int NODE_COUNT = 6;
+    SET_GLOBAL_DATA(daWmDokanRouteAdjMembers_c);
 
-    /// @brief The global configuration for the actor.
-    struct GlobalData_t {
-        float mScaleMultiplier; ///< The scale multiplier to be applied to all pipes.
-        struct {
-            mVec3_c mPosOffset; ///< The offset from the pipe's bone position.
-            float mAnmRate; ///< The animation speed multiplier.
-            s16 mInitialDelay; ///< The initial delay before the pipe begins moving, in frames.
-            s16 mAnimDuration; ///< The total duration of the animation, in frames. This also controls the pipe's length.
-            s16 mDecelDuration; ///< The duration of the animation's deceleration phase, in frames.
-            s16 mDirection; ///< The direction of the pipe. Value is a DIR_e.
-        } mNodeConfigs[NODE_COUNT]; ///< The configuration for each hardcoded pipe instance.
-    };
+    static const int NODE_COUNT = WM_DOKAN_NODE_COUNT;
 
     /// @brief The available animations for this actor.
     enum ANIM_e {

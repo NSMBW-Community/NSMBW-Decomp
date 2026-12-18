@@ -4,6 +4,15 @@
 #include <game/bases/d_en_fumi_check.hpp>
 #include <game/bases/d_heap_allocator.hpp>
 #include <game/mLib/m_effect.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+class daEnShellAdjM_c {
+public:
+    s16 mSpinSpeed;
+    s16 mUnkSpeed;
+    float mSlideSpeedPowerup;
+    float mSlideSpeedNoPowerup;
+};
 
 /**
  * @brief Base implementation of a shell enemy.
@@ -12,6 +21,8 @@
  */
 class daEnShell_c : public daEnCarry_c {
 public:
+    SET_GLOBAL_DATA(daEnShellAdjM_c);
+
     /// Other actors can extend this enum to add new modes.
     /// @unofficial
     enum ShellMode_e {
@@ -19,13 +30,6 @@ public:
         SHELL_MODE_NOKO_WALK = 1,
         SHELL_MODE_TOGEZO = 1,
         SHELL_MODE_PAIPO
-    };
-
-    struct GlobalData_t {
-        s16 mSpinSpeed;
-        s16 mUnkSpeed;
-        float mSlideSpeedPowerup;
-        float mSlideSpeedNoPowerup;
     };
 
     daEnShell_c();

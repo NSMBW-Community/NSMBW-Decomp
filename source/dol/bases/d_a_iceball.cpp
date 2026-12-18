@@ -9,7 +9,6 @@
 #include <game/bases/d_bg.hpp>
 #include <game/framework/f_profile.hpp>
 #include <game/framework/f_profile_name.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <constants/sound_list.h>
 
 
@@ -19,7 +18,7 @@ int daIceBall_c::sm_IceBallCount[4];
 int daIceBall_c::sm_IceBallAliveCount[4];
 
 template <>
-const daIceBall_c::GlobalData_t sGlobalData_c<daIceBall_c>::mData = {
+const daIceBallAdjMembers_c mADJValue_c<daIceBallAdjMembers_c>::m_member = {
     0.75f,
     1.05f,
     0.6f,
@@ -177,7 +176,7 @@ bool daIceBall_c::checkInitLine(float &groundHeight) {
 }
 
 void daIceBall_c::lightProc() {
-    mLightMask.set(mPos.x, mPos.y, mPos.z, sGlobalData_c<daIceBall_c>::mData.mLightRadius);
+    mLightMask.set(mPos.x, mPos.y, mPos.z, GLOBAL_DATA.mLightRadius);
     mLightMask.execute();
 }
 
@@ -408,16 +407,16 @@ void daIceBall_c::initializeState_Move() {
     static const float cs_max_speed_x[] = {1.5f, -1.5f};
 
     float playerXSpeed = daPyMng_c::getPlayer(mPlayerNo)->mSpeed.x;
-    float moveBoostThreshold = sGlobalData_c<daIceBall_c>::mData.moveBoostThreshold;
-    float moveBoostScale = sGlobalData_c<daIceBall_c>::mData.mMoveBoostScale;
+    float moveBoostThreshold = GLOBAL_DATA.moveBoostThreshold;
+    float moveBoostScale = GLOBAL_DATA.mMoveBoostScale;
 
     float speedBoost;
     if (playerXSpeed > moveBoostThreshold) {
         float baseBoost = moveBoostScale * moveBoostThreshold;
-        speedBoost = baseBoost + sGlobalData_c<daIceBall_c>::mData.calcExtraBoost(playerXSpeed - moveBoostThreshold);
+        speedBoost = baseBoost + GLOBAL_DATA.calcExtraBoost(playerXSpeed - moveBoostThreshold);
     } else if (playerXSpeed < -moveBoostThreshold) {
         float baseBoost = -moveBoostScale * moveBoostThreshold;
-        speedBoost = baseBoost + sGlobalData_c<daIceBall_c>::mData.calcExtraBoost(playerXSpeed + moveBoostThreshold);
+        speedBoost = baseBoost + GLOBAL_DATA.calcExtraBoost(playerXSpeed + moveBoostThreshold);
     } else {
         speedBoost = moveBoostScale * playerXSpeed;
     }

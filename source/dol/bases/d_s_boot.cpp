@@ -36,7 +36,7 @@ dDynamicModuleControl s_DBasesDMC("d_bases", nullptr);
 dDynamicModuleControl s_EnemiesDMC("d_enemies", nullptr);
 dDynamicModuleControl s_En_BossDMC("d_en_boss", nullptr);
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_0a(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_0a(void *) {
     if (s_DBasesDMC.load_async()) {
         s_DBasesDMC.link();
         return sPhase_c::OK;
@@ -44,7 +44,7 @@ sPhase_c::METHOD_RESULT_e myDylinkInitPhase_0a(void *) {
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_0b(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_0b(void *) {
     if (s_EnemiesDMC.load_async()) {
         s_EnemiesDMC.link();
         return sPhase_c::OK;
@@ -52,7 +52,7 @@ sPhase_c::METHOD_RESULT_e myDylinkInitPhase_0b(void *) {
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_0c(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_0c(void *) {
     if (s_En_BossDMC.load_async()) {
         s_En_BossDMC.link();
         return sPhase_c::OK;
@@ -60,7 +60,7 @@ sPhase_c::METHOD_RESULT_e myDylinkInitPhase_0c(void *) {
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_2a(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_2a(void *) {
     if (
         dDyl::LinkASync(fProf::CRSIN) == 1 &&
         dDyl::LinkASync(fProf::STAGE) == 1 &&
@@ -74,39 +74,39 @@ sPhase_c::METHOD_RESULT_e myDylinkInitPhase_2a(void *) {
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_2b(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_2b(void *) {
     if (dDyl::LinkASync(fProf::BOOT) == 1) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_2c(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_2c(void *) {
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_2d(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_2d(void *) {
     if (dDyl::LinkASync(fProf::WORLD_9_DEMO) == 1) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_2e(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_2e(void *) {
     if (dDyl::LinkASync(fProf::WORLD_MAP) == 1) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_3a(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_3a(void *) {
     if (dDyl::LinkASync(fProf::GAME_SETUP) == 1) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myDylinkInitPhase_3b(void *) {
+sPhase_c::STATUS_e myDylinkInitPhase_3b(void *) {
     if (dDyl::LinkASync(fProf::MULTI_PLAY_COURSE_SELECT) == 1) {
         return sPhase_c::OK;
     }
@@ -115,7 +115,7 @@ sPhase_c::METHOD_RESULT_e myDylinkInitPhase_3b(void *) {
 
 } // anonymous namespace
 
-sPhase_c::METHOD_RESULT_e myCreate_linkWaitProc(void *) {
+sPhase_c::STATUS_e myCreate_linkWaitProc(void *) {
     if (dDyl::LinkASync(fProf::YES_NO_WINDOW) != 1) {
         return sPhase_c::WAIT;
     }
@@ -125,15 +125,14 @@ sPhase_c::METHOD_RESULT_e myCreate_linkWaitProc(void *) {
     return sPhase_c::OK;
 }
 
-/// @unofficial
-sPhase_c::METHOD_RESULT_e myCreate_WiiStrap(void *thisPtr) {
+sPhase_c::STATUS_e myCreate_WiiStrapManagerCreateProc(void *thisPtr) {
     dScBoot_c *self = (dScBoot_c *) thisPtr;
     dWiiStrap_c *strapScreen = (dWiiStrap_c *) fBase_c::createChild(fProf::WII_STRAP, self, 0, 0);
     self->mpWiiStrap = strapScreen;
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myCreate_LogoScreen(void *thisPtr) {
+sPhase_c::STATUS_e myCreate_WiiStrap(void *thisPtr) {
     dScBoot_c *self = (dScBoot_c *) thisPtr;
     if (!self->mpWiiStrap->mHasLoadedLayout) {
         return sPhase_c::WAIT;
@@ -141,20 +140,20 @@ sPhase_c::METHOD_RESULT_e myCreate_LogoScreen(void *thisPtr) {
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myCreate_ExtensionMng(void *) {
+sPhase_c::STATUS_e myCreate_ExtensionMng(void *) {
     dWarningManager_c::CreateWarningManager();
     dWarningManager_c::getInstance()->addWarningForbid();
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myCreate_setPainterCallbackProc(void *) {
+sPhase_c::STATUS_e myCreate_setPainterCallbackProc(void *) {
     dGraph_c::ms_Instance->mpPainterFunc = painter;
     return sPhase_c::OK;
 }
 
 sPhase_c::phaseMethod myCreate_PhaseMethod[] = {
+    myCreate_WiiStrapManagerCreateProc,
     myCreate_WiiStrap,
-    myCreate_LogoScreen,
     myCreate_setPainterCallbackProc
 };
 
@@ -168,12 +167,12 @@ void *BootSound(void *) {
     return (void *) 1;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_BootSound(void *) {
+sPhase_c::STATUS_e myReadArc_BootSound(void *) {
     s_dvdcb = mDvd_callback_c::createOrDie(BootSound, nullptr);
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_Sound(void *) {
+sPhase_c::STATUS_e myReadArc_Sound(void *) {
     if (!s_dvdcb->mDone) {
         return sPhase_c::WAIT;
     }
@@ -184,7 +183,7 @@ sPhase_c::METHOD_RESULT_e myReadArc_Sound(void *) {
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_resSndWait(void *thisPtr) {
+sPhase_c::STATUS_e myReadArc_resSndWait(void *thisPtr) {
     dScBoot_c *self = (dScBoot_c *) thisPtr;
     if (dAudio::isLoadedSceneSnd()) {
         self->mSceneSoundLoaded = true;
@@ -193,15 +192,15 @@ sPhase_c::METHOD_RESULT_e myReadArc_resSndWait(void *thisPtr) {
     return sPhase_c::WAIT;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_PhaseHbm_0(void *) {
-    sPhase_c::METHOD_RESULT_e res = sPhase_c::WAIT;
+sPhase_c::STATUS_e myReadArc_PhaseHbm_0(void *) {
+    sPhase_c::STATUS_e res = sPhase_c::WAIT;
     if (dHbm::Manage_c::GetInstance()->Load()) {
         res = sPhase_c::OK;
     }
     return res;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_SaveBanner(void *) {
+sPhase_c::STATUS_e myReadArc_SaveBanner(void *) {
     const char *saveBannerPath = "/EU/save_banner";
     static const char saveBannerName[] = "save_banner"; ///< @unofficial
     dResMng_c::m_instance->setRes(saveBannerPath, saveBannerName, nullptr);
@@ -215,46 +214,45 @@ const char *l_env_names[] = {
     "Env_movie"
 };
 
-sPhase_c::METHOD_RESULT_e myReadArc_RegRes(void *) {
+sPhase_c::STATUS_e myReadArc_RegRes(void *) {
     dResMng_c::m_instance->setRes("Env", l_env_names, ARRAY_SIZE(l_env_names), nullptr);
     return sPhase_c::OK;
 }
 
 
-sPhase_c::METHOD_RESULT_e myReadArc_resWait(void *) {
+sPhase_c::STATUS_e myReadArc_resWait(void *) {
     if (dResMng_c::m_instance->syncAllRes()) {
         return sPhase_c::WAIT;
     }
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_WipeKuppa(void *) {
+sPhase_c::STATUS_e myReadArc_WipeKuppa(void *) {
     if (dWipeKuppa_c::m_instance != nullptr && dWipeKuppa_c::m_instance->createLayout()) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
-sPhase_c::METHOD_RESULT_e myReadArc_WipeDokan(void *) {
+sPhase_c::STATUS_e myReadArc_WipeDokan(void *) {
     if (dWipeDokan_c::m_instance != nullptr && dWipeDokan_c::m_instance->createLayout()) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
-sPhase_c::METHOD_RESULT_e myReadArc_WipeMario(void *) {
+sPhase_c::STATUS_e myReadArc_WipeMario(void *) {
     if (dWipeMario_c::m_instance != nullptr && dWipeMario_c::m_instance->createLayout()) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
-sPhase_c::METHOD_RESULT_e myReadArc_WipeCircle(void *) {
+sPhase_c::STATUS_e myReadArc_WipeCircle(void *) {
     if (dWipeCircle_c::m_instance != nullptr && dWipeCircle_c::m_instance->createLayout()) {
         return sPhase_c::OK;
     }
     return sPhase_c::WAIT;
 }
 
-/// @unofficial
-sPhase_c::METHOD_RESULT_e myCreate_CreateYesNoWindow(void *selfPtr) {
+sPhase_c::STATUS_e myCreate_ManagerCreateProc(void *selfPtr) {
     dScBoot_c *self = (dScBoot_c *) selfPtr;
     dYesNoWindow_c *ynWindow = (dYesNoWindow_c *) fBase_c::createChild(fProf::YES_NO_WINDOW, self, 0, 0);
     self->mpYesNoWindow = ynWindow;
@@ -263,21 +261,21 @@ sPhase_c::METHOD_RESULT_e myCreate_CreateYesNoWindow(void *selfPtr) {
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_ExtensionMng(void *) {
+sPhase_c::STATUS_e myReadArc_ExtensionMng(void *) {
     if (!dWarningManager_c::m_Created) {
         return sPhase_c::WAIT;
     }
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_MakeControllerInformation(void *selfPtr) {
+sPhase_c::STATUS_e myReadArc_MakeControllerInformation(void *selfPtr) {
     dScBoot_c *self = (dScBoot_c *) selfPtr;
     dControllerInformation_c *controllerInfo = (dControllerInformation_c *) fBase_c::createChild(fProf::CONTROLLER_INFORMATION, self, 0, 0);
     self->mpControllerInformation = controllerInfo;
     return sPhase_c::OK;
 }
 
-sPhase_c::METHOD_RESULT_e myReadArc_ReadControllerInformationLayout(void *selfPtr) {
+sPhase_c::STATUS_e myReadArc_ReadControllerInformationLayout(void *selfPtr) {
     dScBoot_c *self = (dScBoot_c *) selfPtr;
     if (!self->mpControllerInformation->mIsCreated) {
         return sPhase_c::WAIT;
@@ -285,8 +283,7 @@ sPhase_c::METHOD_RESULT_e myReadArc_ReadControllerInformationLayout(void *selfPt
     return sPhase_c::OK;
 }
 
-/// @unofficial
-sPhase_c::METHOD_RESULT_e myCreate_YesNoWindowReady(void *selfPtr) {
+sPhase_c::STATUS_e myReadArc_ManagerCreateProc(void *selfPtr) {
     dScBoot_c *self = (dScBoot_c *) selfPtr;
     dYesNoWindow_c *ynWindow = self->mpYesNoWindow;
     dSelectCursor_c *selectCursor = self->mpSelectCursor;
@@ -300,8 +297,8 @@ sPhase_c::phaseMethod myBackGround_PhaseMethod[] = {
     myCreate_linkWaitProc,
     dSystem::createFontManagerPhase,
     dSystem::createMessageManagerPhase,
-    myCreate_CreateYesNoWindow,
-    myCreate_YesNoWindowReady,
+    myCreate_ManagerCreateProc,
+    myReadArc_ManagerCreateProc,
     myCreate_ExtensionMng,
     myReadArc_ExtensionMng,
     myReadArc_PhaseHbm_0,

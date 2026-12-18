@@ -43,16 +43,4 @@ public:
 protected:
     const char* mpKindString; ///< The base's kind string. @unused
     const char* mpNameString; ///< The base's profile name string. @unused
-
-private:
-    /// @brief Module loading callback for the scrapped relocatable profile system.
-    /// @unofficial
-    /// @unused
-    /// @return Always returns @ref fBase_c::PACK_RESULT_e::FAILED "FAILED".
-    static int loadAsyncCallback();
-
-    /// @brief Module unloading callback for the scrapped relocatable profile system.
-    /// @unofficial
-    /// @unused
-    static void unloadCallback();
 };

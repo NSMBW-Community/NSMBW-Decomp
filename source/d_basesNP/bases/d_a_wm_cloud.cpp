@@ -3,7 +3,6 @@
 #include <game/bases/d_w_camera.hpp>
 #include <game/bases/d_wm_lib.hpp>
 #include <game/bases/d_a_wm_cloud.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 const char *daWmCloud_c::sGroupNodeNames[] = {
     "group01",
@@ -34,7 +33,7 @@ void DUMMY_UNUSED() {
 }
 
 template <>
-const daWmCloud_c::GlobalData_t sGlobalData_c<daWmCloud_c>::mData = {
+const daWmCloudAdjMembers_c mADJValue_c<daWmCloudAdjMembers_c>::m_member = {
     0.0f,
     {
         300.0f,

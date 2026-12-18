@@ -5,7 +5,6 @@
 #include <game/bases/d_wm_lib.hpp>
 #include <game/bases/d_info.hpp>
 #include <game/bases/d_wm_se_manager.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 const char *daWmDokanRoute_c::sPointNames[] = {
     "W601",
@@ -19,7 +18,7 @@ const char *daWmDokanRoute_c::sPointNames[] = {
 ACTOR_PROFILE(WM_DOKANROUTE, daWmDokanRoute_c, 0);
 
 template <>
-const daWmDokanRoute_c::GlobalData_t sGlobalData_c<daWmDokanRoute_c>::mData = {
+const daWmDokanRouteAdjMembers_c mADJValue_c<daWmDokanRouteAdjMembers_c>::m_member = {
     1.0f,
     {
         {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 60, 98, 30, daWmDokanRoute_c::EAST},

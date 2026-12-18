@@ -249,6 +249,7 @@ void daPyMng_c::createCourseInit() {
     decideCtrlPlrNo();
 
     if (dScStage_c::m_isStaffCredit) {
+        static const float scDeadstrippedLocal = 0.0f;
         static const float scStaffCreditOffsetX[PLAYER_COUNT] = { -184.0f, 200.0f, -208.0f, 224.0f };
         static const float scStaffCreditOffsetY[PLAYER_COUNT] = { -48.0f, -48.0f, 0.0f, 0.0f };
         mVec3_c setPos = getPlayerSetPos(stage->mCurrFile, stage->mCurrGotoNo);

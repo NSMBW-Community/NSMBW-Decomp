@@ -4,13 +4,12 @@
 #include <game/bases/d_res_mng.hpp>
 #include <game/bases/d_s_world_map_static.hpp>
 #include <game/bases/d_wm_lib.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <MSL/cstdio>
 
 ACTOR_PROFILE(WM_SMALLCLOUD, daWmSmallCloud_c, 0);
 
 template <>
-const daWmSmallCloud_c::GlobalData_t sGlobalData_c<daWmSmallCloud_c>::mData = {
+const daWmSmallCloudAdjMembers_c mADJValue_c<daWmSmallCloudAdjMembers_c>::m_member = {
     .mBgmParamW6 = { 8, 0 },
     .mBgmParam = { 8, 0 }
 };

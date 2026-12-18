@@ -2,7 +2,6 @@
 #include <game/bases/d_actor.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/bases/d_bg.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <nw4r/math.h>
 #include <game/cLib/c_math.hpp>
 
@@ -10,7 +9,7 @@ dCc_c *dCc_c::mEntryN;
 dCc_c *dCc_c::mEntryB;
 
 template <>
-const dCc_c::GlobalData_t sGlobalData_c<dCc_c>::mData = {
+const dCc_ADJ_c mADJValue_c<dCc_ADJ_c>::m_member = {
     0,
     0xa000a0, 0xa00000a0,
     true, true

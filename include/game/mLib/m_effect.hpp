@@ -8,14 +8,16 @@ namespace mEf {
 
 class effect_c : public EGG::Effect {
 public:
+    typedef void CallbackFunc(nw4r::ef::Particle *, ulong);
+
     effect_c() {}
 
     virtual void reset();
     virtual bool createEffect(const char *, int);
     virtual bool createEffect(const char *, ulong, const mVec3_c *, const mAng3_c *, const mVec3_c *);
     virtual bool createEffect(const char *, ulong, const mMtx_c *);
-    virtual void vfa8();
-    virtual void vfac();
+    virtual void createEffectCallBack(const char *, ulong, const mVec3_c *, const mAng3_c *, const mVec3_c *, CallbackFunc *, ulong);
+    virtual void createEffectCallBack(const char *, ulong, const mMtx_c *, CallbackFunc *, ulong);
     virtual bool follow(const mVec3_c *, const mAng3_c *, const mVec3_c *);
     virtual bool follow(const mMtx_c *);
 
@@ -33,8 +35,8 @@ public:
     virtual bool createEffect(const char *, int);
     virtual bool createEffect(const char *, ulong, const mVec3_c *, const mAng3_c *, const mVec3_c *);
     virtual bool createEffect(const char *, ulong, const mMtx_c *);
-    virtual void vfa8();
-    virtual void vfac();
+    virtual void createEffectCallBack(const char *, ulong, const mVec3_c *, const mAng3_c *, const mVec3_c *, CallbackFunc *, ulong);
+    virtual void createEffectCallBack(const char *, ulong, const mMtx_c *, CallbackFunc *, ulong);
     virtual bool follow(const mVec3_c *, const mAng3_c *, const mVec3_c *);
     virtual bool follow(const mMtx_c *);
     virtual bool isActive();

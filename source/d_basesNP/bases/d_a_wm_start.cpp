@@ -7,12 +7,11 @@
 #include <game/bases/d_w_camera.hpp>
 #include <game/bases/d_wm_effect_manager.hpp>
 #include <game/bases/d_wm_lib.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 ACTOR_PROFILE(WM_START, daWmStart_c, 0);
 
 template <>
-const daWmStart_c::GlobalData_t sGlobalData_c<daWmStart_c>::mData = {
+const daWmStartAdjMembers_c mADJValue_c<daWmStartAdjMembers_c>::m_member = {
     .mCameraParams = { 0.1f, 12.0f, 1.0f, 0.0f },
 };
 
