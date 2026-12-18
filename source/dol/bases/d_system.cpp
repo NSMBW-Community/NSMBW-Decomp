@@ -25,7 +25,7 @@
 #include <game/mLib/m_heap.hpp>
 #include <game/mLib/m_pad.hpp>
 #include <game/mLib/m_video.hpp>
-#include <game/sLib/s_Phase.hpp>
+#include <game/sLib/s_phase.hpp>
 #include <lib/egg/core/eggSystem.h>
 #include <lib/egg/core/eggTextureBuffer.h>
 #include <lib/revolution/KPAD.h>

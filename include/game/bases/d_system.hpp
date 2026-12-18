@@ -1,6 +1,6 @@
 #pragma once
 
-#include <game/sLib/s_Phase.hpp>
+#include <game/sLib/s_phase.hpp>
 #include <game/mLib/m_dvd.hpp>
 #include <lib/egg/core/eggHeap.h>
 #include <lib/egg/core/eggExpHeap.h>

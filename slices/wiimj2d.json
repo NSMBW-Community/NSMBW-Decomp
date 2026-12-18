@@ -933,20 +933,20 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/anm_chr.cpp",
+            "source": "dol/mLib/m_3d_anmChr.cpp",
             "memoryRanges": {
                 ".text": "0x15ea90-0x15eee0",
                 ".sdata2": "0x2bd8-0x2be8"
             }
         },
         {
-            "source": "dol/mLib/m_3d/anm_chr_blend.cpp",
+            "source": "dol/mLib/m_3d_anmChrBlend.cpp",
             "memoryRanges": {
                 ".text": "0x15eee0-0x15f1e0"
             }
         },
         {
-            "source": "dol/mLib/m_3d/anm_mat_clr.cpp",
+            "source": "dol/mLib/m_3d_anmMatClr.cpp",
             "memoryRanges": {
                 ".text": "0x15f1e0-0x15fde0",
                 ".data": "0x2b1c0-0x2b1f0",
@@ -954,7 +954,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/anm_tex_pat.cpp",
+            "source": "dol/mLib/m_3d_anmTexPat.cpp",
             "memoryRanges": {
                 ".text": "0x15fde0-0x1609c0",
                 ".data": "0x2b1f0-0x2b220",
@@ -962,7 +962,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/anm_tex_srt.cpp",
+            "source": "dol/mLib/m_3d_anmTexSrt.cpp",
             "memoryRanges": {
                 ".text": "0x1609c0-0x161600",
                 ".data": "0x2b220-0x2b250",
@@ -970,14 +970,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/anm_vis.cpp",
+            "source": "dol/mLib/m_3d_anmVis.cpp",
             "memoryRanges": {
                 ".text": "0x161600-0x161880",
                 ".sdata2": "0x2c18-0x2c28"
             }
         },
         {
-            "source": "dol/mLib/m_3d/banm.cpp",
+            "source": "dol/mLib/m_3d_banm.cpp",
             "memoryRanges": {
                 ".text": "0x161880-0x161ac0",
                 ".data": "0x2b250-0x2b298",
@@ -985,14 +985,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/bmdl.cpp",
+            "source": "dol/mLib/m_3d_bmdl.cpp",
             "memoryRanges": {
                 ".text": "0x161ac0-0x162500",
                 ".data": "0x2b298-0x2b2b8"
             }
         },
         {
-            "source": "dol/mLib/m_3d/calc_ratio.cpp",
+            "source": "dol/mLib/m_3d_calcRatio.cpp",
             "memoryRanges": {
                 ".text": "0x162500-0x1626d0",
                 ".data": "0x2b2b8-0x2b2c8",
@@ -1000,7 +1000,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/fanm.cpp",
+            "source": "dol/mLib/m_3d_fanm.cpp",
             "memoryRanges": {
                 ".text": "0x1626d0-0x162be0",
                 ".data": "0x2b2c8-0x2b2e0",
@@ -1008,14 +1008,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/m_3d_capture.cpp",
+            "source": "dol/mLib/m_3d_capture.cpp",
             "memoryRanges": {
                 ".text": "0x162be0-0x162f20",
                 ".sdata2": "0x2c40-0x2c48"
             }
         },
         {
-            "source": "dol/mLib/m_3d/mdl.cpp",
+            "source": "dol/mLib/m_3d_mdl.cpp",
             "memoryRanges": {
                 ".text": "0x162f20-0x1639d0",
                 ".data": "0x2b2e0-0x2b318",
@@ -1023,14 +1023,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d/scn_leaf.cpp",
+            "source": "dol/mLib/m_3d_scnLeaf.cpp",
             "memoryRanges": {
                 ".text": "0x1639d0-0x163cb0",
                 ".data": "0x2b318-0x2b330"
             }
         },
         {
-            "source": "dol/mLib/m_3d/smdl.cpp",
+            "source": "dol/mLib/m_3d_smdl.cpp",
             "memoryRanges": {
                 ".text": "0x163cb0-0x163e20",
                 ".data": "0x2b330-0x2b350"
@@ -1090,9 +1090,15 @@
             }
         },
         {
-            "source": "dol/mLib/m_heap.cpp",
+            "source": "dol/mLib/m_heap_base.cpp",
             "memoryRanges": {
-                ".text": "0x167e70-0x168560",
+                ".text": "0x167e70-0x1682b0"
+            }
+        },
+        {
+            "source": "dol/mLib/m_heap_game.cpp",
+            "memoryRanges": {
+                ".text": "0x1682b0-0x168560",
                 ".rodata": "0x7d60-0x7d70",
                 ".data": "0x2b7a8-0x2b8c0",
                 ".bss": "0x265c8-0x265d8",

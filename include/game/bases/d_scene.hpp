@@ -1,7 +1,7 @@
 #pragma once
 #include <game/bases/d_base.hpp>
 #include <game/framework/f_profile.hpp>
-#include <game/sLib/s_Phase.hpp>
+#include <game/sLib/s_phase.hpp>
 
 /// @brief The minimum required implementation for a scene base.
 /// @ingroup bases

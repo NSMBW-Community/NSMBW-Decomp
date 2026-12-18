@@ -1,4 +1,4 @@
-#include <game/sLib/s_Phase.hpp>
+#include <game/sLib/s_phase.hpp>
 
 sPhase_c::sPhase_c(phaseMethod *methodList, u16 count) :
     mpMethodList(methodList),
