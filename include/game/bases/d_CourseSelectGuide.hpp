@@ -10,6 +10,8 @@
 #include <game/bases/d_info.hpp>
 #include <game/mLib/m_adj_value.hpp>
 
+/// @brief The configuration for dCourseSelectGuide_c.
+/// @ingroup bases
 class dCSGAdjMembers_c {
 public:
     short mDispWaitTimer; ///< @copydoc dCourseSelectGuide_c::c_DISP_WAIT_TIMER
@@ -17,6 +19,8 @@ public:
 };
 
 /// @brief The world map HUD.
+/// @ingroup bases
+/// @statetable
 class dCourseSelectGuide_c {
 public:
     SET_GLOBAL_DATA(dCSGAdjMembers_c);

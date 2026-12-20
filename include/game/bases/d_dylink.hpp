@@ -56,7 +56,7 @@ namespace dDyl {
     * @brief Initializes the dynamic module system.
     *
     * The initialization occurs in two steps:
-    * - #Init, which is run synchronously.
+    * - #cCc_Init, which is run synchronously.
     * - DynamicModuleCallback::InitCallback, which is run asynchronously.
     */
     void InitAsync();

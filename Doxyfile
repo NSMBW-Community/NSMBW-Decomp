@@ -467,6 +467,7 @@ MACRO_EXPANSION        = YES
 
 PREDEFINED             += "STATE_VIRTUAL_FUNC_DECLARE(class,name)=static sFStateVirtualID_c<class> StateID_##name"
 PREDEFINED             += "STATE_FUNC_DECLARE(class, name)=static sFStateID_c<class> StateID_##name"
+PREDEFINED             += "SET_GLOBAL_DATA(type)="
 
 #---------------------------------------------------------------------------
 # Configuration options related to diagram generator tools

@@ -90,7 +90,7 @@ public:
  */
 class dBossLife_Common_c : public dBossLifeInf_c {
 public:
-    dBossLife_Common_c(int num) : dBossLifeInf_c(num) {} ///< @copydoc dBossLifeInf_c::dBossLifeInf_c
+    dBossLife_Common_c(int num) : dBossLifeInf_c(num) {} ///< @copybrief dBossLifeInf_c::dBossLifeInf_c
     virtual ~dBossLife_Common_c() {} ///< @copydoc dBossLifeInf_c::~dBossLifeInf_c
 
     /// @brief Gets the current section (zero-indexed).

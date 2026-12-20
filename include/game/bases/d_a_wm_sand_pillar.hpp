@@ -10,7 +10,8 @@
 
 #define WM_SAND_PILLAR_NODE_COUNT 3
 
-/// @brief The global configuration for the actor.
+/// @brief The configuration for daWmSandPillar_c.
+/// @ingroup bases
 class daWmSandPillarAdjMembers_c {
 public:
     float mStepInitialScale[WM_SAND_PILLAR_NODE_COUNT]; ///< The initial scale step when moving.
@@ -92,5 +93,5 @@ public:
     STATE_FUNC_DECLARE(daWmSandPillar_c, TopWaitForever); ///< Waiting indefinitely at the top.
     STATE_FUNC_DECLARE(daWmSandPillar_c, TopWaitFromTheStart); ///< Initializing directly at the top before waiting indefinitely.
 
-    ACTOR_PARAM_CONFIG(Node, 0, 8); ///< The index into the @ref GlobalData_t "hardcoded node configuration".
+    ACTOR_PARAM_CONFIG(Node, 0, 8); ///< The index into the @ref daWmSandPillarAdjMembers_c "hardcoded node configuration".
 };

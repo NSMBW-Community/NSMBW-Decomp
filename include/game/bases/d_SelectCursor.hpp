@@ -6,7 +6,7 @@
 
 /// @brief Manages the animated L-shaped corner rectangles around selected buttons.
 /// @details Owns and updates multiple @ref dSelectCursor_c::Layout_c "cursor layout instances"
-/// that can be attached to target @ref nw4r::lyt::Pane "panes".
+/// that can be attached to target panes.
 /// @todo Add the draw order values to the dedicated enum.
 /// @ingroup bases
 class dSelectCursor_c : public dBase_c {

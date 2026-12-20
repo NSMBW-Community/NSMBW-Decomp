@@ -9,7 +9,8 @@
 
 #define WM_CLOUD_NODE_COUNT 20
 
-/// @brief The global configuration for the actor.
+/// @brief The configuration for daWmCloud_c.
+/// @ingroup bases
 class daWmCloudAdjMembers_c {
 public:
     float mUnk; ///< @unused

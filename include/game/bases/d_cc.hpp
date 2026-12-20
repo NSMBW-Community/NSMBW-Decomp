@@ -2,6 +2,7 @@
 #include <types.h>
 #include <game/mLib/m_vec.hpp>
 #include <game/mLib/m_adj_value.hpp>
+/// @file
 
 ///< @unofficial
 class U32Holder {
@@ -145,6 +146,7 @@ struct sCcDatNewF {
  *
  * It also includes logic that handles collisions
  * within a horizontally looping stage (like 2-C).
+ * @ingroup bases
  */
 class dCc_c {
 public:
@@ -319,7 +321,7 @@ public:
     u16 mAttSent; ///< The attack types sent by this collider in the previous collisions.
     u16 mAttReceived; ///< The attack types received by this collider in the previous collisions.
 
-    u8 mShape; ///< The shape of the collider. See @ref CC_SHAPE_e .
+    u8 mShape; ///< The shape of the collider. See CC_SHAPE_e.
 
     /**
      * @brief The non-collide mask for this collider.

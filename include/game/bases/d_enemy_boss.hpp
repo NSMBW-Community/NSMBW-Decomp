@@ -7,12 +7,15 @@
 #include <constants/sound_list.h>
 #include <game/mLib/m_adj_value.hpp>
 
+/// @brief The configuration for dEnBoss_c.
+/// @ingroup bases
 class dEnBossAdjMembers_c {
 public:
     bool mInstantKill;
 };
 
 /// @brief The base class for boss enemies.
+/// @ingroup bases
 class dEnBoss_c : public dEn_c {
 public:
     SET_GLOBAL_DATA(dEnBossAdjMembers_c);

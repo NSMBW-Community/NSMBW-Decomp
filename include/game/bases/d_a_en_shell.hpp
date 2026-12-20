@@ -6,6 +6,8 @@
 #include <game/mLib/m_effect.hpp>
 #include <game/mLib/m_adj_value.hpp>
 
+/// @brief The configuration for daEnShell_c.
+/// @ingroup bases
 class daEnShellAdjM_c {
 public:
     s16 mSpinSpeed;

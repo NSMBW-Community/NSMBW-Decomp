@@ -458,7 +458,7 @@ public:
         STATUS_5E,
         STATUS_5F,
         STATUS_ENEMY_STAGE_CLEAR, ///< The player has cleared an enemy ambush.
-        STATUS_JUMP_COUNT_INCREASED, ///< The @ref mJumpComboTimer "jump combo counter" was incremented this frame.
+        STATUS_JUMP_COUNT_INCREASED, ///< The @ref dAcPy_c::mJumpComboTimer "jump combo counter" was incremented this frame.
         STATUS_62,
         STATUS_63,
         STATUS_64,

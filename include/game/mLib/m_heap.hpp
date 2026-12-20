@@ -5,14 +5,14 @@
 #include <lib/egg/core/eggUnitHeap.h>
 
 /**
- * @brief Provides high-level heap management utilities built on top of the @ref EGG heap system.
+ * @brief Provides high-level heap management utilities built on top of the EGG heap system.
  * @details The mHeap namespace wraps and extends the functionality of the EGG heap framework, providing
  * helper functions for creating and managing different heap types used by the game.
  *
  * It supports:
- * - @ref EGG::ExpHeap "Expandable heaps".
- * - @ref EGG::FrmHeap "Frame heaps".
- * - @ref EGG::UnitHeap "Unit heaps".
+ * - Expandable heaps (EGG::ExpHeap).
+ * - Frame heaps (EGG::FrmHeap).
+ * - Unit heaps (EGG::UnitHeap).
  *
  * It also manages various game-specific heaps:
  * - The @ref g_gameHeaps "game heaps", used for most game-related content. One game heap is created in MEM1 and one in MEM2.
@@ -56,20 +56,20 @@ namespace mHeap {
     void saveCurrentHeap();
     void restoreCurrentHeap(); ///< Restores the previously saved heap as current.
 
-    /// @brief Calculates the total required size for an @ref EGG::ExpHeap "expandable heap", including internal overhead.
+    /// @brief Calculates the total required size for an expandable heap, including internal overhead.
     /// @param size The requested usable size.
     /// @param align The lignment requirement.
     /// @return The total allocation size required.
     size_t expHeapCost(size_t size, ulong align);
 
-    /// @brief Calculates the total required size for a @ref EGG::FrmHeap "frame heap", including internal overhead.
+    /// @brief Calculates the total required size for a frame heap, including internal overhead.
     /// @param size The requested usable size.
     /// @param align The lignment requirement.
     /// @return The total allocation size required.
     size_t frmHeapCost(size_t size, ulong align);
 
     /**
-    * @brief Calculates the total required size for an @ref EGG::UnitHeap "unit heap", including internal overhead.
+    * @brief Calculates the total required size for an unit heap, including internal overhead.
     * @param size The requested usable size.
     * @param count The number of units.
     * @param align The lignment requirement.
@@ -136,7 +136,7 @@ namespace mHeap {
     }
 
     /**
-     * @brief Creates a generic expandable heap, with @ref MEM_EXP_HEAP_ALLOC_FAST "fast allocation mode" and @ref OPT_THREAD_SAFE "thread-safe de/allocation".
+     * @brief Creates a generic expandable heap, with fast allocation mode and @ref OPT_THREAD_SAFE "thread-safe de/allocation".
      * @param size The heap size.
      * @param parent The parent heap.
      * @param name The heap name, or @p nullptr .

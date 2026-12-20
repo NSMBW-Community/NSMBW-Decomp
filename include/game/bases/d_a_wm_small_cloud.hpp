@@ -5,7 +5,8 @@
 #include <game/bases/d_wm_bgm_sync.hpp>
 #include <game/mLib/m_adj_value.hpp>
 
-/// @brief The global configuration for the actor.
+/// @brief The configuration for daWmSmallCloud_c.
+/// @ingroup bases
 class daWmSmallCloudAdjMembers_c {
 public:
     dWmBgmSync_c::SyncParam_s mBgmParamW6; ///< The BGM sync parameters for World 6.

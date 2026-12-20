@@ -5,6 +5,8 @@
 #include <game/mLib/m_adj_value.hpp>
 #include <constants/game_constants.h>
 
+/// @brief The configuration for dSmallScoreManager_c.
+/// @ingroup bases
 class dSSMAdjMembers_c {
 public:
     u8 mUnk[12];

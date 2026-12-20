@@ -8,7 +8,8 @@
 
 #define WM_DOKAN_NODE_COUNT 6
 
-/// @brief The global configuration for the actor.
+/// @brief The configuration for daWmDokanRoute_c.
+/// @ingroup bases
 class daWmDokanRouteAdjMembers_c {
 public:
     float mScaleMultiplier; ///< The scale multiplier to be applied to all pipes.
@@ -24,7 +25,7 @@ public:
 
 /**
 * @brief The actor for World Map pipes used in course unlock paths.
-* @details All instances of this actor are hardcoded and selected via the #Node parameter,
+* @details All instances of this actor are hardcoded and selected via the Node parameter,
 * obtained via the bone name. Each index corresponds to a specific, predefined location on the World Map.
 * @ingroup bases
 * @paramtable
@@ -113,5 +114,5 @@ public:
     static const u8 sExitTypes[NODE_COUNT]; ///< The exit type associated with each node. Values are EXIT_TYPE_e. @hideinitializer
     static const char *sPointNames[NODE_COUNT]; ///< The point name associated with each node. @hideinitializer
 
-    ACTOR_PARAM_CONFIG(Node, 0, 8); ///< The index into the @ref GlobalData_t::mNodeConfigs "hardcoded node configuration table".
+    ACTOR_PARAM_CONFIG(Node, 0, 8); ///< The index into the @ref daWmDokanRouteAdjMembers_c::mNodeConfigs "hardcoded node configuration table".
 };

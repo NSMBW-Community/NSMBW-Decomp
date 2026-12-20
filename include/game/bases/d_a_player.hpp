@@ -6,6 +6,8 @@
 #include <game/bases/d_pc.hpp>
 #include <game/mLib/m_adj_value.hpp>
 
+/// @brief The configuration for dAcPy_c.
+/// @ingroup bases
 class dAcPy_HIO_c {
 public:
     float f1, f2, mSandSinkRate, f4, f5, f6, f7, f8;
@@ -20,10 +22,10 @@ public:
 
 class daYoshi_c;
 
-/**
- * @brief The player class for Mario, Luigi and the Toads.
- * @statetable
- */
+/// @brief The player class for Mario, Luigi and the Toads.
+/// @ingroup bases
+/// @statetable
+/// @paramtable
 class dAcPy_c : public daPlBase_c {
 public:
     SET_GLOBAL_DATA(dAcPy_HIO_c);

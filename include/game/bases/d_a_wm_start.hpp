@@ -6,7 +6,8 @@
 #include <game/bases/d_a_wm_kinoko_base.hpp>
 #include <game/mLib/m_adj_value.hpp>
 
-/// @brief The global configuration for the actor.
+/// @brief The global configuration for daWmStart_c.
+/// @ingroup bases
 class daWmStartAdjMembers_c {
 public:
     float mCameraParams[4]; ///< @todo Document this.

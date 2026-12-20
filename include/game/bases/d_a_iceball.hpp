@@ -5,6 +5,8 @@
 #include <game/bases/d_heap_allocator.hpp>
 #include <game/mLib/m_adj_value.hpp>
 
+/// @brief The configuration for daIceBall_c.
+/// @ingroup bases
 class daIceBallAdjMembers_c {
 public:
     float calcExtraBoost(float speedDiff) const {

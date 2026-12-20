@@ -44,8 +44,8 @@ public:
     }
 
     /// @copydoc dRes_c::getRes(const char *, const char*, unsigned long *) const
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, unsigned long *fileSize) const {
-        return mRes.getRes(arcName, resPath, fileSize);
+    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, unsigned long *size) const {
+        return mRes.getRes(arcName, resPath, size);
     }
 
     /// @copydoc dRes_c::getResSilently(const char *, const char*) const
@@ -54,8 +54,8 @@ public:
     }
 
     /// @copydoc dRes_c::getResSilently(const char *, const char*, unsigned long *) const
-    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath, unsigned long *fileSize) const {
-        return mRes.getResSilently(arcName, resPath, fileSize);
+    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath, unsigned long *size) const {
+        return mRes.getResSilently(arcName, resPath, size);
     }
 
     /// @copydoc dRes_c::syncAllRes()
