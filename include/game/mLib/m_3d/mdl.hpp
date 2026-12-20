@@ -14,7 +14,7 @@ namespace m3d {
             virtual void timingC(nw4r::math::MTX34 *mtx, nw4r::g3d::ResMdl resMdl) {}
         };
 
-        class mdlCallback_c {
+        class mdlCallback_c : public nw4r::g3d::ICalcWorldCallback {
         public:
             mdlCallback_c();
             virtual ~mdlCallback_c();
