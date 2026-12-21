@@ -103,7 +103,7 @@ public:
     mVec2_c operator*(f32 f) const { return mVec2_c(f * x, f * y); }
 
     /// @brief Scalar division operator.
-    mVec2_c operator/(f32 f) const { f32 r = 1.0f / f; return operator*(r); }
+    mVec2_c operator/(f32 f) const { f32 r = 1.0f / f; return mVec2_c(x * r, y * r); }
 
     /// @brief Equality operator.
     bool operator==(const mVec2_c &v) const { return x == v.x && y == v.y; }

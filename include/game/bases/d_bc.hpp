@@ -16,9 +16,6 @@ struct sBcMany;
 /// @unofficial
 class sBcSensorIf_c {
 public:
-    sBcOne *asOne() { return (sBcOne *) this; }
-    sBcMany *asMany() { return (sBcMany *) this; }
-
     long mFlags;
 };
 
@@ -146,9 +143,9 @@ public:
     u32 checkFootEnm();
     u32 _checkFootOne(sBcOne *, ulong);
     u32 _checkFootMany(sBcMany *, ulong);
-    u32 _checkObjFoot(ulong, float);
+    u32 _checkObjFoot(ulong flags, float loopOffsX);
     u32 _checkObjFootLoop(ulong, float);
-    bool _checkObjFootInternal(dBg_ctr_c *, mVec3_c *, mVec3_c *, float);
+    bool checkFootHitObjBg(dBg_ctr_c *ctr, float loopOffsX, mVec3_c footLine, mVec3_c *ret);
     u32 _checkFoot(float x, float y, ulong sensorFlags);
     u32 _checkFootBlock(float x, float y, ulong sensorFlags);
     int _checkFootSakaType(float x, float y, ulong *type, ulong *kind);
@@ -157,12 +154,15 @@ public:
     bool _checkFootAttr(ulong);
     bool _checkFootAttr2(ulong);
     u16 getFootAttr();
+
+    /// @brief Gets the foot sensor line relative to the owner.
+    /// @details The vector is not a proper vector, but rather [left X, right X, Y].
     bool getFootOfs(mVec3_c *ofs);
 
     u32 checkHead(unsigned long);
     u32 _checkHeadOne(sBcOne *, ulong);
     u32 _checkHeadMany(sBcMany *, ulong);
-    u32 _checkObjHead(ulong, float);
+    u32 _checkObjHead(ulong flags, float loopOffsX);
     u32 _checkObjHeadLoop(ulong, float);
     u32 _checkHead(float x, float y, ulong sensorFlags);
     u32 _checkHeadBlock(float x, float y, ulong sensorFlags);
@@ -170,6 +170,9 @@ public:
     u32 _checkHeadSaka(ulong sensorFlags);
     void _checkHeadAttr(ulong);
     u16 getHeadAttr();
+
+    /// @brief Gets the head sensor line relative to the owner.
+    /// @details The vector is not a proper vector, but rather [left X, right X, Y].
     bool getHeadOfs(mVec3_c *ofs);
 
     u32 checkWall(float *);
@@ -177,19 +180,23 @@ public:
     u32 checkWallCommon(int, int);
     u32 _checkWallOne(sBcOne *, int dir, ulong);
     u32 _checkWallMany(sBcMany *, int dir, ulong);
-    u32 _checkObjWall(ulong, int dir, float);
+    u32 _checkObjWall(ulong flags, int dir, float loopOffsX);
     u32 _checkObjWallLoop(ulong, int dir, float);
     bool _checkCancelWall(float x, float y);
     u32 _checkWall(float x, float y, ulong sensorFlags, int dir);
     void _checkWallAttr(ulong, int);
     u16 getWallAttr(int);
+    void setWallSlidObjBg(dBg_ctr_c *, const mVec3_c &);
+
+    /// @brief Gets the wall sensor line relative to the owner.
+    /// @details The vector is not a proper vector, but rather [X, bottom Y, top Y].
     bool getWallOfs(mVec3_c *ofs, int dir);
 
     bool checkPole(sBcMany *);
-    bool checkVine(sBcMany *);
+    u32 checkVine(sBcMany *);
 
-    bool checkWallSegment(nw4r::math::SEGMENT3 *segment); /// @unofficial
-    bool checkHeadSegment(nw4r::math::SEGMENT3 *segment); /// @unofficial
+    bool checkObjBgWallVsPlayer(nw4r::math::SEGMENT3 &segment);
+    bool checkObjBgRoofVsPlayer(nw4r::math::SEGMENT3 &segment);
 
     bool hasSensorFoot() { return mpSensorFoot != nullptr; }
     bool hasSensorHead() { return mpSensorHead != nullptr; }
@@ -200,6 +207,7 @@ public:
     bool checkDokanUp(mVec3_c *, int *);
     bool checkDokanLR(mVec3_c *, u8, int *, float, float);
     void setRideOnObjBg(dBg_ctr_c *, const mVec3_c &);
+    bool getObjBgCoin(dBg_ctr_c *, mVec3_c *, ulong);
     bool checkWallPlayer(const mVec3_c *, const mVec3_c *, float *);
 
     s8 getPlrNo(float y);
@@ -209,9 +217,10 @@ public:
     u32 checkBgPlrUD(dActor_c *);
     u32 checkBgPlrLR(dActor_c *);
     void clearBgcSaveAll();
+    bool setLinkW(dBg_ctr_c *bgCtr, dBc_c *bc);
     dBc_c *getLinkW(dBg_ctr_c *bgCtr);
     bool setWakuCoinAppear(ulong p1, ulong p2, ulong p3, mVec3_c *pos);
-    int setFootAttr(u8 attr);
+    bool setFootAttr(u8 attr);
 
     int getSakaType();
     u32 getSakaDir();
@@ -232,14 +241,21 @@ public:
     static bool _isDifferentPos(float x, float y);
     static int checkWaterDepth(float, float, u8, u8, float *);
     static WATER_TYPE_e checkWater(float, float, u8, float *);
+    static WATER_TYPE_e checkWaterFace(float, float, u8, float *);
+    static bool getAirWaterHitPos(mVec2_c *);
+    static bool getAirWaterHitAngle(short *);
     static bool checkManyPoint(float *, float);
     static bool checkBg(float x, float y, u8 layer, u8, ulong flags);
     static bool checkObjBg(float x, float y, u8, u8 layer);
     static bool checkWireNet(float x, float y, unsigned char layer);
+
     static bool checkGround(const mVec3_c *, float *, u8, u8, s8);
     static bool checkGround(const mVec3_c *, float *, int *, u8, u8, s8);
     static bool checkGroundAngle(const mVec3_c *, float *, s16 *, u8, u8, s8, int *, int);
     static bool checkGroundHalf(const mVec3_c *, float *, u8, u8);
+
+    static bool checkObjBgVsLine(nw4r::math::SEGMENT3 &, short *, u8, u8);
+
     static bool checkTenjou(const mVec3_c *, float *, u8, u8);
     static u32 checkWall(const mVec3_c *, const mVec3_c *, float *, u8, u8, dActor_c **);
     static int checkHitMameBlock(float x, float y, u8 layer);
@@ -248,8 +264,6 @@ public:
     static u32 getUnitKind(float x, float y, u8 layer);
     static u32 _getUnitType(u16 x, u16 y, u8 layer);
     static u32 _getUnitKind(u16 x, u16 y, u8 layer);
-    static void getAirWaterHitPos(mVec2_c *);
-    static void getAirWaterHitAngle(short *);
 
     u32 getFlags() const { return mFlags; }
     float get_4c() const { return m_4c; }
@@ -269,12 +283,12 @@ public:
     static void setCheckObjHeadFunc(checkObjHeadFunc func) { checkObjHead = func; }
     static void setCheckObjWallFunc(checkObjWallFunc func) { checkObjWall = func; }
 
-    static s16 toTile(float v) { return (s16) v & 0xfff0; }
-    static u16 toTileU(float v) { return (u16) v & 0xfff0; }
-    static int toTileInt(float v) { return (int) v & 0xfff0; }
-    static int toTileInt2(float v) { return (int) v & ~0xf; }
-    static int roundTile(int v) { return v & 0xfff0; }
-    static mVec3_c toTile(const mVec3_c &p) { return mVec3_c(toTile(p.x), toTile(p.y), 0.0f); }
+    static int toTile(float v) { return (u16) v & ~0xf; }
+    static int toTile(int v) { return v & ~0xf; }
+    static int toQuarterTile(float v) { return (u16) v & ~0x7; }
+
+    static int toQuarterTileIdx(float v) { s16 pos = v; return pos >> 3; }
+    static int toTileIdx(float v) { s16 pos = v; return pos >> 4; }
 
     dActor_c *mpOwner;
     sBcSensorIf_c *mpSensorFoot;
@@ -292,15 +306,11 @@ public:
     float m_4c;
     dRc_c *mpRc;
     dActor_c *mpNoHitActor;
-    dBg_ctr_c *mpCtrHead;
-    dBg_ctr_c *mpCtrFoot;
-    dBg_ctr_c *mpCtrWall;
-    dBg_ctr_c *mpCtrWalls[2];
-    dBc_c *mTriggeredHeadSensor;
-    dBc_c *mTriggeredFootSensor;
-    dBc_c *mTriggeredWallSensor;
-    dBc_c *mTriggeredWallSensorsLR[2];
-    dBg_ctr_c *mLinkW[2];
+    dBg_ctr_c *mpBgcSave[BC_SIDE_COUNT];
+    dBg_ctr_c *mpBgcSaveLR[2];
+    dBc_c *mpLinkNext[BC_SIDE_COUNT]; ///< The next collider in dBg_ctr_c's @ref dBg_ctr_c::mpLinkFirst "linked list".
+    dBc_c *mpLinkNextW[2]; ///< The next collider in dBg_ctr_c's @ref dBg_ctr_c::mpLinkFirst "linked list" for walls.
+    dBg_ctr_c *mpLinkBgcW[2]; ///< The dBg_ctr_c for each slot in #mpLinkNextW.
     u32 mFlags;
     u32 mPrevFlags;
     u32 mLastUnitType;
@@ -342,7 +352,6 @@ public:
     u8 mDirection;
     bool mGrounded;
     u8 mAmiLine;
-    char mPad9[0x2];
     u8 *mpLayer;
     u8 mLayer;
     bool mRelatedDokan;
@@ -352,4 +361,7 @@ public:
     static checkObjFootFunc checkObjFoot;
     static checkObjHeadFunc checkObjHead;
     static checkObjWallFunc checkObjWall;
+    static WATER_TYPE_e gWaterType;
+    static mVec2_c gWaterPos;
+    static s16 gWaterAngle;
 };

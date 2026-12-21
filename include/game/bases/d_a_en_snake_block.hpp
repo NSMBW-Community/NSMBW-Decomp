@@ -56,7 +56,7 @@ public:
 
         /// @brief Releases the block's collision.
         void releaseBgCtr() {
-            if (mBgCtr.m_dc) {
+            if (mBgCtr.mIsActive) {
                 mBgCtr.release();
             }
         }
@@ -161,7 +161,7 @@ public:
     dCtrlBlock_c mCtrlBlock[2]; ///< The head and tail blocks.
     dBlock_c mBlocks[MAX_SNAKE_BLOCK_COUNT]; ///< The blocks between the head and tail. Only the first #mBlockCount of these are used.
     int mBlockCount; ///< The number of blocks between the head and tail.
-    
+
     /// @brief The precalculated sequence of movements each block has to perform to reach the end of the rail.
     /// @details Each value is a MoveDir_e.
     s8 *mpMoveSequence;

@@ -10531,7 +10531,7 @@ void dAcPy_c::postBgCross() {
                 offNowBgCross(BGC_WATER_SHALLOW);
                 offNowBgCross(BGC_WATER_SUBMERGED);
                 mWaterDepth = 0;
-                mBc.mpCtrHead = nullptr;
+                mBc.mpBgcSave[BC_SIDE_FOOT] = nullptr;
                 mRc.clrLink();
             }
         }
@@ -10564,9 +10564,9 @@ void dAcPy_c::postBgCross() {
                 isNowBgCross(BGC_FOOT) &&
                 isNowBgCross(BGC_ON_ICE) &&
                 (isNowBgCross(BGC_OBJBG_TOUCH_L) || isNowBgCross(BGC_OBJBG_TOUCH_R)) &&
-                mBc.mpCtrWall != nullptr
+                mBc.mpBgcSave[BC_SIDE_WALL] != nullptr
             ) {
-                float f = mBc.mpCtrWall->mpActor->mPos.x - mBc.mpCtrWall->mpActor->mLastPos.x;
+                float f = mBc.mpBgcSave[BC_SIDE_WALL]->mpActor->mPos.x - mBc.mpBgcSave[BC_SIDE_WALL]->mpActor->mLastPos.x;
                 if (f > 1.0f) {
                     f = 1.0f;
                 }
@@ -10632,11 +10632,11 @@ void dAcPy_c::clearJumpActionInfo(int) {
     offStatus(STATUS_JUMP_DAI_COOLDOWN);
 
     bool checkRes = false;
-    if (mBc.mpCtrHead != nullptr && mBc.mpCtrHead->mpActor != nullptr) {
-        if (mBc.mpCtrHead->mpActor->mProfName == fProf::EN_GOALPOLE) {
+    if (mBc.mpBgcSave[BC_SIDE_FOOT] != nullptr && mBc.mpBgcSave[BC_SIDE_FOOT]->mpActor != nullptr) {
+        if (mBc.mpBgcSave[BC_SIDE_FOOT]->mpActor->mProfName == fProf::EN_GOALPOLE) {
             checkRes = true;
         }
-        if (mBc.mpCtrHead->mpActor->mActorProperties & 0x10 || mBc.mpCtrHead->mpActor->mActorProperties & 0x20) {
+        if (mBc.mpBgcSave[BC_SIDE_FOOT]->mpActor->mActorProperties & 0x10 || mBc.mpBgcSave[BC_SIDE_FOOT]->mpActor->mActorProperties & 0x20) {
             checkRes = true;
         }
     }

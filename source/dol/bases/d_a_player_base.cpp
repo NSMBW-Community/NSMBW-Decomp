@@ -4527,9 +4527,9 @@ bool daPlBase_c::setEnemyStageClearDemo() {
     if (isStatus(STATUS_ENEMY_STAGE_CLEAR)) {
         if (
             isNowBgCross(BGC_LIFT) &&
-            mBc.mpCtrHead != nullptr &&
-            mBc.mpCtrHead->mpActor != nullptr &&
-            mBc.mpCtrHead->mpActor->mProfName == fProf::EN_CHIKUWA_BLOCK
+            mBc.mpBgcSave[BC_SIDE_FOOT] != nullptr &&
+            mBc.mpBgcSave[BC_SIDE_FOOT]->mpActor != nullptr &&
+            mBc.mpBgcSave[BC_SIDE_FOOT]->mpActor->mProfName == fProf::EN_CHIKUWA_BLOCK
         ) {
             return false;
         }
@@ -5076,11 +5076,11 @@ void daPlBase_c::checkBgCross() {
                     onNowBgCross(BGC_57);
                     break;
             }
-            if (mBc.mpCtrFoot != nullptr &&
-                mBc.mpCtrFoot->mpActor != nullptr &&
+            if (mBc.mpBgcSave[BC_SIDE_HEAD] != nullptr &&
+                mBc.mpBgcSave[BC_SIDE_HEAD]->mpActor != nullptr &&
                 !(
-                    mBc.mpCtrFoot->mpActor->mProfName != fProf::EN_HATENA_BLOCK_LINE &&
-                    mBc.mpCtrFoot->mpActor->mProfName != fProf::EN_RENGA_BLOCK_LINE
+                    mBc.mpBgcSave[BC_SIDE_HEAD]->mpActor->mProfName != fProf::EN_HATENA_BLOCK_LINE &&
+                    mBc.mpBgcSave[BC_SIDE_HEAD]->mpActor->mProfName != fProf::EN_RENGA_BLOCK_LINE
                 )
             ) {
                 onNowBgCross(BGC_LINE_BLOCK_HIT);
@@ -5265,7 +5265,7 @@ void daPlBase_c::checkBgCross() {
     }
 
     if (bgFlags & 0xc0) {
-        dBg_ctr_c *ctrWall = mBc.mpCtrWall;
+        dBg_ctr_c *ctrWall = mBc.mpBgcSave[BC_SIDE_WALL];
         if (ctrWall) {
             if (ctrWall->mFlags & 0x800000) {
                 onNowBgCross(BGC_11);
@@ -5329,7 +5329,7 @@ void daPlBase_c::checkBgCross() {
 }
 
 bool daPlBase_c::isCarryObjBgCarried(u8 side) {
-    dBg_ctr_c *ctrWall = mBc.mpCtrWalls[side];
+    dBg_ctr_c *ctrWall = mBc.mpBgcSaveLR[side];
     if (ctrWall != nullptr) {
         mVec2_c diff = ctrWall->m_a0 - ctrWall->m_ac;
         set_m_d80(side, diff.x);
@@ -5862,10 +5862,10 @@ bool daPlBase_c::setPressBgDamage(int i1, int i2) {
 }
 
 bool daPlBase_c::isEnablePressUD() {
-    dBg_ctr_c *ctrHead = mBc.mpCtrHead;
-    dBg_ctr_c *ctrFoot = mBc.mpCtrFoot;
-    if (ctrHead != nullptr && ctrFoot != nullptr) {
-        if (ctrHead == ctrFoot || ctrHead->m_e0 == ctrFoot->m_e0) {
+    dBg_ctr_c *ctrFoot = mBc.mpBgcSave[BC_SIDE_FOOT];
+    dBg_ctr_c *ctrHead = mBc.mpBgcSave[BC_SIDE_HEAD];
+    if (ctrFoot != nullptr && ctrHead != nullptr) {
+        if (ctrFoot == ctrHead || ctrFoot->m_e0 == ctrHead->m_e0) {
             return false;
         }
     }
@@ -5873,8 +5873,8 @@ bool daPlBase_c::isEnablePressUD() {
 }
 
 bool daPlBase_c::isEnablePressLR() {
-    dBg_ctr_c *ctrL = mBc.mpCtrWalls[1];
-    dBg_ctr_c *ctrR = mBc.mpCtrWalls[0];
+    dBg_ctr_c *ctrL = mBc.mpBgcSaveLR[1];
+    dBg_ctr_c *ctrR = mBc.mpBgcSaveLR[0];
     if (ctrL != nullptr && ctrR != nullptr) {
         if (ctrL == ctrR || ctrL->m_e0 == ctrR->m_e0) {
             return false;
