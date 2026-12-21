@@ -1078,7 +1078,7 @@ void daEnShell_c::initializeState_Slide() {
         mSensorHead.mFlags |= 0x400;
         mSensorWall.mFlags |= 0x400;
     }
-    mBc.set(this, mSensorFootSlide, mSensorHead, mSensorWall);
+    mBc.set(this, &mSensorFootSlide, &mSensorHead, &mSensorWall);
 
     mBc.mOwningPlrNo = mPlayerNo;
     mWakeupShakeAngle = 0;
@@ -1109,7 +1109,7 @@ void daEnShell_c::finalizeState_Slide() {
     mSensorFootNormal.mFlags &= ~0xc0000;
     mSensorWall.mFlags &= ~0x9c0400;
     mSensorFootSlide.mFlags &= ~0xc0000;
-    mBc.set(this, mSensorFootNormal, mSensorHead, mSensorWall);
+    mBc.set(this, &mSensorFootNormal, &mSensorHead, &mSensorWall);
     mBc.mOwningPlrNo = -1;
     mPlayerNo = -1;
 }

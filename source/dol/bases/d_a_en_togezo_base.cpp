@@ -333,7 +333,7 @@ void daEnTogezoBase_c::block_hit_init() {
     mSensorHead = smc_toge_head;
     mSensorWall = smc_toge_wall;
 
-    mBc.set(this, smc_sakasa_toge_foot, mSensorHead, mSensorWall);
+    mBc.set(this, &smc_sakasa_toge_foot, &mSensorHead, &mSensorWall);
 }
 
 bool daEnTogezoBase_c::isBlockHitDeath() const {
@@ -418,7 +418,7 @@ void daEnTogezoBase_c::executeState_Pipo() {
             mSensorHead.mFlags &= ~BIT_FLAG(31);
             mSensorFootNormal.mFlags &= ~BIT_FLAG(31);
             mSensorWall.mFlags &= ~BIT_FLAG(31);
-            mBc.set(this, mSensorFootNormal, mSensorHead, mSensorWall);
+            mBc.set(this, &mSensorFootNormal, &mSensorHead, &mSensorWall);
         }
     }
     if (mBc.isHead()) {
@@ -607,7 +607,7 @@ void daEnTogezoBase_c::initializeState_Change_Togezo() {
     mSensorFootNormal = smc_toge_foot;
     mSensorWall = smc_toge_wall;
 
-    mBc.set(this, mSensorFootNormal, mSensorHead, mSensorWall);
+    mBc.set(this, &mSensorFootNormal, &mSensorHead, &mSensorWall);
 
     mCc.mCcData.mBase.mOffset.y = 6.0f;
     mCc.mCcData.mBase.mSize.x = 8.0f;
@@ -688,7 +688,7 @@ void daEnTogezoBase_c::initializeState_WakeupReverse() {
     mSensorHead = smc_toge_head;
     mSensorWall = smc_toge_wall;
 
-    mBc.set(this, mSensorFootNormal, mSensorHead, mSensorWall);
+    mBc.set(this, &mSensorFootNormal, &mSensorHead, &mSensorWall);
 
     m_23b = 1;
 }

@@ -43,10 +43,12 @@ public:
     bool checkLineInRotObjBg(nw4r::math::SEGMENT3 &, short *, int);
     void setLinkWallSlidPlayer(dBc_c *bc);
     void setLinkNetPlayer(dBc_c *bc);
-    bool fn_80080e40(dBc_c *bc, ulong, int); ///< @unofficial
+    bool fn_80080e40(dBc_c *bc, ulong, u8); ///< @unofficial
     bool checkRevisionState(ulong);
 
     bool upperRevCheck(dActor_c *actor);
+    bool underRevCheck(dActor_c *actor);
+    bool sideRevCheck(dActor_c *actor, u8 dir);
 
     bool isType0() { return mType == 0; }
     bool isType1() { return mType == 1; }

@@ -111,7 +111,7 @@ int daIceBall_c::create() {
         }
     }
 
-    mBc.set(this, l_iceball_foot, l_iceball_head, l_iceball_wall);
+    mBc.set(this, &l_iceball_foot, &l_iceball_head, &l_iceball_wall);
 
     mHitEntity = false;
     mStartPos = mPos;

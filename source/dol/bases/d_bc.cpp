@@ -114,6 +114,12 @@ dBc_c::checkObjFootFunc dBc_c::checkObjFoot;
 dBc_c::checkObjHeadFunc dBc_c::checkObjHead;
 dBc_c::checkObjWallFunc dBc_c::checkObjWall;
 
+u16 dBc_c::gUnitX;
+u16 dBc_c::gUnitY;
+dBc_c::WATER_TYPE_e dBc_c::gWaterType;
+mVec2_c dBc_c::gWaterPos;
+s16 dBc_c::gWaterAngle;
+
 dBc_c::dBc_c() {
     init();
     mpRc = nullptr;
@@ -151,7 +157,7 @@ void dBc_c::clear() {
     mPushForce.set(0.0f, 0.0f, 0.0f);
 }
 
-void dBc_c::set(dActor_c *owner, sBcSensorIf_c *sensorFoot, sBcSensorIf_c *sensorHead, sBcSensorIf_c *sensorWall) {
+void dBc_c::set(dActor_c *owner, const void *sensorFoot, const void *sensorHead, const void *sensorWall) {
     mpOwner = owner;
     mpSensorFoot = sensorFoot;
     mpSensorHead = sensorHead;
@@ -429,25 +435,25 @@ u32 dBc_c::checkFoot() {
     mLastUnitKind = 0;
     mIceSpeed = 0.0f;
     mPlayerFlags &= ~BIT_FLAG(2);
-    int footSensorFlags = mpSensorFoot->mFlags;
-    u32 res = _checkFootSaka(footSensorFlags);
+    ulong sensorFlags = getSensorFlags(mpSensorFoot);
+    u32 res = _checkFootSaka(sensorFlags);
     if (!(res & (FLAG_13 | FLAG_14))) {
         mSlopeType = SAKA_NONE;
         mSlopeAngle = l_saka_angle[mSlopeType];
         m_e2 = 2;
-        switch (footSensorFlags & 1) {
+        switch (getSensorType(sensorFlags)) {
             case SENSOR_IS_ONE: {
-                res = _checkFootOne((sBcOne *) mpSensorFoot, footSensorFlags);
+                res = _checkFootOne((sBcOne *) mpSensorFoot, sensorFlags);
                 break;
             }
             case SENSOR_IS_MANY:
-                res = _checkFootMany((sBcMany *) mpSensorFoot, footSensorFlags);
+                res = _checkFootMany((sBcMany *) mpSensorFoot, sensorFlags);
                 break;
         }
     }
 
-    if (!(footSensorFlags & BIT_FLAG(2))) {
-        u32 checkRes = (this->*checkObjFoot)(footSensorFlags, 0.0f);
+    if (!(sensorFlags & BIT_FLAG(2))) {
+        u32 checkRes = (this->*checkObjFoot)(sensorFlags, 0.0f);
         if (checkRes != 0) {
             res &= 0xffe01fff;
             res |= checkRes;
@@ -459,9 +465,9 @@ u32 dBc_c::checkFoot() {
     }
 
     if (res & FLAG_16) {
-        if (mFootUnitType != 1 || (footSensorFlags & BIT_FLAG(4))) {
+        if (mFootUnitType != 1 || (sensorFlags & BIT_FLAG(4))) {
             mIceSpeedParam = 1.0f;
-        } else if (footSensorFlags & BIT_FLAG(5)) {
+        } else if (sensorFlags & BIT_FLAG(5)) {
             sLib::chase(&mIceSpeedParam, 1.0f, 0.03f);
         } else {
             sLib::chase(&mIceSpeedParam, 1.0f, 0.01f);
@@ -740,7 +746,7 @@ u32 dBc_c::_checkFootSaka(ulong sensorFlags) {
     mGrounded = false;
     u32 uVar13 = mFlags & 0x6000;
     float yOffset;
-    switch (mpSensorFoot->mFlags & SENSOR_TYPE_MASK) {
+    switch (getSensorType(getSensorFlags(mpSensorFoot))) {
         case SENSOR_IS_ONE:
             yOffset = ((sBcOne *) mpSensorFoot)->mY / 4096.0f;
             break;
@@ -925,7 +931,7 @@ u32 dBc_c::_checkSakaFly(ulong subkind, ulong sensorFlags) {
 void dBc_c::_attrNormal() {}
 
 void dBc_c::_attrNuma() {
-    if (!(mpSensorFoot->mFlags & BIT_FLAG(12)) && mpOwnerSpeed->y <= 0.0f) {
+    if (!(getSensorFlags(mpSensorFoot) & BIT_FLAG(12)) && mpOwnerSpeed->y <= 0.0f) {
         mPushForce.y = -0.21f;
     }
 }
@@ -960,18 +966,16 @@ u32 dBc_c::checkHead(ulong flags) {
     m_e0 &= ~BIT_FLAG(3);
 
     if (mpSensorHead != nullptr) {
-        int sensorFlags = mpSensorHead->mFlags;
+        ulong sensorFlags = getSensorFlags(mpSensorHead);
         if (flags & 0x1fe000) {
-            if ((flags & 0x20000)) {
-                sensorFlags |= 0x80000000;
+            if (flags & 0x20000) {
+                sensorFlags |= BIT_FLAG(31);
             } else if (flags & 0x10000) {
-                sensorFlags |= 0x20000000;
+                sensorFlags |= BIT_FLAG(29);
+            } else if (flags & 0x8000) {
+                sensorFlags |= BIT_FLAG(30);
             } else {
-                u32 tmp = sensorFlags | 0x80000000;
-                if ((flags & 0x8000) != 0) {
-                    tmp = sensorFlags | 0x40000000;
-                }
-                sensorFlags = tmp;
+                sensorFlags |= BIT_FLAG(31);
             }
         }
 
@@ -979,7 +983,7 @@ u32 dBc_c::checkHead(ulong flags) {
         if (res == 0) {
             mFlippedSlopeType = SAKA_NONE;
             mFlippedSlopeAngle = l_head_saka_angle[mFlippedSlopeType];
-            switch (sensorFlags & SENSOR_TYPE_MASK) {
+            switch (getSensorType(sensorFlags)) {
                 case SENSOR_IS_ONE:
                     res = _checkHeadOne((sBcOne *) mpSensorHead, sensorFlags);
                     break;
@@ -1170,8 +1174,7 @@ void dBc_c::_checkHeadRev(ulong flags, float y, ulong sensorFlags) {
 
 u32 dBc_c::_checkHeadSaka(ulong sensorFlags) {
     float yOffset;
-    long flags = mpSensorHead->mFlags;
-    switch (flags & SENSOR_TYPE_MASK) {
+    switch (getSensorType(getSensorFlags(mpSensorHead))) {
         case SENSOR_IS_ONE:
             yOffset = ((sBcOne *) mpSensorHead)->mY / 4096.0f;
             break;
@@ -1238,18 +1241,19 @@ u32 dBc_c::checkWall(float *speed) {
     return checkWallCommon(dir, 0);
 }
 
-u32 dBc_c::checkWallCommon(int dir, int sensorFlags) {
+u32 dBc_c::checkWallCommon(int dir, int extraFlags) {
     if (mpSensorWall == nullptr) {
         return FLAG_NONE;
     }
 
-    int flags = mpSensorWall->mFlags | sensorFlags;
+    ulong sensorFlags = getSensorFlags(mpSensorWall);
+    ulong flags = sensorFlags | extraFlags;
     mWallPrevUnitType[dir] = mWallAttr[dir];
     mWallUnitType[dir] = 0x10;
     mWallAttr[dir] = 0;
     mAdjacentSlopeAngle = 0;
     u32 res = 0;
-    switch (flags & SENSOR_TYPE_MASK) {
+    switch (getSensorType(flags)) {
         case SENSOR_IS_ONE:
             res = _checkWallOne((sBcOne *) mpSensorWall, dir, flags);
             break;
@@ -1786,7 +1790,7 @@ u32 dBc_c::checkBgPlrUD(dActor_c *player) {
 }
 
 u32 dBc_c::checkBgPlrLR(dActor_c *player) {
-    u32 sensorFlags = mpSensorWall->mFlags;
+    ulong sensorFlags = getSensorFlags(mpSensorWall);
     int dir = DIR_LR_R;
     if (mOwnerPosDelta.x < 0.0f) {
         dir = DIR_LR_L;
@@ -1817,7 +1821,10 @@ u32 dBc_c::checkBgPlrLR(dActor_c *player) {
     if (wall1 & 0x3f && !(wall1 & 0xc0)) {
         sensorFlags |= BIT_FLAG(31);
     }
-    mpSensorWall->mFlags &= ~BIT_FLAG(25);
+
+    sBcMany *sensor = (sBcMany *) mpSensorWall;
+    sensor->mFlags &= ~BIT_FLAG(25);
+
     u32 flags = wall1 | checkWallCommon(dir ^ 1, sensorFlags & ~BIT_FLAG(25));
     mFlags |= flags;
     return flags;
@@ -2262,7 +2269,7 @@ bool dBc_c::checkPole(sBcMany *bc) {
 bool dBc_c::checkObjBgWallVsPlayer(nw4r::math::SEGMENT3 &segment) {
     int res = FALSE;
     mVec3_c start = segment.mStart;
-    u32 flags = mpSensorWall->mFlags;
+    ulong sensorFlags = getSensorFlags(mpSensorWall);
     BOOL cond = FALSE;
     if (segment.mStart.x > segment.mEnd.x) {
         cond = TRUE;
@@ -2284,7 +2291,7 @@ bool dBc_c::checkObjBgWallVsPlayer(nw4r::math::SEGMENT3 &segment) {
         }
         if (
             cond2 &&
-            bg->fn_80080e40(this, flags, false) &&
+            bg->fn_80080e40(this, sensorFlags, false) &&
             bg->m_d4 == 0 &&
             (bg->mType < 5 || bg->mType > 9) &&
             bg->checkLineInRotObjBg(segment, nullptr, true)
@@ -2370,14 +2377,14 @@ bool dBc_c::checkWallPlayer(const mVec3_c *prev, const mVec3_c *curr, float *wal
 bool dBc_c::checkObjBgRoofVsPlayer(nw4r::math::SEGMENT3 &segment) {
     int res = FALSE;
     mVec3_c start = segment.mStart;
-    u32 flags = mpSensorHead->mFlags;
+    ulong sensorFlags = getSensorFlags(mpSensorHead);
 
     for (dBg_ctr_c *bg = dBg_ctr_c::mEntryN; bg != nullptr; bg = bg->mpNext) {
         mVec2_c unk(bg->m_a0.x, bg->m_a0.y);
         int tmp = unk.y >= segment.mStart.y;
         if (
             tmp &&
-            bg->fn_80080e40(this, flags, false) &&
+            bg->fn_80080e40(this, sensorFlags, false) &&
             bg->m_d4 == 0 &&
             (bg->mType < 5 || bg->mType > 9) &&
             bg->checkLineInRotObjBg(segment, nullptr, true)
@@ -2511,24 +2518,24 @@ void dBc_c::setObjBgCheckFunc(int loopType) {
 
 bool dBc_c::getFootOfs(mVec3_c *ofs) {
     if (mpSensorFoot != nullptr) {
-        switch (mpSensorFoot->mFlags & SENSOR_TYPE_MASK) {
+        switch (getSensorType(getSensorFlags(mpSensorFoot))) {
             case SENSOR_IS_ONE: {
-                sBcOne *bc = (sBcOne *) mpSensorFoot;
-                ofs->x = bc->mX / 4096.0f;
-                ofs->y = bc->mX / 4096.0f;
-                ofs->z = bc->mY / 4096.0f;
+                sBcOne *sensor = (sBcOne *) mpSensorFoot;
+                ofs->x = sensor->mX / 4096.0f;
+                ofs->y = sensor->mX / 4096.0f;
+                ofs->z = sensor->mY / 4096.0f;
                 break;
             }
             case SENSOR_IS_MANY: {
-                sBcMany *bc = (sBcMany *) mpSensorFoot;
-                if (bc->mInfMargin < bc->mSupMargin) {
-                    ofs->x = bc->mInfMargin / 4096.0f;
-                    ofs->y = bc->mSupMargin / 4096.0f;
+                sBcMany *sensor = (sBcMany *) mpSensorFoot;
+                if (sensor->mInfMargin < sensor->mSupMargin) {
+                    ofs->x = sensor->mInfMargin / 4096.0f;
+                    ofs->y = sensor->mSupMargin / 4096.0f;
                 } else {
-                    ofs->x = bc->mSupMargin / 4096.0f;
-                    ofs->y = bc->mInfMargin / 4096.0f;
+                    ofs->x = sensor->mSupMargin / 4096.0f;
+                    ofs->y = sensor->mInfMargin / 4096.0f;
                 }
-                ofs->z = bc->mOffset / 4096.0f;
+                ofs->z = sensor->mOffset / 4096.0f;
                 break;
             }
         }
@@ -2540,24 +2547,24 @@ bool dBc_c::getFootOfs(mVec3_c *ofs) {
 
 bool dBc_c::getHeadOfs(mVec3_c *ofs) {
     if (mpSensorHead != nullptr) {
-        switch (mpSensorHead->mFlags & SENSOR_TYPE_MASK) {
+        switch (getSensorType(getSensorFlags(mpSensorHead))) {
             case SENSOR_IS_ONE: {
-                sBcOne *bc = (sBcOne *) mpSensorHead;
-                ofs->x = bc->mX / 4096.0f;
-                ofs->y = bc->mX / 4096.0f;
-                ofs->z = bc->mY / 4096.0f;
+                sBcOne *sensor = (sBcOne *) mpSensorHead;
+                ofs->x = sensor->mX / 4096.0f;
+                ofs->y = sensor->mX / 4096.0f;
+                ofs->z = sensor->mY / 4096.0f;
                 break;
             }
             case SENSOR_IS_MANY: {
-                sBcMany *bc = (sBcMany *) mpSensorHead;
-                if (bc->mInfMargin < bc->mSupMargin) {
-                    ofs->x = bc->mInfMargin / 4096.0f;
-                    ofs->y = bc->mSupMargin / 4096.0f;
+                sBcMany *sensor = (sBcMany *) mpSensorHead;
+                if (sensor->mInfMargin < sensor->mSupMargin) {
+                    ofs->x = sensor->mInfMargin / 4096.0f;
+                    ofs->y = sensor->mSupMargin / 4096.0f;
                 } else {
-                    ofs->x = bc->mSupMargin / 4096.0f;
-                    ofs->y = bc->mInfMargin / 4096.0f;
+                    ofs->x = sensor->mSupMargin / 4096.0f;
+                    ofs->y = sensor->mInfMargin / 4096.0f;
                 }
-                ofs->z = bc->mOffset / 4096.0f;
+                ofs->z = sensor->mOffset / 4096.0f;
                 break;
             }
         }
@@ -2569,23 +2576,23 @@ bool dBc_c::getHeadOfs(mVec3_c *ofs) {
 
 bool dBc_c::getWallOfs(mVec3_c *ofs, int dir) {
     if (mpSensorWall != nullptr) {
-        switch (mpSensorWall->mFlags & SENSOR_TYPE_MASK) {
+        switch (getSensorType(getSensorFlags(mpSensorWall))) {
             case SENSOR_IS_ONE: {
-                sBcOne *bc = (sBcOne *) mpSensorWall;
-                ofs->x = bc->mX / 4096.0f;
-                ofs->y = bc->mY / 4096.0f;
-                ofs->z = bc->mY / 4096.0f;
+                sBcOne *sensor = (sBcOne *) mpSensorWall;
+                ofs->x = sensor->mX / 4096.0f;
+                ofs->y = sensor->mY / 4096.0f;
+                ofs->z = sensor->mY / 4096.0f;
                 break;
             }
             case SENSOR_IS_MANY: {
-                sBcMany *bc = (sBcMany *) mpSensorWall;
-                ofs->x = bc->mOffset / 4096.0f;
-                if (bc->mInfMargin < bc->mSupMargin) {
-                    ofs->y = bc->mInfMargin / 4096.0f;
-                    ofs->z = bc->mSupMargin / 4096.0f;
+                sBcMany *sensor = (sBcMany *) mpSensorWall;
+                ofs->x = sensor->mOffset / 4096.0f;
+                if (sensor->mInfMargin < sensor->mSupMargin) {
+                    ofs->y = sensor->mInfMargin / 4096.0f;
+                    ofs->z = sensor->mSupMargin / 4096.0f;
                 } else {
-                    ofs->y = bc->mSupMargin / 4096.0f;
-                    ofs->z = bc->mInfMargin / 4096.0f;
+                    ofs->y = sensor->mSupMargin / 4096.0f;
+                    ofs->z = sensor->mInfMargin / 4096.0f;
                 }
                 break;
             }
@@ -2665,7 +2672,7 @@ bool dBc_c::checkFootHitObjBg(dBg_ctr_c *ctr, float loopOffsX, mVec3_c footLine,
                     float y = edge.y * std::fabs(footLine.x - corner.x) / std::fabs(edge.x);
                     y += corner.y;
                     edge.normalise();
-                    nw4r::math::CosIdx(ang);
+                    mAng(ang).cos();
                     mSlopeAngle = ang;
                     ret->set(mpOwnerPos->x, y, mpOwnerPos->z);
                     return true;
@@ -2797,6 +2804,165 @@ u32 dBc_c::_checkObjHeadLoop(ulong flags, float x) {
     return res;
 }
 
+bool dBc_c::checkHeadHitObjBg(dBg_ctr_c *ctr, float loopOffsX, mVec3_c &footLine, mVec3_c *ret) {
+    if (ctr->m_c8 == 1) {
+        mVec3_c center((footLine.x + footLine.y) / 2.0f, footLine.z, 0.0f);
+        if (ctr->checkPointInRotObjBg(center, loopOffsX)) {
+            float dx = ctr->m_58.x - center.x;
+            float y = nw4r::math::FSqrt(ctr->getRadius() * ctr->getRadius() - dx * dx);
+            s16 ang = cM::atan2s(dx, y);
+            if (std::fabs((double) ang) < DEG_TO_ANGLE(70)) {
+                mFlippedSlopeAngle = ang;
+                ret->set(mpOwnerPos->x, ctr->m_58.y - y, mpOwnerPos->z);
+                return true;
+            }
+        }
+    } else {
+        s16 rotation = *ctr->mRotation;
+        if (rotation == 0) {
+            if (
+                footLine.z <= ctr->getTop() &&
+                footLine.z > ctr->getBottom() &&
+                footLine.x <= loopOffsX + ctr->getRight() &&
+                footLine.y > loopOffsX + ctr->getLeft()
+            ) {
+                mFlippedSlopeAngle = 0;
+                ret->set(mpOwnerPos->x, ctr->getBottom(), mpOwnerPos->z);
+                return true;
+            }
+        } else {
+            if (!ctr->fn_80080880(footLine.x, footLine.y, loopOffsX)) {
+                return false;
+            }
+            int res = 0;
+            mVec3_c pos(footLine.x, footLine.z, 0.0f);
+            float x = footLine.x;
+            do {
+                pos.x = x;
+                if (ctr->checkPointInRotObjBg(pos, loopOffsX)) {
+                    static const int sc_point_data[] = { 1, 0, 3, 2 };
+                    u8 rotIndex = (rotation >> 14) & 3;
+                    mVec2_c corner = ctr->m_60[sc_point_data[rotIndex]];
+                    mVec2_c edge;
+                    s16 ang;
+                    if (corner.x < pos.x) {
+                        edge = ctr->m_60[sc_point_data[(rotIndex - 1) & 3]] - corner;
+                        ang = abs(cM::atan2s(edge.x, -edge.y)) - 0x4000;
+                    } else {
+                        edge = ctr->m_60[sc_point_data[(rotIndex + 1) & 3]] - corner;
+                        ang = -(abs(cM::atan2s(edge.x, -edge.y)) - 0x4000);
+                    }
+                    if (std::fabs((double) ang) < DEG_TO_ANGLE(70) && edge.x != 0.0f) {
+                        edge.y = edge.y * std::fabs(pos.x - corner.x) / std::fabs(edge.x);
+                        edge.y += corner.y;
+                        if (!res || ret->y > edge.y) {
+                            mFlippedSlopeAngle = ang;
+                            ret->set(mpOwnerPos->x, edge.y, mpOwnerPos->z);
+                            res = 1;
+                        }
+                    }
+                }
+            } while (!checkManyPoint(&x, footLine.y));
+            return res;
+        }
+    }
+    return false;
+}
+
+u32 dBc_c::_checkObjHead(ulong flags, float loopOffsX) {
+    mVec3_c ofs;
+    if (!getHeadOfs(&ofs)) {
+        return 0;
+    }
+    u32 res = 0;
+    u32 moreFlags;
+    mVec3_c oPos = *mpOwnerPos;
+    mVec3_c headLine(ofs.x + oPos.x, ofs.y + oPos.x, ofs.z + oPos.y); // [left, right, y]
+    for (dBg_ctr_c *bg = dBg_ctr_c::mEntryN; bg != nullptr; bg = bg->mpNext) {
+        if (!bg->fn_80080e40(this, flags, 2)) {
+            continue;
+        }
+        mVec3_c anotherPos;
+        mVec3_c hitPos;
+        if (checkHeadHitObjBg(bg, loopOffsX, headLine, &hitPos)) {
+            mVec2_c sum = (bg->m_60[0] + bg->m_60[2]) / 2.0f;
+            anotherPos.set(sum.x + loopOffsX, sum.y, 0.0f);
+            if (bg->mType == 5 || bg->mType == 6 || bg->mType == 7) {
+                getObjBgCoin(bg, &anotherPos, flags);
+            } else {
+                m_c4 = 0;
+                moreFlags = BIT_FLAG(29);
+                if (bg->mFlags & BIT_FLAG(24)) {
+                    m_c4 = 2;
+                }
+                if (bg->mFlags & BIT_FLAG(25)) {
+                    m_c4 = 1;
+                }
+                if (flags & BIT_FLAG(27) && bg->mFlags & BIT_FLAG(5)) {
+                    moreFlags = BIT_FLAG(30);
+                    bg->m_d8 |= BIT_FLAG(2);
+                } else if (flags & BIT_FLAG(14) && (bg->mFlags & BIT_FLAG(6) || bg->mFlags & BIT_FLAG(8))) {
+                    moreFlags = BIT_FLAG(30);
+                    bg->m_d8 |= BIT_FLAG(1);
+                } else {
+                    if (mpOwner != nullptr && (mpOwner->mSpeed.y > 0.0f || flags & BIT_FLAG(26))) {
+                        if (bg->mFlags & BIT_FLAG(9) && flags & BIT_FLAG(20)) {
+                            moreFlags |= BIT_FLAG(31);
+                            bg->m_d8 |= BIT_FLAG(5);
+                        }
+                        if (bg->mFlags & BIT_FLAG(7)) {
+                            if (flags & BIT_FLAG(23)) {
+                                moreFlags |= BIT_FLAG(30);
+                                bg->m_d8 |= BIT_FLAG(3);
+                            } else if (flags & BIT_FLAG(22)) {
+                                moreFlags |= BIT_FLAG(31);
+                                bg->m_d8 |= BIT_FLAG(5);
+                            }
+                        }
+                        if (bg->mFlags & BIT_FLAG(8) && flags & (BIT_FLAG(22) | BIT_FLAG(23))) {
+                            moreFlags |= BIT_FLAG(30);
+                            bg->m_d8 |= BIT_FLAG(3);
+                        }
+                        if (bg->mFlags & BIT_FLAG(10) && flags & BIT_FLAG(25)) {
+                            moreFlags |= BIT_FLAG(8);
+                            bg->m_d8 |= BIT_FLAG(3);
+                        }
+                    }
+                    if (flags & BIT_FLAG(28) && moreFlags & BIT_FLAG(30)) {
+                        moreFlags &= ~BIT_FLAG(26);
+                    }
+                    if (bg->checkRevisionState(flags)) {
+                        oPos.y = hitPos.y - ofs.z;
+                    }
+                }
+                if (mpOwner != nullptr) {
+                    mpBgcSave[BC_SIDE_HEAD] = bg;
+                }
+                res |= moreFlags;
+            }
+            dActor_c *actor = getActor(hitPos.y);
+            if (actor != nullptr) {
+                if (bg->isType0() | bg->isType1() | bg->isType2()) {
+                    if (bg->underRevCheck(actor) && actor->useObjBgRevDirCheck(bg)) {
+                        actor->mBgCollFlags |= BIT_FLAG(3);
+                    }
+                }
+                if (bg->mpCallbackHead != nullptr) {
+                    bg->mpCallbackHead(bg->mpActor, actor);
+                }
+            }
+        }
+    }
+    if (res != 0) {
+        if (oPos.y <= mpOwnerPos->y - 8.0f) {
+            oPos.y = mpOwnerPos->y - 8.0f;
+        }
+        mpOwnerPos->x = oPos.x;
+        mpOwnerPos->y = oPos.y;
+    }
+    return res;
+}
+
 u32 dBc_c::_checkObjWallLoop(ulong flags, int dir, float x) {
     u32 res = _checkObjWall(flags, dir, 0.0f);
     if (res == 0) {
@@ -2804,6 +2970,260 @@ u32 dBc_c::_checkObjWallLoop(ulong flags, int dir, float x) {
     }
     if (res == 0) {
         res = _checkObjWall(flags, dir, -dBg_c::m_bg_p->mLoopOffsetX);
+    }
+    return res;
+}
+
+int dBc_c::checkWallHitObjBg(dBg_ctr_c *ctr, int dir, float loopOffsX, mVec3_c wallLine, mVec3_c *ret) {
+    s16 rotation = *ctr->mRotation;
+    if (ctr->m_c8 == 1 || rotation != 0) {
+        if (mFlags & BIT_FLAG(16)) {
+            if (mpBgcSave[BC_SIDE_FOOT] != nullptr) {
+                if (mpBgcSave[BC_SIDE_FOOT] == ctr) {
+                    return 0;
+                }
+                s8 e0 = ctr->m_e0;
+                if (e0 != -1 && e0 == mpBgcSave[BC_SIDE_FOOT]->m_e0) {
+                    sLib::chase(&wallLine.y, wallLine.z, 7.0f);
+                }
+            }
+        } else {
+            sLib::chase(&wallLine.y, wallLine.z, 7.0f);
+        }
+    }
+
+    int res = 0;
+    if (ctr->m_c8 == 1) {
+        mVec3_c pos(wallLine.x, wallLine.y, 0.0f);
+        float y = wallLine.y;
+        do {
+            pos.y = y;
+            if (ctr->checkPointInRotObjBg(pos, loopOffsX)) {
+                float dy = ctr->m_58.y - pos.y;
+                float x = nw4r::math::FSqrt(ctr->getRadius() * ctr->getRadius() - dy * dy);
+                if (dir == DIR_LR_L) {
+                    x = x + ctr->m_58.x;
+                } else {
+                    x = ctr->m_58.x - x;
+                }
+                ret->set(dScStage_c::getLoopPosX(x), mpOwnerPos->y, mpOwnerPos->z);
+                if (pos.y == wallLine.y) {
+                    res |= BIT_FLAG(2);
+                }
+                if (pos.y == wallLine.z) {
+                    res |= BIT_FLAG(1);
+                }
+                if (pos.y != wallLine.y && pos.y != wallLine.z) {
+                    res |= BIT_FLAG(0);
+                }
+            }
+        } while (!checkManyPoint(&y, wallLine.z));
+    } else if (rotation == 0) {
+        if (wallLine.x >= loopOffsX + ctr->getLeft() && wallLine.x <= loopOffsX + ctr->getRight()) {
+            if (wallLine.z <= ctr->getTop() && wallLine.z >= ctr->getBottom()) {
+                res |= BIT_FLAG(1);
+            }
+            if (wallLine.y <= ctr->getTop() && wallLine.y >= ctr->getBottom()) {
+                res |= BIT_FLAG(2);
+            }
+            if (wallLine.z >= ctr->getTop() && wallLine.y <= ctr->getBottom()) {
+                res = BIT_FLAG(0);
+            }
+        }
+        float x;
+        if (dir == DIR_LR_L) {
+            x = ctr->getRight();
+        } else {
+            x = ctr->getLeft();
+        }
+        ret->set(dScStage_c::getLoopPosX(x), mpOwnerPos->y, mpOwnerPos->z);
+        if ((res & 6) == 6) {
+            res |= BIT_FLAG(3);
+            setWallSlidObjBg(ctr, *ret);
+        }
+    } else {
+        if (!ctr->fn_80080880(wallLine.x, wallLine.x, loopOffsX)) {
+            return 0;
+        }
+        mVec3_c pos(wallLine.x, wallLine.y, 0.0f);
+        float y = wallLine.y;
+        do {
+            pos.y = y;
+            if (ctr->checkPointInRotObjBg(pos, loopOffsX)) {
+                static const int sc_point_data[] = { 0, 3, 2, 1 };
+                u8 rotIndex = (rotation >> 14) & 3;
+                mVec2_c start;
+                mVec2_c end;
+                mVec2_c corner;
+                if (dir == DIR_LR_R) {
+                    corner = ctr->m_60[sc_point_data[rotIndex]];
+                    if (corner.y < pos.y) {
+                        start = corner;
+                        end = ctr->m_60[sc_point_data[(rotIndex + 1) & 3]];
+                    } else {
+                        end = corner;
+                        start = ctr->m_60[sc_point_data[(rotIndex - 1) & 3]];
+                    }
+                } else {
+                    rotIndex = (rotIndex + 2) & 3;
+                    corner = ctr->m_60[sc_point_data[rotIndex]];
+                    if (corner.y < pos.y) {
+                        end = corner;
+                        start = ctr->m_60[sc_point_data[(rotIndex - 1) & 3]];
+                    } else {
+                        start = corner;
+                        end = ctr->m_60[sc_point_data[(rotIndex + 1) & 3]];
+                    }
+                }
+                mVec2_c edge = end - start;
+                if (edge.y != 0.0f) {
+                    s16 ang = nw4r::math::Atan2Idx(edge.x, -edge.y);
+                    if (ang <= DEG_TO_ANGLE(20) || ang >= DEG_TO_ANGLE(180) - DEG_TO_ANGLE(20)) {
+                        float x = edge.x * std::fabs(pos.y - start.y) / std::fabs(edge.y);
+                        x += start.x;
+                        if (
+                            res == 0 ||
+                            (dir == DIR_LR_R && ret->x > x) ||
+                            (dir == DIR_LR_L && ret->x < x)
+                        ) {
+                            mAdjacentSlopeAngle = ang;
+                            ret->set(dScStage_c::getLoopPosX(x), mpOwnerPos->y, mpOwnerPos->z);
+                        }
+                        if (pos.y == wallLine.y) {
+                            res |= BIT_FLAG(2);
+                        }
+                        if (pos.y == wallLine.z) {
+                            res |= BIT_FLAG(1);
+                        }
+                        if (pos.y != wallLine.y && pos.y != wallLine.z) {
+                            res |= BIT_FLAG(0);
+                        }
+                        if (std::fabs((double) ang) <= DEG_TO_ANGLE(20) || std::fabs((double) ang) > DEG_TO_ANGLE(180) - DEG_TO_ANGLE(20)) {
+                            res |= BIT_FLAG(3);
+                            setWallSlidObjBg(ctr, *ret);
+                        }
+                    }
+                }
+            }
+        } while (!checkManyPoint(&y, wallLine.z));
+    }
+    return res;
+}
+
+u32 dBc_c::_checkObjWall(ulong flags, int dir, float loopOffsX) {
+    mVec3_c ofs;
+    if (!getWallOfs(&ofs, dir)) {
+        return 0;
+    }
+    u32 res = 0;
+    u32 moreFlags;
+    mVec3_c oPos = *mpOwnerPos;
+    for (dBg_ctr_c *bg = dBg_ctr_c::mEntryN; bg != nullptr; bg = bg->mpNext) {
+        if (!bg->fn_80080e40(this, flags, dir)) {
+            continue;
+        }
+        mVec3_c wallLine(ofs.x + oPos.x, ofs.y + oPos.y, ofs.z + oPos.y); // [x, bottom, top]
+        mVec3_c anotherPos;
+        mVec3_c hitPos;
+        int hit = checkWallHitObjBg(bg, dir, loopOffsX, wallLine, &hitPos);
+        if (hit != 0) {
+            moreFlags = 0;
+            mVec2_c sum = (bg->m_60[0] + bg->m_60[2]) / 2.0f;
+            anotherPos.set(sum.x + loopOffsX, sum.y, 0.0f);
+            if (bg->mType == 5 || bg->mType == 6 || bg->mType == 7) {
+                getObjBgCoin(bg, &anotherPos, flags);
+            } else {
+                moreFlags = BIT_FLAG(2) << dir;
+                moreFlags |= BIT_FLAG(6) << dir;
+                if (hit & BIT_FLAG(3)) {
+                    moreFlags |= BIT_FLAG(4) << dir;
+                }
+                if (flags & BIT_FLAG(27) && bg->mFlags & BIT_FLAG(5)) {
+                    moreFlags = BIT_FLAG(8);
+                    bg->m_d8 |= BIT_FLAG(2);
+                } else if (flags & BIT_FLAG(14) && bg->mFlags & BIT_FLAG(6)) {
+                    moreFlags = BIT_FLAG(8);
+                    bg->m_d8 |= BIT_FLAG(1);
+                } else {
+                    if (bg->mFlags & BIT_FLAG(9) && flags & BIT_FLAG(20)) {
+                        moreFlags |= BIT_FLAG(9);
+                        bg->m_d8 |= BIT_FLAG(5);
+                    }
+                    if (bg->mFlags & BIT_FLAG(8) && flags & (BIT_FLAG(22) | BIT_FLAG(23))) {
+                        moreFlags |= BIT_FLAG(8);
+                        bg->m_d8 |= BIT_FLAG(3);
+                    }
+                    if (bg->mFlags & BIT_FLAG(7)) {
+                        if (flags & BIT_FLAG(23)) {
+                            moreFlags |= BIT_FLAG(8);
+                            bg->m_d8 |= BIT_FLAG(3);
+                        } else if (flags & BIT_FLAG(22)) {
+                            moreFlags |= BIT_FLAG(9);
+                            bg->m_d8 |= BIT_FLAG(5);
+                        }
+                    }
+                    if (bg->mFlags & BIT_FLAG(10) && flags & BIT_FLAG(25)) {
+                        moreFlags |= BIT_FLAG(8);
+                        bg->m_d8 |= BIT_FLAG(3);
+                    }
+                    moreFlags |= BIT_FLAG(0) << dir;
+                    if (flags & BIT_FLAG(28) && moreFlags & BIT_FLAG(8)) {
+                        moreFlags &= ~(BIT_FLAG(0) << dir);
+                    }
+                    if (bg->checkRevisionState(flags)) {
+                        if (dir != DIR_LR_R) {
+                            float shift = wallLine.x - (hitPos.x - 1.0f);
+                            if (shift <= 0.0f) {
+                                oPos.x -= shift;
+                            }
+                        } else {
+                            float shift = wallLine.x - (hitPos.x + 0.9f);
+                            if (shift >= 0.0f) {
+                                oPos.x -= shift;
+                            }
+                        }
+                    }
+                    if (mRidePlrNo != -1) {
+                        if (hit == BIT_FLAG(1)) {
+                            moreFlags |= BIT_FLAG(11);
+                        } else {
+                            moreFlags |= BIT_FLAG(12);
+                        }
+                    }
+                }
+                if (mpOwner != nullptr) {
+                    mpBgcSave[BC_SIDE_WALL] = bg;
+                    mpBgcSaveLR[dir] = bg;
+                }
+            }
+            res |= moreFlags;
+            dActor_c *actor = mpOwner;
+            if (mRidePlrNo != -1 && hit == BIT_FLAG(1)) {
+                actor = daPyMng_c::getPlayer(mRidePlrNo);
+            }
+            if (actor != nullptr) {
+                if (bg->isType0() | bg->isType1() | bg->isType2()) {
+                    if (bg->sideRevCheck(actor, dir) && actor->useObjBgRevDirCheck(bg)) {
+                        static int scRevDirWall[] = { dActor_c::COLL_WALL_R, dActor_c::COLL_WALL_L };
+                        actor->mBgCollFlags |= scRevDirWall[dir & 1];
+                    }
+                }
+                if (bg->mpCallbackWall != nullptr) {
+                    bg->mpCallbackWall(bg->mpActor, actor, dir);
+                }
+            }
+        }
+    }
+    if (res != 0) {
+        float x = dScStage_c::getLoopPosX(mpOwnerPos->x);
+        if (oPos.x >= x + 8.0f) {
+            oPos.x = x + 8.0f;
+        }
+        if (oPos.x <= x - 8.0f) {
+            oPos.x = x - 8.0f;
+        }
+        mpOwnerPos->x = oPos.x;
+        mpOwnerPos->y = oPos.y;
     }
     return res;
 }
@@ -3068,7 +3488,7 @@ bool dBc_c::checkGroundAngle(const mVec3_c *pos, float *height, short *angle, u8
         posA.z = 0.0f;
         posB.z = 0.0f;
         nw4r::math::SEGMENT3 seg(posA, posB);
-        if (checkObjBgVsLine(seg, &ang, p5, p4)) {
+        if (checkObjBgVsLine(seg, &ang, p5, p4) != nullptr) {
             posB = seg.mEnd;
             fVar4 = seg.mEnd.y;
             ang2 = ang;
@@ -3156,5 +3576,315 @@ bool dBc_c::checkGroundAngle(const mVec3_c *pos, float *height, short *angle, u8
         return true;
     } else {
         return false;
+    }
+}
+
+bool dBc_c::checkTenjou(const mVec3_c *pos, float *height, u8 layer, u8 amiLayer) {
+    mVec3_c start = *pos;
+    mVec3_c end = *pos;
+    end.y += 256.0f;
+    if (end.y >= 0.0f) {
+        end.y = 0.0f;
+    }
+    start.z = 0.0f;
+    end.z = 0.0f;
+
+    float ceilingY = 0.0f;
+    BOOL cond = FALSE;
+    nw4r::math::SEGMENT3 seg(start, end);
+    if (checkObjBgVsLine(seg, nullptr, amiLayer, layer) != nullptr) {
+        cond = TRUE;
+        ceilingY = seg.mEnd.y;
+        end = seg.mEnd;
+    }
+
+    float currX = pos->x;
+    float currY = pos->y;
+    float endY = end.y;
+
+    while (endY >= currY) {
+        u32 type = getUnitType(currX, currY, layer);
+        u32 kind = getUnitKind(currX, currY, layer);
+        u16 tileY = toTile(-currY);
+        if (type & 0x40) {
+            u32 subKind = kind & 0xff;
+            int currYTile = pos->y * 4096.0f;
+            int base = l_head_saka_data[subKind][0] * 4096.0f;
+            int comb = base + (currYTile & 0xFFFF) * l_head_saka_data[subKind][1];
+            ceilingY = -(tileY + comb / 4096.0f);
+            cond = TRUE;
+            break;
+        }
+        if (type & 0x4899) {
+            switch (checkHitMameBlock(currX, currY, layer)) {
+                case 0:
+                    ceilingY = -(toQuarterTile(-currY) + 8);
+                    cond = TRUE;
+                    break;
+                case 2:
+                    ceilingY = -(tileY + 16);
+                    cond = TRUE;
+                    break;
+                default:
+                    break;
+            }
+            if (cond == TRUE) {
+                break;
+            }
+        }
+        currY += 8.0f;
+    }
+    if (cond) {
+        if (ceilingY < start.y) {
+            ceilingY = start.y;
+        }
+        if (height != nullptr) {
+            *height = ceilingY;
+        }
+        return true;
+    }
+    return false;
+}
+
+BOOL dBc_c::checkWall(const mVec3_c *wallPointA, const mVec3_c *wallPointB, float *hitX, u8 layer, u8 amiLayer, dActor_c **hitActor) {
+    mVec3_c start = *wallPointA;
+    mVec3_c end = *wallPointB;
+    start.z = 0.0f;
+    end.z = 0.0f;
+
+    float wallX = 0.0f;
+    dActor_c *actor = nullptr;
+    bool cond = false;
+    nw4r::math::SEGMENT3 seg(start, end);
+    dActor_c *objBgActor = checkObjBgVsLine(seg, nullptr, amiLayer, layer);
+    if (objBgActor != nullptr) {
+        cond = true;
+        actor = objBgActor;
+        wallX = seg.mEnd.x;
+        end = seg.mEnd;
+        if (start == end) {
+            if (hitX != nullptr) {
+                *hitX = wallX;
+            }
+            if (hitActor != nullptr) {
+                *hitActor = actor;
+            }
+            return TRUE;
+        }
+    }
+
+    float slope = std::fabs((end.y - start.y) / (end.x - start.x));
+    float currX = start.x;
+    float currY = start.y;
+    float endX = end.x;
+
+    s16 tileX, tileY, quarterTileX, quarterTileY;
+    tileX = quarterTileX = dBg_c::m_bg_p->getMaxLeftPos();
+    tileY = quarterTileY = dBg_c::m_bg_p->getD();
+
+    while (currX != endX) {
+        sLib::chase(&currX, endX, 1.0f);
+        if (quarterTileX != toQuarterTileIdx(currX) || quarterTileY != toQuarterTileIdx(currY)) {
+            quarterTileX = toQuarterTileIdx(currX);
+            quarterTileY = toQuarterTileIdx(currY);
+            switch (checkHitMameBlock(currX, currY, layer)) {
+                case 0:
+                    if (hitX != nullptr) {
+                        *hitX = currX;
+                    }
+                    return TRUE;
+                case 2: {
+                    if (tileX != toTileIdx(currX) || tileY != toTileIdx(currY)) {
+                        tileX = toTileIdx(currX);
+                        tileY = toTileIdx(currY);
+                        u32 type = getUnitType(currX, currY, layer);
+                        u32 kind = getUnitKind(currX, currY, layer);
+                        if (type & 0x819) {
+                            if (hitX != nullptr) {
+                                *hitX = currX;
+                            }
+                            return TRUE;
+                        }
+                        if (type & 0x60) {
+                            const float *sakaData = l_saka_data[kind & 0xff];
+                            float saka = sakaData[1];
+                            if (type & 0x40) {
+                                sakaData = l_head_saka_data[kind & 0xff];
+                                saka = -sakaData[1];
+                            }
+                            if (saka * (end.x - start.x) < 0.0f) {
+                                float ty = toTile(-wallPointA->y);
+                                s16 tx = toTile(currX);
+                                mVec3_c base(tx, -(ty + sakaData[0]), end.z);
+
+                                nw4r::math::SEGMENT3 seg2(
+                                    mVec3_c(base.x, base.y, base.z),
+                                    mVec3_c(base.x + 16.0f, base.y - sakaData[1] * 16.0f, base.z)
+                                );
+                                float t;
+                                float dist = nw4r::math::DistSqSegment3ToSegment3(&seg, &seg2, &t, nullptr);
+                                if (0.1f > dist) {
+                                    if (hitX != nullptr) {
+                                        mVec3_c diff = end - start;
+                                        *hitX = start.x + diff.x * t;
+                                    }
+                                    return TRUE;
+                                }
+                            }
+                        }
+                    }
+                }
+                default:
+                    break;
+            }
+        }
+        currY += slope;
+    }
+    if (cond) {
+        if (hitX != nullptr) {
+            *hitX = wallX;
+        }
+        if (hitActor != nullptr) {
+            *hitActor = actor;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
+int dBc_c::checkWaterDepth(float x, float y, u8 layer, u8 amiLayer, float *depth) {
+    mVec3_c pos(x, y, 1500.0f);
+    float height;
+    if (!checkGround(&pos, &height, layer, amiLayer, -1)) {
+        height = dBg_c::m_bg_p->getDownLimit() - 80.0f;
+    }
+    float waterHeight = y - height;
+    if (depth != nullptr) {
+        *depth = waterHeight;
+    }
+    if (waterHeight <= 0.0f) {
+        return 0;
+    } else if (waterHeight > 0.0f && waterHeight <= 8.0f) {
+        return 1;
+    } else if (waterHeight > 8.0f && waterHeight <= 32.0f) {
+        return 2;
+    } else {
+        return 3;
+    }
+}
+
+bool dBc_c::checkObjBg(float x, float y, u8 amiLayer, u8 layer) {
+    mVec3_c pos(x, y, 0.0f);
+    for (dBg_ctr_c *bg = dBg_ctr_c::mEntryN; bg != nullptr; bg = bg->mpNext) {
+        if (
+            amiLayer & bg->mAmiLine &&
+            layer == bg->mLayer &&
+            bg->m_d4 == 0 &&
+            bg->mType != 5 && bg->mType != 6 && bg->mType != 7 && bg->mType != 8 && bg->mType != 9 &&
+            bg->checkPointInRotObjBg(pos, 0.0f)
+        ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+dActor_c *dBc_c::checkObjBgVsLine(nw4r::math::SEGMENT3 &seg, short *angle, u8 amiLayer, u8 layer) {
+    dActor_c *hitActor = nullptr;
+    mVec3_c start = seg.mStart;
+    for (dBg_ctr_c *bg = dBg_ctr_c::mEntryN; bg != nullptr; bg = bg->mpNext) {
+        if (
+            amiLayer & bg->mAmiLine &&
+            layer == bg->mLayer &&
+            bg->m_d4 == 0 &&
+            bg->mType != 5 && bg->mType != 6 && bg->mType != 7 && bg->mType != 8 && bg->mType != 9 &&
+            bg->checkLineInRotObjBg(seg, angle, 1)
+        ) {
+            if (bg->checkPointInRotObjBg(start, 0.0f)) {
+                seg.mEnd = seg.mStart;
+            }
+            hitActor = bg->mpActor;
+        }
+    }
+    return hitActor;
+}
+
+bool dBc_c::checkWireNet(float x, float y, u8 layer) {
+    mVec3_c pos(x, y, 0.0f);
+    u32 type = getUnitType(pos.x, pos.y, layer);
+    u32 kind = getUnitKind(pos.x, pos.y, layer);
+    if (type & BIT_FLAG(10) && kind >= 2) {
+        return true;
+    }
+    for (dBg_ctr_c *bg = dBg_ctr_c::mEntryN; bg != nullptr; bg = bg->mpNext) {
+        if (
+            layer == bg->mLayer &&
+            bg->m_d4 == 0 &&
+            bg->mType == 8 &&
+            bg->checkPointInRotObjBg(pos, 0.0f) &&
+            bg->mpActor != nullptr
+        ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void dBc_c::checkBombBreak(mVec2_c p1, mVec2_c p2) {
+    do {
+        float x = p1.x;
+        do {
+            checkBreakUnit(0x9000000, 2, x, p1.y, mLayer, -1, 3);
+        } while (!checkManyPoint(&x, p2.x));
+    } while (!checkManyPoint(&p1.y, p2.y));
+
+    nw4r::math::SEGMENT3 segments[4];
+    BOOL needFullCheck = TRUE;
+    if (p1.x == p2.x || p1.y == p2.y) {
+        needFullCheck = FALSE;
+    }
+    if (needFullCheck == TRUE) {
+        mVec3_c vecs[4];
+        vecs[0].set(p1.x, p1.y, 0.0f);
+        vecs[1].set(p1.x, p2.y, 0.0f);
+        vecs[2].set(p2.x, p2.y, 0.0f);
+        vecs[3].set(p2.x, p1.y, 0.0f);
+        for (int i = 0; i < 4; i++) {
+            segments[i].mStart = vecs[i];
+            segments[i].mEnd = vecs[(i + 1) & 3];
+        }
+    } else {
+        segments[0].mStart = mVec3_c(p1.x, p1.y, 0.0f);
+        segments[0].mEnd = mVec3_c(p2.x, p2.y, 0.0f);
+    }
+
+    bool isBreak;
+    for (dBg_ctr_c *bg = dBg_ctr_c::mEntryN; bg != nullptr; bg = bg->mpNext) {
+        if (
+            mAmiLine & bg->mAmiLine &&
+            mLayer == bg->mLayer &&
+            bg->m_d4 == 0 &&
+            bg->mpActor != nullptr
+        ) {
+            isBreak = false;
+            if (needFullCheck == TRUE) {
+                for (int i = 0; i < 4; i++) {
+                    if (bg->checkLineInRotObjBg(segments[i], nullptr, 0)) {
+                        isBreak = true;
+                        break;
+                    }
+                }
+            } else {
+                if (bg->checkLineInRotObjBg(segments[0], nullptr, 0)) {
+                    isBreak = true;
+                }
+            }
+            if (isBreak && bg->mFlags & BIT_FLAG(5)) {
+                bg->m_d8 |= BIT_FLAG(2);
+                if (bg->mpCallbackFoot != nullptr) {
+                    bg->mpCallbackFoot(bg->mpActor, mpOwner);
+                }
+            }
+        }
     }
 }

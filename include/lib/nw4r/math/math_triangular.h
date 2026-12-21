@@ -117,6 +117,7 @@ inline f32 AtanRad(f32 x) {
  *
  ******************************************************************************/
 f32 Atan2FIdx(f32 y, f32 x);
+u16 Atan2Idx(f32 y, f32 x);
 
 inline f32 Atan2Deg(f32 y, f32 x) {
     return NW4R_MATH_FIDX_TO_DEG(Atan2FIdx(y, x));

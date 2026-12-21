@@ -75,7 +75,7 @@ int daEnNoko_c::create() {
 
     setInitialState();
 
-    mBc.set(this, mSensorFootNormal, mSensorHead, mSensorWall);
+    mBc.set(this, &mSensorFootNormal, &mSensorHead, &mSensorWall);
     mBc.m_4c = mPos.x;
 
     return SUCCEEDED;
@@ -280,7 +280,7 @@ void daEnNoko_c::setNokoBc() {
     mSensorHead = l_noko_head;
     mSensorWall = l_noko_wall;
     mSensorFootNormal = l_noko_foot;
-    mBc.set(this, mSensorFootNormal, mSensorHead, mSensorWall);
+    mBc.set(this, &mSensorFootNormal, &mSensorHead, &mSensorWall);
 }
 
 void daEnNoko_c::turnAround() {
