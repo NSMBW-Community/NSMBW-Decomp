@@ -321,14 +321,14 @@ fBase_c *fBase_c::getConnectBrNext() const {
     return nullptr;
 }
 
-bool fBase_c::entryFrmHeap(unsigned long size, EGG::Heap *parentHeap) {
+bool fBase_c::entryFrmHeap(u32 size, EGG::Heap *parentHeap) {
 
     // Check if heap was already set
     if (mHeap != nullptr) {
         return true;
     }
 
-    unsigned long heapSize = 0;
+    u32 heapSize = 0;
     EGG::FrmHeap *newHeap = nullptr;
 
     // First, try to make a heap with the given size
@@ -405,7 +405,7 @@ bool fBase_c::entryFrmHeap(unsigned long size, EGG::Heap *parentHeap) {
     return false;
 }
 
-bool fBase_c::entryFrmHeapNonAdjust(unsigned long size, EGG::Heap *parentHeap) {
+bool fBase_c::entryFrmHeapNonAdjust(u32 size, EGG::Heap *parentHeap) {
 
     // Check if heap was already set
     if (mHeap != nullptr) {
@@ -480,14 +480,14 @@ bool fBase_c::checkChildProcessCreateState() const {
     return getChildProcessCreateState() != nullptr;
 }
 
-void fBase_c::setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType) {
+void fBase_c::setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType) {
     m_tmpCtParam = param;
     m_tmpCtProfName = profName;
     m_tmpCtGroupType = groupType;
     m_tmpCtConnectParent = connectParent;
 }
 
-fBase_c *fBase_c::fBase_make(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType) {
+fBase_c *fBase_c::fBase_make(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType) {
 
     // Check if the profile exists
     if ((*fProfListMg_c::m_data_p)[profName].mBaseProfile == nullptr) {
@@ -508,13 +508,13 @@ fBase_c *fBase_c::fBase_make(ProfileName profName, fTrNdBa_c *connectParent, uns
     return res;
 }
 
-fBase_c *fBase_c::createChild(ProfileName profName, fBase_c *connectParent, unsigned long param, u8 groupType) {
+fBase_c *fBase_c::createChild(ProfileName profName, fBase_c *connectParent, u32 param, u8 groupType) {
     if (connectParent == nullptr) {
         return nullptr;
     }
     return fBase_make(profName, &connectParent->mMng.mConnectNode, param, groupType);
 }
 
-fBase_c *fBase_c::createRoot(ProfileName profName, unsigned long param, u8 groupType) {
+fBase_c *fBase_c::createRoot(ProfileName profName, u32 param, u8 groupType) {
     return fBase_make(profName, nullptr, param, groupType);
 }

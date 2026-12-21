@@ -87,7 +87,7 @@ s8 dMj2dGame_c::getCoin(int player) const {
     return mPlayerCoin[player];
 }
 
-void dMj2dGame_c::setScore(ulong score) {
+void dMj2dGame_c::setScore(u32 score) {
     mScore = score;
 }
 
@@ -203,15 +203,15 @@ int dMj2dGame_c::getCourseDataFlag(int world, int level) const {
     return mStageCompletion[world][level];
 }
 
-bool dMj2dGame_c::isCourseDataFlag(int world, int level, ulong flag) const {
+bool dMj2dGame_c::isCourseDataFlag(int world, int level, u32 flag) const {
     return (mStageCompletion[world][level] & flag) != 0;
 }
 
-void dMj2dGame_c::onCourseDataFlag(int world, int level, ulong flag) {
+void dMj2dGame_c::onCourseDataFlag(int world, int level, u32 flag) {
     mStageCompletion[world][level] |= flag;
 }
 
-void dMj2dGame_c::offCourseDataFlag(int world, int level, ulong flag) {
+void dMj2dGame_c::offCourseDataFlag(int world, int level, u32 flag) {
     mStageCompletion[world][level] &= ~flag;
 }
 

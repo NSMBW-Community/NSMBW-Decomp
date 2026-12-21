@@ -21,15 +21,15 @@ class WorldMtxManip;
  * Functions
  *
  ******************************************************************************/
-void CalcWorld(math::MTX34* pModelMtxArray, ulong* pModelMtxAttribArray,
+void CalcWorld(math::MTX34* pModelMtxArray, u32* pModelMtxAttribArray,
                const u8* pByteCode, const math::MTX34* pBaseMtx, ResMdl mdl,
-               AnmObjChr* pAnmChr, FuncObjCalcWorld* pFuncObj, ulong rootAttrib);
+               AnmObjChr* pAnmChr, FuncObjCalcWorld* pFuncObj, u32 rootAttrib);
 
-void CalcWorld(math::MTX34* pModelMtxArray, ulong* pModelMtxAttribArray,
+void CalcWorld(math::MTX34* pModelMtxArray, u32* pModelMtxAttribArray,
                const u8* pByteCode, const math::MTX34* pBaseMtx, ResMdl mdl,
                AnmObjChr* pAnmChr, FuncObjCalcWorld* pFuncObj);
 
-void CalcSkinning(math::MTX34* pModelMtxArray, ulong* pModelMtxAttribArray,
+void CalcSkinning(math::MTX34* pModelMtxArray, u32* pModelMtxAttribArray,
                   const ResMdl mdl, const u8* pByteCode);
 
 /******************************************************************************
@@ -58,7 +58,7 @@ public:
  ******************************************************************************/
 class WorldMtxManip {
 public:
-    WorldMtxManip(math::MTX34* pM, math::VEC3* pS, ulong* pWMAttr)
+    WorldMtxManip(math::MTX34* pM, math::VEC3* pS, u32* pWMAttr)
         : mpM(pM), mpS(pS), mpWMAttr(pWMAttr) {}
 
     void GetMatrix(math::MTX34 *dst) const {
@@ -71,7 +71,7 @@ public:
 private:
     math::MTX34* mpM; // at 0x0
     math::VEC3* mpS;  // at 0x4
-    ulong* mpWMAttr;    // at 0x8
+    u32* mpWMAttr;    // at 0x8
 };
 
 /******************************************************************************
@@ -81,19 +81,19 @@ private:
  ******************************************************************************/
 class FuncObjCalcWorld {
 public:
-    FuncObjCalcWorld(ICalcWorldCallback* pCallback, ulong timing, ulong nodeID)
+    FuncObjCalcWorld(ICalcWorldCallback* pCallback, u32 timing, u32 nodeID)
         : mpCallback(pCallback), mTiming(timing), mNodeID(nodeID) {}
 
     ~FuncObjCalcWorld() {}
 
-    void CheckCallbackA(ulong nodeID, ChrAnmResult* pResult, ResMdl mdl) {
+    void CheckCallbackA(u32 nodeID, ChrAnmResult* pResult, ResMdl mdl) {
         if (nodeID == mNodeID && (mTiming & ScnObj::CALLBACK_TIMING_A)) {
             mpCallback->ExecCallbackA(pResult, mdl, this);
         }
     }
 
-    void CheckCallbackB(ulong nodeID, math::MTX34* pM, math::VEC3* pS,
-                        ulong* pWMAttr, ResMdl mdl) {
+    void CheckCallbackB(u32 nodeID, math::MTX34* pM, math::VEC3* pS,
+                        u32* pWMAttr, ResMdl mdl) {
 
         if (nodeID == mNodeID && (mTiming & ScnObj::CALLBACK_TIMING_B)) {
             WorldMtxManip manip(pM, pS, pWMAttr);

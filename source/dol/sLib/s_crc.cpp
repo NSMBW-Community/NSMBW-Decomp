@@ -1,6 +1,6 @@
 #include <game/sLib/s_crc.hpp>
 #include <revolution/OS.h>
 
-ulong sCrc::calcCRC32(const void *data, ulong size) {
+u32 sCrc::calcCRC32(const void *data, u32 size) {
     return OSCalcCRC32(data, size);
 }

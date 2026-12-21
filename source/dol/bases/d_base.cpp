@@ -93,10 +93,10 @@ void dBase_c::initLoader() {
     fBase_c::sUnloadCallback = &unloadCb;
 }
 
-dBase_c *dBase_c::createBase(ProfileName profName, dBase_c *parent, unsigned long param, u8 groupType) {
+dBase_c *dBase_c::createBase(ProfileName profName, dBase_c *parent, u32 param, u8 groupType) {
     return (dBase_c*)fBase_c::createChild(profName, parent, param, groupType);
 }
 
-dBase_c *dBase_c::createRoot(ProfileName profName, unsigned long param, u8 groupType) {
+dBase_c *dBase_c::createRoot(ProfileName profName, u32 param, u8 groupType) {
     return (dBase_c*)fBase_c::createRoot(profName, param, groupType);
 }

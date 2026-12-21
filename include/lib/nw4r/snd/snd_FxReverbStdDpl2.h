@@ -51,14 +51,14 @@ public:
     virtual void Shutdown() override; // at 0x10
 
     virtual void UpdateBuffer(
-        int channels, void **ppBuffer, ulong size, SampleFormat format, f32 sampleRate,
+        int channels, void **ppBuffer, u32 size, SampleFormat format, f32 sampleRate,
         OutputMode mode
     ) override; // at 0x14
 
-    virtual bool AssignWorkBuffer(void *pBuffer, ulong size); // at 0x18
+    virtual bool AssignWorkBuffer(void *pBuffer, u32 size); // at 0x18
     virtual void ReleaseWorkBuffer();                       // at 0x1C
 
-    ulong GetRequiredMemSize();
+    u32 GetRequiredMemSize();
     bool SetParam(const detail::FxReverbStdParam &rParam);
 
     void OnChangeOutputMode() override;

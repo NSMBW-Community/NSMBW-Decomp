@@ -19,8 +19,8 @@ namespace m3d {
         virtual void remove();
         virtual void entry();
 
-        void setOption(ulong option, ulong value);
-        bool getOption(ulong option, ulong *value) const;
+        void setOption(u32 option, u32 value);
+        bool getOption(u32 option, u32 *value) const;
         void setScale(float x, float y, float z);
         void setScale(const nw4r::math::VEC3 &scale);
         void setLocalMtx(const nw4r::math::MTX34 *mtx);

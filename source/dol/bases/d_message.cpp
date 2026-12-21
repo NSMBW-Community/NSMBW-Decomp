@@ -34,7 +34,7 @@ void dMessage_c::buildMsgRes(EGG::Heap *heap) {
     mpMsgRes = new (heap, 4) MsgRes_c(mpFileData, nullptr);
 }
 
-wchar_t *dMessage_c::getMsg(ulong messageGroup, ulong messageID) {
+wchar_t *dMessage_c::getMsg(u32 messageGroup, u32 messageID) {
     return l_dMessage_obj.mpMsgRes->getMsg(messageGroup, messageID);
 }
 

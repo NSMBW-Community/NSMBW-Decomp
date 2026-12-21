@@ -36,7 +36,7 @@ private:
     struct CallBack {
         typedef void (*PrevEmissionFunc)(Emitter* pEmitter,
                                          ParticleManager* pManager, int* pCount,
-                                         ulong* pFlags,
+                                         u32* pFlags,
                                          f32 (*pParams)[NUM_PARAMS], u16* pLife,
                                          f32* pLifeRnd, math::MTX34* pSpace);
 
@@ -51,11 +51,11 @@ private:
 public:
     EffectSystem* mManagerES;   // at 0x20
     ActivityList mActivityList; // at 0x24
-    ulong mGroupID;               // at 0x40
+    u32 mGroupID;               // at 0x40
     CallBack mCallBack;         // at 0x44
 
 protected:
-    ulong mFlags;                    // at 0x50
+    u32 mFlags;                    // at 0x50
     math::MTX34 mRootMtx;          // at 0x54
     math::VEC3 mVelocity;          // at 0x84
     ut::List mParticleManager;     // at 0x90
@@ -82,17 +82,17 @@ public:
 
     Emitter* CreateEmitter(EmitterResource* pResource, u8 drawWeight,
                            u16 calcRemain);
-    ulong RetireEmitter(Emitter* pEmitter);
+    u32 RetireEmitter(Emitter* pEmitter);
 
-    ulong RetireEmitterAll();
-    ulong RetireParticleAll();
+    u32 RetireEmitterAll();
+    u32 RetireParticleAll();
 
     u16 GetNumEmitter() const;
     Emitter* GetEmitter(u16 idx);
 
-    ulong ForeachParticleManager(ForEachFunc pFunc, ForEachParam param,
+    u32 ForeachParticleManager(ForEachFunc pFunc, ForEachParam param,
                                bool ignoreLifeStatus);
-    ulong ForeachEmitterFrom(ForEachFunc pFunc, ForEachParam param,
+    u32 ForeachEmitterFrom(ForEachFunc pFunc, ForEachParam param,
                            bool ignoreLifeStatus, Emitter* pEmitter);
 
     void ParticleManagerAdd(ParticleManager* pManager) {
@@ -105,26 +105,26 @@ public:
     void Modifier_SetSimpleLightType(u8 type, bool ignoreLifeStatus) {
         ForeachParticleManager(
             ParticleManager::ModifierTravFunc_SetSimpleLightType,
-            static_cast<ulong>(type), ignoreLifeStatus);
+            static_cast<u32>(type), ignoreLifeStatus);
     }
 
     void Modifier_SetSimpleLightAmbient(const GXColor& rColor,
                                         bool ignoreLifeStatus) {
         ForeachParticleManager(
             ParticleManager::ModifierTravFunc_SetSimpleLightAmbient,
-            reinterpret_cast<ulong>(&rColor), ignoreLifeStatus);
+            reinterpret_cast<u32>(&rColor), ignoreLifeStatus);
     }
 
     // @bug Surely meant to be a const reference...
     void Modifier_SetScale(math::VEC2& rScale, bool ignoreLifeStatus) {
         ForeachParticleManager(ParticleManager::ModifierTravFunc_SetScale,
-                               reinterpret_cast<ulong>(&rScale),
+                               reinterpret_cast<u32>(&rScale),
                                ignoreLifeStatus);
     }
 
     void Modifier_SetRotate(const math::VEC3& rRot, bool ignoreLifeStatus) {
         ForeachParticleManager(ParticleManager::ModifierTravFunc_SetRotate,
-                               reinterpret_cast<ulong>(&rRot), ignoreLifeStatus);
+                               reinterpret_cast<u32>(&rRot), ignoreLifeStatus);
     }
 
     bool GetFlagDisableCalc() const {

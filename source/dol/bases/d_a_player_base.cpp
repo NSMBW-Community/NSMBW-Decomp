@@ -6469,25 +6469,25 @@ bool daPlBase_c::isSoundOff(SoundOffCheck_e soundOffCheck) {
     return false;
 }
 
-void daPlBase_c::startSoundPlayer(ulong soundID, SoundOffCheck_e soundOffCheck) {
+void daPlBase_c::startSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck) {
     if (!isSoundOff(soundOffCheck)) {
         mSndObj.startSound(soundID, 0);
     }
 }
 
-void daPlBase_c::startSoundPlayer(ulong soundID, short s, SoundOffCheck_e soundOffCheck) {
+void daPlBase_c::startSoundPlayer(u32 soundID, short s, SoundOffCheck_e soundOffCheck) {
     if (!isSoundOff(soundOffCheck)) {
         mSndObj.startSound(soundID, s, 0);
     }
 }
 
-void daPlBase_c::holdSoundPlayer(ulong soundID, SoundOffCheck_e soundOffCheck) {
+void daPlBase_c::holdSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck) {
     if (!isSoundOff(soundOffCheck)) {
         mSndObj.holdSound(soundID, 0);
     }
 }
 
-void daPlBase_c::holdSoundPlayer(ulong soundID, short s, SoundOffCheck_e soundOffCheck) {
+void daPlBase_c::holdSoundPlayer(u32 soundID, short s, SoundOffCheck_e soundOffCheck) {
     if (!isSoundOff(soundOffCheck)) {
         mSndObj.holdSound(soundID, s, 0);
     }
@@ -6505,7 +6505,7 @@ void daPlBase_c::holdVoicePlayer(SndObjctPly::ESnd_C_Voice voice, SoundOffCheck_
     }
 }
 
-void daPlBase_c::startFootSoundPlayer(unsigned long a) {
+void daPlBase_c::startFootSoundPlayer(u32 a) {
   if (!isSoundOff(SOUND_OFF_CHECK_NO)) {
     mSndObj.startFootSound(a, std::fabs(mSpeedF), 0);
   }

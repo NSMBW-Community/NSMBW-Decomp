@@ -40,7 +40,7 @@ namespace nw4r { namespace snd { namespace detail
 		{
 			return IsAvailable() && mVpb->pb.state == AX_VOICE_RUN;
 		}
-		ulong GetLoopAddress() const
+		u32 GetLoopAddress() const
 		{
 			if (!IsAvailable())
 				return 0;
@@ -48,7 +48,7 @@ namespace nw4r { namespace snd { namespace detail
 			return (mVpb->pb.addr.loopAddressHi << 16)
 			     + mVpb->pb.addr.loopAddressLo;
 		}
-		ulong GetEndAddress() const
+		u32 GetEndAddress() const
 		{
 			if (!IsAvailable())
 				return 0;
@@ -56,7 +56,7 @@ namespace nw4r { namespace snd { namespace detail
 			return (mVpb->pb.addr.endAddressHi << 16)
 			       + mVpb->pb.addr.endAddressLo;
 		}
-		ulong GetCurrentAddress() const
+		u32 GetCurrentAddress() const
 		{
 			if (!IsAvailable())
 				return 0;
@@ -84,14 +84,14 @@ namespace nw4r { namespace snd { namespace detail
 			AXSetVoiceAddr(mVpb, const_cast<AXPBADDR *>(&addr));
 		}
 
-		void SetVoicePriority(ulong priority)
+		void SetVoicePriority(u32 priority)
 		{
 			if (!IsAvailable())
 				return;
 
 			AXSetVoicePriority(mVpb, priority);
 		}
-		void SetVoiceSrcType(ulong type);
+		void SetVoiceSrcType(u32 type);
 		void SetVoiceStateRun()
 		{
 			if (!IsAvailable())
@@ -110,8 +110,8 @@ namespace nw4r { namespace snd { namespace detail
 		void SetVoiceMix(AXPBMIX const &mix, bool immediatelySync);
 		void SetVoiceVe(u16 volume, u16 initVolume);
 		void SetVoiceLoop(u16 loop);
-		void SetVoiceLoopAddr(ulong addr);
-		void SetVoiceEndAddr(ulong addr);
+		void SetVoiceLoopAddr(u32 addr);
+		void SetVoiceEndAddr(u32 addr);
 		void SetVoiceAdpcm(AXPBADPCM const &adpcm);
 		void SetVoiceSrc(AXPBSRC const &src);
 		void SetVoiceSrcRatio(f32 ratio);
@@ -138,7 +138,7 @@ namespace nw4r { namespace snd { namespace detail
 	// members
 	private:
 		AXVPB	*mVpb;						// size 0x04, offset 0x00
-		ulong	mSync;						// size 0x04, offset 0x04
+		u32	mSync;						// size 0x04, offset 0x04
 		AXPBVE	volatile mPrevVeSetting;	// size 0x04, offset 0x08
 		bool	mFirstVeUpdateFlag;			// size 0x01, offset 0x0c
 		/* 1 byte padding */
@@ -224,23 +224,23 @@ namespace nw4r { namespace snd { namespace detail
 		void Setup(void const *waveAddr, SampleFormat format, int sampleRate);
 
 		SampleFormat GetFormat() const { return mFormat; }
-		ulong GetCurrentPlayingSample() const;
-		ulong GetCurrentPlayingDspAddress() const;
-		ulong GetLoopEndDspAddress() const;
+		u32 GetCurrentPlayingSample() const;
+		u32 GetCurrentPlayingDspAddress() const;
+		u32 GetLoopEndDspAddress() const;
 		f32 GetDspRatio(f32 ratio) const
 		{
 			return ratio * mSampleRate / AX_SAMPLE_RATE;
 		}
 
-		void SetLoopStart(void const *baseAddress, ulong samples);
-		void SetLoopEnd(void const *baseAddress, ulong samples);
+		void SetLoopStart(void const *baseAddress, u32 samples);
+		void SetLoopEnd(void const *baseAddress, u32 samples);
 		void SetLoopFlag(bool loopFlag);
-		void SetPriority(ulong priority);
+		void SetPriority(u32 priority);
 		void SetVoiceType(VoiceType type);
 		void EnableRemote(bool enable);
 		void ResetDelta();
-		void SetAddr(bool loopFlag, void const *waveAddr, ulong startOffset,
-		             ulong loopStart, ulong loopEnd);
+		void SetAddr(bool loopFlag, void const *waveAddr, u32 startOffset,
+		             u32 loopStart, u32 loopEnd);
 		void SetSrcType(SrcType type, f32 pitch);
 		void SetAdpcm(AdpcmParam const *param);
 		void SetAdpcmLoop(AdpcmLoopParam const *param);
@@ -261,18 +261,18 @@ namespace nw4r { namespace snd { namespace detail
 		void Run() { mVpb.SetVoiceStateRun(); }
 		bool IsRun() const { return mVpb.IsRun(); }
 		void Stop() { mVpb.SetVoiceStateStop(); }
-		void StopAtPoint(void const *baseAddress, ulong samples);
+		void StopAtPoint(void const *baseAddress, u32 samples);
 		void Sync() { mVpb.Sync(); }
 
-		static ulong GetDspAddressBySample(void const *baseAddress, ulong samples,
+		static u32 GetDspAddressBySample(void const *baseAddress, u32 samples,
 		                                 SampleFormat format);
-		static ulong GetSampleByDspAddress(void const *baseAddress, ulong addr,
+		static u32 GetSampleByDspAddress(void const *baseAddress, u32 addr,
 		                                 SampleFormat format);
 
 		static u16 GetAxFormatFromSampleFormat(SampleFormat sampleFormat);
 
 		static void CalcOffsetAdpcmParam(u16 *outPredScale, u16 *outYn1,
-		                                 u16 *outYn2, ulong offset,
+		                                 u16 *outYn2, u32 offset,
 		                                 const void *dataAddr,
 		                                 AdpcmParam const &adpcmParam);
 

@@ -20,9 +20,9 @@ public:
 
     NMSndObjectBase(OBJ_TYPE, nw4r::snd::SoundArchivePlayer &);
     virtual ~NMSndObjectBase();
-    virtual u8 getSamePrioSndCount(ulong, int);
+    virtual u8 getSamePrioSndCount(u32, int);
 
-    bool sendRemote(nw4r::snd::SoundHandle *p, unsigned long p1, unsigned long p2);
+    bool sendRemote(nw4r::snd::SoundHandle *p, u32 p1, u32 p2);
 
     u32 getTotal() const { return mTotalCount; }
 
@@ -116,7 +116,7 @@ public:
         return nullptr;
     }
 
-    virtual SoundHandlePrm *startSound(unsigned long p1, unsigned long p2) {
+    virtual SoundHandlePrm *startSound(u32 p1, u32 p2) {
         SoundHandlePrm *p = getFreeHandle();
         if (p != nullptr) {
             detail_StartSound(p, p1, 0);
@@ -128,7 +128,7 @@ public:
         }
         return nullptr;
     }
-    virtual SoundHandlePrm *holdSound(unsigned long p1, unsigned long p2) {
+    virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) {
         SoundHandlePrm *p = findHandle(p1);
         if (p == nullptr) {
             p = getFreeHandle();
@@ -144,7 +144,7 @@ public:
         return nullptr;
     }
 
-    virtual SoundHandlePrm *prepareSound(unsigned long p1, unsigned long p2) {
+    virtual SoundHandlePrm *prepareSound(u32 p1, u32 p2) {
         SoundHandlePrm *p = getFreeHandle();
         if (p != nullptr) {
             detail_PrepareSound(p, p1, 0);
@@ -157,7 +157,7 @@ public:
         return nullptr;
     }
 
-    virtual SoundHandlePrm *startSound(unsigned long p1, short p2, unsigned long p3) {
+    virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) {
         SoundHandlePrm *p = getFreeHandle();
         if (p != nullptr) {
             detail_StartSound(p, p1, 0);
@@ -173,7 +173,7 @@ public:
         }
         return nullptr;
     }
-    virtual SoundHandlePrm *holdSound(unsigned long p1, short p2, unsigned long p3) {
+    virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) {
         SoundHandlePrm *p = findHandle(p1);
         if (p == nullptr) {
             p = getFreeHandle();
@@ -193,7 +193,7 @@ public:
         return nullptr;
     }
 
-    virtual SoundHandlePrm *startSound(unsigned long p1, const nw4r::math::VEC2 &p2, unsigned long p3) {
+    virtual SoundHandlePrm *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3) {
         SoundHandlePrm *p = getFreeHandle();
         if (p != nullptr) {
             detail_StartSound(p, p1, 0);
@@ -206,7 +206,7 @@ public:
         }
         return nullptr;
     }
-    virtual SoundHandlePrm *holdSound(unsigned long p1, const nw4r::math::VEC2 &p2, unsigned long p3) {
+    virtual SoundHandlePrm *holdSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3) {
         SoundHandlePrm *p = findHandle(p1);
         if (p == nullptr) {
             p = getFreeHandle();
@@ -240,11 +240,11 @@ public:
     virtual ~NMSndObjectCmn() {}
 
     virtual void calc(const nw4r::math::VEC2 &pos);
-    virtual nw4r::snd::SoundHandle *startSound(unsigned long p1, const nw4r::math::VEC2 &p2, unsigned long p3);
-    virtual nw4r::snd::SoundHandle *startSound(unsigned long p1, const nw4r::math::VEC2 &p2, short p3, unsigned long p4);
-    virtual nw4r::snd::SoundHandle *holdSound(unsigned long p1, const nw4r::math::VEC2 &p2, unsigned long p3);
-    virtual nw4r::snd::SoundHandle *holdSound(unsigned long p1, int p2, const nw4r::math::VEC2 &p3, unsigned long p4);
-    virtual nw4r::snd::SoundHandle *holdSound(unsigned long p1, int p2, const nw4r::math::VEC2 &p3, short p4, unsigned long p5);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, short p3, u32 p4);
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4);
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5);
 };
 
 class SndObjctPly : public NMSndObject<4> {
@@ -329,45 +329,45 @@ public:
         NMSndObject<4>::calc(pos);
     }
 
-    SoundHandlePrm *startSound(ulong p1, ulong p2) override;
-    SoundHandlePrm *holdSound(ulong p1, ulong p2) override;
-    SoundHandlePrm *startSound(ulong p1, short p2, ulong p3) override;
-    SoundHandlePrm *holdSound(ulong p1, short p2, ulong p3) override;
-    SoundHandlePrm *startSound(ulong p1, const nw4r::math::VEC2 &p2, ulong p3) override;
-    SoundHandlePrm *holdSound(ulong p1, const nw4r::math::VEC2 &p2, ulong p3) override;
+    SoundHandlePrm *startSound(u32 p1, u32 p2) override;
+    SoundHandlePrm *holdSound(u32 p1, u32 p2) override;
+    SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override;
+    SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) override;
+    SoundHandlePrm *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3) override;
+    SoundHandlePrm *holdSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3) override;
 
     void stopPlyJumpSound();
-    void startFootSound(ulong, float, ulong);
-    void startVoice(ESnd_C_Voice, ulong);
-    void holdVoice(ESnd_C_Voice, ulong);
+    void startFootSound(u32, float, u32);
+    void startVoice(ESnd_C_Voice, u32);
+    void holdVoice(ESnd_C_Voice, u32);
 };
 
 class SndObjctEmy : public NMSndObject<4> {
 public:
-    SoundHandlePrm *startSound(ulong p1, ulong p2) override;
-    SoundHandlePrm *holdSound(ulong p1, ulong p2) override;
-    SoundHandlePrm *startSound(ulong p1, short p2, ulong p3) override;
-    SoundHandlePrm *holdSound(ulong p1, short p3, ulong p4) override;
-    SoundHandlePrm *startSound(ulong p1, const nw4r::math::VEC2 &p2, ulong p3) override;
-    SoundHandlePrm *holdSound(ulong p1, const nw4r::math::VEC2 &p3, ulong p4) override;
+    SoundHandlePrm *startSound(u32 p1, u32 p2) override;
+    SoundHandlePrm *holdSound(u32 p1, u32 p2) override;
+    SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override;
+    SoundHandlePrm *holdSound(u32 p1, short p3, u32 p4) override;
+    SoundHandlePrm *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3) override;
+    SoundHandlePrm *holdSound(u32 p1, const nw4r::math::VEC2 &p3, u32 p4) override;
 };
 
 class SndObjctCmnEmy : public NMSndObjectCmn<12> {
 public:
-    virtual nw4r::snd::SoundHandle *startSound(ulong p1, const nw4r::math::VEC2 &p2, ulong p3);
-    virtual nw4r::snd::SoundHandle *startSound(ulong p1, const nw4r::math::VEC2 &p2, short p3, ulong p4);
-    virtual nw4r::snd::SoundHandle *holdSound(ulong p1, int p2, const nw4r::math::VEC2 &p3, ulong p4);
-    virtual nw4r::snd::SoundHandle *holdSound(ulong p1, int p2, const nw4r::math::VEC2 &p3, short p4, ulong p5);
-    virtual nw4r::snd::SoundHandle *stopSound(ulong p1);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, short p3, u32 p4);
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4);
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5);
+    virtual nw4r::snd::SoundHandle *stopSound(u32 p1);
 };
 
 class SndObjctCmnMap : public NMSndObjectCmn<12> {
 public:
-    virtual nw4r::snd::SoundHandle *startSound(ulong p1, const nw4r::math::VEC2 &p2, ulong p3);
-    virtual nw4r::snd::SoundHandle *startSound(ulong p1, const nw4r::math::VEC2 &p2, short p3, ulong p4);
-    virtual nw4r::snd::SoundHandle *holdSound(ulong p1, int p2, const nw4r::math::VEC2 &p3, ulong p4);
-    virtual nw4r::snd::SoundHandle *holdSound(ulong p1, int p2, const nw4r::math::VEC2 &p3, short p4, ulong p5);
-    virtual nw4r::snd::SoundHandle *stopSound(ulong p1);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, short p3, u32 p4);
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4);
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5);
+    virtual nw4r::snd::SoundHandle *stopSound(u32 p1);
 };
 
 namespace dAudio {
@@ -376,7 +376,7 @@ namespace dAudio {
     void requestStartScene(ProfileName sceneProf); ///< Sets up game audio for the given scene.
     void createSndObjctCmn();
     void deleteSndObjctCmn();
-    void setNextScene(ProfileName prof, unsigned long bgmIndex);
+    void setNextScene(ProfileName prof, u32 bgmIndex);
     void pauseOffGameWithReset();
     void boot();
     void loadSceneSnd();
@@ -411,58 +411,58 @@ namespace dAudio {
 
     class SndObjctPly_c : public SndObjctPlyBase_c {
     public:
-        virtual SoundHandlePrm *startSound(ulong p1, ulong p2) {
+        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) {
             return SndObjctPly::startSound(p1, p2);
         }
-        virtual SoundHandlePrm *startSound(ulong p1, short p2, ulong p3) {
+        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) {
             return SndObjctPly::startSound(p1, p2, p3);
         }
-        virtual SoundHandlePrm *holdSound(ulong p1, ulong p2) {
+        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) {
             return SndObjctPly::holdSound(p1, p2);
         }
-        virtual SoundHandlePrm *holdSound(ulong p1, short p2, ulong p3) {
+        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) {
             return SndObjctPly::holdSound(p1, p2, p3);
         }
     };
 
     class SndObjctCmnEmy_c : public SndObjctCmnEmy {
     public:
-        nw4r::snd::SoundHandle *startSound(unsigned long soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
+        nw4r::snd::SoundHandle *startSound(u32 soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
             return SndObjctCmnEmy::startSound(soundID, pos, remPlayer);
         }
-        nw4r::snd::SoundHandle *startSound(unsigned long soundID, const mVec3_c &pos, int remPlayer) {
+        nw4r::snd::SoundHandle *startSound(u32 soundID, const mVec3_c &pos, int remPlayer) {
             return SndObjctCmnEmy::startSound(soundID, dAudio::cvtSndObjctPos(pos), remPlayer);
         }
     };
 
     class SndObjctEmy_c : public SndObjctEmy {
     public:
-        virtual SoundHandlePrm *startSound(ulong p1, ulong p2) {
+        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) {
             return SndObjctEmy::startSound(p1, p2);
         }
-        virtual SoundHandlePrm *startSound(ulong p1, short p2, ulong p3) {
+        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) {
             return SndObjctEmy::startSound(p1, p2, p3);
         }
-        virtual SoundHandlePrm *holdSound(ulong p1, ulong p2) {
+        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) {
             return SndObjctEmy::holdSound(p1, p2);
         }
-        virtual SoundHandlePrm *holdSound(ulong p1, short p2, ulong p3) {
+        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) {
             return SndObjctEmy::holdSound(p1, p2, p3);
         }
     };
 
     class SndObjctCmnMap_c : public SndObjctCmnMap {
     public:
-        void startSound(unsigned long soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
+        void startSound(u32 soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
             SndObjctCmnMap::startSound(soundID, pos, remPlayer);
         }
-        void startSound(unsigned long soundID, const mVec3_c &pos, int remPlayer) {
+        void startSound(u32 soundID, const mVec3_c &pos, int remPlayer) {
             SndObjctCmnMap::startSound(soundID, dAudio::cvtSndObjctPos(pos), remPlayer);
         }
-        void holdSound(unsigned long soundID, int id, const nw4r::math::VEC2 &pos, int remPlayer) {
+        void holdSound(u32 soundID, int id, const nw4r::math::VEC2 &pos, int remPlayer) {
             SndObjctCmnMap::holdSound(soundID, id, pos, remPlayer);
         }
-        void holdSound(unsigned long soundID, int id, const mVec3_c &pos, int remPlayer) {
+        void holdSound(u32 soundID, int id, const mVec3_c &pos, int remPlayer) {
             SndObjctCmnMap::holdSound(soundID, id, dAudio::cvtSndObjctPos(pos), remPlayer);
         }
     };
@@ -475,7 +475,7 @@ namespace dAudio {
     public:
         SoundEffectID_t(u32 soundID) : mID(soundID) {}
 
-        operator ulong() const {
+        operator u32() const {
             return mID;
         }
 

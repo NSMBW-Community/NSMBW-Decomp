@@ -14,19 +14,19 @@ void Disable();
 bool Lock();
 void Unlock();
 
-void LoadBlocks(void* pDst, void* pSrc, ulong blocks);
-void StoreBlocks(void* pDst, void* pSrc, ulong blocks);
-void StoreData(void* pDst, void* pSrc, ulong size);
+void LoadBlocks(void* pDst, void* pSrc, u32 blocks);
+void StoreBlocks(void* pDst, void* pSrc, u32 blocks);
+void StoreData(void* pDst, void* pSrc, u32 size);
 
 inline void* GetBase() {
     return reinterpret_cast<void*>(OS_CACHE_BASE);
 }
 
-inline void QueueWait(ulong len) {
+inline void QueueWait(u32 len) {
     LCQueueWait(len);
 }
 
-inline void QueueWaitEx(ulong len) {
+inline void QueueWaitEx(u32 len) {
     while (LCQueueLength() != len) {
         OSYieldThread();
     }

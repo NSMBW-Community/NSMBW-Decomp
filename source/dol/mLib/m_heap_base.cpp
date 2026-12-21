@@ -22,7 +22,7 @@ EGG::Heap *mHeap::setCurrentHeap(EGG::Heap *heap) {
     return heap->becomeCurrentHeap();
 }
 
-EGG::ExpHeap *mHeap::createExpHeap(size_t size, EGG::Heap *parent, const char *name, ulong align, AllocOptBit_t opt) {
+EGG::ExpHeap *mHeap::createExpHeap(size_t size, EGG::Heap *parent, const char *name, u32 align, AllocOptBit_t opt) {
     if (parent == nullptr) {
         parent = EGG::Heap::getCurrentHeap();
     }
@@ -52,11 +52,11 @@ EGG::ExpHeap *mHeap::createExpHeap(size_t size, EGG::Heap *parent, const char *n
     return heap;
 }
 
-size_t mHeap::expHeapCost(size_t size, ulong align) {
+size_t mHeap::expHeapCost(size_t size, u32 align) {
     return size + nw4r::ut::RoundUp<size_t>(sizeof(EGG::ExpHeap) + MEM_EXP_HEAP_HEAD_SIZE, align);
 }
 
-EGG::FrmHeap *mHeap::createFrmHeap(size_t size, EGG::Heap *parent, const char *name, ulong align, AllocOptBit_t opt) {
+EGG::FrmHeap *mHeap::createFrmHeap(size_t size, EGG::Heap *parent, const char *name, u32 align, AllocOptBit_t opt) {
     if (parent == nullptr) {
         parent = EGG::Heap::getCurrentHeap();
     }
@@ -106,11 +106,11 @@ size_t mHeap::adjustFrmHeap(EGG::FrmHeap *heap) {
     return totalFreeSpace;
 }
 
-size_t mHeap::frmHeapCost(size_t size, ulong align) {
+size_t mHeap::frmHeapCost(size_t size, u32 align) {
     return size + nw4r::ut::RoundUp<size_t>(sizeof(EGG::FrmHeap) + MEM_FRM_HEAP_HEAD_SIZE, align);
 }
 
-EGG::UnitHeap *mHeap::createUntHeap(size_t size, ulong count, EGG::Heap *parent, const char *name, ulong align, AllocOptBit_t opt) {
+EGG::UnitHeap *mHeap::createUntHeap(size_t size, u32 count, EGG::Heap *parent, const char *name, u32 align, AllocOptBit_t opt) {
     if (parent == nullptr) {
         parent = EGG::Heap::getCurrentHeap();
     }
@@ -135,6 +135,6 @@ EGG::UnitHeap *mHeap::createUntHeap(size_t size, ulong count, EGG::Heap *parent,
     return heap;
 }
 
-size_t mHeap::untHeapCost(size_t size, ulong count, ulong align) {
+size_t mHeap::untHeapCost(size_t size, u32 count, u32 align) {
     return EGG::UnitHeap::calcHeapSize(size, count, align);
 }

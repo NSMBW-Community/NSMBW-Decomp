@@ -171,7 +171,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		static void ChannelCallbackFunc(Channel *dropChannel,
 		                                Channel::ChannelCallbackStatus status,
-		                                ulong userData);
+		                                u32 userData);
 
 	// static members
 	public:

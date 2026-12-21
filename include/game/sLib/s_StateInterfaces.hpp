@@ -19,7 +19,7 @@ public:
 
     virtual bool isSameName(const char *name) const = 0; ///<  Returns whether this state ID is called @p name.
     virtual const char *name() const = 0; ///<  Returns the name of this state ID.
-    virtual unsigned int number() const = 0; ///<  Returns the number of this state ID.
+    virtual u32 number() const = 0; ///<  Returns the number of this state ID.
 };
 
 /// @brief The interface for a state holder.

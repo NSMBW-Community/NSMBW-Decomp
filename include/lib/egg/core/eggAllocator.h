@@ -6,10 +6,10 @@
 namespace EGG {
     class Allocator : public MEMAllocator {
     public:
-        Allocator(Heap *h, long l);
+        Allocator(Heap *h, s32 l);
 
         virtual ~Allocator();
-        virtual void *alloc(unsigned long);
+        virtual void *alloc(u32);
         virtual void free(void *);
 
     public:

@@ -97,7 +97,7 @@ namespace nw4r { namespace snd { namespace detail
 		{
 			return mPlayerParamSet.voiceOutParam[index];
 		}
-		ulong GetId() const { return mId; }
+		u32 GetId() const { return mId; }
 
 		void SetVolume(f32 volume) { mPlayerParamSet.volume = volume; }
 		void SetPitch(f32 pitch) { mPlayerParamSet.pitch = pitch; }
@@ -116,13 +116,13 @@ namespace nw4r { namespace snd { namespace detail
 		{
 			mPlayerParamSet.voiceOutParam[index] = param;
 		}
-		void SetId(ulong id) { mId = id; }
+		void SetId(u32 id) { mId = id; }
 
 	// members
 	private:
 		/* vtable */						// size 0x04, offset 0x00
 		PlayerParamSet	mPlayerParamSet;	// size 0x9c, offset 0x04
-		ulong				mId;				// size 0x04, offset 0xa0
+		u32				mId;				// size 0x04, offset 0xa0
 	}; // size 0xa4
 }}} // namespace nw4r::snd::detail
 

@@ -81,7 +81,7 @@ namespace nw4r { namespace snd
 				mSound->SetPlayerPriority(priority);
 		}
 
-		ulong GetId() const
+		u32 GetId() const
 		{
 			if (IsAttachedSound())
 				return mSound->GetId();

@@ -29,8 +29,8 @@ namespace nw4r { namespace snd { namespace detail
 		void RegisterDisposeCallback(DisposeCallback *callback);
 		void UnregisterDisposeCallback(DisposeCallback *callback);
 
-		void Dispose(void *mem, ulong size, void *arg);
-		void DisposeWave(void *mem, ulong size, void *arg);
+		void Dispose(void *mem, u32 size, void *arg);
+		void DisposeWave(void *mem, u32 size, void *arg);
 
 	private:
 		// cdtors

@@ -82,7 +82,7 @@ namespace nw4r { namespace snd { namespace detail
 		static SoundThread &GetInstance();
 
 		// methods
-		bool Create(s32 priority, void *stack, ulong stackSize);
+		bool Create(s32 priority, void *stack, u32 stackSize);
 		void Shutdown();
 
 		void Lock() { OSLockMutex(&mMutex); }
@@ -115,12 +115,12 @@ namespace nw4r { namespace snd { namespace detail
 		OSThreadQueue					mThreadQueue;						// size 0x008, offset 0x318
 		OSMessageQueue					mMsgQueue;							// size 0x020, offset 0x320
 		OSMessage						mMsgBuffer[THREAD_MESSAGE_BUFSIZE];	// size 0x010, offset 0x340
-		ulong							*mStackEnd;							// size 0x004, offset 0x350
+		u32							*mStackEnd;							// size 0x004, offset 0x350
 		OSMutex							mMutex;								// size 0x018, offset 0x354
 		AxManager::CallbackListNode		mAxCallbackNode;					// size 0x00c, offset 0x36c
 		SoundFrameCallback::LinkList	mSoundFrameCallbackList;			// size 0x00c, offset 0x378
 		PlayerCallback::LinkList		mPlayerCallbackList;				// size 0x00c, offset 0x384
-		ulong								mProcessTick;						// size 0x004, offset 0x390
+		u32								mProcessTick;						// size 0x004, offset 0x390
 		bool							mCreateFlag;						// size 0x001, offset 0x394
 		bool							field_0x395;						// size 0x001, offset 0x395
 		/* 3 bytes padding */

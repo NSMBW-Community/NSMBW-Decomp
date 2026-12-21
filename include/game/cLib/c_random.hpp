@@ -9,7 +9,7 @@ public:
     /// @brief Initializes the class with the given seed.
     cRandom_c(u32 seed) : mSeed(seed) {}
 
-    u32 getRandomByAsm(ulong max); ///< Generates an integer between 0 and the given max.
+    u32 getRandomByAsm(u32 max); ///< Generates an integer between 0 and the given max.
     float getRandomFByAsm(); ///< Generates a floating point number between 0 and 1.
     float getRandomF2ByAsm(); ///< Generates a floating point number between -0.5 and 0.5.
 

@@ -42,7 +42,7 @@ void dCc_c::clear() {
     mAttSent = 0;
     mAttReceived = 0;
     mInfo &= ~CC_NO_HIT; // Enable the collider
-    for (unsigned int i = 0; i < ARRAY_SIZE(mCollOffsetX); i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(mCollOffsetX); i++) {
         mCollOffsetX[i] = 0.0f;
         mCollOffsetY[i] = 0.0f;
     }

@@ -6,7 +6,7 @@ namespace EGG {
 
 class GraphicsFifo {
 public:
-    static void create(ulong size, EGG::Heap *heap);
+    static void create(u32 size, EGG::Heap *heap);
 };
 
 } // namespace EGG

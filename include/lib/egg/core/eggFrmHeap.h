@@ -7,7 +7,7 @@ namespace EGG {
 // [TODO: extend this]
 class FrmHeap : public Heap {
 public:
-    void free(long);
+    void free(s32);
 
     static FrmHeap *create(void *buffer, size_t size, u16 flags);
 };

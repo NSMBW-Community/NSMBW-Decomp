@@ -98,6 +98,6 @@ public:
     u32 pad14;
 
     static dInfo_c *m_instance;
-    static unsigned int mGameFlag; ///< See GAME_FLAG_e
+    static u32 mGameFlag; ///< See GAME_FLAG_e
     static StartGameInfo_s m_startGameInfo;
 };

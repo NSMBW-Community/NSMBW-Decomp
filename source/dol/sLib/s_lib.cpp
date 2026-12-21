@@ -127,8 +127,8 @@ BOOL sLib::chase(int *value, int target, int step) {
     return sLib::chaseT<int>(value, target, step);
 }
 
-BOOL sLib::chase(long *value, long target, long step) {
-    return sLib::chaseT<long>(value, target, step);
+BOOL sLib::chase(s32 *value, s32 target, s32 step) {
+    return sLib::chaseT<s32>(value, target, step);
 }
 
 BOOL sLib::chase(float *value, float target, float step) {

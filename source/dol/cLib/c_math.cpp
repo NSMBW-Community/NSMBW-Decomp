@@ -165,7 +165,7 @@ s16 atan2s(float sin, float cos) {
     return atan2i(sin, cos);
 }
 
-void initRnd(ulong seed) {
+void initRnd(u32 seed) {
     s_rnd.mSeed = seed;
 }
 

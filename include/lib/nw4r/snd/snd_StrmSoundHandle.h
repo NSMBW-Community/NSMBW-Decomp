@@ -36,7 +36,7 @@ namespace nw4r { namespace snd
 
 		void DetachSound();
 
-		void SetVolume(ulong trackFlags, f32 volume, int fadeFrames) {
+		void SetVolume(u32 trackFlags, f32 volume, int fadeFrames) {
 			if (IsAttachedSound())
 				mSound->SetTrackVolume(trackFlags, volume, fadeFrames);
 		}

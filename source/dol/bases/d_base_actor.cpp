@@ -110,7 +110,7 @@ void dBaseActor_c::setTmpCtData(const mVec3_c *position, const mAng3_c *rotation
     m_tmpCtAngleP = rotation;
 }
 
-dBaseActor_c *dBaseActor_c::construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation) {
+dBaseActor_c *dBaseActor_c::construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     setTmpCtData(position, rotation);
 
     // Find the current scene actor and set it as parent
@@ -134,7 +134,7 @@ void dBaseActor_c::draw2DActorOnLyt2() {
     }
 }
 
-dBaseActor_c *dBaseActor_c::construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation) {
+dBaseActor_c *dBaseActor_c::construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     setTmpCtData(position, rotation);
     return (dBaseActor_c *)dBase_c::createBase(profName, parent, param, ACTOR);
 }

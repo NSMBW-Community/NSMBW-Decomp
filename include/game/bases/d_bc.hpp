@@ -16,7 +16,7 @@ struct sBcOne {
     operator const sBcSensorIf_c *() const { return (const sBcSensorIf_c *) this; }
 
     u32 mFlags;
-    int mX, mY;
+    s32 mX, mY;
 };
 
 class sBcMany {
@@ -24,9 +24,9 @@ public:
     operator const sBcSensorIf_c *() const { return (sBcSensorIf_c *) &mFlags; }
 
     u32 mFlags;
-    long mInfMargin;
-    long mSupMargin;
-    long mOffset;
+    s32 mInfMargin;
+    s32 mSupMargin;
+    s32 mOffset;
 };
 
 /// @unofficial
@@ -101,7 +101,7 @@ public:
 
     void checkLink();
     bool checkRide();
-    bool checkHead(unsigned long);
+    bool checkHead(u32);
     s16 getSakaAngle(u8);
     s16 getSakaMoveAngle(u8);
     Flag_e checkWall(float *);
@@ -199,7 +199,7 @@ public:
     static int checkWaterDepth(float, float, u8, u8, float *);
     static WATER_TYPE_e checkWater(float, float, u8, float *);
 
-    static bool checkBg(float, float, u8, u8, unsigned long);
+    static bool checkBg(float, float, u8, u8, u32);
     static bool checkWireNet(float x, float y, unsigned char layer);
     static bool checkGround(const mVec3_c *, float *, u8, u8, s8);
     static u32 checkGround(const mVec3_c *, float *, int *, u8, u8, s8);

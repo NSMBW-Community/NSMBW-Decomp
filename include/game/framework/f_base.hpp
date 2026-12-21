@@ -179,7 +179,7 @@ protected:
      * @param parentHeap The parent heap, or @p nullptr to use the current heap.
      * @return If the heap creation was successful.
      */
-    virtual bool entryFrmHeap(unsigned long size, EGG::Heap *parentHeap);
+    virtual bool entryFrmHeap(u32 size, EGG::Heap *parentHeap);
 
     /**
      * @brief Creates a heap of the given size for the base.
@@ -190,7 +190,7 @@ protected:
      * @param parentHeap The parent heap, or @p nullptr to use the current heap.
      * @return If the heap creation was successful.
      */
-    virtual bool entryFrmHeapNonAdjust(unsigned long size, EGG::Heap *parentHeap);
+    virtual bool entryFrmHeapNonAdjust(u32 size, EGG::Heap *parentHeap);
     virtual bool createHeap(); ///< [Does nothing]. @unused
 
     virtual ~fBase_c(); ///< Destroys the base.
@@ -255,7 +255,7 @@ public:
      * @param groupType The base's group type.
      * @return A pointer to the instantiated base, or @p nullptr .
      */
-    static fBase_c *createChild(ProfileName profName, fBase_c *parent, unsigned long param, u8 groupType);
+    static fBase_c *createChild(ProfileName profName, fBase_c *parent, u32 param, u8 groupType);
 
     /**
      * @brief Creates a root base.
@@ -265,7 +265,7 @@ public:
      * @param groupType The base's group type.
      * @return A pointer to the instantiated base, or @p nullptr .
      */
-    static fBase_c *createRoot(ProfileName profName, unsigned long param, u8 groupType);
+    static fBase_c *createRoot(ProfileName profName, u32 param, u8 groupType);
 
 private:
     /**
@@ -276,7 +276,7 @@ private:
      * @param param The base's parameters.
      * @param groupType The base's group type.
      */
-    static void setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType);
+    static void setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType);
 
     /**
      * @brief Internal function for base construction.
@@ -287,7 +287,7 @@ private:
      * @param groupType The base's group type.
      * @return A pointer to the instantiated base, or @p nullptr .
      */
-    static fBase_c *fBase_make(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType);
+    static fBase_c *fBase_make(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType);
 
 protected:
     static int (*sLoadAsyncCallback)(fBase_c *); ///< See [Unused Content](#unused-content). @unused

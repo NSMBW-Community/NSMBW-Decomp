@@ -60,13 +60,13 @@ namespace mHeap {
     /// @param size The requested usable size.
     /// @param align The lignment requirement.
     /// @return The total allocation size required.
-    size_t expHeapCost(size_t size, ulong align);
+    size_t expHeapCost(size_t size, u32 align);
 
     /// @brief Calculates the total required size for a frame heap, including internal overhead.
     /// @param size The requested usable size.
     /// @param align The lignment requirement.
     /// @return The total allocation size required.
-    size_t frmHeapCost(size_t size, ulong align);
+    size_t frmHeapCost(size_t size, u32 align);
 
     /**
     * @brief Calculates the total required size for an unit heap, including internal overhead.
@@ -75,7 +75,7 @@ namespace mHeap {
     * @param align The lignment requirement.
     * @return The total allocation size required.
     */
-    size_t untHeapCost(size_t size, ulong count, ulong align);
+    size_t untHeapCost(size_t size, u32 count, u32 align);
 
     /// @brief Destroys a frame heap.
     /// @param heap The frame heap to destroy, or @p nullptr .
@@ -95,7 +95,7 @@ namespace mHeap {
      * @param opt The allocation options.
      * @return A pointer to the created heap, or @p nullptr on failure.
      */
-    EGG::ExpHeap *createExpHeap(size_t size, EGG::Heap *parent, const char *name, ulong align, AllocOptBit_t opt);
+    EGG::ExpHeap *createExpHeap(size_t size, EGG::Heap *parent, const char *name, u32 align, AllocOptBit_t opt);
 
     /**
      * @brief Creates a frame heap and sets it as current.
@@ -106,7 +106,7 @@ namespace mHeap {
      * @param opt The allocation options.
      * @return A pointer to the created heap, or @p nullptr on failure.
      */
-    EGG::FrmHeap *createFrmHeapToCurrent(size_t size, EGG::Heap *parent, const char *name, ulong align, AllocOptBit_t opt);
+    EGG::FrmHeap *createFrmHeapToCurrent(size_t size, EGG::Heap *parent, const char *name, u32 align, AllocOptBit_t opt);
 
     /**
      * @brief Creates a frame heap.
@@ -117,7 +117,7 @@ namespace mHeap {
      * @param opt The allocation options.
      * @return A pointer to the created heap, or @p nullptr on failure.
      */
-    EGG::FrmHeap *createFrmHeap(size_t size, EGG::Heap *parent, const char *name, ulong align, AllocOptBit_t opt);
+    EGG::FrmHeap *createFrmHeap(size_t size, EGG::Heap *parent, const char *name, u32 align, AllocOptBit_t opt);
 
     /**
      * @brief Creates a unit heap.
@@ -129,7 +129,7 @@ namespace mHeap {
      * @param opt The allocation options.
      * @return A pointer to the created heap, or @p nullptr on failure.
      */
-    EGG::UnitHeap *createUntHeap(size_t size, ulong count, EGG::Heap *parent, const char *name, ulong align, AllocOptBit_t opt);
+    EGG::UnitHeap *createUntHeap(size_t size, u32 count, EGG::Heap *parent, const char *name, u32 align, AllocOptBit_t opt);
 
     inline bool isValidGameHeapId(u32 idx) {
         return GAME_HEAP_MEM1 <= idx && idx <= GAME_HEAP_MEM2;

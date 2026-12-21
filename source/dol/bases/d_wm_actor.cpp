@@ -78,11 +78,11 @@ void dWmActor_c::postDraw(fBase_c::MAIN_STATE_e status) {
     dBaseActor_c::postDraw(status);
 }
 
-dWmActor_c *dWmActor_c::construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation) {
+dWmActor_c *dWmActor_c::construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     return (dWmActor_c *) dBaseActor_c::construct(profName, param, position, rotation);
 }
 
-dWmActor_c *dWmActor_c::construct(ProfileName profName, dBase_c *base, unsigned long param, const mVec3_c *position, const mAng3_c *rotation) {
+dWmActor_c *dWmActor_c::construct(ProfileName profName, dBase_c *base, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     return (dWmActor_c *) dBaseActor_c::construct(profName, base, param, position, rotation);
 }
 

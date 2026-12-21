@@ -42,14 +42,14 @@ namespace nw4r { namespace snd
 
 		// virtual function ordering
 		// vtable SoundArchive
-		virtual void const *detail_GetFileAddress(ulong fileId) const;
-		virtual void const *detail_GetWaveDataFileAddress(ulong fileId) const;
+		virtual void const *detail_GetFileAddress(u32 fileId) const;
+		virtual void const *detail_GetWaveDataFileAddress(u32 fileId) const;
 		virtual int detail_GetRequiredStreamBufferSize() const;
-		virtual ut::FileStream *OpenStream(void *buffer, int size, ulong begin,
-		                                   ulong length) const;
+		virtual ut::FileStream *OpenStream(void *buffer, int size, u32 begin,
+		                                   u32 length) const;
 		virtual ut::FileStream *OpenExtStream(void *buffer, int size,
 		                                      char const *extFilePath,
-		                                      ulong begin, ulong length) const;
+		                                      u32 begin, u32 length) const;
 
 		// methods
 		bool Setup(void const *soundArchiveData);
@@ -75,16 +75,16 @@ namespace nw4r { namespace snd
 	// methods
 	public:
 		// cdtors
-		MemoryFileStream(void const *buffer, ulong size);
+		MemoryFileStream(void const *buffer, u32 size);
 		virtual ~MemoryFileStream() {}
 
 		// virtual function ordering
 		// vtable ut::IOStream
 		virtual void Close();
-		virtual s32 Read(void *buf, ulong length);
+		virtual s32 Read(void *buf, u32 length);
 
 		// vtable ut::FileStream
-		virtual void Seek(s32 offset, ulong origin);
+		virtual void Seek(s32 offset, u32 origin);
 
 		// For instantiation ordering (WARNING: Do not rearrange)
 		virtual bool CanSeek() const { return true; }
@@ -92,15 +92,15 @@ namespace nw4r { namespace snd
 		virtual bool CanAsync() const { return false; }
 		virtual bool CanRead() const { return true; }
 		virtual bool CanWrite() const { return false; }
-		virtual ulong Tell() const { return mPosition; }
-		virtual ulong GetSize() const { return mSize; }
+		virtual u32 Tell() const { return mPosition; }
+		virtual u32 GetSize() const { return mSize; }
 
 	// members
 	private:
 		/* base ut::FileStream */	// size 0x14, offset 0x00
 		void	const *mBuffer;		// size 0x04, offset 0x14
-		ulong		mSize;				// size 0x04, offset 0x18
-		ulong		mPosition;			// size 0x04, offset 0x1c
+		u32		mSize;				// size 0x04, offset 0x18
+		u32		mPosition;			// size 0x04, offset 0x1c
 	}; // size 0x20
 }} // namespace nw4r::snd
 

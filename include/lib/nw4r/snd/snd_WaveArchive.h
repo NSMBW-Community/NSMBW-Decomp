@@ -26,10 +26,10 @@ namespace nw4r { namespace snd { namespace detail
 		struct FileHeader
 		{
 			ut::BinaryFileHeader	fileHeader;			// size 0x10, offset 0x00
-			ulong						tableChunkOffset;	// size 0x04, offset 0x10
-			ulong						tableChunkSize;		// size 0x04, offset 0x14
-			ulong						dataChunkOffset;	// size 0x04, offset 0x18
-			ulong						dataChunkSize;		// size 0x04, offset 0x1c
+			u32						tableChunkOffset;	// size 0x04, offset 0x10
+			u32						tableChunkSize;		// size 0x04, offset 0x14
+			u32						dataChunkOffset;	// size 0x04, offset 0x18
+			u32						dataChunkSize;		// size 0x04, offset 0x1c
 		}; // size 0x20
 
 		/* TableBlock */
@@ -38,10 +38,10 @@ namespace nw4r { namespace snd { namespace detail
 		struct TableItem
 		{
 			Util::DataRef<WaveFile::FileHeader>	waveFileRef;	// size 0x08, offset 0x00
-			ulong									waveFileSize;	// size 0x04, offset 0x08
+			u32									waveFileSize;	// size 0x04, offset 0x08
 		}; // size 0x0c
 
-		static ulong const SIGNATURE_TABLE_BLOCK =
+		static u32 const SIGNATURE_TABLE_BLOCK =
 			NW4R_FOUR_BYTE('T', 'A', 'B', 'L');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2b29a1
@@ -53,7 +53,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		/* DataBlock */
 
-		static ulong const SIGNATURE_DATA_BLOCK =
+		static u32 const SIGNATURE_DATA_BLOCK =
 			NW4R_FOUR_BYTE('D', 'A', 'T', 'A');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2b2a3c
@@ -66,7 +66,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		/* WaveArchive */
 
-		static ulong const SIGNATURE_FILE =
+		static u32 const SIGNATURE_FILE =
 			NW4R_FOUR_BYTE('R', 'W', 'A', 'R');
 		static int const FILE_VERSION = NW4R_FILE_VERSION(1, 0);
 	}; // "namespace" WaveArchive

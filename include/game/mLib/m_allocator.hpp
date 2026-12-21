@@ -28,8 +28,8 @@ public:
     mHeapAllocator_c(); ///< Constructs a new heap allocator.
     virtual ~mHeapAllocator_c(); ///< Destroys the heap allocator.
 
-    bool createFrmHeap(size_t size, EGG::Heap *parent, const char *name, ulong align, mHeap::AllocOptBit_t opt);
-    bool createFrmHeapToCurrent(size_t size, EGG::Heap *parent, const char *name, ulong align, mHeap::AllocOptBit_t opt);
+    bool createFrmHeap(size_t size, EGG::Heap *parent, const char *name, u32 align, mHeap::AllocOptBit_t opt);
+    bool createFrmHeapToCurrent(size_t size, EGG::Heap *parent, const char *name, u32 align, mHeap::AllocOptBit_t opt);
 
     void destroyHeap(); ///< Destroys the underlying heap and replaces it with the dummy heap.
     size_t adjustFrmHeap();

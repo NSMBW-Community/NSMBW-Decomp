@@ -9,7 +9,7 @@
 class daWmMap_c : public dWmDemoActor_c {
 public:
     int GetNodeCount(int); ///< @unofficial
-    void GetNodePos(long nodeIdx, mVec3_c &pos);
+    void GetNodePos(s32 nodeIdx, mVec3_c &pos);
     void GetNodePos(const char *nodeName, mVec3_c &pos);
     static u8 GetCurrentWorld(); ///< @unofficial
 

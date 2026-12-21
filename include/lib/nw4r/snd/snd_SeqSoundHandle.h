@@ -46,7 +46,7 @@ namespace nw4r { namespace snd
 				mSound->ReadVariable(varNo, value);
 		}
 
-		void SetTrackMute(ulong trackFlags, SeqMute mute) {
+		void SetTrackMute(u32 trackFlags, SeqMute mute) {
 			if (IsAttachedSound())
 				mSound->SetTrackMute(trackFlags, mute);
 		}
@@ -56,7 +56,7 @@ namespace nw4r { namespace snd
 				mSound->SetTempoRatio(tempoRatio);
 		}
 
-		void SetVolume(ulong trackFlags, f32 volume) {
+		void SetVolume(u32 trackFlags, f32 volume) {
 			if (IsAttachedSound())
 				mSound->SetTrackVolume(trackFlags, volume);
 		}

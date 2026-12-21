@@ -367,7 +367,7 @@ void daWmSandPillar_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
 
 void daWmSandPillar_c::createEffect() {
     mVec3_c efPos;
-    ulong nodeId = m3d::getNodeID(mModel.getResMdl(), "ef_cobSandpillar");
+    u32 nodeId = m3d::getNodeID(mModel.getResMdl(), "ef_cobSandpillar");
     mModel.getNodeWorldMtxMultVecZero(nodeId, efPos);
 
     mEffect1.createEffect("Wm_cs_sandpillar01", 0, &efPos, nullptr, nullptr);

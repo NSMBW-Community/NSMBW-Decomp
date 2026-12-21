@@ -14,7 +14,7 @@ public:
         sFStateID_c<T>(name, initialize, execute, finalize),
         mSuperState(superState) {}
 
-    virtual unsigned int number() const {
+    virtual u32 number() const {
         return superID()->numberBase();
     }
 
@@ -25,7 +25,7 @@ public:
         return this;
     }
 
-    unsigned int numberBase() const {
+    u32 numberBase() const {
         return sStateID_c::number();
     }
 

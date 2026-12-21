@@ -13,7 +13,7 @@ STATE_DEFINE(daEnDoor_c, Close);
 STATE_DEFINE(daEnDoor_c, Wait);
 STATE_DEFINE(daEnDoor_c, Dummy);
 
-daObjCenter_c *daEnDoor_c::searchParent_centerA(u32 rotationID) {
+daObjCenter_c *daEnDoor_c::searchParent_centerA(uint rotationID) {
     daObjCenter_c *result = nullptr;
 
     while ((result = (daObjCenter_c *) fManager_c::searchBaseByProfName(fProf::OBJ_CENTER, result))) {
@@ -25,7 +25,7 @@ daObjCenter_c *daEnDoor_c::searchParent_centerA(u32 rotationID) {
     return nullptr;
 }
 
-daObjCenter2_c *daEnDoor_c::searchParent_centerB(u32 rotationID) {
+daObjCenter2_c *daEnDoor_c::searchParent_centerB(uint rotationID) {
     daObjCenter2_c *result = nullptr;
 
     while ((result = (daObjCenter2_c *) fManager_c::searchBaseByProfName(fProf::OBJ_CENTER2, result))) {
@@ -37,7 +37,7 @@ daObjCenter2_c *daEnDoor_c::searchParent_centerB(u32 rotationID) {
     return nullptr;
 }
 
-dActor_c *daEnDoor_c::searchParent(u32 rotationID) {
+dActor_c *daEnDoor_c::searchParent(uint rotationID) {
     dActor_c *result = searchParent_centerA(rotationID);
     if (result != nullptr) {
         return result;
@@ -78,7 +78,7 @@ dActor_c *daEnDoor_c::rotation_move() {
     return result;
 }
 
-dActor_c *daEnDoor_c::setParentInfo(u32 rotationID) {
+dActor_c *daEnDoor_c::setParentInfo(uint rotationID) {
     dActor_c *parent = searchParent(rotationID);
     if (parent != nullptr) {
         setParentInfo(parent);

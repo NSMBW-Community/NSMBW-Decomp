@@ -12,7 +12,7 @@ public:
     class nodeCallback_c : public m3d::mdl_c::callback_c {
     public:
         nodeCallback_c(daEnNoko_c *owner) : mpOwner(owner) {}
-        virtual void timingB(ulong nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl);
+        virtual void timingB(u32 nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl);
 
         daEnNoko_c *mpOwner;
     };

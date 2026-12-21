@@ -147,7 +147,7 @@ namespace nw4r { namespace snd { namespace detail
 	public:
 		// virtual function ordering
 		// vtable MmlParser
-		virtual void CommandProc(MmlSeqTrack *track, ulong command,
+		virtual void CommandProc(MmlSeqTrack *track, u32 command,
 		                         s32 commandArg1, s32 commandArg2) const;
 		virtual Channel *NoteOnCommandProc(MmlSeqTrack *track, int key,
 		                                   int velocity, s32 length,
@@ -164,13 +164,13 @@ namespace nw4r { namespace snd { namespace detail
 			mPrintVarEnabledFlag = enable;
 		}
 
-		static ulong ParseAllocTrack(void const *baseAddress, ulong seqOffset,
-		                           ulong *allocTrack);
+		static u32 ParseAllocTrack(void const *baseAddress, u32 seqOffset,
+		                           u32 *allocTrack);
 
 	private:
 		u8 ReadByte(byte_t const **ptr) const { return *(*ptr)++; }
 		u16 Read16(byte_t const **ptr) const;
-		ulong Read24(byte_t const **ptr) const;
+		u32 Read24(byte_t const **ptr) const;
 		s32 ReadVar(byte_t const **ptr) const;
 		s32 ReadArg(byte_t const **ptr, SeqPlayer *player, SeqTrack *track,
 		            SeqArgType argType) const;

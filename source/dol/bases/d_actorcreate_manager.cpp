@@ -118,7 +118,7 @@ void dActorCreateMng_c::processGroupId(sMapActorData *data, u8 file, u32 mapActo
     dActorGroupIdMng_c::m_instance->process(data, GROUP_ID(data->mParam), file, mapActorIdx);
 }
 
-bool dActorCreateMng_c::GroupIdCheck(ulong param) {
+bool dActorCreateMng_c::GroupIdCheck(u32 param) {
     return GROUP_ID(param) == 0;
 }
 

@@ -960,14 +960,14 @@ public:
     void startKimePoseVoice(ClearType_e clearType);
     void setSoundPlyMode();
     void setItemCompleteVoice();
-    void startFootSoundPlayer(unsigned long);
+    void startFootSoundPlayer(u32);
     void setFootSound();
     void setSlipSE();
     bool isSoundOff(SoundOffCheck_e soundOffCheck);
-    void startSoundPlayer(ulong soundID, SoundOffCheck_e soundOffCheck);
-    void startSoundPlayer(ulong soundID, short, SoundOffCheck_e soundOffCheck);
-    void holdSoundPlayer(ulong soundID, SoundOffCheck_e soundOffCheck);
-    void holdSoundPlayer(ulong soundID, short, SoundOffCheck_e soundOffCheck);
+    void startSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck);
+    void startSoundPlayer(u32 soundID, short, SoundOffCheck_e soundOffCheck);
+    void holdSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck);
+    void holdSoundPlayer(u32 soundID, short, SoundOffCheck_e soundOffCheck);
 
     void initCollision(sCcDatNewF *dat1, sCcDatNewF *dat2);
     void entryCollision();

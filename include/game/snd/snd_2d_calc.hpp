@@ -9,5 +9,5 @@ public:
         float m_00;
     };
 
-    void calcAmbParam(Snd2DAmbParam *, const nw4r::math::VEC2 &, unsigned long);
+    void calcAmbParam(Snd2DAmbParam *, const nw4r::math::VEC2 &, u32);
 };

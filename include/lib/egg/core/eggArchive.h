@@ -19,11 +19,11 @@ namespace EGG {
         void unmount();
         int countFile();
 
-        void getFileArray(u8 **files, unsigned long numFiles);
+        void getFileArray(u8 **files, u32 numFiles);
         void searchInside(searchCallback callback, void *callbackParam);
 
-        long convertPathToEntryID(const char *path);
+        s32 convertPathToEntryID(const char *path);
         void *getFile(const char *path, FileInfo *fileInfo);
-        void *getFileFast(long entryID, FileInfo *fileInfo);
+        void *getFileFast(s32 entryID, FileInfo *fileInfo);
     };
 }

@@ -8,7 +8,7 @@ namespace EGG {
 
 class LightManager {
 public:
-    LightManager(unsigned long, unsigned long, unsigned char);
+    LightManager(u32, u32, unsigned char);
     virtual void vf_8(); ///< @unofficial
     virtual void vf_c(); ///< @unofficial
     virtual void vf_10(); ///< @unofficial

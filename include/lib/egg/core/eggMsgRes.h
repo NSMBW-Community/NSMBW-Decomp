@@ -19,8 +19,8 @@ public:
     MsgRes(const void *p);
     virtual ~MsgRes();
 
-    wchar_t *getMsg(ulong messageGroup, ulong messageID);
-    MsgEntry *getMsgEntry(ulong messageGroup, ulong messageID);
+    wchar_t *getMsg(u32 messageGroup, u32 messageID);
+    MsgEntry *getMsgEntry(u32 messageGroup, u32 messageID);
 
 };
 

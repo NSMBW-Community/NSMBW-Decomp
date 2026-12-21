@@ -29,22 +29,22 @@ namespace nw4r { namespace snd
 		DvdSoundArchive();
 		virtual ~DvdSoundArchive(); // at 0x8
 
-		virtual const void *detail_GetFileAddress(ulong /* id */) const {
+		virtual const void *detail_GetFileAddress(u32 /* id */) const {
 			return NULL;
 		} // at 0xC
 
-		virtual const void *detail_GetWaveDataFileAddress(ulong /* id */) const {
+		virtual const void *detail_GetWaveDataFileAddress(u32 /* id */) const {
 			return NULL;
 		} // at 0x10
 
 		virtual int detail_GetRequiredStreamBufferSize() const; // at 0x14
 
-		virtual ut::FileStream *OpenStream(void *pBuffer, int size, ulong offset,
-										ulong length) const; // at 0x18
+		virtual ut::FileStream *OpenStream(void *pBuffer, int size, u32 offset,
+										u32 length) const; // at 0x18
 
 		virtual ut::FileStream *OpenExtStream(
-			void *pBuffer, int size, const char *pExtPath, ulong offset,
-			ulong length
+			void *pBuffer, int size, const char *pExtPath, u32 offset,
+			u32 length
 		) const; // at 0x1C
 
 		bool Open(s32 entrynum);
@@ -52,13 +52,13 @@ namespace nw4r { namespace snd
 
 		void Close();
 
-		bool LoadHeader(void *pBuffer, ulong size);
-		bool LoadLabelStringData(void *pBuffer, ulong size);
+		bool LoadHeader(void *pBuffer, u32 size);
+		bool LoadLabelStringData(void *pBuffer, u32 size);
 
-		ulong GetHeaderSize() const {
+		u32 GetHeaderSize() const {
 			return mFileReader.GetInfoChunkSize();
 		}
-		ulong GetLabelStringDataSize() const {
+		u32 GetLabelStringDataSize() const {
 			return mFileReader.GetLabelStringChunkSize();
 		}
 

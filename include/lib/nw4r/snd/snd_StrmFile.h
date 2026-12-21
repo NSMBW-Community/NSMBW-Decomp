@@ -30,12 +30,12 @@ namespace nw4r { namespace snd { namespace detail
 		struct Header
 		{
 			ut::BinaryFileHeader	fileHeader;			// size 0x10, offset 0x00
-			ulong						headBlockOffset;	// size 0x04, offset 0x10
-			ulong						headBlockSize;		// size 0x04, offset 0x14
-			ulong						adpcBlockOffset;	// size 0x04, offset 0x18
-			ulong						adpcBlockSize;		// size 0x04, offset 0x1c
-			ulong						dataBlockOffset;	// size 0x04, offset 0x20
-			ulong						dataBlockSize;		// size 0x04, offset 0x24
+			u32						headBlockOffset;	// size 0x04, offset 0x10
+			u32						headBlockSize;		// size 0x04, offset 0x14
+			u32						adpcBlockOffset;	// size 0x04, offset 0x18
+			u32						adpcBlockSize;		// size 0x04, offset 0x1c
+			u32						dataBlockOffset;	// size 0x04, offset 0x20
+			u32						dataBlockSize;		// size 0x04, offset 0x24
 		}; // size 0x28
 
 		/* HeadBlock */
@@ -49,17 +49,17 @@ namespace nw4r { namespace snd { namespace detail
 			u8	sampleRate24;			// size 0x01, offset 0x03
 			u16	sampleRate;				// size 0x02, offset 0x04
 			u16	blockHeaderOffset;		// size 0x02, offset 0x06
-			ulong	loopStart;				// size 0x04, offset 0x08
-			ulong	loopEnd;				// size 0x04, offset 0x0c
-			ulong	dataOffset;				// size 0x04, offset 0x10
-			ulong	numBlocks;				// size 0x04, offset 0x14
-			ulong	blockSize;				// size 0x04, offset 0x18
-			ulong	blockSamples;			// size 0x04, offset 0x1c
-			ulong	lastBlockSize;			// size 0x04, offset 0x20
-			ulong	lastBlockSamples;		// size 0x04, offset 0x24
-			ulong	lastBlockPaddedSize;	// size 0x04, offset 0x28
-			ulong	adpcmDataInterval;		// size 0x04, offset 0x2c
-			ulong	adpcmDataSize;			// size 0x04, offset 0x30
+			u32	loopStart;				// size 0x04, offset 0x08
+			u32	loopEnd;				// size 0x04, offset 0x0c
+			u32	dataOffset;				// size 0x04, offset 0x10
+			u32	numBlocks;				// size 0x04, offset 0x14
+			u32	blockSize;				// size 0x04, offset 0x18
+			u32	blockSamples;			// size 0x04, offset 0x1c
+			u32	lastBlockSize;			// size 0x04, offset 0x20
+			u32	lastBlockSamples;		// size 0x04, offset 0x24
+			u32	lastBlockPaddedSize;	// size 0x04, offset 0x28
+			u32	adpcmDataInterval;		// size 0x04, offset 0x2c
+			u32	adpcmDataSize;			// size 0x04, offset 0x30
 		}; // size 0x34
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2f3a1e
@@ -75,7 +75,7 @@ namespace nw4r { namespace snd { namespace detail
 			u8		volume;					// size 0x01, offset 0x00
 			u8		pan;					// size 0x01, offset 0x01
 			u8	padding[2];
-			ulong	reserved;
+			u32	reserved;
 			u8		channelCount;			// size 0x01, offset 0x08
 			u8		channelIndexTable[];	// flexible,  offset 0x09 (unit size 0x01)
 			/* 3 bytes padding */
@@ -111,7 +111,7 @@ namespace nw4r { namespace snd { namespace detail
 			Util::DataRef<ChannelInfo>	refChannelHeader[];	// flexible,  offset 0x04 (unit size 0x08)
 		}; // size 0x04
 
-		static ulong const SIGNATURE_HEAD_BLOCK =
+		static u32 const SIGNATURE_HEAD_BLOCK =
 			NW4R_FOUR_BYTE('H', 'E', 'A', 'D');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2f2ab0
@@ -125,7 +125,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		/* StrmFile */
 
-		static ulong const SIGNATURE_FILE =
+		static u32 const SIGNATURE_FILE =
 			NW4R_FOUR_BYTE('R', 'S', 'T', 'M');
 		static int const FILE_VERSION = NW4R_FILE_VERSION(1, 0);
 	}; // "namespace" StrmFile
@@ -152,17 +152,17 @@ namespace nw4r { namespace snd { namespace detail
 			int				sampleRate;				// size 0x04, offset 0x0c
 			u16				blockHeaderOffset;		// size 0x02, offset 0x10
 			/* 2 bytes padding */
-			ulong				loopStart;				// size 0x04, offset 0x14
-			ulong				loopEnd;				// size 0x04, offset 0x18
-			ulong				dataOffset;				// size 0x04, offset 0x1c
-			ulong				numBlocks;				// size 0x04, offset 0x20
-			ulong				blockSize;				// size 0x04, offset 0x24
-			ulong				blockSamples;			// size 0x04, offset 0x28
-			ulong				lastBlockSize;			// size 0x04, offset 0x2c
-			ulong				lastBlockSamples;		// size 0x04, offset 0x30
-			ulong				lastBlockPaddedSize;	// size 0x04, offset 0x34
-			ulong				adpcmDataInterval;		// size 0x04, offset 0x38
-			ulong				adpcmDataSize;			// size 0x04, offset 0x3c
+			u32				loopStart;				// size 0x04, offset 0x14
+			u32				loopEnd;				// size 0x04, offset 0x18
+			u32				dataOffset;				// size 0x04, offset 0x1c
+			u32				numBlocks;				// size 0x04, offset 0x20
+			u32				blockSize;				// size 0x04, offset 0x24
+			u32				blockSamples;			// size 0x04, offset 0x28
+			u32				lastBlockSize;			// size 0x04, offset 0x2c
+			u32				lastBlockSamples;		// size 0x04, offset 0x30
+			u32				lastBlockPaddedSize;	// size 0x04, offset 0x34
+			u32				adpcmDataInterval;		// size 0x04, offset 0x38
+			u32				adpcmDataSize;			// size 0x04, offset 0x3c
 		}; // size 0x40
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2fa44
@@ -184,7 +184,7 @@ namespace nw4r { namespace snd { namespace detail
 		void Setup(void const *strmData);
 
 		bool IsAvailable() const { return mHeader != nullptr; }
-		ulong GetAdpcBlockOffset() const
+		u32 GetAdpcBlockOffset() const
 		{
 			if (IsAvailable())
 				return mHeader->adpcBlockOffset;
@@ -229,7 +229,7 @@ namespace nw4r { namespace snd { namespace detail
 		StrmFileLoader(ut::FileStream &stream) : mStream(stream) {}
 
 		// methods
-		bool LoadFileHeader(void *buffer, ulong size);
+		bool LoadFileHeader(void *buffer, u32 size);
 
 		int GetTrackCount() const;
 		int GetChannelCount() const;

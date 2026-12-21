@@ -12,7 +12,7 @@
 class daEnDoor_c : public dEn_c {
 public:
     daEnDoor_c() : mIsOpen(false) {}
-    
+
     /// @brief The possible door states.
     /// @unofficial
     enum DoorStatus_e {
@@ -50,7 +50,7 @@ public:
 
     /// @brief Links the door to its parent.
     /// @return The parent actor, or @p nullptr if the door is not parent controlled.
-    dActor_c *setParentInfo(u32 rotationID);
+    dActor_c *setParentInfo(uint rotationID);
     void setParentInfo(dActor_c *parent); ///< Links the door to the given parent.
 
     void allocate(); ///< Wraps createMdl to allocate memory for the door's assets.
@@ -63,9 +63,9 @@ public:
     STATE_FUNC_DECLARE(daEnDoor_c, Wait); ///< Waiting for players to interact with the door.
     STATE_FUNC_DECLARE(daEnDoor_c, Dummy); ///< Acting as a fake Ghost House door.
 
-    static daObjCenter_c *searchParent_centerA(u32 rotationID); ///< Searches for a daObjCenter_c with the given Rotation ID.
-    static daObjCenter2_c *searchParent_centerB(u32 rotationID); ///< Searches for a daObjCenter2_c with the given Rotation ID.
-    static dActor_c *searchParent(u32 rotationID); ///< Searches for a daObjCenter_c or daObjCenter2_c with the given Rotation ID.
+    static daObjCenter_c *searchParent_centerA(uint rotationID); ///< Searches for a daObjCenter_c with the given Rotation ID.
+    static daObjCenter2_c *searchParent_centerB(uint rotationID); ///< Searches for a daObjCenter2_c with the given Rotation ID.
+    static dActor_c *searchParent(uint rotationID); ///< Searches for a daObjCenter_c or daObjCenter2_c with the given Rotation ID.
     static void ccCallback(dCc_c *self, dCc_c *other); ///< Collision callback for the door.
 
     dHeapAllocator_c mAllocator; ///< The allocator.

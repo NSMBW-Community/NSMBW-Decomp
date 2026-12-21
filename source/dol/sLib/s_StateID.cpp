@@ -36,6 +36,6 @@ const char *sStateID_c::name() const {
     return mpName;
 }
 
-unsigned int sStateID_c::number() const {
+u32 sStateID_c::number() const {
     return mNumber;
 }

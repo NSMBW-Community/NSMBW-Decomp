@@ -147,7 +147,7 @@ dRes_c::info_c::LOAD_STATUS_e dRes_c::info_c::loadRes(dRes_c::callback_c *callba
     }
 
     // Prepare the file array
-    for (unsigned int i = 0; i < numFiles; i++) {
+    for (u32 i = 0; i < numFiles; i++) {
         mpFiles[i] = nullptr;
     }
 

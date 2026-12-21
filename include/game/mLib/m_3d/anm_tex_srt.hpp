@@ -12,20 +12,20 @@ namespace m3d {
         virtual void play();
         virtual banm_c::anmType_e getType( void ) const { return TYPE_ANM_TEX_SRT; };
 
-        static size_t heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, long count, bool calcAligned);
-        bool create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, mAllocator_c *allocator, size_t *objSize, long count);
-        void setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, long idx, m3d::playMode_e playMode);
-        void releaseAnm(long idx);
-        void play(long idx);
-        float getFrame(long idx) const;
-        void setFrame(float frame, long idx);
-        float getRate(long idx) const;
-        void setRate(float rate, long idx);
-        bool isStop(long idx) const;
-        bool checkFrame(float frame, long idx) const;
-        void setPlayMode(m3d::playMode_e playMode, long idx);
-        float getFrameMax(long idx) const;
-        void setFrameStart(float frame, long idx);
+        static size_t heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, s32 count, bool calcAligned);
+        bool create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, mAllocator_c *allocator, size_t *objSize, s32 count);
+        void setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, s32 idx, m3d::playMode_e playMode);
+        void releaseAnm(s32 idx);
+        void play(s32 idx);
+        float getFrame(s32 idx) const;
+        void setFrame(float frame, s32 idx);
+        float getRate(s32 idx) const;
+        void setRate(float rate, s32 idx);
+        bool isStop(s32 idx) const;
+        bool checkFrame(float frame, s32 idx) const;
+        void setPlayMode(m3d::playMode_e playMode, s32 idx);
+        float getFrameMax(s32 idx) const;
+        void setFrameStart(float frame, s32 idx);
 
         bool create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, mAllocator_c *allocator, int count) {
             return create(mdl, anmTexSrt, allocator, nullptr, count);

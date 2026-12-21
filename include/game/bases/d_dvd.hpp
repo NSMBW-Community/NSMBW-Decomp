@@ -20,6 +20,6 @@ private:
     void* mpBuffer;
 };
 
-void create(long, EGG::Heap *, EGG::Heap *);
+void create(s32, EGG::Heap *, EGG::Heap *);
 
 } // namespace dDvd

@@ -7,13 +7,13 @@ namespace m3d {
         smdl_c();
         virtual ~smdl_c();
 
-        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption, int viewCount, size_t *objSize);
+        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption, int viewCount, size_t *objSize);
 
-        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption, int viewCount) {
+        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption, int viewCount) {
             return create(resMdl, allocator, bufferOption, viewCount, nullptr);
         }
 
-        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption) {
+        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption) {
             return create(resMdl, allocator, bufferOption, 1);
         }
     };

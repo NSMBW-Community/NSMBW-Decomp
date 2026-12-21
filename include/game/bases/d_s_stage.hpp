@@ -34,7 +34,7 @@ public:
 
     static void setNextScene(ProfileName, int, Exit_e, dFader_c::fader_type_e);
 
-    static void createReplayDataHeap(EGG::Heap *heap, ulong size, int options);
+    static void createReplayDataHeap(EGG::Heap *heap, u32 size, int options);
 
     static dGameDisplay_c *getGameDisplay();
 

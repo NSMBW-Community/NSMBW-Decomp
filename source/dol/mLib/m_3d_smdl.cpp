@@ -5,7 +5,7 @@ m3d::smdl_c::smdl_c() {}
 
 m3d::smdl_c::~smdl_c() {}
 
-bool m3d::smdl_c::create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption, int viewCount, size_t *objSize) {
+bool m3d::smdl_c::create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption, int viewCount, size_t *objSize) {
     if (allocator == nullptr) {
         allocator = internal::l_allocator_p;
     }

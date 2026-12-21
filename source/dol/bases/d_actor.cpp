@@ -163,12 +163,12 @@ void dActor_c::setTmpCtData(u8 layer) {
     return;
 }
 
-dActor_c *dActor_c::construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
+dActor_c *dActor_c::construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
     setTmpCtData(layer);
     return (dActor_c *) dBaseActor_c::construct(profName, param, position, rotation);
 }
 
-dActor_c *dActor_c::construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
+dActor_c *dActor_c::construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
     setTmpCtData(layer);
     return (dActor_c *) dBaseActor_c::construct(profName, parent, param, position, rotation);
 }

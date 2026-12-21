@@ -372,7 +372,7 @@ void daEnSnakeBlock_c::initMoveSequence() {
     s16 dx_abs;
     s16 dy_abs;
 
-    ulong dist = 0;
+    u32 dist = 0;
     int startIdx = ACTOR_PARAM(RailStartIdx);
     u16 railNodeCount = rail->mCount;
 
@@ -388,7 +388,7 @@ void daEnSnakeBlock_c::initMoveSequence() {
     mMoveSequenceIdx = dist;
     mpMoveSequence = new s8[dist + 2]; // Add 2 for the dummy MOVE_DIR_NONE values at the start/end
 
-    ulong currIdx = 1;
+    u32 currIdx = 1;
     for (int i = startIdx; i < rail->mCount - 1; i++) {
         sRailNodeData *currNode = node + i;
         sRailNodeData *nextNode = node + i + 1;
@@ -413,8 +413,8 @@ void daEnSnakeBlock_c::initMoveSequence() {
             yDir = MOVE_DIR_DOWN;
         }
 
-        ulong moveCount = 0;
-        ulong idx;
+        u32 moveCount = 0;
+        u32 idx;
         if (dx_abs <= dy_abs) {
             for (int j = 0; j < dx_abs; j++) {
                 idx = currIdx + moveCount;

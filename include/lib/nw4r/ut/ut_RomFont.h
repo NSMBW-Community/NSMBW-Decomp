@@ -40,7 +40,7 @@ public:
     virtual void GetGlyph(Glyph* pGlyph, u16 ch) const; // at 0x50
     virtual FontEncoding GetEncoding() const;           // at 0x54
 
-    ulong GetRequireBufferSize();
+    u32 GetRequireBufferSize();
     bool Load(void* pBuffer);
 
 private:

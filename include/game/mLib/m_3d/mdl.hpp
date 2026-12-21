@@ -9,8 +9,8 @@ namespace m3d {
         class callback_c {
         public:
             virtual ~callback_c() {}
-            virtual void timingA(ulong nodeId, nw4r::g3d::ChrAnmResult *anmRes, nw4r::g3d::ResMdl resMdl) {}
-            virtual void timingB(ulong nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl) {}
+            virtual void timingA(u32 nodeId, nw4r::g3d::ChrAnmResult *anmRes, nw4r::g3d::ResMdl resMdl) {}
+            virtual void timingB(u32 nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl) {}
             virtual void timingC(nw4r::math::MTX34 *mtx, nw4r::g3d::ResMdl resMdl) {}
         };
 
@@ -41,7 +41,7 @@ namespace m3d {
 
         virtual void remove();
 
-        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption, int viewCount, size_t *pSize);
+        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption, int viewCount, size_t *pSize);
         void setCallback(callback_c *callback);
 
         void setAnm(m3d::banm_c &anm);
@@ -49,11 +49,11 @@ namespace m3d {
 
         void play();
 
-        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption, int viewCount) {
+        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption, int viewCount) {
             return create(resMdl, allocator, bufferOption, viewCount, nullptr);
         }
 
-        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption) {
+        bool create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption) {
             return create(resMdl, allocator, bufferOption, 1, nullptr);
         }
 

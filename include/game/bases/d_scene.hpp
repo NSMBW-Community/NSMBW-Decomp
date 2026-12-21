@@ -38,7 +38,7 @@ public:
     /// @param nextScene The next scene's profile name.
     /// @param param The next scene's parameters.
     /// @param forceChange If the transition should always be performed.
-    static void setNextScene(ProfileName nextScene, unsigned long param, bool forceChange);
+    static void setNextScene(ProfileName nextScene, u32 param, bool forceChange);
 
     /// @brief Sets the duration of the next fade-in transition to @p length.
     static void setFadeInFrame(unsigned short length);

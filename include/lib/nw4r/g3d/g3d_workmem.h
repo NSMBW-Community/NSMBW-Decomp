@@ -57,7 +57,7 @@ static const int WORKMEM_NUMSHPANMRESULT =
  *
  ******************************************************************************/
 math::VEC3* GetScaleTemporary();
-ulong* GetMtxIDTemporary();
+u32* GetMtxIDTemporary();
 MdlZ* GetMdlZTemporary();
 math::MTX34* GetSkinningMtxTemporary();
 math::MTX34* GetBillboardMtxTemporary();

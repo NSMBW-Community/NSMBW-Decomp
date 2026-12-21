@@ -35,7 +35,7 @@ public:
     int mEntryNum;
     EGG::Archive *mpArchive;
     EGG::Heap *mpHeap;
-    unsigned long mArchiveSize;
+    u32 mArchiveSize;
 };
 
 class mDvd_toMainRam_c : public mDvd_command_c {

@@ -15,9 +15,9 @@ namespace m3d {
 
     void initHio(const char *name);
 
-    bool create(EGG::Heap *heap, ulong maxChildren, ulong maxScnObj, ulong numLightObj, ulong numLightSet);
-    bool create(EGG::Heap *heap, GXPixelFmt fmt, GXColor col, ulong maxChildren, ulong maxScnObj, ulong numLightObj,
-                ulong numLightSet, ulong numLightMgr, ulong numFogMgr);
+    bool create(EGG::Heap *heap, u32 maxChildren, u32 maxScnObj, u32 numLightObj, u32 numLightSet);
+    bool create(EGG::Heap *heap, GXPixelFmt fmt, GXColor col, u32 maxChildren, u32 maxScnObj, u32 numLightObj,
+                u32 numLightSet, u32 numLightMgr, u32 numFogMgr);
 
     bool createLightMgr(EGG::Heap *heap, u16 lmArg1, u16 lmArg2, u8 lmArg3, bool createFogMgr, int idx);
     void removeLightMgr(int idx);

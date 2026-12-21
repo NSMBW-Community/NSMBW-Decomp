@@ -576,7 +576,7 @@ void dScBoot_c::initializeState_WiiStrapDispEndWait() {}
 
 void dScBoot_c::executeState_WiiStrapDispEndWait() {
     mAutoAdvanceTimer--;
-    ulong buttons = (
+    u32 buttons = (
         WPAD_BUTTON_LEFT | WPAD_BUTTON_RIGHT | WPAD_BUTTON_DOWN | WPAD_BUTTON_UP |
         WPAD_BUTTON_A | WPAD_BUTTON_B | WPAD_BUTTON_1 | WPAD_BUTTON_2 |
         WPAD_BUTTON_PLUS | WPAD_BUTTON_MINUS |
@@ -670,7 +670,7 @@ void dScBoot_c::executeState_ControllerInformationDispEndWait() {
     if (mAutoAdvanceTimer != 0) {
         mAutoAdvanceTimer--;
     }
-    ulong buttons = (
+    u32 buttons = (
         WPAD_BUTTON_LEFT | WPAD_BUTTON_RIGHT | WPAD_BUTTON_DOWN | WPAD_BUTTON_UP |
         WPAD_BUTTON_A | WPAD_BUTTON_B | WPAD_BUTTON_1 | WPAD_BUTTON_2 |
         WPAD_BUTTON_PLUS | WPAD_BUTTON_MINUS |

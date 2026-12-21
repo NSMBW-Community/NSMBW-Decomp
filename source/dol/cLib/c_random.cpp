@@ -29,7 +29,7 @@ inline u32 cRandom_c::ranqdStep() {
     return x;
 }
 
-u32 cRandom_c::getRandomByAsm(ulong max) {
+u32 cRandom_c::getRandomByAsm(u32 max) {
     mSeed = ranqdStep();
     return ((u64) mSeed * max) >> 32;
 }

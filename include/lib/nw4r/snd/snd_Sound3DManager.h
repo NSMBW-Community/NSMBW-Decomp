@@ -19,7 +19,7 @@ struct Sound3DParam {
     /* 0x1C */ u8 decayCurve;
     /* 0x1D */ u8 decayRatio;
     /* 0x1E */ u8 field_0x1E;
-    /* 0x20 */ ulong userParam;
+    /* 0x20 */ u32 userParam;
     /* 0x24 */ UNKWORD field_0x24;
 
     Sound3DParam();
@@ -32,17 +32,17 @@ public:
 
     Sound3DManager();
 
-    virtual void detail_UpdateAmbientParam(const void*, ulong, int, SoundAmbientParam*) override;
-    virtual int detail_GetAmbientPriority(const void*, ulong) override;
-    virtual int detail_GetRequiredVoiceOutCount(const void*, ulong) override;
+    virtual void detail_UpdateAmbientParam(const void*, u32, int, SoundAmbientParam*) override;
+    virtual int detail_GetAmbientPriority(const void*, u32) override;
+    virtual int detail_GetRequiredVoiceOutCount(const void*, u32) override;
 
-    virtual void *detail_AllocAmbientArg(ulong size) override;
+    virtual void *detail_AllocAmbientArg(u32 size) override;
 
     virtual void detail_FreeAmbientArg(void *pArg,
                                        const detail::BasicSound *pSound) override;
 
-    ulong GetRequiredMemSize(const SoundArchive *pArchive);
-    bool Setup(const SoundArchive *pArchive, void *pBuffer, ulong size);
+    u32 GetRequiredMemSize(const SoundArchive *pArchive);
+    bool Setup(const SoundArchive *pArchive, void *pBuffer, u32 size);
 
     const ListenerList &GetListenerList() const {
         return mListenerList;

@@ -14,35 +14,35 @@ public:
     NW4R_UT_RTTI_DECL(NandFileStream);
 
 public:
-    NandFileStream(const char* pPath, ulong mode);
-    NandFileStream(const NANDFileInfo* pInfo, ulong mode, bool enableClose);
+    NandFileStream(const char* pPath, u32 mode);
+    NandFileStream(const NANDFileInfo* pInfo, u32 mode, bool enableClose);
     virtual ~NandFileStream(); // at 0xC
 
-    bool Open(const char* pPath, ulong mode);
-    bool Open(const NANDFileInfo* pInfo, ulong mode, bool enableClose)
+    bool Open(const char* pPath, u32 mode);
+    bool Open(const NANDFileInfo* pInfo, u32 mode, bool enableClose)
         DECOMP_DONT_INLINE;
 
     virtual void Close(); // at 0x10
 
-    virtual s32 Read(void* pDst, ulong size); // at 0x14
-    virtual bool ReadAsync(void* pDst, ulong size, StreamCallback pCallback,
+    virtual s32 Read(void* pDst, u32 size); // at 0x14
+    virtual bool ReadAsync(void* pDst, u32 size, StreamCallback pCallback,
                            void* pCallbackArg); // at 0x18
 
-    virtual void Write(const void* pSrc, ulong size); // at 0x1C
-    virtual bool WriteAsync(const void* pSrc, ulong size,
+    virtual void Write(const void* pSrc, u32 size); // at 0x1C
+    virtual bool WriteAsync(const void* pSrc, u32 size,
                             StreamCallback pCallback,
                             void* pCallbackArg); // at 0x20
 
-    virtual void Seek(s32 offset, ulong origin); // at 0x44
+    virtual void Seek(s32 offset, u32 origin); // at 0x44
 
     virtual bool IsBusy() const {
         return mIsBusy;
     } // at 0x24
 
-    virtual ulong Tell() const {
+    virtual u32 Tell() const {
         return mFilePosition.Tell();
     } // at 0x58
-    virtual ulong GetSize() const {
+    virtual u32 GetSize() const {
         return mFilePosition.GetFileSize();
     } // at 0x40
 
@@ -62,13 +62,13 @@ public:
         return false;
     } // at 0x54
 
-    virtual ulong GetOffsetAlign() const {
+    virtual u32 GetOffsetAlign() const {
         return 1;
     } // at 0x34
-    virtual ulong GetSizeAlign() const {
+    virtual u32 GetSizeAlign() const {
         return 32;
     } // at 0x38
-    virtual ulong GetBufferAlign() const {
+    virtual u32 GetBufferAlign() const {
         return 32;
     } // at 0x3C
 

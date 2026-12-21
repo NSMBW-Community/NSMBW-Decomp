@@ -10,6 +10,6 @@ public:
     MsgRes_c(const void *p, EGG::Heap *heap); ///< Constructs a new message resource.
     virtual ~MsgRes_c(); ///< Destroys the @p MsgRes_c instance.
 
-    u8 getFont(ulong messageGroup, ulong messageID); ///< Gets the font for a message.
-    u16 getScale(ulong messageGroup, ulong messageID); ///< Gets the scale for a message.
+    u8 getFont(u32 messageGroup, u32 messageID); ///< Gets the font for a message.
+    u16 getScale(u32 messageGroup, u32 messageID); ///< Gets the scale for a message.
 };

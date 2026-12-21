@@ -5,7 +5,7 @@
 /// @brief Provides common utilities.
 /// @ingroup clib
 namespace cLib {
-    void memSet(void *dst, int val, ulong size); ///< See memset.
+    void memSet(void *dst, int val, u32 size); ///< See memset.
 
     /// @brief Checks if a floating-point value is effectively zero within epsilon tolerance.
     /// @param val The float value to evaluate.

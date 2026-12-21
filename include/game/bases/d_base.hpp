@@ -35,10 +35,10 @@ public:
     static void initLoader();
 
     /// @copydoc fBase_c::createChild
-    static dBase_c *createBase(ProfileName profName, dBase_c *parent, unsigned long param, u8 groupType);
+    static dBase_c *createBase(ProfileName profName, dBase_c *parent, u32 param, u8 groupType);
 
     /// @copydoc fBase_c::createRoot
-    static dBase_c *createRoot(ProfileName profName, unsigned long param, u8 groupType);
+    static dBase_c *createRoot(ProfileName profName, u32 param, u8 groupType);
 
 protected:
     const char* mpKindString; ///< The base's kind string. @unused

@@ -4,15 +4,15 @@
 
 class SndAudioMgr {
 public:
-    void startSystemSe(unsigned long soundID, unsigned long remotePlayer);
-    void startSystemSe(unsigned int soundID, unsigned long remotePlayer);
+    void startSystemSe(u32 soundID, u32 remotePlayer);
+    void startSystemSe(uint soundID, u32 remotePlayer);
 
     // Inline to resolve ambiguity if a SOUND_e value is passed
-    void startSystemSe(int soundID, unsigned long remotePlayer) {
-        startSystemSe((unsigned int) soundID, remotePlayer);
+    void startSystemSe(int soundID, u32 remotePlayer) {
+        startSystemSe((uint) soundID, remotePlayer);
     }
 
-    u32 get3DCtrlFlag(unsigned long);
+    u32 get3DCtrlFlag(u32);
     void setSoundPosition(nw4r::snd::SoundHandle *p, const nw4r::math::VEC2 &pos);
 
     u8 mPad1[0x100];

@@ -14,16 +14,16 @@ namespace m3d {
         virtual void setAnm(m3d::banm_c &anm);
         virtual void play();
 
-        bool getNodeWorldMtx(ulong idx, nw4r::math::MTX34 *mtx) const;
-        bool getNodeWorldMtxMultVecZero(ulong idx, nw4r::math::VEC3 &vec) const;
+        bool getNodeWorldMtx(u32 idx, nw4r::math::MTX34 *mtx) const;
+        bool getNodeWorldMtxMultVecZero(u32 idx, nw4r::math::VEC3 &vec) const;
 
         nw4r::g3d::ResMdl getResMdl() const;
         nw4r::g3d::ResMat getResMat(size_t idx) const;
         void removeAnm(nw4r::g3d::ScnMdlSimple::AnmObjType objType);
 
-        void setTevColor(ulong idx, _GXTevRegID regID, _GXColor color, bool markDirty);
+        void setTevColor(u32 idx, _GXTevRegID regID, _GXColor color, bool markDirty);
         void setTevColorAll(_GXTevRegID regID, _GXColor color, bool markDirty);
-        void setTevKColor(ulong idx, _GXTevKColorID colID, _GXColor color, bool markDirty);
+        void setTevKColor(u32 idx, _GXTevKColorID colID, _GXColor color, bool markDirty);
         void setTevKColorAll(_GXTevKColorID colID, _GXColor color, bool markDirty);
 
     protected:

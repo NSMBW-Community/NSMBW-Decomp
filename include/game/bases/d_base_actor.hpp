@@ -94,7 +94,7 @@ public:
      * @param rotation The actor's rotation.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dBaseActor_c *construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation);
+    static dBaseActor_c *construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation);
 
     /**
      * @brief Creates a child actor with the given parent.
@@ -106,7 +106,7 @@ public:
      * @param rotation The actor's rotation.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dBaseActor_c *construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation);
+    static dBaseActor_c *construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation);
 
     float getCenterX() const { return mPos.x + mCenterOffs.x; }
     float getCenterY() const { return mPos.y + mCenterOffs.y; }

@@ -124,7 +124,7 @@ public:
     void setCoin(int player, s8 coins); ///< Sets @p player 's coin count.
     s8 getCoin(int player) const; ///< Gets @p player 's coin count.
 
-    void setScore(ulong score); ///< Sets the score.
+    void setScore(u32 score); ///< Sets the score.
     int getScore() const; ///< Gets the score.
 
     void setStaffCreditHighScore(u16 score); ///< Sets the staff credit high score.
@@ -186,13 +186,13 @@ public:
     void offWorldDataFlag(int world, u8 flag);
 
     /// @brief Checks if the completion flag for the given world/level is set. See COURSE_COMPLETION_e.
-    bool isCourseDataFlag(int world, int level, ulong flag) const;
+    bool isCourseDataFlag(int world, int level, u32 flag) const;
 
     /// @brief Sets the completion flag(s) for the given world/level. See COURSE_COMPLETION_e.
-    void onCourseDataFlag(int world, int level, ulong flag);
+    void onCourseDataFlag(int world, int level, u32 flag);
 
     /// @brief Unsets the completion flag(s) for the given world/level. See COURSE_COMPLETION_e.
-    void offCourseDataFlag(int world, int level, ulong flag);
+    void offCourseDataFlag(int world, int level, u32 flag);
 
     /// @brief Gets all the completion flags for the given world/level. See COURSE_COMPLETION_e.
     int getCourseDataFlag(int world, int level) const;

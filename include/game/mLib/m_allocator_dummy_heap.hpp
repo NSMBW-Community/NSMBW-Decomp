@@ -13,16 +13,16 @@ public:
 
     virtual EHeapKind getHeapKind() const;
 
-    virtual void initAllocator(EGG::Allocator *allocator, long alignment);
+    virtual void initAllocator(EGG::Allocator *allocator, s32 alignment);
 
-    virtual void *alloc(size_t bytes, long alignment);
+    virtual void *alloc(size_t bytes, s32 alignment);
     virtual void free(void *ptr);
 
     virtual void destroy();
     virtual int resizeForMBlock(void *ptr, size_t newSize);
 
     virtual u32 getTotalFreeSize();
-    virtual size_t getAllocatableSize(long alignment);
+    virtual size_t getAllocatableSize(s32 alignment);
     virtual size_t adjust();
 
     static void *AllocatorAllocForDummyHeap(MEMAllocator *, size_t);

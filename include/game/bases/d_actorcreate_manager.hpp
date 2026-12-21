@@ -74,7 +74,7 @@ public:
 
     /// @brief Checks whether the provided actor parameters contain a group ID definition.
     /// @returns @p true if the actor does NOT use groups, @p false otherwise.
-    bool GroupIdCheck(ulong param);
+    bool GroupIdCheck(u32 param);
 
     /**
      * @brief Manages actor spawning when entering a level or area.

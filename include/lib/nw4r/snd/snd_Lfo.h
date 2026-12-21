@@ -28,7 +28,7 @@ namespace nw4r { namespace snd { namespace detail
 	public:
 		f32		depth;		// size 0x04, offset 0x00
 		f32		speed;		// size 0x04, offset 0x04
-		ulong		delay;		// size 0x04, offset 0x08
+		u32		delay;		// size 0x04, offset 0x08
 		u8		range;		// size 0x01, offset 0x0c
 		u8	padding[3];
 	}; // size 0x10
@@ -66,7 +66,7 @@ namespace nw4r { namespace snd { namespace detail
 	// members
 	private:
 		LfoParam	mParam;			// size 0x10, offset 0x00
-		ulong			mDelayCounter;	// size 0x04, offset 0x10
+		u32			mDelayCounter;	// size 0x04, offset 0x10
 		f32			mCounter;		// size 0x04, offset 0x14
 	}; // size 0x18
 }}} // namespace nw4r::snd::detail

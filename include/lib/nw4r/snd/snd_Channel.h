@@ -61,7 +61,7 @@ namespace nw4r { namespace snd { namespace detail
 	public:
 		typedef void Callback(Channel *dropChannel,
 		                      ChannelCallbackStatus status,
-		                      ulong userData);
+		                      u32 userData);
 
 		typedef ut::LinkList<Channel, 0xd8> LinkList;
 
@@ -70,13 +70,13 @@ namespace nw4r { namespace snd { namespace detail
 		// instance managers
 		static Channel *AllocChannel(int voiceChannelCount, int voiceOutCount,
 		                             int priority, Callback *callback,
-		                             ulong callbackData);
+		                             u32 callbackData);
 
 		static void FreeChannel(Channel *channel);
 
 		// methods
-		void InitParam(Callback *callback, ulong callbackData);
-		void Start(WaveInfo const &waveParam, int length, ulong startOffset);
+		void InitParam(Callback *callback, u32 callbackData);
+		void Start(WaveInfo const &waveParam, int length, u32 startOffset);
 		void Pause(bool flag)
 		{
 			mPauseFlag = flag;
@@ -230,7 +230,7 @@ namespace nw4r { namespace snd { namespace detail
 		PanCurve					mPanCurve;					// size 0x04, offset 0xa8
 		int							mAlternateAssign;			// size 0x04, offset 0xac
 		Callback					*mCallback;					// size 0x04, offset 0xb0
-		ulong							mCallbackData;				// size 0x04, offset 0xb4
+		u32							mCallbackData;				// size 0x04, offset 0xb4
 		WaveDataLocationCallback	*mWaveDataLocationCallback;	// size 0x04, offset 0xb8
 		WaveInfo					const *mWaveInfo;			// size 0x04, offset 0xbc
 		Voice						*mVoice;					// size 0x04, offset 0xc0
@@ -257,8 +257,8 @@ namespace nw4r { namespace snd { namespace detail
 		static ChannelManager &GetInstance();
 
 		// methods
-		ulong GetRequiredMemSize(int channelCount);
-		void Setup(void *mem, ulong memSize);
+		u32 GetRequiredMemSize(int channelCount);
+		void Setup(void *mem, u32 memSize);
 		void Shutdown();
 
 		Channel* Alloc();
@@ -276,9 +276,9 @@ namespace nw4r { namespace snd { namespace detail
 		Channel::LinkList		mChannelList;	// size 0x0c, offset 0x04
 		bool					mInitialized;	// size 0x01, offset 0x10
 		/* 3 bytes padding */
-		ulong						mChannelCount;	// size 0x04, offset 0x14
+		u32						mChannelCount;	// size 0x04, offset 0x14
 		void					*mMem;			// size 0x04, offset 0x18
-		ulong						mMemSize;		// size 0x04, offset 0x1c
+		u32						mMemSize;		// size 0x04, offset 0x1c
 	}; // size 0x20
 }}} // namespace nw4r::snd::detail
 

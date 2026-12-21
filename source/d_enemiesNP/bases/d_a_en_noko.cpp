@@ -713,7 +713,7 @@ void daEnNoko_c::executeState_BgmDanceEd() {
     }
 }
 
-void daEnNoko_c::nodeCallback_c::timingB(ulong nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl) {
+void daEnNoko_c::nodeCallback_c::timingB(u32 nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl) {
     mMtx_c mtx;
     if (strcmp(resMdl.GetResNode(nodeId).GetName(), "head") == 0) {
         manip->GetMatrix(&mtx);

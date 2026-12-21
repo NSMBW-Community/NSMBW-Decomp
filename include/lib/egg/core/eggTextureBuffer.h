@@ -6,7 +6,7 @@ namespace EGG {
 
 class TextureBuffer {
 public:
-    static void initialize(ulong size, Heap *heap);
+    static void initialize(u32 size, Heap *heap);
 };
 
 } // namespace EGG

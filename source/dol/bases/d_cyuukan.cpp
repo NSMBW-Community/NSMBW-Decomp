@@ -65,7 +65,7 @@ bool dCyuukan_c::checkEntry() {
     return true;
 }
 
-void dCyuukan_c::setCyuukanData(int checkpointIndex, u8 nextGoto, s8 player, ulong ambushType) {
+void dCyuukan_c::setCyuukanData(int checkpointIndex, u8 nextGoto, s8 player, u32 ambushType) {
     dScStage_c *stage = dScStage_c::getInstance();
     PLAYER_TYPE_e hitPlayer = daPyMng_c::getPlayerType(player);
 

@@ -15,7 +15,7 @@ private:
 
 public:
     static bool create(EGG::Heap *heap); ///< Loads the message resource file from disk and initializes it.
-    static wchar_t *getMsg(ulong messageGroup, ulong messageID); ///< Gets a message from the group number and ID.
+    static wchar_t *getMsg(u32 messageGroup, u32 messageID); ///< Gets a message from the group number and ID.
     static MsgRes_c *getMesRes(); ///< Gets the @p MsgRes_c instance used.
 
     /**

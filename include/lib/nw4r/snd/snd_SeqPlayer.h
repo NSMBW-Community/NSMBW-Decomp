@@ -117,7 +117,7 @@ namespace nw4r { namespace snd { namespace detail
 		virtual void OnShutdownSoundThread() { Stop(); }
 
 		// methods
-		SetupResult Setup(SeqTrackAllocator *trackAllocator, ulong allocTracks,
+		SetupResult Setup(SeqTrackAllocator *trackAllocator, u32 allocTracks,
 		                  int voiceOutCount, NoteOnCallback *callback);
 		void Update();
 		void Skip(OffsetType offsetType, int offset);
@@ -149,7 +149,7 @@ namespace nw4r { namespace snd { namespace detail
 			return mParserParam.timebase * mParserParam.tempo * mTempoRatio;
 		}
 
-		ulong GetTickCounter() const {
+		u32 GetTickCounter() const {
 			return mTickCounter;
 		}
 
@@ -158,9 +158,9 @@ namespace nw4r { namespace snd { namespace detail
 		void CallSeqUserprocCallback(u16 procId, SeqTrack *track);
 		Channel *NoteOn(int bankNo, NoteOnInfo const &noteOnInfo);
 
-		void SetTrackMute(ulong trackFlags, SeqMute mute);
-		void SetTrackSilence(ulong trackFlags, bool silence, int fadeFrames);
-		void SetTrackVolume(ulong trackFlags, f32 volume);
+		void SetTrackMute(u32 trackFlags, SeqMute mute);
+		void SetTrackSilence(u32 trackFlags, bool silence, int fadeFrames);
+		void SetTrackVolume(u32 trackFlags, f32 volume);
 
 		static void InitSeqPlayer();
 
@@ -177,7 +177,7 @@ namespace nw4r { namespace snd { namespace detail
 		void SkipTick();
 
 		template <typename T>
-		void SetTrackParam(ulong trackFlags, void (SeqTrack::*pSetter)(T), T param) {
+		void SetTrackParam(u32 trackFlags, void (SeqTrack::*pSetter)(T), T param) {
 			ut::AutoInterruptLock lock;
 
 			for (int i = 0; i < TRACK_NUM && trackFlags != 0;
@@ -194,7 +194,7 @@ namespace nw4r { namespace snd { namespace detail
 		}
 
 		template <typename T, typename U>
-		void SetTrackParam(ulong trackFlags, void (SeqTrack::*pSetter)(T, U), T param, U param2) {
+		void SetTrackParam(u32 trackFlags, void (SeqTrack::*pSetter)(T, U), T param, U param2) {
 			ut::AutoInterruptLock lock;
 
 			for (int i = 0; i < TRACK_NUM && trackFlags != 0;
@@ -237,7 +237,7 @@ namespace nw4r { namespace snd { namespace detail
 		f32					mPanRange;										// size 0x004, offset 0x0f0
 		f32					mTempoRatio;									// size 0x004, offset 0x0f4
 		f32					mTickFraction;									// size 0x004, offset 0x0f8
-		ulong					mSkipTickCounter;								// size 0x004, offset 0x0fc
+		u32					mSkipTickCounter;								// size 0x004, offset 0x0fc
 		f32					mSkipTimeCounter;								// size 0x004, offset 0x100
 		s32					mVoiceOutCount;									// size 0x004, offset 0x104
 		ParserPlayerParam	mParserParam;									// size 0x00c, offset 0x108
@@ -246,7 +246,7 @@ namespace nw4r { namespace snd { namespace detail
 		void				*mSeqUserprocCallbackArg;						// size 0x004, offset 0x11c
 		SeqTrack			*mTracks[TRACK_NUM_PER_PLAYER];					// size 0x040, offset 0x120
 		s16					volatile mLocalVariable[PLAYER_VARIABLE_NUM];	// size 0x020, offset 0x160
-		ulong					mTickCounter;									// size 0x004, offset 0x180
+		u32					mTickCounter;									// size 0x004, offset 0x180
 	}; // size 0x184
 }}} // namespace nw4r::snd::detail
 

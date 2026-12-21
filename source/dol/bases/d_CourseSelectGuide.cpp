@@ -466,7 +466,7 @@ void dCourseSelectGuide_c::CourseNumberSet(dWmLib::TypePoint_e type) {
 void dCourseSelectGuide_c::CollectionCoinSet() {
     dMj2dGame_c *saveGame = dSaveMng_c::m_instance->getSaveGame(-1);
     dCyuukan_c *checkpoint = dInfo_c::m_instance->getCyuukan();
-    for (unsigned int i = 0; i < STAR_COIN_COUNT; i++) {
+    for (u32 i = 0; i < STAR_COIN_COUNT; i++) {
         mpPicturePanes[P_cC_1s_00 + i]->SetVisible(true);
         mpPicturePanes[P_cC_1s_00 + i]->SetAlpha(255);
         mpPicturePanes[P_cC_1_00 + i]->SetAlpha(255);

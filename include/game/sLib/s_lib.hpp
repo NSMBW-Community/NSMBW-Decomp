@@ -78,7 +78,7 @@ template <typename T>
 BOOL chaseT(T *value, T target, T step);
 BOOL chase(s16 *value, s16 target, s16 step); ///< @copydoc sLib::chaseT
 BOOL chase(int *value, int target, int step); ///< @copydoc sLib::chaseT
-BOOL chase(long *value, long target, long step); ///< @copydoc sLib::chaseT
+BOOL chase(s32 *value, s32 target, s32 step); ///< @copydoc sLib::chaseT
 BOOL chase(float *value, float target, float step); ///< @copydoc sLib::chaseT
 
 /** @brief Moves @p value towards @p target by a fixed @p step amount.

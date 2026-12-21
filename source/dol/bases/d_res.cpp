@@ -70,7 +70,7 @@ nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath) cons
     return nw4r::g3d::ResFile(data);
 }
 
-nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, unsigned long *size) const {
+nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, u32 *size) const {
     void *data = nullptr;
     int newSize = 0;
     info_c *info = getResInfoLoaded(arcName);
@@ -84,13 +84,13 @@ nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, unsi
     return nw4r::g3d::ResFile(data);
 }
 
-nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, unsigned long *size, int *compressionType) const {
+nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, u32 *size, int *compressionType) const {
     void *data = nullptr;
     int newSize = 0;
     info_c *info = getResInfoLoaded(arcName);
     if (info != nullptr && info->getArchive() != nullptr) {
         EGG::Archive *archive = info->getArchive();
-        long entryID = archive->convertPathToEntryID(resPath);
+        s32 entryID = archive->convertPathToEntryID(resPath);
         if (entryID >= 0) {
             // Resource exists
             EGG::Archive::FileInfo fi;
@@ -145,7 +145,7 @@ nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPa
     info_c *info = getResInfoLoaded(arcName);
     if (info != nullptr && info->getArchive() != nullptr) {
         EGG::Archive *archive = info->getArchive();
-        long entryID = archive->convertPathToEntryID(resPath);
+        s32 entryID = archive->convertPathToEntryID(resPath);
 
         if (entryID >= 0) {
             // Resource exists, load it
@@ -156,14 +156,14 @@ nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPa
     return nw4r::g3d::ResFile(data);
 }
 
-nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPath, unsigned long *size) const {
+nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPath, u32 *size) const {
     void *data = nullptr;
     int newSize = 0;
 
     info_c *info = getResInfoLoaded(arcName);
     if (info != nullptr && info->getArchive() != nullptr) {
         EGG::Archive *archive = info->getArchive();
-        long entryID = archive->convertPathToEntryID(resPath);
+        s32 entryID = archive->convertPathToEntryID(resPath);
 
         if (entryID >= 0) {
             // Resource exists, load it

@@ -130,7 +130,7 @@ public:
         tenmetsuReady();
     }
 
-    void playSE(ulong soundID) { mSndObject.startSound(soundID, m_d0, 0); }
+    void playSE(u32 soundID) { mSndObject.startSound(soundID, m_d0, 0); }
     int getLife() const { return mpBossLife->mLife; }
     bool isDead() const { return mpBossLife->mLife <= 0; }
 

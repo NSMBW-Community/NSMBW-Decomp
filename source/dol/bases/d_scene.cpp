@@ -157,7 +157,7 @@ dScene_c *dScene_c::createNextScene() {
     return nullptr;
 }
 
-void dScene_c::setNextScene(ProfileName nextScene, unsigned long param, bool forceChange) {
+void dScene_c::setNextScene(ProfileName nextScene, u32 param, bool forceChange) {
     if (m_nextScene != fProf::INVALID) {
         return;
     }

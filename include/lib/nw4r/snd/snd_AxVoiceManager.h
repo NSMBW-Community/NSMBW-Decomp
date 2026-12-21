@@ -24,12 +24,12 @@ namespace nw4r { namespace snd { namespace detail
 		static AxVoiceManager &GetInstance();
 
 		// methods
-		void Setup(void *mem, ulong memSize);
+		void Setup(void *mem, u32 memSize);
 		void Shutdown();
 
-		ulong GetRequiredMemSize(int axVoiceCount);
+		u32 GetRequiredMemSize(int axVoiceCount);
 
-		AxVoice *AcquireAxVoice(ulong priority, AxVoice::Callback *callback,
+		AxVoice *AcquireAxVoice(u32 priority, AxVoice::Callback *callback,
 		                        void *callbackData);
 		void ReserveForFreeAxVoice(AxVoice *voice);
 		void FreeAxVoice(AxVoice *voice);

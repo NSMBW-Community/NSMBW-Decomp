@@ -84,10 +84,10 @@ namespace nw4r { namespace snd
 
 		// members
 		public:
-			ulong				enableFlag;			// size 0x04, offset 0x00
+			u32				enableFlag;			// size 0x04, offset 0x00
 			StartOffsetType	startOffsetType;	// size 0x04, offset 0x04
 			int				startOffset;		// size 0x04, offset 0x08
-			ulong				playerId;			// size 0x04, offset 0x0c
+			u32				playerId;			// size 0x04, offset 0x0c
 			int				playerPriority;		// size 0x04, offset 0x10
 			int				actorPlayerId;		// size 0x04, offset 0x14
 			SeqSoundInfo	seqSoundInfo;		// size 0x08, offset 0x18
@@ -100,35 +100,35 @@ namespace nw4r { namespace snd
 
 		// virtual function ordering
 		// vtable SoundStartable
-		virtual StartResult detail_SetupSound(SoundHandle *handle, ulong soundId,
+		virtual StartResult detail_SetupSound(SoundHandle *handle, u32 soundId,
 		                                      bool holdFlag,
 		                                      StartInfo const *startInfo) = 0;
-		virtual ulong detail_ConvertLabelStringToSoundId(char const *label) = 0;
+		virtual u32 detail_ConvertLabelStringToSoundId(char const *label) = 0;
 
 		// methods
 		StartResult detail_StartSound(
-			SoundHandle *pHandle, ulong id, const StartInfo *pStartInfo
+			SoundHandle *pHandle, u32 id, const StartInfo *pStartInfo
 		);
 		StartResult detail_StartSound(
 			SoundHandle *pHandle, const char *label, const StartInfo *pStartInfo
 		);
 
 		StartResult detail_HoldSound(
-			SoundHandle *pHandle, ulong id, const StartInfo *pStartInfo
+			SoundHandle *pHandle, u32 id, const StartInfo *pStartInfo
 		);
 		StartResult detail_HoldSound(
 			SoundHandle *pHandle, const char *label, const StartInfo *pStartInfo
 		);
 
 		StartResult detail_PrepareSound(
-			SoundHandle *pHandle, ulong id, const StartInfo *pStartInfo
+			SoundHandle *pHandle, u32 id, const StartInfo *pStartInfo
 		);
 		StartResult detail_PrepareSound(
 			SoundHandle *pHandle, const char *label,
 			const StartInfo *pStartInfo
 		);
 
-		bool StartSound(SoundHandle *pHandle, ulong id) {
+		bool StartSound(SoundHandle *pHandle, u32 id) {
 			return detail_StartSound(pHandle, id, NULL) == START_SUCCESS;
 		}
 		bool StartSound(SoundHandle *pHandle, const char *label) {
@@ -141,7 +141,7 @@ namespace nw4r { namespace snd
 			return detail_StartSound(pHandle, id, NULL) == START_SUCCESS;
 		}
 
-		bool HoldSound(SoundHandle *pHandle, ulong id) {
+		bool HoldSound(SoundHandle *pHandle, u32 id) {
 			return detail_HoldSound(pHandle, id, NULL) == START_SUCCESS;
 		}
 		bool HoldSound(SoundHandle *pHandle, const char *label) {
@@ -154,7 +154,7 @@ namespace nw4r { namespace snd
 			return detail_HoldSound(pHandle, id, NULL) == START_SUCCESS;
 		}
 
-		bool PrepareSound(SoundHandle *pHandle, ulong id) {
+		bool PrepareSound(SoundHandle *pHandle, u32 id) {
 			return detail_PrepareSound(pHandle, id, NULL) == START_SUCCESS;
 		}
 		bool PrepareSound(SoundHandle *pHandle, unsigned int id) {

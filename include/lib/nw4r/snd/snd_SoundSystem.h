@@ -41,9 +41,9 @@ namespace nw4r { namespace snd
 		// members
 		public:
 			s32	soundThreadPriority;	// size 0x04, offset 0x00
-			ulong	soundThreadStackSize;	// size 0x04, offset 0x04
+			u32	soundThreadStackSize;	// size 0x04, offset 0x04
 			s32	dvdThreadPriority;		// size 0x04, offset 0x08
-			ulong	dvdThreadStackSize;		// size 0x04, offset 0x0c
+			u32	dvdThreadStackSize;		// size 0x04, offset 0x0c
 		}; // size 0x10
 
 	// static members
@@ -60,13 +60,13 @@ namespace nw4r { namespace snd
 	public:
 		static void InitSoundSystem(s32 sndThreadPriority, s32 dvdThreadPriority);
 		static void InitSoundSystem(SoundSystemParam const &param,
-		                            void *workMem, ulong workMemSize);
+		                            void *workMem, u32 workMemSize);
 		static void ShutdownSoundSystem();
 		static void WaitForResetReady();
 
 		static bool IsInitializedSoundSystem();
 
-		static ulong GetRequiredMemSize(SoundSystemParam const &param);
+		static u32 GetRequiredMemSize(SoundSystemParam const &param);
 
 		static void PrepareReset() {
 			detail::AxManager::GetInstance().PrepareReset();

@@ -25,8 +25,8 @@ public:
         WM_SE_INVALID = 121
     };
 
-    int sound(CourseSelectSeID_e id, const mVec3_c &pos, ulong);
-    int sound(CourseSelectSeID_e id, int, const mVec3_c &pos, int, ulong); /// @unofficial
+    int sound(CourseSelectSeID_e id, const mVec3_c &pos, u32);
+    int sound(CourseSelectSeID_e id, int, const mVec3_c &pos, int, u32); /// @unofficial
     void endSound(int id);
 
     static dWmSeManager_c *m_pInstance;

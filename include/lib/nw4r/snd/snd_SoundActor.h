@@ -33,12 +33,12 @@ namespace nw4r { namespace snd
 		SoundActor(SoundArchivePlayer &player);
 		virtual ~SoundActor();
 
-		virtual ulong detail_ConvertLabelStringToSoundId(const char* label) override;
-		virtual StartResult detail_SetupSound(SoundHandle *pHandle, ulong soundId, bool holdFlag, const StartInfo *pStartInfo) override;
+		virtual u32 detail_ConvertLabelStringToSoundId(const char* label) override;
+		virtual StartResult detail_SetupSound(SoundHandle *pHandle, u32 soundId, bool holdFlag, const StartInfo *pStartInfo) override;
 
 
-		virtual StartResult SetupSound(SoundHandle *pHandle, ulong soundId, const StartInfo *pStartInfo, void*);
-		virtual StartResult detail_SetupSoundWithAmbientInfo(SoundHandle*, ulong, const StartInfo*, detail::BasicSound::AmbientInfo*, void*);
+		virtual StartResult SetupSound(SoundHandle *pHandle, u32 soundId, const StartInfo *pStartInfo, void*);
+		virtual StartResult detail_SetupSoundWithAmbientInfo(SoundHandle*, u32, const StartInfo*, detail::BasicSound::AmbientInfo*, void*);
 
 
 		// methods

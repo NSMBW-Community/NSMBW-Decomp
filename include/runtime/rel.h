@@ -1,11 +1,12 @@
 #pragma once
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef void (*voidFctPtr) (void);
-typedef unsigned int (*u32FctPtr) (void);
+typedef u32 (*u32FctPtr) (void);
 
 void ModuleConstructorsX(voidFctPtr *);
 void ModuleDestructorsX(voidFctPtr *);

@@ -316,7 +316,7 @@ public:
      * @param layer The actor's layer.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dActor_c *construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
+    static dActor_c *construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
 
     /**
      * @brief Creates a child stage actor with the given parent.
@@ -329,7 +329,7 @@ public:
      * @param layer The actor's layer.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dActor_c *construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
+    static dActor_c *construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
 
     u8 m_00; ///< Seems to be a player bit flag. @unused
     int mCarryFukidashiPlayerNo; ///< The player for whom an action prompt related to the actor is being displayed. @p -1 if no players meet this criteria.

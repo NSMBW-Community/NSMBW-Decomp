@@ -99,7 +99,7 @@ int daIceBall_c::create() {
     mCc.mLayer = mLayer;
     mCc.entry();
 
-    mLightMask.init(&mAllocator, 3);
+    mLightMask.create(&mAllocator, dMask::TEX_NAME_3);
 
     float ceilingHeight;
     mVec3_c ceilCheckPos(mPos.x, mPos.y + 4.0f, mPos.z);

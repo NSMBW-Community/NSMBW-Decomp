@@ -20,11 +20,11 @@ void m3d::scnLeaf_c::entry() {
     m3d::pushBack(mpScn);
 }
 
-void m3d::scnLeaf_c::setOption(ulong option, ulong value) {
+void m3d::scnLeaf_c::setOption(u32 option, u32 value) {
     mpScn->SetScnObjOption(option, value);
 }
 
-bool m3d::scnLeaf_c::getOption(ulong option, ulong *value) const {
+bool m3d::scnLeaf_c::getOption(u32 option, u32 *value) const {
     return mpScn->GetScnObjOption(option, value);
 }
 

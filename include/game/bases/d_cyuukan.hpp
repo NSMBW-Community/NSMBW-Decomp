@@ -21,7 +21,7 @@ public:
     /// @param nextGoto The next goto of the checkpoint.
     /// @param player The player who hit the checkpoint.
     /// @param ambushType The ambush type of the level.
-    void setCyuukanData(int checkpointIndex, u8 nextGoto, s8 player, ulong ambushType);
+    void setCyuukanData(int checkpointIndex, u8 nextGoto, s8 player, u32 ambushType);
 
     /// @brief Checks whether the checkpoint is active for a given world and course.
     /// @param idx The index of the checkpoint.

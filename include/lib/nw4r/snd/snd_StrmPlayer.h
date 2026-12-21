@@ -37,8 +37,8 @@ struct StrmDataInfo
 {
 	/* 0x00 */ bool loopFlag;
 	/* 0x04 */ int sampleRate;
-	/* 0x08 */ ulong loopStart;
-	/* 0x0C */ ulong loopEnd;
+	/* 0x08 */ u32 loopStart;
+	/* 0x0C */ u32 loopEnd;
 };
 
 namespace detail
@@ -123,9 +123,9 @@ namespace detail
 			/* base Task */								// size 0x10, offset 0x00
 			StrmPlayer			*mStrmPlayer;			// size 0x04, offset 0x10
 			ut::FileStream		*fileStream;			// size 0x04, offset 0x14
-			ulong					mSize;					// size 0x04, offset 0x18
+			u32					mSize;					// size 0x04, offset 0x18
 			s32					mOffset;				// size 0x04, offset 0x1c
-			ulong					mBlockSize;				// size 0x04, offset 0x20
+			u32					mBlockSize;				// size 0x04, offset 0x20
 			s32					mBufferBlockIndex;		// size 0x04, offset 0x24
 			bool				mNeedUpdateAdpcmLoop;	// size 0x01, offset 0x28
 			/* 3 bytes padding */
@@ -171,8 +171,8 @@ namespace detail
 		bool CheckDiskDriveError() const;
 
 		void SetAdpcmLoopContext(int channelNum, u16 *predScale);
-		void SetTrackVolume(ulong trackBitFlag, f32 volume);
-		ulong GetPlaySamplePosition() const;
+		void SetTrackVolume(u32 trackBitFlag, f32 volume);
+		u32 GetPlaySamplePosition() const;
 
 		bool ReadStrmDataInfo(StrmDataInfo*) const;
 		void InitParam();
@@ -182,8 +182,8 @@ namespace detail
 
 		bool LoadHeader(ut::FileStream *fileStream,
 		                StartOffsetType startOffsetType, int startOffset);
-		bool LoadStreamData(ut::FileStream *fileStream, int offset, ulong size,
-		                    ulong blockSize, int bufferBlockIndex,
+		bool LoadStreamData(ut::FileStream *fileStream, int offset, u32 size,
+		                    u32 blockSize, int bufferBlockIndex,
 		                    bool needUpdateAdpcmLoop);
 
 		bool AllocStrmBuffers();
@@ -193,7 +193,7 @@ namespace detail
 		void FreeVoices();
 
 		int CalcLoadingBufferBlockCount() const;
-		bool CalcStartOffset(s32 *startBlockIndex, ulong *startBlockOffset,
+		bool CalcStartOffset(s32 *startBlockIndex, u32 *startBlockOffset,
 		                     s32 *loopCount);
 
 		void SetLoopEndToZeroBuffer(int endBufferBlockIndex);
@@ -202,11 +202,11 @@ namespace detail
 		void UpdatePauseStatus();
 		void UpdateLoadingBlockIndex();
 		void UpdatePlayingBlockIndex();
-		void UpdateLoopAddress(ulong loopStartSamples, ulong loopEndSamples);
+		void UpdateLoopAddress(u32 loopStartSamples, u32 loopEndSamples);
 		void UpdateDataLoopAddress(s32 endBlockBufferIndex);
 		void UpdateVoiceParams(StrmTrack *track);
 
-		static ulong GetSampleByByte(ulong byte, SampleFormat format);
+		static u32 GetSampleByByte(u32 byte, SampleFormat format);
 
 	private:
 		static void VoiceCallbackFunc(Voice *voice,

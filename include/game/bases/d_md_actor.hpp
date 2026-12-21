@@ -25,9 +25,9 @@ class dMdActor_c : public dBaseActor_c {
     virtual int GetActorType();
 
     /// @brief Creates a child cutscene actor with the given parent. See
-    /// @ref dBaseActor_c::construct(ProfileName, dBase_c*, unsigned long, const mVec3_c*, const mAng3_c*)
+    /// @ref dBaseActor_c::construct(ProfileName, dBase_c*, u32, const mVec3_c*, const mAng3_c*)
     /// "dBaseActor_c::construct".
-    static dMdActor_c *construct(ProfileName profName, dBase_c *base, unsigned long param, const mVec3_c *position, const mAng3_c *rotation);
+    static dMdActor_c *construct(ProfileName profName, dBase_c *base, u32 param, const mVec3_c *position, const mAng3_c *rotation);
 
 private:
     mSphere_c mClipSphere; ///< A sphere representing the actor's visible area. @unused

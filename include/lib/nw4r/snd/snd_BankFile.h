@@ -27,10 +27,10 @@ namespace nw4r { namespace snd { namespace detail
 		struct Header
 		{
 			ut::BinaryFileHeader	fileHeader;			// size 0x10, offset 0x00
-			ulong						dataBlockOffset;	// size 0x04, offset 0x10
-			ulong						dataBlockSize;		// size 0x04, offset 0x14
-			ulong						waveBlockOffset;	// size 0x04, offset 0x18
-			ulong						waveBlockSize;		// size 0x04, offset 0x1c
+			u32						dataBlockOffset;	// size 0x04, offset 0x10
+			u32						dataBlockSize;		// size 0x04, offset 0x14
+			u32						waveBlockOffset;	// size 0x04, offset 0x18
+			u32						waveBlockSize;		// size 0x04, offset 0x1c
 		}; // size 0x20
 
 		/* DataBlock */
@@ -62,7 +62,7 @@ namespace nw4r { namespace snd { namespace detail
 			Util::DataRef<void>	lfoTableRef;			// size 0x08, offset 0x14
 			Util::DataRef<void>	graphEnvTablevRef;		// size 0x08, offset 0x1c
 			Util::DataRef<void>	randomizerTableRef;		// size 0x08, offset 0x24
-			ulong				reserved;
+			u32				reserved;
 		}; // size 0x30
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2b2114
@@ -84,7 +84,7 @@ namespace nw4r { namespace snd { namespace detail
 		typedef Util::DataRef<void, InstParam, RangeTable, IndexTable>
 			DataRegion;
 
-		static ulong const SIGNATURE_DATA_BLOCK =
+		static u32 const SIGNATURE_DATA_BLOCK =
 			NW4R_FOUR_BYTE('D', 'A', 'T', 'A');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2b006b
@@ -96,7 +96,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		/* WaveBlock */
 
-		static ulong const SIGNATURE_WAVE_BLOCK =
+		static u32 const SIGNATURE_WAVE_BLOCK =
 			NW4R_FOUR_BYTE('W', 'A', 'V', 'E');
 		typedef Util::DataRef<WaveFile::WaveInfo> WaveRegion;
 
@@ -109,7 +109,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		/* BankFile */
 
-		static ulong const SIGNATURE_FILE =
+		static u32 const SIGNATURE_FILE =
 			NW4R_FOUR_BYTE('R', 'B', 'N', 'K');
 		static int const FILE_VERSION = NW4R_FILE_VERSION(1, 2);
 	}; // "namespace" BankFile

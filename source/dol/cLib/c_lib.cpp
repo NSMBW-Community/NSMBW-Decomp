@@ -12,7 +12,7 @@ inline float calcDistance(const mVec3_c &a, const mVec3_c &b) {
 
 namespace cLib {
 
-void memSet(void *dst, int val, ulong size) {
+void memSet(void *dst, int val, u32 size) {
     memset(dst, val, size);
 }
 

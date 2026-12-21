@@ -97,7 +97,7 @@ private:
     };
 
 private:
-    ulong mFlag;       // at 0x0
+    u32 mFlag;       // at 0x0
     GXLightObj mObj; // at 0x4
 };
 
@@ -124,7 +124,7 @@ public:
         return mpSetting != NULL && mpLightSetData != NULL;
     }
 
-    bool SelectLightObj(ulong lightIdx, int lightObjIdx);
+    bool SelectLightObj(u32 lightIdx, int lightObjIdx);
     bool SelectAmbLightObj(int lightObjIdx);
 
 private:
@@ -144,17 +144,17 @@ struct AmbLightObj {
 class LightSetting {
 public:
     LightSetting(LightObj* pLightObjArray, AmbLightObj* pAmbLightObjArray,
-                 ulong numLight, LightSetData* pLightSetDataArray,
-                 ulong numLightSet);
+                 u32 numLight, LightSetData* pLightSetDataArray,
+                 u32 numLightSet);
     ~LightSetting() {}
 
     bool Import(const LightSetting& rSetting);
-    void ApplyViewMtx(const math::MTX34& rCamera, ulong numLight);
+    void ApplyViewMtx(const math::MTX34& rCamera, u32 numLight);
 
-    ulong GetNumLightObj() const {
+    u32 GetNumLightObj() const {
         return mNumLight;
     }
-    ulong GetNumLightSet() const {
+    u32 GetNumLightSet() const {
         return mNumLightSet;
     }
 

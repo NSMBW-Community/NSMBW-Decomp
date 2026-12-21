@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-ulong OSCalcCRC32(const void *, ulong);
+u32 OSCalcCRC32(const void *, u32);
 
 #ifdef __cplusplus
 }

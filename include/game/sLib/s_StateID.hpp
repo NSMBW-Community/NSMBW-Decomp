@@ -9,11 +9,11 @@ public:
     class NumberMemo_c {
     public:
         NumberMemo_c() : curr(0) {}
-        unsigned int get() {
+        u32 get() {
             curr++;
             return curr;
         }
-        unsigned int curr;
+        u32 curr;
     };
 
     sStateID_c(const char *name);
@@ -27,11 +27,11 @@ public:
 
     virtual bool isSameName(const char *name) const;
     virtual const char *name() const;
-    virtual unsigned int number() const;
+    virtual u32 number() const;
 
 protected:
     const char *mpName; ///< The name of this state ID.
-    unsigned int mNumber; ///< The number of this state ID.
+    u32 mNumber; ///< The number of this state ID.
 
     static NumberMemo_c sm_numberMemo; ///< Used to give each state a unique number.
 };
