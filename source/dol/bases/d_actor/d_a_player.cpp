@@ -10193,7 +10193,7 @@ void dAcPy_c::setBcData(int setInstant) {
         mWallBcData.mFlags = wallData.mFlags;
         mVineBcData.mFlags = vineData.mFlags;
     }
-    mBc.set(this, mFootBcData, mHeadBcData, mWallBcData);
+    mBc.set(this, &mFootBcData, &mHeadBcData, &mWallBcData);
     mBc.mAmiLine = getCcLineKind();
     mRc.mLineKind = getCcLineKind();
     mBc.mLayer = mLayer;

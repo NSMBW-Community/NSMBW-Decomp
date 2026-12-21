@@ -10,27 +10,14 @@ enum SensorFlags {
     SENSOR_TYPE_MASK = BIT_FLAG(0),
 };
 
-struct sBcOne;
-struct sBcMany;
-
-/// @unofficial
-class sBcSensorIf_c {
-public:
-    long mFlags;
-};
-
 struct sBcOne {
-    operator sBcSensorIf_c *() const { return (sBcSensorIf_c *) this; }
-
-    s32 mFlags;
+    u32 mFlags;
     s32 mX, mY;
 };
 
 class sBcMany {
 public:
-    operator sBcSensorIf_c *() const { return (sBcSensorIf_c *) this; }
-
-    s32 mFlags;
+    u32 mFlags;
     s32 mInfMargin;
     s32 mSupMargin;
     s32 mOffset;
@@ -121,7 +108,7 @@ public:
     virtual ~dBc_c();
 
     void init();
-    void set(dActor_c *, const void *, const void *, const void *);
+    void set(dActor_c *owner, const void *sensorFoot, const void *sensorHead, const void *sensorWall);
     void clear();
     void clearDamage();
 
@@ -166,6 +153,7 @@ public:
     u32 _checkHeadMany(sBcMany *, u32);
     u32 _checkObjHead(u32 flags, float loopOffsX);
     u32 _checkObjHeadLoop(u32, float);
+    bool checkHeadHitObjBg(dBg_ctr_c *ctr, float loopOffsX, mVec3_c &headLine, mVec3_c *ret);
     u32 _checkHead(float x, float y, u32 sensorFlags);
     u32 _checkHeadBlock(float x, float y, u32 sensorFlags);
     void _checkHeadRev(u32, float y, u32 sensorFlags);
@@ -184,6 +172,7 @@ public:
     u32 _checkWallMany(sBcMany *, int dir, u32);
     u32 _checkObjWall(u32 flags, int dir, float loopOffsX);
     u32 _checkObjWallLoop(u32, int dir, float);
+    int checkWallHitObjBg(dBg_ctr_c *ctr, int dir, float loopOffsX, mVec3_c wallLine, mVec3_c *ret);
     bool _checkCancelWall(float x, float y);
     u32 _checkWall(float x, float y, u32 sensorFlags, int dir);
     void _checkWallAttr(u32, int);
@@ -211,6 +200,8 @@ public:
     void setRideOnObjBg(dBg_ctr_c *, const mVec3_c &);
     bool getObjBgCoin(dBg_ctr_c *, mVec3_c *, u32);
     bool checkWallPlayer(const mVec3_c *, const mVec3_c *, float *);
+
+    void checkBombBreak(mVec2_c, mVec2_c);
 
     s8 getPlrNo(float y);
     dActor_c *getActor(float y);
@@ -256,10 +247,10 @@ public:
     static bool checkGroundAngle(const mVec3_c *, float *, s16 *, u8, u8, s8, int *, int);
     static bool checkGroundHalf(const mVec3_c *, float *, u8, u8);
 
-    static bool checkObjBgVsLine(nw4r::math::SEGMENT3 &, short *, u8, u8);
+    static dActor_c *checkObjBgVsLine(nw4r::math::SEGMENT3 &, short *, u8, u8);
 
     static bool checkTenjou(const mVec3_c *, float *, u8, u8);
-    static u32 checkWall(const mVec3_c *, const mVec3_c *, float *, u8, u8, dActor_c **);
+    static BOOL checkWall(const mVec3_c *, const mVec3_c *, float *, u8, u8, dActor_c **);
     static int checkHitMameBlock(float x, float y, u8 layer);
     static bool checkBgMameBlock(float x, float y, u8 layer);
     static u32 getUnitType(float x, float y, u8 layer);
@@ -285,6 +276,9 @@ public:
     static void setCheckObjHeadFunc(checkObjHeadFunc func) { checkObjHead = func; }
     static void setCheckObjWallFunc(checkObjWallFunc func) { checkObjWall = func; }
 
+    static int getSensorFlags(const void *sensor) { return *(int *) sensor; }
+    static int getSensorType(u32 flags) { return flags & SENSOR_TYPE_MASK; }
+
     static int toTile(float v) { return (u16) v & ~0xf; }
     static int toTile(int v) { return v & ~0xf; }
     static int toQuarterTile(float v) { return (u16) v & ~0x7; }
@@ -299,9 +293,9 @@ public:
     }
 
     dActor_c *mpOwner;
-    sBcSensorIf_c *mpSensorFoot;
-    sBcSensorIf_c *mpSensorHead;
-    sBcSensorIf_c *mpSensorWall;
+    const void *mpSensorFoot; ///< The foot sensor (@ref sBcOne or @ref sBcMany, see @ref SensorFlags).
+    const void *mpSensorHead; ///< The head sensor (@ref sBcOne or @ref sBcMany, see @ref SensorFlags).
+    const void *mpSensorWall; ///< The wall sensor (@ref sBcOne or @ref sBcMany, see @ref SensorFlags).
     mVec3_c *mpOwnerPos;
     mVec3_c *mpOwnerLastPos;
     mVec3_c *mpOwnerSpeed;

@@ -647,7 +647,7 @@ void daIce_c::setBc() {
     mBcPointWall.mSupMargin = (mSize.y - 4.0f) * 0x1000;
     mBcPointWall.mOffset = (mSize.x * 0.5f - 0.5f) * 0x1000;
 
-    mBc.set(this, mBcPointFoot, mBcPointHead, mBcPointWall);
+    mBc.set(this, &mBcPointFoot, &mBcPointHead, &mBcPointWall);
 }
 
 void daIce_c::setCarryBc() {
@@ -678,7 +678,7 @@ void daIce_c::setCarryBc() {
         mBcPointWall.mOffset = mSize.x * 0.5f * 0x1000;
     }
 
-    mBc.set(this, mBcPointFoot, mBcPointHead, mBcPointWall);
+    mBc.set(this, &mBcPointFoot, &mBcPointHead, &mBcPointWall);
 }
 
 void daIce_c::enlargeBgc() {
