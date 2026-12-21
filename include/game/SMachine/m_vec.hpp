@@ -124,7 +124,7 @@ public:
     /// @brief Scalar division operator.
     mVec2_c operator/(f32 f) const {
         f32 r = 1.0f / f;
-        return operator*(r);
+        return mVec2_c(x * r, y * r);
     }
 
     /// @brief Equality operator.

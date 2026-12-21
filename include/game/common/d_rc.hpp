@@ -53,6 +53,8 @@ public:
     bool check2(u32, u32, u32);
     bool isRideFlag(unsigned short);
 
+    static int onepoint_rideCheck(mVec3_c *, float *, short *, u8, u8, s8);
+
     dRide_ctr_c *getRide() const;
 
     dActor_c *mpOwner;

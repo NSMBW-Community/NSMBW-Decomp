@@ -248,8 +248,8 @@ bool daIce_c::useObjBgRevDirCheck(dBg_ctr_c *collider) {
 }
 
 bool daIce_c::useRideRevDirCheck() {
-    if (mBc.mpCtrFoot != nullptr) {
-        return daIce_c::useObjBgRevDirCheck(mBc.mpCtrFoot);
+    if (mBc.mpBgcSave[BC_SIDE_HEAD] != nullptr) {
+        return daIce_c::useObjBgRevDirCheck(mBc.mpBgcSave[BC_SIDE_HEAD]);
     }
     return true;
 }
@@ -343,7 +343,7 @@ void daIce_c::initCollision() {
     }
     mBgCtr.mLayer = mLayer;
     mBgCtr.mFlags = 0;
-    mBgCtr.mFlags2 = 1;
+    mBgCtr.mType = 1;
     mBgCtr.setAngleY3((s16 *) &smc_OBJBG_DUMMY_ANGLE);
     if (mFlags & FLAG_BREAKABLE) {
         mBgCtr.mFlags |= 0xd68;
@@ -1173,11 +1173,8 @@ bool daIce_c::checkPlAttach_Head(BOOL *playerTouchingCeiling) {
     }
 
     bool result = false;
-    for (dBc_c *curr = mBgCtr.mpTriggeredHead; curr != nullptr; curr = curr->mTriggeredHeadSensor) {
-        if (
-            curr->mpOwner != nullptr &&
-            !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
-        ) {
+    for (dBc_c *curr = mBgCtr.mpLinkFirst[BC_SIDE_FOOT]; curr != nullptr; curr = curr->mpLinkNext[BC_SIDE_FOOT]) {
+        if (curr->mpOwner != nullptr && !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)) {
             daPlBase_c *pl = (daPlBase_c *) curr->mpOwner;
             if (playerTouchingCeiling != nullptr && pl->isNowBgCross(daPlBase_c::BGC_HEAD)) {
                 *playerTouchingCeiling = TRUE;
@@ -1197,7 +1194,7 @@ bool daIce_c::checkPlAttach_Foot(BOOL *playerTouchingFloor, int *plrNo) {
     }
 
     bool result = false;
-    for (dBc_c *curr = mBgCtr.mpTriggeredFoot; curr != nullptr; curr = curr->mTriggeredFootSensor) {
+    for (dBc_c *curr = mBgCtr.mpLinkFirst[BC_SIDE_HEAD]; curr != nullptr; curr = curr->mpLinkNext[BC_SIDE_HEAD]) {
         if (
             curr->mpOwner != nullptr &&
             !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
@@ -1221,7 +1218,7 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
     }
 
     bool result = false;
-    for (dBc_c *curr = mBgCtr.mpTriggeredWall; curr != nullptr; curr = curr->getLinkW(&mBgCtr)) {
+    for (dBc_c *curr = mBgCtr.mpLinkFirst[BC_SIDE_WALL]; curr != nullptr; curr = curr->getLinkW(&mBgCtr)) {
         if (
             curr->mpOwner != nullptr &&
             !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
@@ -2070,7 +2067,7 @@ void daIce_c::initializeState_Carry() {
     mCc.mCcData.mAttack = CC_ATTACK_SHELL;
     mCc.mCcData.mVsKind &= ~BIT_FLAG(CC_KIND_ITEM);
     mCc.mCcData.mBase.mSize.set(mSize.x * 0.5f + 1.0f, mSize.y * 0.5f + 1.0f);
-    mBgCtr.mFlags2 = 2;
+    mBgCtr.mType = 2;
     mBcPointHead.mFlags |= BIT_FLAG(20) | BIT_FLAG(23);
     mBc.mOwningPlrNo = mCarriedByPlrNo;
 }

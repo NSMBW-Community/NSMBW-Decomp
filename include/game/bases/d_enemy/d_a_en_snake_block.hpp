@@ -56,7 +56,7 @@ public:
 
         /// @brief Releases the block's collision.
         void releaseBgCtr() {
-            if (mBgCtr.m_dc) {
+            if (mBgCtr.mIsActive) {
                 mBgCtr.release();
             }
         }
