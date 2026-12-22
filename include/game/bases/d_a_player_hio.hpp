@@ -2,8 +2,7 @@
 
 #include <game/mLib/m_vec.hpp>
 
-/// @unofficial
-struct sPowerChangeSpeedData {
+struct PlayerAccData_s {
     float mDefaultAccel;
     float mNoInputAccel;
     float mTurnNoInputAccel;
@@ -18,9 +17,9 @@ struct sPowerChangeSpeedData {
 /// @unofficial
 struct sSpeedData {
     float mLowSpeed, mMediumSpeed, mHighSpeed;
-    sPowerChangeSpeedData mPowerChangeNormal;
-    sPowerChangeSpeedData mPowerChangeIce;
-    sPowerChangeSpeedData mPowerChangeLowSlip;
+    PlayerAccData_s mPowerChangeNormal;
+    PlayerAccData_s mPowerChangeIce;
+    PlayerAccData_s mPowerChangeLowSlip;
 };
 
 class dAcPy_HIO_Speed_c {

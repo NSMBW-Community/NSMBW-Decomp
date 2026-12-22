@@ -66,7 +66,7 @@ public:
     void updatePathInfo(bool);
     void deleteSound();
     void deleteEffect();
-    bool csCommand(int id, bool b); ///< @unofficial
+    bool demoExecuteBase(dWmDemo::Cut_e id, bool b);
     bool isMainCast();
     void initDemoLoseBase(const mVec3_c &pos, const dWmLib::JumpDemo_Param_t *jumpData, float scale);
     bool isThroughPoint(int);

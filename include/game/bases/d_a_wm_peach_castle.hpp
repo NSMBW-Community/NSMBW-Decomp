@@ -28,7 +28,7 @@ public:
     virtual int draw();
     virtual int doDelete();
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame);
 
     void initState(); ///< Sets up the actor's initial state.
     void initUnk(); ///< Initializes #mUnk2B8.

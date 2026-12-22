@@ -44,6 +44,6 @@ public:
     u8 mFileNo; ///< The file in which the active checkpoint is located.
     u8 mNextGoto; ///< The next goto of the active checkpoint.
     bool mIsKinopioInChuukan; ///< Whether Toad was saved before hitting a checkpoint.
-    PLAYER_TYPE_e mCoinCollection[STAR_COIN_COUNT]; ///< The collected star coins up until the active checkpoint.
-    PLAYER_TYPE_e mHitPlayer[CHECKPOINT_COUNT]; ///< The player who has hit each checkpoint.
+    daPyLabel::Type_e mCoinCollection[STAR_COIN_COUNT]; ///< The collected star coins up until the active checkpoint.
+    daPyLabel::Type_e mHitPlayer[CHECKPOINT_COUNT]; ///< The player who has hit each checkpoint.
 };

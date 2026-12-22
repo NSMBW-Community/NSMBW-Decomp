@@ -1,5 +1,6 @@
 #pragma once
 #include <types.h>
+#include <game/bases/d_a_player_label.hpp>
 
 /// @file
 // Please place the defines/enums in alphabetical order!
@@ -28,6 +29,10 @@
 #define MAX_STOCK_ITEM 99 ///< The maximum inventory amount per item.
 
 #define MAX_EXTRA_MODE_SCORE 1000000 ///< The maximum possible score in Free Mode and Coin Battle.
+
+#define PLAYER_COUNT daPyLabel::TYPE_COUNT
+
+#define POWERUP_COUNT daPyLabel::MODE_COUNT
 
 #define SAVE_SLOT_COUNT 3 ///< The total save slot count.
 
@@ -65,21 +70,6 @@ enum LAYER_e {
     LAYER_0,
 };
 
-enum PATH_DIRECTION_e {
-    PATH_DIR_NORMAL,
-    PATH_DIR_REVERSE,
-    PATH_DIR_INITIAL,
-};
-
-/// @brief The identifiers for each player type.
-enum PLAYER_TYPE_e {
-    PLAYER_MARIO,
-    PLAYER_LUIGI,
-    PLAYER_YELLOW_TOAD,
-    PLAYER_BLUE_TOAD,
-    PLAYER_COUNT
-};
-
 /// @brief Various flags applied to the player on occasion.
 enum PLAYER_CREATE_ITEM_e {
     CREATE_ITEM_NONE        = BIT_FLAG(-1),
@@ -87,18 +77,6 @@ enum PLAYER_CREATE_ITEM_e {
     CREATE_ITEM_YOSHI       = BIT_FLAG(1), ///< Spawns a Yoshi along with the player.
     CREATE_ITEM_BUBBLE      = BIT_FLAG(2), ///< Spawns the player inside a bubble.
     CREATE_ITEM_KINOPIO     = BIT_FLAG(3) ///< Spawns a Rescue Toad instead of the regular player character.
-};
-
-/// @brief The identifiers for each powerup.
-enum PLAYER_POWERUP_e {
-    POWERUP_NONE,
-    POWERUP_MUSHROOM,
-    POWERUP_FIRE_FLOWER,
-    POWERUP_MINI_MUSHROOM,
-    POWERUP_PROPELLER_SHROOM,
-    POWERUP_PENGUIN_SUIT,
-    POWERUP_ICE_FLOWER,
-    POWERUP_COUNT
 };
 
 /// @brief The numbers corresponding to each level type.

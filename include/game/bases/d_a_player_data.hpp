@@ -11,8 +11,7 @@ struct sAirTurnPowerData {
     float mTurnAround;
 };
 
-/// @unofficial
-struct sTurnPowerData {
+struct PlayerTurnAcc_s {
     float mNormal;
     float mSakaUp;
     float mSakaDown;
@@ -22,9 +21,9 @@ struct sTurnPowerData {
 /// @unofficial
 struct sPowerChangeData {
     sAirTurnPowerData mAirPower[2];
-    sTurnPowerData mTurnPowerNormal[2];
-    sTurnPowerData mTurnPowerIce[2];
-    sTurnPowerData mTurnPowerLowSlip[2];
+    PlayerTurnAcc_s mTurnPowerNormal[2];
+    PlayerTurnAcc_s mTurnPowerIce[2];
+    PlayerTurnAcc_s mTurnPowerLowSlip[2];
     float mGravityData[2][18];
     float mGravityData2[18];
     float mJumpSpeedValues1[3];

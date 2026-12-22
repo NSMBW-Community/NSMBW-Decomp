@@ -103,11 +103,10 @@ public:
     void block_hit_init() override;
     bool isSpinLiftUpEnable() override { return canCarry(); }
     void setSpinLiftUpActor(dActor_c *carryingActor) override { setCarry(carryingActor); }
-    bool vf68(dBg_ctr_c *collider) override;
+    bool useObjBgRevDirCheck(dBg_ctr_c *collider) override;
 
     /// @brief Returns whether touching the collider beneath the ice block counts as touching the ground.
-    /// @unofficial
-    virtual bool checkFootBgcIsGround();
+    virtual bool useRideRevDirCheck();
 
     void createMdl(); ///< Creates the model and texture animation according to the ice type.
     void calcMdl(); ///< Updates the model matrix.

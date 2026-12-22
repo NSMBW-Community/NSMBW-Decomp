@@ -1,5 +1,5 @@
 #include <game/bases/d_a_player_manager.hpp>
-#include <game/bases/d_a_player_com.hpp>
+#include <game/bases/d_a_player_label.hpp>
 #include <game/bases/d_bg_parameter.hpp>
 #include <game/bases/d_cd.hpp>
 #include <game/bases/d_game_com.hpp>
@@ -21,8 +21,8 @@ fBaseID_e daPyMng_c::m_yoshiID[PLAYER_COUNT];
 int daPyMng_c::mCourseInList[PLAYER_COUNT];
 int daPyMng_c::m_yoshiFruit[PLAYER_COUNT];
 int daPyMng_c::mPlayerEntry[PLAYER_COUNT];
-PLAYER_TYPE_e daPyMng_c::mPlayerType[PLAYER_COUNT];
-PLAYER_POWERUP_e daPyMng_c::mPlayerMode[PLAYER_COUNT];
+daPyLabel::Type_e daPyMng_c::mPlayerType[PLAYER_COUNT];
+daPyLabel::Mode_e daPyMng_c::mPlayerMode[PLAYER_COUNT];
 u32 daPyMng_c::mCreateItem[PLAYER_COUNT];
 int daPyMng_c::mRest[PLAYER_COUNT];
 int daPyMng_c::mCoin[PLAYER_COUNT];
@@ -40,7 +40,7 @@ u8 daPyMng_c::m_yoshiColor[PLAYER_COUNT];
 s16 daPyMng_c::m_star_time[PLAYER_COUNT];
 s16 daPyMng_c::m_star_count[PLAYER_COUNT];
 int daPyMng_c::mScore;
-PLAYER_POWERUP_e daPyMng_c::mKinopioMode;
+daPyLabel::Mode_e daPyMng_c::mKinopioMode;
 int daPyMng_c::mTimeUpPlayerNum;
 int daPyMng_c::mAllBalloon;
 int daPyMng_c::mPauseEnableInfo;
@@ -108,8 +108,8 @@ daYoshi_c *daPyMng_c::createYoshi(mVec3_c &pos, int color, dAcPy_c *player) {
 void daPyMng_c::initGame() {
     for (int i = 0; i < PLAYER_COUNT; i++) {
         setPlayerEntry(i, FALSE);
-        setPlayerType(i, daPyCom_c::sc_PLAYER_ORDER[i]);
-        setPlayerMode(getPlayerType(i), POWERUP_NONE);
+        setPlayerType(i, daPyLabel::scTypeBaseTable[i]);
+        setPlayerMode(getPlayerType(i), daPyLabel::NORMAL);
         setCreateItem(getPlayerType(i), CREATE_ITEM_NONE);
     }
     setPlayer(0);
@@ -144,7 +144,7 @@ void daPyMng_c::initStage() {
     ) {
         for (int i = 0; i < PLAYER_COUNT; i++) {
             if (!getPlayerEntry(i)) {
-                setItemKinopioInfo(POWERUP_NONE, i);
+                entryItemKinopio(daPyLabel::NORMAL, i);
                 break;
             }
         }
@@ -249,11 +249,11 @@ void daPyMng_c::createCourseInit() {
     decideCtrlPlrNo();
 
     if (dScStage_c::m_isStaffCredit) {
-        static const float scDeadstrippedLocal = 0.0f;
+        static const float scStaffCreditCenterDispPosX = { 504.0f };
         static const float scStaffCreditOffsetX[PLAYER_COUNT] = { -184.0f, 200.0f, -208.0f, 224.0f };
         static const float scStaffCreditOffsetY[PLAYER_COUNT] = { -48.0f, -48.0f, 0.0f, 0.0f };
         mVec3_c setPos = getPlayerSetPos(stage->mCurrFile, stage->mCurrGotoNo);
-        setPos.x = 504.0f;
+        setPos.x = scStaffCreditCenterDispPosX;
         for (int i = 0; i < PLAYER_COUNT; i++) {
             float offX = scStaffCreditOffsetX[i];
             mVec3_c pos(setPos.x + offX, setPos.y + scStaffCreditOffsetY[i], setPos.z);
@@ -335,21 +335,21 @@ void daPyMng_c::createCourseInit() {
     }
 }
 
-bool daPyMng_c::createItemKinopio(mVec3_c *pos, PLAYER_POWERUP_e powerup, int spawnType) {
-    static const int l_createAction[] = { NEXT_GOTO_TYPE_BOSS_JUMP_R, NEXT_GOTO_TYPE_BOSS_FALL };
+bool daPyMng_c::createPlayerBlockJump(mVec3_c &pos, daPyLabel::Mode_e powerup, bool isFall) {
+    static const int scCreateKind[] = { NEXT_GOTO_TYPE_BOSS_JUMP_R, NEXT_GOTO_TYPE_BOSS_FALL };
 
     for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *player = getPlayer(i);
         if (player == nullptr) {
-            setItemKinopioInfo(powerup, i);
-            create(i, pos, l_createAction[spawnType], 0);
+            entryItemKinopio(powerup, i);
+            create(i, &pos, scCreateKind[isFall], 0);
             return true;
         }
     }
     return false;
 }
 
-void daPyMng_c::setItemKinopioInfo(PLAYER_POWERUP_e powerup, int plrNo) {
+void daPyMng_c::entryItemKinopio(daPyLabel::Mode_e powerup, int plrNo) {
     setPlayer(plrNo);
     setPlayerEntry(plrNo, TRUE);
     setCreateItem(getPlayerType(plrNo), CREATE_ITEM_KINOPIO);
@@ -362,10 +362,10 @@ void daPyMng_c::update() {
     dGameDisplay_c *gameDisplay = dScStage_c::getGameDisplay();
     if (gameDisplay != nullptr) {
         int rest[PLAYER_COUNT] = {
-            getRest(PLAYER_MARIO),
-            getRest(PLAYER_LUIGI),
-            getRest(PLAYER_YELLOW_TOAD),
-            getRest(PLAYER_BLUE_TOAD)
+            getRest(daPyLabel::MARIO),
+            getRest(daPyLabel::LUIGI),
+            getRest(daPyLabel::YELLOW_TOAD),
+            getRest(daPyLabel::BLUE_TOAD)
         };
 
         gameDisplay->setPlayNum(rest);
@@ -680,7 +680,7 @@ daPlBase_c *daPyMng_c::getItemKinopio() {
     return nullptr;
 }
 
-int daPyMng_c::getPlayerIndex(PLAYER_TYPE_e type) {
+int daPyMng_c::getPlayerNo(daPyLabel::Type_e type) {
     for (int i = 0; i < PLAYER_COUNT; i++) {
         if (getPlayerType(i) == type) {
             return i;
@@ -964,13 +964,13 @@ void daPyMng_c::setHipAttackQuake(int quakeType, u8 plrNo) {
         }
 
         if (num != 0) {
-            static const dAudio::SoundEffectID_t quakeSe[PLAYER_COUNT - 1] = {
+            static const dAudio::SoundEffectID_t scCombiHipAttackSe[PLAYER_COUNT - 1] = {
                 SE_PLY_HPDP_SPECIAL_TWO,
                 SE_PLY_HPDP_SPECIAL_THREE,
                 SE_PLY_HPDP_SPECIAL_FOUR
             };
             if (num == 1 || num == 2 || num == 3) {
-                SndAudioMgr::sInstance->startSystemSe(quakeSe[num - 1], 1);
+                SndAudioMgr::sInstance->startSystemSe(scCombiHipAttackSe[num - 1], 1);
             }
             setCombiHipAttackEffect();
         } else {
@@ -1011,7 +1011,7 @@ void daPyMng_c::setCombiHipAttackEffect() {
 
 void daPyMng_c::checkBonusNoCap() {
     mBonusNoCap = FALSE;
-    if (getRest(PLAYER_MARIO) >= MAX_LIVES) {
+    if (getRest(daPyLabel::MARIO) >= MAX_LIVES) {
         mBonusNoCap = TRUE;
     }
 }
@@ -1075,15 +1075,15 @@ bool daPyMng_c::isCreateBalloon(int plrNo) {
 }
 
 void daPyMng_c::checkCorrectCreateInfo() {
-    PLAYER_POWERUP_e mode;
+    daPyLabel::Mode_e mode;
     for (int i = 0; i < PLAYER_COUNT; i++) {
         if (getPlayerType(i) < 0 || getPlayerType(i) >= PLAYER_COUNT) {
-            setPlayerType(i, PLAYER_MARIO);
+            setPlayerType(i, daPyLabel::MARIO);
         }
 
         mode = getPlayerMode(getPlayerType(i));
         if (mode < 0 || mode >= POWERUP_COUNT) {
-            setPlayerMode(getPlayerType(i), POWERUP_NONE);
+            setPlayerMode(getPlayerType(i), daPyLabel::NORMAL);
         }
 
         if (getCreateItem(getPlayerType(i)) & (CREATE_ITEM_YOSHI | CREATE_ITEM_BUBBLE | CREATE_ITEM_KINOPIO)) {
@@ -1098,7 +1098,7 @@ void daPyMng_c::checkCorrectCreateInfo() {
     }
 
     if (getKinopioMode() < 0 || getKinopioMode() >= POWERUP_COUNT) {
-        mKinopioMode = POWERUP_NONE;
+        mKinopioMode = daPyLabel::NORMAL;
     }
 
     if (getCoinAll() > scCoinMax) {

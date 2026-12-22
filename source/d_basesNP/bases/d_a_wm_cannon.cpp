@@ -20,7 +20,7 @@ int daWmCannon_c::create() {
 }
 
 int daWmCannon_c::execute() {
-    processCutsceneCommand(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
+    demoExecute(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
 
     mModel.play();
     daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
@@ -64,19 +64,19 @@ void daWmCannon_c::calcModel() {
     mModel.calc(false);
 }
 
-void daWmCannon_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void daWmCannon_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
 
     switch (cutsceneCommandId) {
-        case dCsSeqMng_c::CUTSCENE_CMD_27:
+        case dWmDemo::CUTSCENE_CMD_27:
             mIsCutEnd = true;
             break;
-        case dCsSeqMng_c::CUTSCENE_CMD_28:
+        case dWmDemo::CUTSCENE_CMD_28:
             mIsCutEnd = true;
             break;
-        case dCsSeqMng_c::CUTSCENE_CMD_29:
+        case dWmDemo::CUTSCENE_CMD_29:
             mIsCutEnd = true;
             break;
         default:

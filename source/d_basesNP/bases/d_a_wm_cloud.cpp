@@ -97,7 +97,7 @@ int daWmCloud_c::execute() {
 
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
     if (csSeqMng->FUN_80915600()) {
-        processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+        demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
     } else {
         (this->*Proc_tbl[mCurrProc])();
     }
@@ -172,8 +172,8 @@ void daWmCloud_c::init_exec() {
 
 void daWmCloud_c::mode_exec() {}
 
-void daWmCloud_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId != dCsSeqMng_c::CUTSCENE_CMD_NONE && !isStaff()) {
+void daWmCloud_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId != dWmDemo::CUTSCENE_CMD_NONE && !isStaff()) {
         mIsCutEnd = true;
     }
 }

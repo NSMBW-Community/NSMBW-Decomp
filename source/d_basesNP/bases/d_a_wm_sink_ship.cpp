@@ -20,7 +20,7 @@ int daWmSinkShip_c::create() {
 
 int daWmSinkShip_c::execute() {
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
-    processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+    demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
 
     daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
     calcModel();

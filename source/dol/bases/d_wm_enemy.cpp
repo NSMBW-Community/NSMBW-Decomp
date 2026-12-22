@@ -60,13 +60,13 @@ void dWmEnemy_c::initializeBase(const char **names, int count, bool cyclic) {
     daWmMap_c *wmMap = daWmMap_c::m_instance;
     dInfo_c::enemy_s enData;
     dInfo_c::m_instance->GetMapEnemyInfo(dScWMap_c::m_WorldNo, ACTOR_PARAM(enemyNo), enData);
-    dWmConnect_c *connect = &wmMap->mWmConnect[wmMap->currIdx];
+    dWmConnect_c &connect = wmMap->mWmConnect[wmMap->currIdx];
     if (count < 0) {
         count = wmMap->GetNodeCount(ACTOR_PARAM(enemyNo));
     }
-    mPath.init(names, count, connect, cyclic, enData.mWalkDirection);
+    mPath.initialize(names, count, connect, cyclic, enData.mWalkDirection);
     mPath.SetStartPoint(getStartPoint());
-    dWmConnect_c::Point_s *point = connect->GetPointFromIndex(mPath.mpCurrentPoint->mPointIndex);
+    dWmConnect_c::Point_s *point = connect.GetPointFromIndex(mPath.mpCurrentPoint->mPointIndex);
     mPos = point->pos + getPointOffset(mPath.mpCurrentPoint->mIndex);
     bool enWalk = false;
     if (dWmEnemy::isEnemyWalk() && dWmLib::getEnemyRevivalCount(dScWMap_c::m_WorldNo, ACTOR_PARAM(enemyNo)) == 0) {
@@ -105,8 +105,8 @@ int dWmEnemy_c::execute() {
             updateBgmAnimRate();
         }
     }
-    processCutsceneCommand(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
-    if (IsExecEnable() || dCsSeqMng_c::ms_instance->GetCutName() == dCsSeqMng_c::CUTSCENE_CMD_87) {
+    demoExecute(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
+    if (IsExecEnable() || dCsSeqMng_c::ms_instance->GetCutName() == dWmDemo::CUTSCENE_CMD_87) {
         static const ProcFunc Proc_tbl[PROC_COUNT] = {
             &dWmEnemy_c::mode_exec,
             &dWmEnemy_c::mode_DemoContinue,
@@ -198,13 +198,13 @@ void dWmEnemy_c::mode_waitWalk() {
         if (mWalkWaitTimer > 0) {
             if (mWalkWaitTimer == 1) {
                 mPath.mAdvancePoint = IsRandomMove();
-                PATH_DIRECTION_e dir;
+                dWmEnPath_c::PathDir_e dir;
                 bool randomWalk = IsRandomWalk();
                 if (randomWalk) {
                     mPath.mDir2 = mPath.mDir1;
                 }
                 if (randomWalk) {
-                    dir = mPath.mDir1 == PATH_DIR_NORMAL ? PATH_DIR_REVERSE : PATH_DIR_NORMAL;
+                    dir = mPath.mDir1 == dWmEnPath_c::PATH_DIR_NORMAL ? dWmEnPath_c::PATH_DIR_REVERSE : dWmEnPath_c::PATH_DIR_NORMAL;
                 } else {
                     dir = mPath.mDir1;
                 }
@@ -250,7 +250,7 @@ bool dWmEnemy_c::doWalk() {
         } else {
             if (mSeID < 0) {
                 dWmSeManager_c *seManager = dWmSeManager_c::m_pInstance;
-                mSeID = seManager->sound(getEnemyWalkSeID(), 0, mPos, ACTOR_PARAM(enemyNo) + 1, 1);
+                mSeID = seManager->startSound(getEnemyWalkSeID(), nullptr, &mPos, ACTOR_PARAM(enemyNo) + 1, 1);
             }
             setWalkAnm(getWalkAnmRate());
             calcSpeed();
@@ -317,36 +317,36 @@ void dWmEnemy_c::initShapeAngle() {
     mAngle3D.y = angle;
 }
 
-bool dWmEnemy_c::csCommand(int id, bool b) {
+bool dWmEnemy_c::demoExecuteBase(dWmDemo::Cut_e id, bool b) {
     dWmDemoActor_c *actor = dCsSeqMng_c::ms_instance->m_1ac;
     bool isEnd = false;
-    if (id == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+    if (id == dWmDemo::CUTSCENE_CMD_NONE) {
         return false;
     }
     if (b) {
         switch (id) {
-            case dCsSeqMng_c::CUTSCENE_CMD_4:
+            case dWmDemo::CUTSCENE_CMD_4:
                 if (mEnWalk) {
                     initWalk();
                 }
                 break;
-            case dCsSeqMng_c::CUTSCENE_CMD_86:
+            case dWmDemo::CUTSCENE_CMD_86:
                 if (actor == this) {
                     initDemoAnger();
                 }
                 break;
-            case dCsSeqMng_c::CUTSCENE_CMD_89:
+            case dWmDemo::CUTSCENE_CMD_89:
                 if (isMainCast()) {
                     initDemoLose();
                 }
                 break;
-            case dCsSeqMng_c::CUTSCENE_CMD_91:
+            case dWmDemo::CUTSCENE_CMD_91:
                 mRotateTimer = 5;
                 break;
         }
     }
     switch (id) {
-        case dCsSeqMng_c::CUTSCENE_CMD_4:
+        case dWmDemo::CUTSCENE_CMD_4:
             if (mEnWalk) {
                 isEnd = true;
                 if (doWalk()) {
@@ -356,21 +356,21 @@ bool dWmEnemy_c::csCommand(int id, bool b) {
                 mIsCutEnd = true;
             }
             break;
-        case dCsSeqMng_c::CUTSCENE_CMD_86:
+        case dWmDemo::CUTSCENE_CMD_86:
             if (actor == this) {
                 isEnd = !procDemoAnger();
             } else {
                 isEnd = false;
             }
             break;
-        case dCsSeqMng_c::CUTSCENE_CMD_89:
+        case dWmDemo::CUTSCENE_CMD_89:
             if (isMainCast()) {
                 isEnd = !procDemoLose();
             } else {
                 isEnd = false;
             }
             break;
-        case dCsSeqMng_c::CUTSCENE_CMD_91:
+        case dWmDemo::CUTSCENE_CMD_91:
             if (mHitPlayer && dScWMap_c::m_WorldNo != WORLD_4) {
                 isEnd = true;
                 if (mRotateTimer > 0) {
@@ -528,14 +528,14 @@ dWmSeManager_c::CourseSelectSeID_e dWmEnemy_c::getEnemyWalkSeID() {
 }
 
 bool dWmEnemy_c::IsExecEnable() {
-    static const int sc_ExecEnableDemo[] = {
-        dCsSeqMng_c::CUTSCENE_CMD_NONE,
-        dCsSeqMng_c::CUTSCENE_CMD_56,
-        dCsSeqMng_c::CUTSCENE_CMD_136,
-        dCsSeqMng_c::CUTSCENE_CMD_86,
-        dCsSeqMng_c::CUTSCENE_CMD_87
+    static const dWmDemo::Cut_e sc_ExecEnableDemo[] = {
+        dWmDemo::CUTSCENE_CMD_NONE,
+        dWmDemo::CUTSCENE_CMD_56,
+        dWmDemo::CUTSCENE_CMD_136,
+        dWmDemo::CUTSCENE_CMD_86,
+        dWmDemo::CUTSCENE_CMD_87
     };
-    return isCutsceneCommandPlaying(sc_ExecEnableDemo, ARRAY_SIZE(sc_ExecEnableDemo));
+    return isDemoCurrent(sc_ExecEnableDemo, ARRAY_SIZE(sc_ExecEnableDemo));
 }
 
 bool dWmEnemy_c::IsPlayerComingCore() {

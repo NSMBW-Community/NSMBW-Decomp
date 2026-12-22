@@ -285,7 +285,7 @@ void daPlBase_c::walkAction_Move() {
             }
         } else {
             if (isNowBgCross(BGC_WALL)) {
-                if (mPowerup == POWERUP_MINI_MUSHROOM && mBc.getSakaUpDown(mDirection) == 1) {
+                if (mPowerup == daPyLabel::MINI_MUSHROOM && mBc.getSakaUpDown(mDirection) == 1) {
                     blendMode = BLEND_NONE;
                 } else {
                     walkActionInit_Wait(BLEND_DEFAULT);
@@ -317,12 +317,10 @@ void daPlBase_c::executeState_Walk() {
 }
 
 void daPlBase_c::calcSpeedOnIceLift() {
-    /// @unofficial
-    static const float csSpeedMult[] = { 0.5f, 0.8f };
-    /// @unofficial
-    static const float csSpeedMultNoMove[] = { 0.3f, 1.0f };
+    static const float scIceLiftSpeedDec[] = { 0.5f, 0.8f };
+    static const float scIceLiftSpeedDec2[] = { 0.3f, 1.0f };
     if (
-        mPowerup != POWERUP_PENGUIN_SUIT &&
+        mPowerup != daPyLabel::PENGUIN_SUIT &&
         isNowBgCross(BGC_LIFT) &&
         isNowBgCross(BGC_ON_ICE) &&
         std::fabs(mBc.mIceSpeed) > 1.0f
@@ -332,9 +330,9 @@ void daPlBase_c::calcSpeedOnIceLift() {
             idx = 1;
         }
         if (mKey.buttonWalk(nullptr)) {
-            mSpeedF *= csSpeedMult[idx];
+            mSpeedF *= scIceLiftSpeedDec[idx];
         } else {
-            mSpeedF *= csSpeedMultNoMove[idx];
+            mSpeedF *= scIceLiftSpeedDec2[idx];
         }
 
         float newSpeedF = std::fabs(mSpeedF);
@@ -614,7 +612,7 @@ void daPlBase_c::setSlipActionViewLimitEnd() {
 void daPlBase_c::slipActionMove(int param) {
     onStatus(STATUS_SLIP_ACTIVE);
     if (mSpeedF) {
-        if (mPowerup != POWERUP_PENGUIN_SUIT) {
+        if (mPowerup != daPyLabel::PENGUIN_SUIT) {
             setCcAtSlip();
         } else {
             setCcAtPenguinSlip();
@@ -737,7 +735,7 @@ void daPlBase_c::setHipAttackEffect() {
     if (mGroundType == GROUND_TYPE_WATER) {
         startSoundPlayer(SE_PLY_HPDP_SPLASH, SOUND_OFF_CHECK_YES);
     }
-    if (mPowerup == POWERUP_MINI_MUSHROOM) {
+    if (mPowerup == daPyLabel::MINI_MUSHROOM) {
         startSoundPlayer(SE_PLY_HIP_ATTACK_M, SOUND_OFF_CHECK_YES);
         return;
     }
@@ -769,7 +767,7 @@ void daPlBase_c::setHipAttackDropEffect() {
 }
 
 void daPlBase_c::setHipBlockBreak() {
-    if (mPowerup == POWERUP_MINI_MUSHROOM || mPowerup == POWERUP_NONE) {
+    if (mPowerup == daPyLabel::MINI_MUSHROOM || mPowerup == daPyLabel::NORMAL) {
         offStatus(STATUS_C4);
     } else {
         onStatus(STATUS_C4);
@@ -879,7 +877,7 @@ void daPlBase_c::HipAction_AttackFall() {
         }
         setHipAttackEffect();
         int quakeType = 0;
-        if (mPowerup == POWERUP_MINI_MUSHROOM) {
+        if (mPowerup == daPyLabel::MINI_MUSHROOM) {
             quakeType = 2;
         }
         daPyMng_c::setHipAttackQuake(quakeType, mPlayerNo);
@@ -1735,8 +1733,8 @@ void daPlBase_c::normalPowerSet() {
         return;
     }
     PowerChangeType_e powerChangeType = getPowerChangeType(false);
-    sPowerChangeSpeedData data;
-    getPowerChangeSpeedData(data);
+    PlayerAccData_s data;
+    getPlayerAccData(data);
     if (!mKey.buttonWalk(nullptr)) {
         if (mSpeedF * sc_DirSpeed[mDirection] < 0.0f) {
             mAccelF = data.mTurnNoInputAccel;
@@ -1803,7 +1801,7 @@ daPlBase_c::PowerChangeType_e daPlBase_c::getPowerChangeType(bool affectPenguin)
     return POWER_CHANGE_NORMAL;
 }
 
-void daPlBase_c::getPowerChangeSpeedData(sPowerChangeSpeedData &data) {
+void daPlBase_c::getPlayerAccData(PlayerAccData_s &data) {
     switch (getPowerChangeType(false)) {
         case POWER_CHANGE_NORMAL:
             data = getSpeedData()->mPowerChangeNormal;
@@ -1817,7 +1815,7 @@ void daPlBase_c::getPowerChangeSpeedData(sPowerChangeSpeedData &data) {
     }
 }
 
-void daPlBase_c::getTurnPower(sTurnPowerData &bb) {
+void daPlBase_c::getPlayerTurnAccData(PlayerTurnAcc_s &bb) {
     const sPowerChangeData &data = daPlayerData_c::smc_POWER_CHANGE_DATA;
     int idx = isStar() ? 1 : 0;
     switch (getPowerChangeType(false)) {
@@ -2027,7 +2025,7 @@ void daPlBase_c::calcWindSpeed() {
 }
 
 void daPlBase_c::setLandSE() {
-    if (mPowerup == POWERUP_PENGUIN_SUIT) {
+    if (mPowerup == daPyLabel::PENGUIN_SUIT) {
         startFootSoundPlayer(SE_PLY_LAND_PNGN);
         return;
     }
@@ -2091,11 +2089,11 @@ void daPlBase_c::setLandSmokeEffect(int param1) {
     if (mGroundType == GROUND_TYPE_FUNSUI) {
         setSandFunsuiLandEffect();
     } else if (mGroundType == GROUND_TYPE_WATER) {
-        PLAYER_POWERUP_e powerup = mPowerup;
+        daPyLabel::Mode_e powerup = mPowerup;
         float sz = 1.0f;
-        if (powerup == POWERUP_MINI_MUSHROOM) {
+        if (powerup == daPyLabel::MINI_MUSHROOM) {
             sz = 0.6f;
-        } else if (powerup == POWERUP_NONE) {
+        } else if (powerup == daPyLabel::NORMAL) {
             sz = 0.8f;
         }
         mVec3_c size(sz, sz, sz);
@@ -2187,7 +2185,7 @@ void daPlBase_c::setSlipSmokeEffect() {
     mVec3_c pos;
     mpMdlMng->mpMdl->getJointPos(&pos, 1);
     int idx = 0;
-    if (mPowerup != POWERUP_MINI_MUSHROOM) {
+    if (mPowerup != daPyLabel::MINI_MUSHROOM) {
         idx = 1;
     }
     dEf::createPlayerEffect_change(mPlayerNo, &mSlipSmokeEffect, sc_slipSmokeEffectID[mGroundType][idx], 0, &pos, nullptr, nullptr);
@@ -2215,7 +2213,7 @@ void daPlBase_c::setBrakeSmokeEffect(mVec3_c &offset) {
         return;
     }
     int idx = 0;
-    if (mPowerup != POWERUP_MINI_MUSHROOM) {
+    if (mPowerup != daPyLabel::MINI_MUSHROOM) {
         idx = 1;
     }
     dEf::createPlayerEffect_change(mPlayerNo, &mBrakeSmokeEffect, sc_brakeSmokeEffectID[mGroundType][idx], 0, &offset, nullptr, nullptr);
@@ -2333,9 +2331,9 @@ void daPlBase_c::setSandEffect() {
     if (isOnSinkSand() && !wasOnSinkSand()) {
         if (mPos.y > mSinkSandHeight - 8.0f && mPrevSpeedY < 0.0f) {
             int idx = 2;
-            if ((mPrevSpeedY < -4.0f || mAirTopHeight > mSinkSandHeight + 58.0f) && mPowerup != POWERUP_MINI_MUSHROOM) {
+            if ((mPrevSpeedY < -4.0f || mAirTopHeight > mSinkSandHeight + 58.0f) && mPowerup != daPyLabel::MINI_MUSHROOM) {
                 mSpeedF = 0.0f;
-                idx = (mPowerup == POWERUP_NONE) ? 1 : 0;
+                idx = (mPowerup == daPyLabel::NORMAL) ? 1 : 0;
             }
             mVec3_c pos(
                 mPos.x,
@@ -2375,7 +2373,7 @@ void daPlBase_c::setFootSound() {
         dScStage_c::m_gameMode != dInfo_c::GAME_MODE_TITLE &&
         mpMdlMng->mpMdl->isFootStepTiming()
     ) {
-        if (mPowerup == POWERUP_PENGUIN_SUIT) {
+        if (mPowerup == daPyLabel::PENGUIN_SUIT) {
             startFootSoundPlayer(SE_PLY_FOOTNOTE_PNGN);
             return;
         }
@@ -2955,10 +2953,8 @@ void daPlBase_c::executeDemoInDokan(u8 dir) {
 }
 
 void daPlBase_c::initDemoInDokanUD(u8 dir) {
-    /// @unofficial
-    static const float tmps[] = { 34.0f, 36.0f, 38.0f, 38.0f };
-    /// @unofficial
-    static const float tmps_big[] = { 40.0f, 42.0f, 44.0f, 44.0f };
+    static const float scDokanInNormalOfsY[] = { 34.0f, 36.0f, 38.0f, 38.0f };
+    static const float scDokanInSuperOfsY[] = { 40.0f, 42.0f, 44.0f, 44.0f };
     mpMdlMng->setAnm(PLAYER_ANIM_WAIT);
     mWarpPos = mPos;
     if (dir == 1) {
@@ -2981,26 +2977,26 @@ void daPlBase_c::initDemoInDokanUD(u8 dir) {
             if (pl != nullptr) {
                 int t = pl->mPlayerType;
                 switch (pl->mPowerup) {
-                    case POWERUP_NONE:
-                        tmp = tmps[t];
+                    case daPyLabel::NORMAL:
+                        tmp = scDokanInNormalOfsY[t];
                         break;
-                    case POWERUP_MINI_MUSHROOM:
+                    case daPyLabel::MINI_MUSHROOM:
                         tmp = 30.0f;
                         break;
                     default:
-                        tmp = tmps_big[t];
+                        tmp = scDokanInSuperOfsY[t];
                         break;
                 }
             }
         } else {
             switch (mPowerup) {
-                case POWERUP_NONE:
+                case daPyLabel::NORMAL:
                     tmp = 20.0f;
                     break;
-                case POWERUP_MINI_MUSHROOM:
+                case daPyLabel::MINI_MUSHROOM:
                     tmp = 12.0f;
                     break;
-                case POWERUP_PROPELLER_SHROOM:
+                case daPyLabel::PROPELLER_SHROOM:
                     tmp = getModelHeight() + 8.0f;
                     break;
                 default:
@@ -3957,7 +3953,7 @@ void daPlBase_c::executeDemoGoal_KimePose() {
         if (pl != nullptr) {
             if (pl->isItemKinopio()) {
                 if (mKimePoseMode == KIME_POSE_PENGUIN || mKimePoseMode == KIME_POSE_NO_HAT) {
-                    if (pl->mPowerup == POWERUP_NONE) {
+                    if (pl->mPowerup == daPyLabel::NORMAL) {
                         dScoreMng_c::m_instance->Pl_Score_Set(8, mPlayerNo, 1);
                     } else {
                         dScoreMng_c::m_instance->Pl_Score_Set(9, mPlayerNo, 1);
@@ -5017,7 +5013,7 @@ void daPlBase_c::bgCheck(int i) {
 }
 
 void daPlBase_c::checkBgCross() {
-    if (mPowerup == POWERUP_MINI_MUSHROOM && (isOldBgCross(BGC_WALL_TOUCH_L_2) | isOldBgCross(BGC_WALL_TOUCH_R_2)) == 0) {
+    if (mPowerup == daPyLabel::MINI_MUSHROOM && (isOldBgCross(BGC_WALL_TOUCH_L_2) | isOldBgCross(BGC_WALL_TOUCH_R_2)) == 0) {
         float dir = 1.0f;
         if (mLastPos.x > mPos.x) {
             dir = -1.0f;
@@ -5356,7 +5352,7 @@ void daPlBase_c::postBgCross() {
                 !isNowBgCross(BGC_HANG_ROPE)
             ) {
                 bool m = false;
-                if (mPowerup == POWERUP_MINI_MUSHROOM) {
+                if (mPowerup == daPyLabel::MINI_MUSHROOM) {
                     m = true;
                 }
                 if (isNowBgCross(BGC_NON_BREAK_BLOCK_HIT)) {
@@ -5965,7 +5961,7 @@ bool daPlBase_c::isRideCheckEnable() {
     return true;
 }
 
-void daPlBase_c::setExtraPushForce(float f) {
+void daPlBase_c::setIceBlockAddJumpX(float f) {
     onStatus(STATUS_EXTRA_PUSH_FORCE);
     mExtraPushForceX = f;
 }
@@ -6014,12 +6010,12 @@ bool daPlBase_c::checkInsideCrossBg(float f) {
     return false;
 }
 
-void daPlBase_c::setPowerup(PLAYER_POWERUP_e powerup, int) {
+void daPlBase_c::setMode(daPyLabel::Mode_e powerup, int) {
     mPowerup = powerup;
 }
 
 bool daPlBase_c::isMameAction() {
-    if (mPowerup == POWERUP_MINI_MUSHROOM && !isLiftUpExceptMame()) {
+    if (mPowerup == daPyLabel::MINI_MUSHROOM && !isLiftUpExceptMame()) {
         return true;
     }
     return false;

@@ -14,7 +14,7 @@ dWmEnPath_c::dWmEnPath_c() : mpCurrentPoint(nullptr) {
 
 dWmEnPath_c::~dWmEnPath_c() {}
 
-bool dWmEnPath_c::init(const char **names, int count, dWmConnect_c *connect, bool cyclic, PATH_DIRECTION_e dir) {
+bool dWmEnPath_c::initialize(const char **names, int count, dWmConnect_c &connect, bool cyclic, PathDir_e dir) {
     for (int i = 0; i < count; i++) {
         mPoints[i].mpName = names[i];
         mPoints[i].mIndex = i;
@@ -38,7 +38,7 @@ bool dWmEnPath_c::init(const char **names, int count, dWmConnect_c *connect, boo
         }
         int pointIdx = 0;
         while (true) {
-            if (strcmp(names[i], connect->GetPointFromIndex(pointIdx)->name) == 0) {
+            if (strcmp(names[i], connect.GetPointFromIndex(pointIdx)->name) == 0) {
                 mPoints[i].mPointIndex = pointIdx;
                 break;
             }

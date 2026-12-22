@@ -26,7 +26,7 @@ int daWmPeachCastle_c::create() {
 
 int daWmPeachCastle_c::execute() {
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
-    processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+    demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
 
     daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
     calcModel();
@@ -102,8 +102,8 @@ void daWmPeachCastle_c::calcModel() {
     mModel.calc(false);
 }
 
-void daWmPeachCastle_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void daWmPeachCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
 
@@ -114,18 +114,18 @@ void daWmPeachCastle_c::processCutsceneCommand(int cutsceneCommandId, bool isFir
 
     if (isFirstFrame) {
         switch (cutsceneCommandId) {
-            case dCsSeqMng_c::CUTSCENE_CMD_17:
-            case dCsSeqMng_c::CUTSCENE_CMD_19:
+            case dWmDemo::CUTSCENE_CMD_17:
+            case dWmDemo::CUTSCENE_CMD_19:
                 initDoorOpenAnim();
                 mChrAnim[cobPeachCastleOpen].setFrame(0.0f);
                 mChrAnim[cobPeachCastleOpen].setRate(2.4f);
                 dWmSeManager_c::m_pInstance->sound(dWmSeManager_c::WM_SE_OBJ_CS_DOOR_OPEN_PEACH, mPos, 1);
                 break;
 
-            case dCsSeqMng_c::CUTSCENE_CMD_78:
+            case dWmDemo::CUTSCENE_CMD_78:
                 ensureCourseClear();
 
-            case dCsSeqMng_c::CUTSCENE_CMD_20:
+            case dWmDemo::CUTSCENE_CMD_20:
                 initDoorCloseAnim();
                 mChrAnim[cobPeachCastleClose].setFrame(0.0f);
                 mChrAnim[cobPeachCastleClose].setRate(1.0f);
@@ -138,15 +138,15 @@ void daWmPeachCastle_c::processCutsceneCommand(int cutsceneCommandId, bool isFir
     }
 
     switch (cutsceneCommandId) {
-        case dCsSeqMng_c::CUTSCENE_CMD_17:
-        case dCsSeqMng_c::CUTSCENE_CMD_19:
+        case dWmDemo::CUTSCENE_CMD_17:
+        case dWmDemo::CUTSCENE_CMD_19:
             if (mChrAnim[cobPeachCastleOpen].isStop()) {
                 mIsCutEnd = true;
             }
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_78:
-        case dCsSeqMng_c::CUTSCENE_CMD_20:
+        case dWmDemo::CUTSCENE_CMD_78:
+        case dWmDemo::CUTSCENE_CMD_20:
             if (mChrAnim[cobPeachCastleClose].isStop()) {
                 mIsCutEnd = true;
             }

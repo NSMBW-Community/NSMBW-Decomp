@@ -33,7 +33,7 @@ public:
     virtual int draw();
     virtual int doDelete();
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame);
 
     virtual void vf_78() {} ///< @unused Does nothing.
 

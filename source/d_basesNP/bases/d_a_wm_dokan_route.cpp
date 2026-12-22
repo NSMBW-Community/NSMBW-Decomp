@@ -53,7 +53,7 @@ int daWmDokanRoute_c::create() {
 }
 
 int daWmDokanRoute_c::execute() {
-    processCutsceneCommand(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
+    demoExecute(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
 
     static const ProcFunc Proc_tbl[PROC_COUNT] = {
         &daWmDokanRoute_c::mode_exec
@@ -139,18 +139,18 @@ void daWmDokanRoute_c::init_exec() {
 
 void daWmDokanRoute_c::mode_exec() {}
 
-void daWmDokanRoute_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void daWmDokanRoute_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
 
     if (isFirstFrame) {
-        if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_COURSE_UNLOCK) {
+        if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_COURSE_UNLOCK) {
             onCourseUnlockInit();
         }
     }
 
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_COURSE_UNLOCK) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_COURSE_UNLOCK) {
         onCourseUnlock();
     } else {
         setCutEnd();

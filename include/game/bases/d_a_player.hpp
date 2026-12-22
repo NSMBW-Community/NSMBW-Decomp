@@ -30,6 +30,14 @@ class dAcPy_c : public daPlBase_c {
 public:
     SET_GLOBAL_DATA(dAcPy_HIO_c);
 
+    enum BgPointKind_e {
+        BG_POINT_KIND_0,
+        BG_POINT_KIND_1,
+        BG_POINT_KIND_2,
+        BG_POINT_KIND_3,
+        BG_POINT_KIND_4
+    };
+
     /// @unofficial
     enum SpinHipAttackSubstate_e {
         SPIN_HIP_ATTACK_ACTION_0,
@@ -202,7 +210,7 @@ public:
     virtual void executeLastPlayer();
     virtual void executeLastAll();
     virtual bool isItemKinopio() { return mIsRescueKinopio; }
-    virtual void setPowerup(PLAYER_POWERUP_e, int);
+    virtual void setMode(daPyLabel::Mode_e, int);
     virtual u8 getTallType(s8);
     virtual const sBcMany *getHeadBgPointData() { return &getBgPointData()->mHead; }
     virtual const sBcMany *getWallBgPointData() { return &getBgPointData()->mWall; }
@@ -420,7 +428,7 @@ public:
     void setBcData(int);
     void executeThrowCommon();
     void setWaterMoveSpeed();
-    void calcUzuSwimSpeed(float, float, float *); ///< @unofficial
+    void checkUzuAddPenSpeed(float *, float, float);
     void setUzuSpeedY(float f);
     void setUzuSpeedF(float f);
     bool setUzuSwimAction();
@@ -431,7 +439,7 @@ public:
     void setWaterSurfaceSwimEffect();
     void setFlutterKickEffect();
     void setInitSwimAction_FireBall();
-    const sBcPlayerPointData *getBgPointData_Powerup(PLAYER_POWERUP_e, int); ///< @unofficial
+    const sBcPlayerPointData *getBgPointData(daPyLabel::Mode_e, BgPointKind_e);
     bool setWaterSurfaceJump();
     void createFireBall(int);
     void SwimAction_Swim();
@@ -572,7 +580,7 @@ public:
     mVec3_c getIceDrawPos();
 
     void setBeakIceJump();
-    void fn_801416c0(PLAYER_POWERUP_e); ///< @unofficial
+    void changePlayerType(daPyLabel::Mode_e);
 
     bool setRideOffYoshiJump(daPlBase_c *yoshi);
     void setRideOnYoshi(daYoshi_c *yoshi);
@@ -665,7 +673,7 @@ public:
 
     void setFireBallDamage(u8 type);
 
-    bool fn_80145c00(PLAYER_POWERUP_e); ///< @unofficial
+    bool setPlayerChange(daPyLabel::Mode_e);
 
     mVec3_c getModelScaleBase();
     mVec3_c getModelScale();
@@ -729,7 +737,7 @@ public:
         mtx.concat(getModel()->getMtx());
         return mtx;
     }
-    PLAYER_POWERUP_e getPowerupCopy() { return mPowerupCopy; }
+    daPyLabel::Mode_e getPowerupCopy() { return mPowerupCopy; }
     bool isClimbing() {
         return
             isStatus(STATUS_TARZAN_ROPE) ||
@@ -743,8 +751,8 @@ public:
     }
 
     int mIsRescueKinopio;
-    PLAYER_POWERUP_e mPowerupCopy;
-    PLAYER_POWERUP_e mPowerupCopy2;
+    daPyLabel::Mode_e mPowerupCopy;
+    daPyLabel::Mode_e mPowerupCopy2;
     mVec2_c m_0c;
     sBcMany mVineBcData;
     dPc_c mPc;

@@ -27,6 +27,8 @@ public:
     virtual void vf74() {} ///< @unofficial
     virtual bool vf78() { return false; } ///< @unofficial
 
+    u32 GetCourseNo() { return ACTOR_PARAM(CourseNo); } ///< Gets the level number associated to the object.
+
     int GetOpenStatus(); ///< @copybrief dWmLib::GetOpenStatus
     int GetClearStatus(); ///< @copybrief dWmLib::GetClearStatus
     int GetCurrentPlayResultStatus(); ///< @copybrief dWmLib::GetCurrentPlayResultStatus

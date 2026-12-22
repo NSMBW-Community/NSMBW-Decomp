@@ -52,7 +52,7 @@ int daWmSandPillar_c::execute() {
 
     mStateMgr.executeState();
     if (csSeqMng->FUN_80915600()) {
-        processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+        demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
     }
 
     mSrtAnim.play();
@@ -359,8 +359,8 @@ void daWmSandPillar_c::executeState_TopWaitFromTheStart() {
 
 void daWmSandPillar_c::finalizeState_TopWaitFromTheStart() {}
 
-void daWmSandPillar_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId != dCsSeqMng_c::CUTSCENE_CMD_NONE && !isStaff()) {
+void daWmSandPillar_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId != dWmDemo::CUTSCENE_CMD_NONE && !isStaff()) {
         mIsCutEnd = true;
     }
 }

@@ -30,8 +30,8 @@ dWmDemoActor_c *dWmDemoActor_c::searchDemoActorAll(dWmActor_c *prev, dWmDemoActo
     return (dWmDemoActor_c *)actor;
 }
 
-void dWmDemoActor_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void dWmDemoActor_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
     dWmDemoActor_c::setCutEnd();
@@ -311,8 +311,8 @@ void dWmDemoActor_c::adjustHeightBase(const mVec3_c &startPos, const mVec3_c &ta
     CrrPosSimple(directionType, GetBgPosY(startPos, targetPos, directionType));
 }
 
-bool dWmDemoActor_c::isCutsceneCommandPlaying(const int *cmdList, int cmdCount) {
-    int currCmd = dCsSeqMng_c::ms_instance->GetCutName();
+bool dWmDemoActor_c::isDemoCurrent(const dWmDemo::Cut_e *cmdList, int cmdCount) {
+    dWmDemo::Cut_e currCmd = dCsSeqMng_c::ms_instance->GetCutName();
     bool found = false;
     for (int i = 0; i < cmdCount; i++) {
         if (cmdList[i] == currCmd) {

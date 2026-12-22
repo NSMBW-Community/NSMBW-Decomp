@@ -17,7 +17,7 @@ public:
     virtual int draw();
     virtual int doDelete();
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame);
 
     dHeapAllocator_c mAllocator; ///< The allocator. @unused
     m3d::smdl_c mModel; ///< The model. @unused

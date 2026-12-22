@@ -56,7 +56,7 @@ void dCyuukan_c::courseIN() {
 bool dCyuukan_c::checkEntry() {
     for (int i = 0; i < CHECKPOINT_COUNT; i++) {
         if (mHitPlayer[i] != PLAYER_COUNT) {
-            int idx = daPyMng_c::getPlayerIndex(mHitPlayer[i]);
+            int idx = daPyMng_c::getPlayerNo(mHitPlayer[i]);
             if (!dGameCom::PlayerEnterCheck(idx)) {
                 return false;
             }
@@ -67,7 +67,7 @@ bool dCyuukan_c::checkEntry() {
 
 void dCyuukan_c::setCyuukanData(int checkpointIndex, u8 nextGoto, s8 player, u32 ambushType) {
     dScStage_c *stage = dScStage_c::getInstance();
-    PLAYER_TYPE_e hitPlayer = daPyMng_c::getPlayerType(player);
+    daPyLabel::Type_e hitPlayer = daPyMng_c::getPlayerType(player);
 
     mWorldNo = stage->mCurrWorld;
     mCourseNo = stage->mCurrCourse;
@@ -104,5 +104,5 @@ s8 dCyuukan_c::getPlrNo(int idx) const {
     if (mHitPlayer[idx] == PLAYER_COUNT) {
         return -1;
     }
-    return daPyMng_c::getPlayerIndex(mHitPlayer[idx]);
+    return daPyMng_c::getPlayerNo(mHitPlayer[idx]);
 }

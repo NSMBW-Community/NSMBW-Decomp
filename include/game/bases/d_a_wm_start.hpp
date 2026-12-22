@@ -34,7 +34,7 @@ public:
     virtual int draw();
     virtual int doDelete();
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame);
 
     void createModel(); ///< Initializes the resources for the actor.
     void calcModel(); ///< Updates the model's transformation matrix.

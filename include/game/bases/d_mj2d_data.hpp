@@ -104,11 +104,11 @@ public:
 
     void initialize(); ///< Initializes the slot data.
 
-    void setPlrID(int player, int character); ///< Sets @p player 's character. See PLAYER_TYPE_e.
-    int getPlrID(int player) const; ///< Gets @p player 's character. See PLAYER_TYPE_e.
+    void setPlrID(int player, int character); ///< Sets @p player 's character. See daPyLabel::Type_e.
+    int getPlrID(int player) const; ///< Gets @p player 's character. See daPyLabel::Type_e.
 
-    void setPlrMode(int player, u8 powerup); ///< Sets @p player 's powerup. See PLAYER_POWERUP_e.
-    int getPlrMode(int player) const; ///< Gets @p player 's powerup. See PLAYER_POWERUP_e.
+    void setPlrMode(int player, u8 powerup); ///< Sets @p player 's powerup. See daPyLabel::Mode_e.
+    int getPlrMode(int player) const; ///< Gets @p player 's powerup. See daPyLabel::Mode_e.
 
     void setRest(int player, u8 lives); ///< Sets @p player 's life count.
     int getRest(int player) const; ///< Gets @p player 's life count.
@@ -216,7 +216,7 @@ public:
     u8 getCSEnemyPosIndex(int world, int enemy) const;
 
     /// @brief Sets the path direction for the given map enemy.
-    /// @param direction The path direction. Value is a PATH_DIRECTION_e.
+    /// @param direction The path direction. Value is a dWmEnPath_c::PathDir_e.
     void setCSEnemyWalkDir(int world, int enemy, u8 direction);
 
     /// @brief Gets the path direction for the given map enemy.
@@ -263,8 +263,8 @@ private:
     s8 mPlayerCoin[PLAYER_COUNT]; ///< The coin count for each player.
     u8 mPlayerLife[PLAYER_COUNT]; ///< The life count for each player.
     u8 mPlayerCreateItem[PLAYER_COUNT]; ///< The Star Power flag for each player. See PLAYER_CREATE_ITEM_e.
-    u8 mPlayerCharacter[PLAYER_COUNT]; ///< The character for each player. See PLAYER_TYPE_e.
-    u8 mPlayerPowerup[PLAYER_COUNT]; ///< The powerup for each player. See PLAYER_POWERUP_e.
+    u8 mPlayerCharacter[PLAYER_COUNT]; ///< The character for each player. See daPyLabel::Type_e.
+    u8 mPlayerPowerup[PLAYER_COUNT]; ///< The powerup for each player. See daPyLabel::Mode_e.
 
     u8 mWorldCompletion[WORLD_COUNT]; ///< The completion flags for each world. See WORLD_COMPLETION_e.
     u8 mEnemyRevivalCount[WORLD_COUNT][AMBUSH_ENEMY_COUNT]; ///< The revival counter for each map enemy.
@@ -281,7 +281,7 @@ private:
     u8 mEnemySceneNo[WORLD_COUNT][AMBUSH_ENEMY_COUNT]; ///< The subworld number for each map enemy.
     u8 mEnemyPosIndex[WORLD_COUNT][AMBUSH_ENEMY_COUNT]; ///< The path node for each map enemy.
 
-    /// @brief The movement direction for each map enemy. Value is a PATH_DIRECTION_e.
+    /// @brief The movement direction for each map enemy. Value is a dWmEnPath_c::PathDir_e.
     u8 mEnemyWalkDir[WORLD_COUNT][AMBUSH_ENEMY_COUNT];
 
     /// @brief The death count for each level.

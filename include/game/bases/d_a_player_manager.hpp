@@ -58,22 +58,20 @@ public:
 
     /**
      * @brief Spawns a Rescue Toad in the first free player slot.
-     * @unofficial
      * @param pos The spawn position.
      * @param powerup The Rescue Toad's power-up.
-     * @param spawnType 0 for jumping out of a block, 1 for falling downwards out of the block.
+     * @param isFall @p false for jumping out of a block, @p true for falling downwards out of the block.
      * @return Whether the Rescue Toad was spawned.
      */
-    static bool createItemKinopio(mVec3_c *pos, PLAYER_POWERUP_e powerup, int spawnType);
+    static bool createPlayerBlockJump(mVec3_c &pos, daPyLabel::Mode_e powerup, bool isFall);
 
     /**
      * @brief Sets up a player slot so that a Rescue Toad is spawned in it.
      * @details This is also used to carry the Rescue Toad over to the next scene.
-     * @unofficial
      * @param powerup The Rescue Toad's power-up.
      * @param plrNo The player number.
      */
-    static void setItemKinopioInfo(PLAYER_POWERUP_e powerup, int plrNo);
+    static void entryItemKinopio(daPyLabel::Mode_e powerup, int plrNo);
 
     static void update(); ///< To be called every frame.
 
@@ -127,8 +125,7 @@ public:
     static daPlBase_c *getItemKinopio(); ///< Gets the first Rescue Toad, if there is one.
 
     /// @brief Gets the number of the player playing as the given character, or @p -1 if no player uses the character.
-    /// @unofficial
-    static int getPlayerIndex(PLAYER_TYPE_e type);
+    static int getPlayerNo(daPyLabel::Type_e type);
 
     /**
      * @brief Redirects a Rescue Toad's player number to player 0.
@@ -213,18 +210,18 @@ public:
 
     static BOOL getPlayerEntry(int plrNo) { return mPlayerEntry[plrNo]; }
     static void setPlayerEntry(int plrNo, BOOL entry) { mPlayerEntry[plrNo] = entry; }
-    static PLAYER_TYPE_e getPlayerType(int plrNo) { return mPlayerType[plrNo]; }
-    static void setPlayerType(int plrNo, PLAYER_TYPE_e plrType) { mPlayerType[plrNo] = plrType; }
+    static daPyLabel::Type_e getPlayerType(int plrNo) { return mPlayerType[plrNo]; }
+    static void setPlayerType(int plrNo, daPyLabel::Type_e plrType) { mPlayerType[plrNo] = plrType; }
 
-    static PLAYER_POWERUP_e getPlayerMode(int plrType) { return mPlayerMode[plrType]; }
-    static void setPlayerMode(PLAYER_TYPE_e plrType, PLAYER_POWERUP_e mode) { mPlayerMode[plrType] = mode; }
-    static u32 getCreateItem(PLAYER_TYPE_e plrType) { return mCreateItem[plrType]; }
-    static void setCreateItem(PLAYER_TYPE_e plrType, u32 item) { mCreateItem[plrType] = item; }
-    static int getRest(PLAYER_TYPE_e plrType) { return mRest[plrType]; }
-    static void setRest(PLAYER_TYPE_e plrType, int rest) { mRest[plrType] = rest; }
-    static int getCoin(PLAYER_TYPE_e plrType) { return mCoin[plrType]; }
-    static void setCoin(PLAYER_TYPE_e plrType, int coin) { mCoin[plrType] = coin; }
-    static void incCoin(PLAYER_TYPE_e plrType) { mCoin[plrType]++; }
+    static daPyLabel::Mode_e getPlayerMode(int plrType) { return mPlayerMode[plrType]; }
+    static void setPlayerMode(daPyLabel::Type_e plrType, daPyLabel::Mode_e mode) { mPlayerMode[plrType] = mode; }
+    static u32 getCreateItem(daPyLabel::Type_e plrType) { return mCreateItem[plrType]; }
+    static void setCreateItem(daPyLabel::Type_e plrType, u32 item) { mCreateItem[plrType] = item; }
+    static int getRest(daPyLabel::Type_e plrType) { return mRest[plrType]; }
+    static void setRest(daPyLabel::Type_e plrType, int rest) { mRest[plrType] = rest; }
+    static int getCoin(daPyLabel::Type_e plrType) { return mCoin[plrType]; }
+    static void setCoin(daPyLabel::Type_e plrType, int coin) { mCoin[plrType] = coin; }
+    static void incCoin(daPyLabel::Type_e plrType) { mCoin[plrType]++; }
 
     static int getNum() { return mNum; }
     static u32 getCtrlPlrNo() { return mCtrlPlrNo; }
@@ -239,7 +236,7 @@ public:
     static s16 getStarCount(int plrNo) { return m_star_count[plrNo]; }
     static void setStarCount(int plrNo, s16 count) { m_star_count[plrNo] = count; }
 
-    static PLAYER_POWERUP_e getKinopioMode() { return mKinopioMode; }
+    static daPyLabel::Mode_e getKinopioMode() { return mKinopioMode; }
     static int getTimeUpPlayerNum() { return mTimeUpPlayerNum; }
     static void incTimeUpPlayerNum() { mTimeUpPlayerNum++; }
     static void setAllBalloon() { mAllBalloon = TRUE; }
@@ -264,8 +261,8 @@ private:
     static int m_yoshiFruit[PLAYER_COUNT]; ///< The fruit count of each player's Yoshi.
 
     static BOOL mPlayerEntry[PLAYER_COUNT]; ///< Whether each player has entered the game.
-    static PLAYER_TYPE_e mPlayerType[PLAYER_COUNT]; ///< The character each player plays as.
-    static PLAYER_POWERUP_e mPlayerMode[PLAYER_COUNT]; ///< The power-up of each character.
+    static daPyLabel::Type_e mPlayerType[PLAYER_COUNT]; ///< The character each player plays as.
+    static daPyLabel::Mode_e mPlayerMode[PLAYER_COUNT]; ///< The power-up of each character.
     static u32 mCreateItem[PLAYER_COUNT]; ///< Each character's PLAYER_CREATE_ITEM_e flags.
 
     static int mRest[PLAYER_COUNT]; ///< The life count of each character.
@@ -281,7 +278,7 @@ private:
     static s16 m_star_time[PLAYER_COUNT]; ///< The time remaining for each player's star power. (For carrying over to the next scene)
     static s16 m_star_count[PLAYER_COUNT]; ///< The combo count for each player's star power. (For carrying over to the next scene)
     static int mScore; ///< The shared score.
-    static PLAYER_POWERUP_e mKinopioMode; ///< The Rescue Toad's power-up.
+    static daPyLabel::Mode_e mKinopioMode; ///< The Rescue Toad's power-up.
     static int mTimeUpPlayerNum; ///< The number of players who ran out of time.
     static BOOL mAllBalloon; ///< Whether all players are in bubbles.
 

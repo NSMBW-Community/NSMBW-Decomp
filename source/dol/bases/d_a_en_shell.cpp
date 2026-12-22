@@ -955,7 +955,7 @@ void daEnShell_c::initializeState_Carry() {
     float w = mCc.mCcData.mBase.mSize.x;
     float h = mCc.mCcData.mBase.mSize.y;
     mCcSize.set(w, h);
-    if (player->mPowerup != POWERUP_MINI_MUSHROOM && player->mPowerup != POWERUP_NONE) {
+    if (player->mPowerup != daPyLabel::MINI_MUSHROOM && player->mPowerup != daPyLabel::NORMAL) {
         mCc.mCcData.mBase.mOffset.set(0.0f, 5.0f);
         mCc.mCcData.mBase.mSize.set(7.0f, 9.0f);
     }
@@ -1039,7 +1039,7 @@ void daEnShell_c::initializeState_Slide() {
         mIsMugenCombo = checkMugenCombo(player);
         if (mIsMugenCombo) {
             mMugenComboSpeed = 0.0f;
-            if (player->mPowerup == POWERUP_NONE) {
+            if (player->mPowerup == daPyLabel::NORMAL) {
                 mSpeed.x = l_EnMuki[mDirection] * GLOBAL_DATA.mSlideSpeedNoPowerup;
             } else {
                 mSpeed.x = l_EnMuki[mDirection] * GLOBAL_DATA.mSlideSpeedPowerup;

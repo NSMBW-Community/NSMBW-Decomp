@@ -432,10 +432,10 @@ void dEn_c::setDeathInfo_Quake(int i) {
 
     float ySpeed = 2.0f;
     if (i == 0) {
-        EffectManager_c::SetVsHitEffect(&center);
+        EffectManager_c::SetSyncroHipDieEffect(&center);
         ySpeed = 2.0f;
     } else if (i == 1) {
-        EffectManager_c::SetVsHitEffect(&center);
+        EffectManager_c::SetSyncroHipDieEffect(&center);
         ySpeed = 3.5f;
     }
 

@@ -238,7 +238,7 @@ void daIce_c::calcMdl() {
     mMdl.calc(false);
 }
 
-bool daIce_c::vf68(dBg_ctr_c *collider) {
+bool daIce_c::useObjBgRevDirCheck(dBg_ctr_c *collider) {
     if (collider != nullptr && collider->mFlags & 0x800 && collider->mpActor->checkCarried(nullptr)) {
         mBgCollFlags = COLL_NONE;
         return false;
@@ -247,9 +247,9 @@ bool daIce_c::vf68(dBg_ctr_c *collider) {
     return true;
 }
 
-bool daIce_c::checkFootBgcIsGround() {
+bool daIce_c::useRideRevDirCheck() {
     if (mBc.mpCtrFoot != nullptr) {
-        return daIce_c::vf68(mBc.mpCtrFoot);
+        return daIce_c::useObjBgRevDirCheck(mBc.mpCtrFoot);
     }
     return true;
 }
@@ -1455,7 +1455,7 @@ void daIce_c::executeState_Land() {
     mBc.checkWallEnm(&dirs[dir ^ 1]);
 
     if (mBc.mFlags & dBc_c::FLAG_15 && mBgCollFlags & COLL_FOOT) {
-        if (!checkFootBgcIsGround()) {
+        if (!useRideRevDirCheck()) {
             mBgCollFlags &= ~COLL_FOOT;
         }
     }

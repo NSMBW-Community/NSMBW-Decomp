@@ -1,5 +1,5 @@
 #include <game/bases/d_CourseSelectGuide.hpp>
-#include <game/bases/d_a_player_com.hpp>
+#include <game/bases/d_a_player_label.hpp>
 #include <game/bases/d_a_player_manager.hpp>
 #include <game/bases/d_game_display.hpp>
 #include <game/bases/d_game_com.hpp>
@@ -269,8 +269,8 @@ void dCourseSelectGuide_c::WaKuPosSet() {
     int currPane = N_IconPos1P_00;
     int playerCount = -1;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        PLAYER_TYPE_e playerType = daPyCom_c::sc_PLAYER_ORDER[i];
-        int playerIndex = daPyMng_c::getPlayerIndex(playerType);
+        daPyLabel::Type_e playerType = daPyLabel::scTypeBaseTable[i];
+        int playerIndex = daPyMng_c::getPlayerNo(playerType);
         if (dGameCom::PlayerEnterCheck(playerIndex)) {
             mVec3_c translate;
             translate = mpNullPanes[currPane]->GetTranslate();
@@ -291,8 +291,8 @@ void dCourseSelectGuide_c::RestNumberDisp() {
     static const int TPANE_IDX_TBL[PLAYER_COUNT] = { T_lifeNumber_00, T_lifeNumber_01, T_lifeNumber_03, T_lifeNumber_02 };
 
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        PLAYER_TYPE_e playerType = daPyCom_c::sc_PLAYER_ORDER[i];
-        int playerIndex = daPyMng_c::getPlayerIndex(playerType);
+        daPyLabel::Type_e playerType = daPyLabel::scTypeBaseTable[i];
+        int playerIndex = daPyMng_c::getPlayerNo(playerType);
         int rest = daPyMng_c::getRest(playerType);
         if (mRest[i] != rest) {
             mRest[i] = rest;

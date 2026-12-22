@@ -26,7 +26,7 @@ public:
     };
 
     int sound(CourseSelectSeID_e id, const mVec3_c &pos, u32);
-    int sound(CourseSelectSeID_e id, int, const mVec3_c &pos, int, u32); /// @unofficial
+    int startSound(CourseSelectSeID_e id, const s16 *, const mVec3_c *pos, int, u32);
     void endSound(int id);
 
     static dWmSeManager_c *m_pInstance;

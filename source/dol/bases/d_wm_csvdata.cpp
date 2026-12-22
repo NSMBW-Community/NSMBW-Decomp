@@ -690,7 +690,7 @@ void dCsvData_c::SetRouteInfo(const m3d::mdl_c &model) {
             dWmLib::GetEndPointNameFromRouteName(mRoutes[mRouteCount].mName, endPoint);
 
             initRouteStruct(&mRoutes[mRouteCount], 20);
-            findSubRoutesForRoute(startPoint, endPoint, &mRoutes[mRouteCount], 20);
+            countMinRouteNodeNum(startPoint, endPoint, &mRoutes[mRouteCount], 20);
             appendChildFromSubRoute(startPoint, endPoint, &mRoutes[mRouteCount], 20);
 
             mRouteCount++;
@@ -856,7 +856,7 @@ bool dCsvData_c::appendChildFromSubRoute(const char *startPointName, const char 
     return success;
 }
 
-bool dCsvData_c::findSubRoutesForRoute(const char *startPointName, const char *endPointName, Route_s *route, int maxLevel, bool resetLevel) {
+bool dCsvData_c::countMinRouteNodeNum(const char *startPointName, const char *endPointName, Route_s *route, int maxLevel, bool resetLevel) {
     static int s_Level = 0;
 
     if (resetLevel) {
@@ -885,7 +885,7 @@ bool dCsvData_c::findSubRoutesForRoute(const char *startPointName, const char *e
                 break;
             }
 
-            findSubRoutesForRoute(routeEndPoint, endPointName, route, maxLevel, false);
+            countMinRouteNodeNum(routeEndPoint, endPointName, route, maxLevel, false);
         }
     }
 

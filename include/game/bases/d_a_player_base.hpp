@@ -582,7 +582,7 @@ public:
     virtual void executeLastPlayer() {}
     virtual void executeLastAll() {}
     virtual bool isItemKinopio() { return false; }
-    virtual void setPowerup(PLAYER_POWERUP_e, int); ///< @unofficial
+    virtual void setMode(daPyLabel::Mode_e, int);
     virtual u8 getTallType(s8);
     virtual const sBcMany *getHeadBgPointData() { return nullptr; };
     virtual const sBcMany *getWallBgPointData() { return nullptr; };
@@ -799,8 +799,8 @@ public:
     void grandPowerSet(); // [misspelling of "ground"]
     void slipPowerSet(int);
     void icePowerChange(int);
-    void getPowerChangeSpeedData(sPowerChangeSpeedData &data); ///< @unofficial
-    void getTurnPower(sTurnPowerData &); ///< @unofficial
+    void getPlayerAccData(PlayerAccData_s &data);
+    void getPlayerTurnAccData(PlayerTurnAcc_s &data);
     PowerChangeType_e getPowerChangeType(bool affectPenguin);
     const sSpeedData *getSpeedData();
 
@@ -1023,7 +1023,7 @@ public:
     void stopOther();
     void playOther();
     void setAutoBounce(); ///< @unofficial
-    void setExtraPushForce(float f); ///< @unofficial
+    void setIceBlockAddJumpX(float f);
 
     daPlBase_c *getHipAttackDamagePlayer();
     void setHipAttackDamagePlayer(daPlBase_c *player);
@@ -1089,9 +1089,9 @@ public:
 
     float getDirSpeed() const { return sc_DirSpeed[mDirection]; }
 
-    PLAYER_TYPE_e getPlayerType() const { return mPlayerType; }
+    daPyLabel::Type_e getPlayerType() const { return mPlayerType; }
     u8 getDirection() const { return mDirection; }
-    PLAYER_POWERUP_e getPowerup() const { return mPowerup; }
+    daPyLabel::Mode_e getPowerup() const { return mPowerup; }
 
     void changeState(const sStateIDIf_c &stateID) {
         changeState(stateID, 0);
@@ -1228,7 +1228,7 @@ public:
     u32 mNewFollowMameKuribo;
     u32 mFollowMameKuribo;
     fBaseID_e mIceActorID;
-    PLAYER_POWERUP_e mPowerup;
+    daPyLabel::Mode_e mPowerup;
     sBcMany mHeadBcData;
     sBcMany mFootBcData;
     sBcMany mWallBcData;
@@ -1307,7 +1307,7 @@ public:
     float m_1138;
     float m_113c;
 
-    PLAYER_TYPE_e mPlayerType;
+    daPyLabel::Type_e mPlayerType;
 
     ACTOR_PARAM_CONFIG(Direction, 24, 1);
 

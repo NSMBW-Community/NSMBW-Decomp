@@ -1,6 +1,7 @@
 #pragma once
 #include <types.h>
 #include <game/bases/d_cyuukan.hpp>
+#include <game/bases/d_wm_en_path.hpp>
 #include <game/mLib/m_vec.hpp>
 #include <constants/game_constants.h>
 
@@ -41,7 +42,7 @@ public:
     struct enemy_s {
         int mSubworld;
         int mPathIndex;
-        PATH_DIRECTION_e mWalkDirection;
+        dWmEnPath_c::PathDir_e mWalkDirection;
         bool m_0c;
     };
 

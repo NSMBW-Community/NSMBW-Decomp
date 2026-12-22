@@ -1,7 +1,8 @@
 #include <types.h>
 #include <string.h>
 #include <game/bases/d_mj2d_data.hpp>
-#include <game/bases/d_a_player_com.hpp>
+#include <game/bases/d_wm_en_path.hpp>
+#include <game/bases/d_a_player_label.hpp>
 
 dMj2dGame_c::dMj2dGame_c() {}
 
@@ -20,8 +21,8 @@ void dMj2dGame_c::initialize() {
 
     // Initialize the player data
     for (int player = 0; player < PLAYER_COUNT; player++) {
-        setPlrID(player, daPyCom_c::sc_PLAYER_ORDER[player]);
-        setPlrMode(player, POWERUP_NONE);
+        setPlrID(player, daPyLabel::scTypeBaseTable[player]);
+        setPlrMode(player, daPyLabel::NORMAL);
         setRest(player, STARTING_LIVES_COUNT);
         setCreateItem(player, CREATE_ITEM_NONE);
     }
@@ -32,7 +33,7 @@ void dMj2dGame_c::initialize() {
 
         for (int enemy = 0; enemy < AMBUSH_ENEMY_COUNT; enemy++) {
             setCSEnemyPosIndex(world, enemy, -1);
-            setCSEnemyWalkDir(world, enemy, PATH_DIR_INITIAL);
+            setCSEnemyWalkDir(world, enemy, dWmEnPath_c::PATH_DIR_INITIAL);
         }
     }
 

@@ -33,9 +33,9 @@ int daWmKinokoBase_c::execute() {
     vf_7c();
 
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
-    processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+    demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
 
-    if (ACTOR_PARAM(CourseNo) != dWmLib::c_StartPointKinokoHouseID && mResNodeIdx >= 0) {
+    if (GetCourseNo() != dWmLib::c_StartPointKinokoHouseID && mResNodeIdx >= 0) {
         daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
     }
 
@@ -93,7 +93,7 @@ void daWmKinokoBase_c::createModel() {
         mAnimChr[KINOKO_APPEAR].setFrame(0.0f);
     }
 
-    if (dWmLib::IsAllComplete() && ACTOR_PARAM(CourseNo) != dWmLib::c_StartPointKinokoHouseID) {
+    if (dWmLib::IsAllComplete() && GetCourseNo() != dWmLib::c_StartPointKinokoHouseID) {
         mAnimChr[KINOKO_APPEAR].setFrame(mAnimChr->mFrameMax - 1.0f);
     }
 
@@ -113,16 +113,16 @@ void daWmKinokoBase_c::calcModel() {
 
 void daWmKinokoBase_c::initState() {}
 
-void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void daWmKinokoBase_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
 
     if (isFirstFrame) {
         switch (cutsceneCommandId) {
-            case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
+            case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
                 if (
-                    (!dWmLib::IsAllComplete() || ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID)
+                    (!dWmLib::IsAllComplete() || GetCourseNo() == dWmLib::c_StartPointKinokoHouseID)
                     && IsCourseFirstClear()
                 ) {
                     mAnimChr[KINOKO_APPEAR].mPlayMode = m3d::FORWARD_ONCE;
@@ -130,7 +130,7 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
                     mAnimChr[KINOKO_APPEAR].setFrame(mAnimChr[KINOKO_APPEAR].mFrameMax - 1.0f);
 
                     // If the house is on the start node, make the trunk disappear too
-                    if (ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID) {
+                    if (GetCourseNo() == dWmLib::c_StartPointKinokoHouseID) {
                         mAnimChr[KINOKO_TRUNK_APPEAR].mPlayMode = m3d::FORWARD_ONCE;
                         mAnimChr[KINOKO_TRUNK_APPEAR].setRate(-1.0f);
                         mAnimChr[KINOKO_TRUNK_APPEAR].setFrame(mAnimChr[KINOKO_TRUNK_APPEAR].mFrameMax - 1.0f);
@@ -142,8 +142,8 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
 
                 break;
 
-            case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
-                if (ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID && !IsCourseClear() && ACTOR_PARAM(CreateStartKinokoHouse)) {
+            case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
+                if (GetCourseNo() == dWmLib::c_StartPointKinokoHouseID && !IsCourseClear() && ACTOR_PARAM(CreateStartKinokoHouse)) {
                     mAnimChr[KINOKO_APPEAR].setRate(1.0f);
                     mAnimChr[KINOKO_APPEAR].setFrame(0.0f);
                     mAnimChr[KINOKO_APPEAR].mPlayMode = m3d::FORWARD_ONCE;
@@ -170,11 +170,11 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
     }
 
     switch (cutsceneCommandId) {
-        case dCsSeqMng_c::CUTSCENE_CMD_3:
+        case dWmDemo::CUTSCENE_CMD_3:
             setCutEnd();
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
+        case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
             if (mAnimChr[KINOKO_APPEAR].isStop()) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;
@@ -185,10 +185,10 @@ void daWmKinokoBase_c::processCutsceneCommand(int cutsceneCommandId, bool isFirs
 
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
+        case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
             if (IsCourseFirstClear()) {
                 if (mAnimChr[KINOKO_APPEAR].isStop()) {
-                    if (ACTOR_PARAM(CourseNo) == dWmLib::c_StartPointKinokoHouseID) {
+                    if (GetCourseNo() == dWmLib::c_StartPointKinokoHouseID) {
                         mVisible = false;
                         dWmLib::clearZoromeTime();
                         dInfo_c::m_instance->mStartPointKinokoHouseKind = dWmLib::getStartPointKinokoHouseKindNum();

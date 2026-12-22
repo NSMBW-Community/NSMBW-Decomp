@@ -104,7 +104,7 @@ public:
 
     virtual void block_hit_init(); ///< Callback for when a block directly beneath the actor is hit.
 
-    virtual bool vf68(dBg_ctr_c *collider) { return true; } ///< Unknown, related to collision. @unofficial
+    virtual bool useObjBgRevDirCheck(dBg_ctr_c *collider) { return true; } ///< Unknown, related to collision.
     virtual s8 &getPlrNo() { return mPlayerNo; } ///< Gets the player number associated with the actor. See #mPlayerNo.
     virtual mVec2_c getLookatPos() const; ///< Gets the position players look to when focused on the actor.
 
