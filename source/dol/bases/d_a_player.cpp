@@ -24,11 +24,11 @@
 const float dAcPy_c::msc_JUMP_SPEED = daPlBase_c::sc_JumpSpeed;
 
 inline float getSomeData(int idx) {
-    return dAcPy_c::data_802f5a0c[idx];
+    return ADJ(dAcPy_HIO_Pro_c).mFloats[idx];
 }
 
 inline float getData(int idx) {
-    return dAcPy_c::data_802f5a48[idx];
+    return ADJ(dAcPy_HIO_Pen_c).mFloats[idx];
 }
 
 bool dAcPy_c::setHipAttackOnEnemy(mVec3_c *hitPos) {
@@ -122,7 +122,7 @@ void dAcPy_c::initializeState_SpinHipAttack() {
     if (changeParam == 0) {
         mSubstateValue = 0;
         mSpeed.y = 0.0f;
-        float v = data_802f5a0c[13];
+        float v = ADJ(dAcPy_HIO_Pro_c).mFloats[13];
         mMaxFallSpeed = v;
     } else {
         mSubstateValue = 1;
@@ -152,7 +152,7 @@ void dAcPy_c::executeState_SpinHipAttack() {
             if (isNowBgCross(BGC_WATER_SHALLOW)) {
                 mMaxFallSpeed = sc_WaterMaxFallSpeed;
             } else {
-                sLib::chase(&mMaxFallSpeed, data_802f5a0c[13], 0.1f);
+                sLib::chase(&mMaxFallSpeed, ADJ(dAcPy_HIO_Pro_c).mFloats[13], 0.1f);
             }
             mAccelY = getGravityData()[0];
             onStatus(STATUS_AA);
@@ -189,7 +189,7 @@ void dAcPy_c::executeState_SpinHipAttack() {
             }
             if (!mKey.buttonDown() && mSubstateTimer == 0) {
                 if (mSubstateValue == 0) {
-                    mMaxFallSpeed = data_802f5a0c[5];
+                    mMaxFallSpeed = ADJ(dAcPy_HIO_Pro_c).mFloats[5];
                 }
                 changeState(StateID_Propel, (void *) 1);
                 return;
@@ -365,17 +365,17 @@ void dAcPy_c::calcJumpCount() {
 float dAcPy_c::getJumpSpeed() {
     float baseSpeed;
     float absSpeed = std::fabs(mSpeedF);
-    if (absSpeed < daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues1[0]) {
-        baseSpeed = daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues2[0];
-    } else if (absSpeed < daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues1[1]) {
-        baseSpeed = daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues2[1];
-    } else if (absSpeed < daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues1[2]) {
-        baseSpeed = daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues2[2];
+    if (absSpeed < ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues1[0]) {
+        baseSpeed = ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues2[0];
+    } else if (absSpeed < ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues1[1]) {
+        baseSpeed = ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues2[1];
+    } else if (absSpeed < ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues1[2]) {
+        baseSpeed = ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues2[2];
     } else {
-        baseSpeed = daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues2[3];
+        baseSpeed = ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues2[3];
     }
     if (std::fabs(mSpeedF) >= getSpeedData()->mHighSpeed) {
-        baseSpeed = daPlayerData_c::smc_POWER_CHANGE_DATA.mJumpSpeedValues2[3];
+        baseSpeed = ADJ(dAcPy_HIO_Base_c).mJumpSpeedValues2[3];
     }
     float jumpSpeed;
     if (isNowBgCross(BgCross1_e(BGC_IN_SINK_SAND | BGC_ON_SINK_SAND))) {
@@ -1712,12 +1712,12 @@ bool dAcPy_c::checkPenguinSlideJump() {
             onStatus(STATUS_PENGUIN_SLIDE_JUMP);
             offNowBgCross(BGC_FOOT);
             float tmp = std::fabs(mSpeedF) - 1.5f;
-            mSpeed.y = data_802f5a48[2] + tmp * data_802f5a48[3];
-            if (mSpeed.y > data_802f5a48[1]) {
-                mSpeed.y = data_802f5a48[1];
+            mSpeed.y = ADJ(dAcPy_HIO_Pen_c).mFloats[2] + tmp * ADJ(dAcPy_HIO_Pen_c).mFloats[3];
+            if (mSpeed.y > ADJ(dAcPy_HIO_Pen_c).mFloats[1]) {
+                mSpeed.y = ADJ(dAcPy_HIO_Pen_c).mFloats[1];
             }
-            if (mSpeed.y < data_802f5a48[2]) {
-                mSpeed.y = data_802f5a48[2];
+            if (mSpeed.y < ADJ(dAcPy_HIO_Pen_c).mFloats[2]) {
+                mSpeed.y = ADJ(dAcPy_HIO_Pen_c).mFloats[2];
             }
         } else {
             setNormalJump(sc_JumpSpeed, mSpeedF * 0.8f, true, JUMP_BUTTON_NONE, JUMP_SE_1);
@@ -1838,7 +1838,7 @@ void dAcPy_c::executeState_PenguinSlide() {
         if (isSlipSaka()) {
             if (mMaxSpeedF * mSpeedF > 0.0f) {
                 mAccelF = 1.2f * mAccelF;
-                m_544 = data_802f5a48[0];
+                m_544 = ADJ(dAcPy_HIO_Pen_c).mFloats[0];
             } else {
                 m_548 = 0;
                 if (getPowerChangeType(true) != POWER_CHANGE_NORMAL) {
@@ -3098,8 +3098,8 @@ void dAcPy_c::checkUzuAddPenSpeed(float *fOut, float f1, float f2) {
         return;
     }
 
-    *fOut *= data_802f5a48[15];
-    if (*fOut * f1 >= 0.0f && std::fabs(f2) > data_802f5a48[17]) {
+    *fOut *= ADJ(dAcPy_HIO_Pen_c).mFloats2[10];
+    if (*fOut * f1 >= 0.0f && std::fabs(f2) > ADJ(dAcPy_HIO_Pen_c).mFloats2[12]) {
         *fOut = 0.0f;
         return;
     }
@@ -3110,9 +3110,9 @@ void dAcPy_c::checkUzuAddPenSpeed(float *fOut, float f1, float f2) {
                 return;
             }
         } else {
-            *fOut *= data_802f5a48[16];
+            *fOut *= ADJ(dAcPy_HIO_Pen_c).mFloats2[11];
         }
-        float lim = data_802f5a48[11] - 0.01f;
+        float lim = ADJ(dAcPy_HIO_Pen_c).mFloats2[6] - 0.01f;
         if (std::fabs(*fOut) > lim) {
             if (*fOut < 0.0f) {
                 *fOut = -lim;
@@ -7393,18 +7393,18 @@ void dAcPy_c::calcPropelMoveSpeedF() {
     }
     float f;
     if (!isStatus(STATUS_PROPEL_UP)) {
-        mAccelF = data_802f5a0c[2];
+        mAccelF = ADJ(dAcPy_HIO_Pro_c).mFloats[2];
         if (wasWalk && mSpeedF * sc_DirSpeed[mDirection] < 0.0f) {
-            mAccelF = data_802f5a0c[3];
+            mAccelF = ADJ(dAcPy_HIO_Pro_c).mFloats[3];
         }
         if (isStatus(STATUS_PROPEL_SLOW_FALL)) {
-            f = data_802f5a0c[8];
+            f = ADJ(dAcPy_HIO_Pro_c).mFloats[8];
         } else {
-            f = data_802f5a0c[9];
+            f = ADJ(dAcPy_HIO_Pro_c).mFloats[9];
         }
     } else {
-        mAccelF = data_802f5a0c[1];
-        f = data_802f5a0c[10];
+        mAccelF = ADJ(dAcPy_HIO_Pro_c).mFloats[1];
+        f = ADJ(dAcPy_HIO_Pro_c).mFloats[10];
     }
     if (!wasWalk) {
         float oldF = f;
@@ -7430,7 +7430,7 @@ void dAcPy_c::setPropelActionFlyInit() {
     startSoundPlayer(SE_PLY_PRPL_JUMP, SOUND_OFF_CHECK_YES);
     mPyMdlMng.setAnm(PLAYER_ANIM_PL_SPIN_JUMP);
     mAccelY = 0.0f;
-    mMaxFallSpeed = data_802f5a0c[5];
+    mMaxFallSpeed = ADJ(dAcPy_HIO_Pro_c).mFloats[5];
 }
 
 void dAcPy_c::setPropelActionBigFly() {
@@ -7456,7 +7456,7 @@ void dAcPy_c::PropelActionFly() {
         mPropelRollSpeed = 3000;
     }
     if (isNowBgCross(BGC_HEAD)) {
-        mSpeed.y = data_802f5a0c[4];
+        mSpeed.y = ADJ(dAcPy_HIO_Pro_c).mFloats[4];
     }
     if (isNowBgCross(BGC_FOOT)) {
         m_2ec = 0;
@@ -7464,7 +7464,7 @@ void dAcPy_c::PropelActionFly() {
     if (mSubstate == 0) {
         sLib::chase(&mSpeed.y, 3.0f, 0.7f);
     } else {
-        sLib::chase(&mSpeed.y, data_802f5a0c[11], data_802f5a0c[12]);
+        sLib::chase(&mSpeed.y, ADJ(dAcPy_HIO_Pro_c).mFloats[11], ADJ(dAcPy_HIO_Pro_c).mFloats[12]);
     }
     if (m_2ec != 0) {
         m_2ec--;
@@ -7486,7 +7486,7 @@ void dAcPy_c::setPropelActionFall() {
     mSubstate = 2;
     mPropelRollSpeed = 3000;
     mIsPropelFall = 1;
-    mAccelY = data_802f5a0c[7];
+    mAccelY = ADJ(dAcPy_HIO_Pro_c).mFloats[7];
 }
 
 void dAcPy_c::PropelActionFall() {
@@ -7494,9 +7494,9 @@ void dAcPy_c::PropelActionFall() {
         offStatus(STATUS_PROPEL_UP);
     }
     if (isStatus(STATUS_PROPEL_SLOW_FALL)) {
-        mMaxFallSpeed = data_802f5a0c[6];
+        mMaxFallSpeed = ADJ(dAcPy_HIO_Pro_c).mFloats[6];
     } else {
-        mMaxFallSpeed = data_802f5a0c[5];
+        mMaxFallSpeed = ADJ(dAcPy_HIO_Pro_c).mFloats[5];
     }
     offStatus(STATUS_A8);
     onStatus(STATUS_A9);
@@ -10678,7 +10678,8 @@ bool dAcPy_c::setPressBgDamage(int a, int b) {
     return daPlBase_c::setPressBgDamage(a, b);
 }
 
-const sPowerChangeData daPlayerData_c::smc_POWER_CHANGE_DATA = {
+template<>
+const dAcPy_HIO_Base_c mADJValue_c<dAcPy_HIO_Base_c>::m_member = {
     {
         // no star
         0.0f, 0.08f,
@@ -10769,14 +10770,17 @@ const sPowerChangeData daPlayerData_c::smc_POWER_CHANGE_DATA = {
     { 0.0f, 0.18f, 0.24f, 0.3f }
 };
 
-const float dAcPy_c::data_802f5a0c[] = {
+template<>
+const dAcPy_HIO_Pro_c mADJValue_c<dAcPy_HIO_Pro_c>::m_member = {
     0.0f, 0.08f, 0.07f, 0.11f, -1.5f, -1.25f,
     -1.0f, -0.1f, 1.5f, 1.5f, 2.5f, 2.5f,
-    1.0f, -6.0f, 3.214242E-39 // [-> not just floats?]
+    1.0f, -6.0f, 35
 };
 
-const float dAcPy_c::data_802f5a48[] = {
-    25.0f, 3.627f, 3.0f, 0.6f, 2.3509887E-38, // [-> not just floats?]
+template<>
+const dAcPy_HIO_Pen_c mADJValue_c<dAcPy_HIO_Pen_c>::m_member = {
+    25.0f, 3.627f, 3.0f, 0.6f,
+    1,
     1.2f, 2.0f, 1.5f, 2.4f, 0.02f, 0.01f,
     0.05f, 0.2f, 0.03f, 0.03f, 0.8f, 0.7f,
     0.8f, 0.14f, 4.0f, 0.07f, 40.0f
@@ -11534,14 +11538,14 @@ void dAcPy_c::setModeGravity() {
     if (mPowerup == daPyLabel::MINI_MUSHROOM) {
         index = 1;
     }
-    mGravityData = daPlayerData_c::smc_POWER_CHANGE_DATA.mGravityData[index];
+    mGravityData = ADJ(dAcPy_HIO_Base_c).mGravityData[index];
 }
 
 const float *dAcPy_c::getGravityData() {
     if (isMameAction()) {
-        return daPlayerData_c::smc_POWER_CHANGE_DATA.mGravityData[1];
+        return ADJ(dAcPy_HIO_Base_c).mGravityData[1];
     } else {
-        return daPlayerData_c::smc_POWER_CHANGE_DATA.mGravityData[0];
+        return ADJ(dAcPy_HIO_Base_c).mGravityData[0];
     }
 }
 

@@ -13,3 +13,4 @@ public:
 
 #define SET_GLOBAL_DATA(type) typedef mADJValue_c<type> Adj
 #define GLOBAL_DATA Adj::m_member
+#define ADJ(type) mADJValue_c<type>::m_member

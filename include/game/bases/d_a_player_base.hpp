@@ -1,7 +1,6 @@
 #pragma once
 
 #include <game/bases/d_actor.hpp>
-#include <game/bases/d_a_player_data.hpp>
 #include <game/bases/d_a_player_hio.hpp>
 #include <game/bases/d_ac_py_key.hpp>
 #include <game/bases/d_cc.hpp>

@@ -1816,7 +1816,7 @@ void daPlBase_c::getPlayerAccData(PlayerAccData_s &data) {
 }
 
 void daPlBase_c::getPlayerTurnAccData(PlayerTurnAcc_s &bb) {
-    const sPowerChangeData &data = daPlayerData_c::smc_POWER_CHANGE_DATA;
+    const dAcPy_HIO_Base_c &data = ADJ(dAcPy_HIO_Base_c);
     int idx = isStar() ? 1 : 0;
     switch (getPowerChangeType(false)) {
         case POWER_CHANGE_NORMAL:
@@ -1853,9 +1853,9 @@ void daPlBase_c::icePowerChange(int mode) {
 }
 
 void daPlBase_c::airPowerSet() {
-    const sPowerChangeData *data = &daPlayerData_c::smc_POWER_CHANGE_DATA;
+    const dAcPy_HIO_Base_c &data = ADJ(dAcPy_HIO_Base_c);
     u8 idx = isStar() ? 1 : 0;
-    const sAirTurnPowerData &airPowerData = data->mAirPower[idx];
+    const PlayerAirTurnAcc_s &airPowerData = data.mAirPower[idx];
     int dir;
     if (mKey.buttonWalk(&dir)) {
         if (mSpeedF * sc_DirSpeed[dir] < 0.0f) {
