@@ -28,33 +28,6 @@ public:
         virtual void *execute(void *data, u32 folderSig, const char* path) = 0;
     };
 
-    /// @brief A callback class for EGG::Archive::searchInside.
-    /// @unofficial
-    class searchCallback_c {
-    public:
-        /// @brief Constructs a new searchCallback_c.
-        searchCallback_c(callback_c *callback, u8 **files, int numFiles, int fileIdx, u32 folderSig) :
-            mpCallback(callback),
-            mpFiles(files),
-            mNumFiles(numFiles),
-            mFileIdx(fileIdx),
-            mFolderSig(folderSig) {
-        }
-
-        /// @brief The callback function.
-        static void callback(void *cbInfo, void *file, const ARCDirEntry *dirEntry, const char *path);
-
-    private:
-        /// @brief The internal callback function.
-        void callback(void *file, const ARCDirEntry *dirEntry, const char *path);
-
-        callback_c *mpCallback; ///< The file processing callback.
-        u8 **mpFiles; ///< An array of pointers to the data of each loaded resource.
-        int mNumFiles; ///< The number of files in #mpFiles.
-        u32 mFileIdx; ///< The index of the current file in #mpFiles.
-        u32 mFolderSig; ///< The first 4 characters of the current folder.
-    };
-
     /// @brief An archive holder.
     class info_c {
     public:
@@ -245,4 +218,31 @@ private:
     /// @brief The callback for when an archive is scheduled for loading.
     /// @unused
     static void (*mSetCallback)(const char *arcName, EGG::Heap *heap);
+};
+
+
+/// @brief A callback class for EGG::Archive::searchInside.
+class SearchInsideCallback_c {
+public:
+    /// @brief Constructs a new SearchInsideCallback_c.
+    SearchInsideCallback_c(dRes_c::callback_c *callback, u8 **files, int numFiles, int fileIdx, u32 folderSig) :
+        mpCallback(callback),
+        mpFiles(files),
+        mNumFiles(numFiles),
+        mFileIdx(fileIdx),
+        mFolderSig(folderSig) {
+    }
+
+    /// @brief The callback function.
+    static void staticCallback(void *cbInfo, void *file, const ARCDirEntry *dirEntry, const char *path);
+
+private:
+    /// @brief The internal callback function.
+    void callback(void *file, const ARCDirEntry *dirEntry, const char *path);
+
+    dRes_c::callback_c *mpCallback; ///< The file processing callback.
+    u8 **mpFiles; ///< An array of pointers to the data of each loaded resource.
+    int mNumFiles; ///< The number of files in #mpFiles.
+    u32 mFileIdx; ///< The index of the current file in #mpFiles.
+    u32 mFolderSig; ///< The first 4 characters of the current folder.
 };

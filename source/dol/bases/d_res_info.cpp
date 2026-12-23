@@ -119,7 +119,7 @@ dRes_c::info_c::LOAD_STATUS_e dRes_c::info_c::setRes(callback_c *callback) {
     return LOAD_SUCCESS;
 }
 
-void dRes_c::searchCallback_c::callback(void *file, const ARCDirEntry *dirEntry, const char *path) {
+void SearchInsideCallback_c::callback(void *file, const ARCDirEntry *dirEntry, const char *path) {
     if (dirEntry->isDir) {
         // Copy the first 4 characters of the folder name and pad with spaces
         const char *name = dirEntry->name;
@@ -135,8 +135,8 @@ void dRes_c::searchCallback_c::callback(void *file, const ARCDirEntry *dirEntry,
     }
 }
 
-void dRes_c::searchCallback_c::callback(void *cbInfo, void *file, const ARCDirEntry *dirEntry, const char *path) {
-    ((searchCallback_c *) cbInfo)->callback(file, dirEntry, path);
+void SearchInsideCallback_c::staticCallback(void *cbInfo, void *file, const ARCDirEntry *dirEntry, const char *path) {
+    ((SearchInsideCallback_c *) cbInfo)->callback(file, dirEntry, path);
 }
 
 dRes_c::info_c::LOAD_STATUS_e dRes_c::info_c::loadRes(dRes_c::callback_c *callback) {
@@ -154,8 +154,8 @@ dRes_c::info_c::LOAD_STATUS_e dRes_c::info_c::loadRes(dRes_c::callback_c *callba
     if (callback != nullptr) {
         // Use the callback to populate mpFiles
         callback->init(mName);
-        searchCallback_c searchCallback(callback, mpFiles, numFiles, 0, '    ');
-        mpArchive->searchInside(&dRes_c::searchCallback_c::callback, &searchCallback);
+        SearchInsideCallback_c searchCallback(callback, mpFiles, numFiles, 0, '    ');
+        mpArchive->searchInside(&SearchInsideCallback_c::staticCallback, &searchCallback);
     } else {
         // Simply populate mpFiles with the files
         mpArchive->getFileArray(mpFiles, numFiles);
