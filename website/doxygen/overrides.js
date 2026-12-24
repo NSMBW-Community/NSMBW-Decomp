@@ -61,8 +61,6 @@ function createCustomBubble(div, labelContent, shortText, extendedText) {
             const p = document.createElement('p');
             p.textContent = shortText;
             div.parentElement.appendChild(p);
-        } else {
-            div.previousElementSibling.textContent += ' ' + shortText;
         }
     }
 
@@ -407,28 +405,6 @@ if (paramTablePlaceholder != null && paramEntries.some(e => !e.empty)) {
 } else if (paramTablePlaceholder) {
     paramTablePlaceholder.innerHTML = '<em>No parameter fields available.</em>';
 }
-
-////////////////////////////////////////
-// Fix Inherited Types Ignoring Close //
-////////////////////////////////////////
-
-document.querySelectorAll('tr.inherit_header').forEach((header, index, headers) => {
-    const classList = Array.from(header.classList);
-    const pubTypesClass = classList.find(c => c.startsWith('pub_types_'));
-    if (!pubTypesClass) {
-        return;
-    }
-
-    // Try to find the next inherit_header after this one
-    for (let next = header.nextElementSibling; next; next = next.nextElementSibling) {
-        if (next.classList.contains('inherit_header')) {
-            break;
-        }
-
-        // Ensure classes are set
-        next.classList.add('inherit', pubTypesClass);
-    }
-});
 
 //////////////////////////////
 // Generate TOC Dynamically //

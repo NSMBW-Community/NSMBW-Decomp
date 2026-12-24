@@ -539,3 +539,8 @@ div.toc li {
     margin-top: calc(var(--spacing-large) * -1);
     margin-bottom: calc(var(--spacing-medium) * -1);
 }
+
+/* Revert compact submenus */
+.sm-dox ul a,.sm-dox ul a.highlighted,.sm-dox ul a:active,.sm-dox ul a:focus,.sm-dox ul a:hover {
+    line-height: 36px;
+}
