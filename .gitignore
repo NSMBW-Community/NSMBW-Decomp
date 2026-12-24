@@ -28,3 +28,6 @@ objdiff.json
 
 # Clang cache
 .cache/
+
+# Compile command database
+compile_commands.json

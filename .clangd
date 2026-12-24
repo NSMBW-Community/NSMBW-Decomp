@@ -1,0 +1,41 @@
+# Global flags and server settings for all files
+CompileFlags:
+  BuiltinHeaders: QueryDriver
+  Remove:
+    - -*
+  Add:
+    - --target=powerpc-eabi
+    - -DREVOLUTION
+    - -fdeclspec
+    - -Iinclude
+    - -Iinclude/lib
+    - -Iinclude/lib/MSL
+    - -Iinclude/lib/MSL/internal
+    - -Iinclude/lib/revolution/BTE/include
+    - -Iinclude/lib/revolution/BTE/stack/include
+    - -Iinclude/lib/revolution/BTE/stack/btm
+    - -Iinclude/lib/revolution/BTE/bta/include
+    - -Iinclude/lib/revolution/BTE/bta/sys
+    - -Iinclude/lib/revolution/BTE/gki/common
+    - -Iinclude/lib/revolution/BTE/gki/platform
+    - -Wno-invalid-source-encoding
+
+Documentation:
+  CommentFormat: Doxygen
+
+Diagnostics:
+  Suppress: [
+    'template_param_shadow',
+    'operator_new_param_type',
+    'specialization_after_instantiation'
+  ]
+
+---
+# Match C++ source files and .h C++ header files specifically
+If:
+  PathMatch: .*\.(cpp|cxx|cc|hpp|h)
+CompileFlags:
+  Add:
+    - -std=c++11
+    - -xc++
+  Compiler: clang++

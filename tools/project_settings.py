@@ -63,13 +63,16 @@ SLICE_DOL = Path(TOOLDIR, 'slice_dol.py')
 SLICE_REL = Path(TOOLDIR, 'slice_rel.py')
 
 # Relocation aliases
-ALIAS_FILE = Path('alias_db.txt')
+ALIAS_FILE = Path(SLICEDIR, 'alias_db.txt')
 
 # Symbols
-SYMBOL_FILE = Path('syms.txt')
+SYMBOL_FILE = Path(SLICEDIR, 'syms.txt')
 
 # Ninja build script
 NINJA_BUILD_FILE = Path('build.ninja')
+
+# Compile command database
+COMPILE_COMMAND_FILE: Path = Path('compile_commands.json')
 
 # Windows wrapper for non-Windows OSes
 WINDOWS_WRAPPER = 'wibo' if shutil.which('wibo') else 'wine'
