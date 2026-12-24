@@ -6626,7 +6626,7 @@ void dAcPy_c::finalizeState_Cloud() {
 }
 
 float dAcPy_c::getCloudOffsetY() {
-    return dPyMdlMng_c::m_hio.getValue(mPlayerType, 2, mPowerup);
+    return dPyMdlMng_c::m_hio.getMdlOffset(mPlayerType, 2, mPowerup);
 }
 
 void dAcPy_c::setCloudStateMove() {
@@ -9181,45 +9181,45 @@ int dAcPy_c::change_reverse_scale_set() {
     };
     static const ScaleData_s scChangeScaleData[] = {
         {
-                0.6f, 1.0f,
-                0.6f, 1.0f,
-                6.0f
-            },
+            0.6f, 1.0f,
+            0.6f, 1.0f,
+            6.0f
+        },
         {
-                0.36f, 1.0f,
-                0.6f, 1.0f,
-                20.0f
-            },
+            0.36f, 1.0f,
+            0.6f, 1.0f,
+            20.0f
+        },
         {
-                1.0f, 0.6f,
-                1.0f, 0.6f,
-                -10.0f
-            },
+            1.0f, 0.6f,
+            1.0f, 0.6f,
+            -10.0f
+        },
         {
-                0.6f, 1.0f,
-                1.0f, 1.0f,
-                10.0f
-            },
+            0.6f, 1.0f,
+            1.0f, 1.0f,
+            10.0f
+        },
         {
-                1.0f, 0.36f,
-                1.0f, 0.6f,
-                -20.0f
-            },
+            1.0f, 0.36f,
+            1.0f, 0.6f,
+            -20.0f
+        },
         {
-                1.0f, 0.6f,
-                1.0f, 1.0f,
-                -10.0f
-            },
+            1.0f, 0.6f,
+            1.0f, 1.0f,
+            -10.0f
+        },
         {
-                1.0f, 1.0f,
-                1.0f, 1.0f,
-                0.0f
-            },
+            1.0f, 1.0f,
+            1.0f, 1.0f,
+            0.0f
+        },
         {
-                0.0f, 0.0f,
-                0.0f, 0.0f,
-                0.0f
-            }
+            0.0f, 0.0f,
+            0.0f, 0.0f,
+            0.0f
+        }
     };
     if (mChangeTimer != 0) {
         if (m_67 != 7) {
@@ -11170,8 +11170,8 @@ void dAcPy_c::calcModel() {
         yoshi->getModel()->getJointMtx(&mtx, 1);
 
         mtx.concat(mMtx_c::createTrans(
-            dPyMdlMng_c::m_hio.getValue(mPlayerType, 0, mPowerup),
-            dPyMdlMng_c::m_hio.getValue(mPlayerType, 1, mPowerup),
+            dPyMdlMng_c::m_hio.getMdlOffset(mPlayerType, 0, mPowerup),
+            dPyMdlMng_c::m_hio.getMdlOffset(mPlayerType, 1, mPowerup),
             0.0f
         ));
 

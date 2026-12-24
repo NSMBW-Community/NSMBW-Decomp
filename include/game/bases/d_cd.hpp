@@ -51,7 +51,7 @@ public:
             sBgData *mpBg2Data;
             sBgData *mpBg3Data;
             sNextGotoData *mpNextGotos;
-            sMapActorData *mpMapActors;
+            ActorInitDat_s *mpMapActors;
             sBlock8Data *mBlock8;
             sAreaData *mpAreas;
             sRangeData *mpRangeData;
@@ -80,7 +80,7 @@ public:
             int mRailNodeCount;
         };
     };
-    sMapActorData *mMapActorsByArea[MAX_AREAS]; ///< Pointers to the first map actor for an area.
+    ActorInitDat_s *mMapActorsByArea[MAX_AREAS]; ///< Pointers to the first map actor for an area.
     u32 mMapActorCountByArea[MAX_AREAS]; ///< Number of map actors per area.
     u32 mMapActorIdxForArea[MAX_AREAS]; ///< Index of the first map actor for an area.
 };

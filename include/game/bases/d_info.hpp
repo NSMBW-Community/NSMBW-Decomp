@@ -50,7 +50,7 @@ public:
 
     void GetMapEnemyInfo(int, int, enemy_s &);
     void SetMapEnemyInfo(int, int, int, int);
-    void FUN_800bbc40(int, int, int);
+    void SetMapEnemyWalkDir(int, int, dWmEnPath_c::PathDir_e);
 
     void startGame(const dInfo_c::StartGameInfo_s &);
 

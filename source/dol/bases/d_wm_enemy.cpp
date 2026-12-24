@@ -492,7 +492,7 @@ void dWmEnemy_c::updatePathInfo(bool b) {
         int param = ACTOR_PARAM(enemyNo);
         int v = vfc4(mPath.GetPathPointNo(mPath.mpCurrentPoint->mpName));
         info->SetMapEnemyInfo(wNo, param, sNo, v);
-        info->FUN_800bbc40(wNo, param, mPath.mDir1);
+        info->SetMapEnemyWalkDir(wNo, param, mPath.mDir1);
     }
 }
 

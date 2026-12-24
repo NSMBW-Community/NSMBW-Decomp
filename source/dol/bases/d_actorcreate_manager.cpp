@@ -77,7 +77,7 @@ void dActorCreateMng_c::setMapActorCreate_next() {
 
 void dActorCreateMng_c::MapActorInital_set() {
     dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
-    MapActorInitialCreate(
+    ActorCreateInitCheck(
         file->mpMapActors,
         mDeleteVals,
         mSpawnFlags,
@@ -89,7 +89,7 @@ void dActorCreateMng_c::MapActorInital_set() {
 void dActorCreateMng_c::MapActorInital_next() {
     dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
     u8 areaNo = dScStage_c::m_instance->getCurrArea();
-    MapActorInitialCreate(
+    ActorCreateInitCheck(
         file->mMapActorsByArea[areaNo],
         &mDeleteVals[file->mMapActorIdxForArea[areaNo]],
         &mSpawnFlags[file->mMapActorIdxForArea[areaNo]],
@@ -98,7 +98,7 @@ void dActorCreateMng_c::MapActorInital_next() {
     );
 }
 
-bool dActorCreateMng_c::GlobalActorCheck(sMapActorData *data) {
+bool dActorCreateMng_c::GlobalActorCheck(ActorInitDat_s *data) {
     ProfileName i = 0;
     while (l_GoAheadEnemy[i] != ARRAY_LAST(l_GoAheadEnemy)) {
         if (data->mMapActorID == l_GoAheadEnemy[i]) {
@@ -114,15 +114,15 @@ bool dActorCreateMng_c::GlobalActorCheck(sMapActorData *data) {
     return false;
 }
 
-void dActorCreateMng_c::processGroupId(sMapActorData *data, u8 file, u32 mapActorIdx) {
-    dActorGroupIdMng_c::m_instance->process(data, GROUP_ID(data->mParam), file, mapActorIdx);
+void dActorCreateMng_c::processGroupId(ActorInitDat_s *data, u8 file, u32 mapActorIdx) {
+    dActorGroupIdMng_c::m_instance->groupId_entry(data, GROUP_ID(data->mParam), file, mapActorIdx);
 }
 
 bool dActorCreateMng_c::GroupIdCheck(u32 param) {
     return GROUP_ID(param) == 0;
 }
 
-void dActorCreateMng_c::MapActorInitialCreate(sMapActorData *levelData, u16 *deleteVal, u8 *spawnFlags, int mapActorCount, bool isAreaReload) {
+void dActorCreateMng_c::ActorCreateInitCheck(ActorInitDat_s *levelData, u16 *deleteVal, u8 *spawnFlags, u32 mapActorCount, u8 isAreaReload) {
     if (mapActorCount == 0 || levelData == nullptr) {
         return;
     }
@@ -156,7 +156,7 @@ void dActorCreateMng_c::MapActorInitialCreate(sMapActorData *levelData, u16 *del
 
     while (i != mapActorCount) {
         if ((*spawnFlags & dActor_c::ACTOR_SPAWNED) == 0) {
-            dActorData_c *mapActorInfo = dActorData_c::getMapActorInfo(levelData->mMapActorID);
+            ActorData_s *mapActorInfo = dActorData_c::getMapActorInfo(levelData->mMapActorID);
 
             bool globalActor = false;
             bool canSpawn = false;
@@ -220,7 +220,7 @@ void dActorCreateMng_c::MapActorInitialCreate(sMapActorData *levelData, u16 *del
             }
 
             if (spawnActor) {
-                mapActorSpawn(levelData, mapActorInfo, spawnFlags, deleteVal, areaNo);
+                createActor(levelData, mapActorInfo, spawnFlags, deleteVal, areaNo);
             }
         }
 
@@ -359,7 +359,7 @@ void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds
         return;
     }
 
-    sMapActorData *data = file->mMapActorsByArea[areaNo];
+    ActorInitDat_s *data = file->mMapActorsByArea[areaNo];
     if (data == nullptr) {
         return;
     }
@@ -383,7 +383,7 @@ void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds
 
     for (u32 i = 0; i != mapActorCount; i++) {
         if ((*spawnFlags & dActor_c::ACTOR_SPAWNED) == 0) {
-            dActorData_c *mapActorInfo = dActorData_c::getMapActorInfo(data->mMapActorID);
+            ActorData_s *mapActorInfo = dActorData_c::getMapActorInfo(data->mMapActorID);
             spawnActor = false;
             actorCenterX = data->mX + mapActorInfo->mSpawnRangeOffsetX;
             actorCenterY = data->mY - mapActorInfo->mSpawnRangeOffsetY;
@@ -437,7 +437,7 @@ void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds
             }
 
             if (spawnActor) {
-                mapActorSpawn(data, mapActorInfo, spawnFlags, deleteVal, areaNo);
+                createActor(data, mapActorInfo, spawnFlags, deleteVal, areaNo);
             }
         }
 
@@ -499,7 +499,7 @@ float dActorCreateMng_c::addMapObjZposCount_layer2() {
     return res;
 }
 
-dActor_c *dActorCreateMng_c::mapActorSpawn(sMapActorData *data, dActorData_c *info, u8 *spawnFlags, u16 *deleteVal, u8 areaNo) {
+dActor_c *dActorCreateMng_c::createActor(ActorInitDat_s *data, ActorData_s *info, u8 *spawnFlags, u16 *deleteVal, u8 areaNo) {
     if (data->getProfileName() == fProf::DUMMY_ACTOR) {
         return nullptr;
     }

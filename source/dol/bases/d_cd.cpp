@@ -18,7 +18,7 @@ void dCdFile_c::loadCourseData(int fileNo) {
         sizeof(sBgData),
         sizeof(sBgData),
         sizeof(sNextGotoData),
-        sizeof(sMapActorData),
+        sizeof(ActorInitDat_s),
         sizeof(sBlock8Data),
         sizeof(sAreaData),
         sizeof(sRangeData),
@@ -47,7 +47,7 @@ void dCdFile_c::loadCourseData(int fileNo) {
     u32 count = mMapActorCount;
     if (count != 0) {
         // This assumes that the actor creates are sorted by area already.
-        sMapActorData *currCreate = mpMapActors;
+        ActorInitDat_s *currCreate = mpMapActors;
         for (int i = 0; i < count; i++) {
             u8 n = currCreate->mAreaNo;
             if (n < MAX_AREAS) {

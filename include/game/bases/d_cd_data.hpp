@@ -116,8 +116,7 @@ union sNextGotoData {
     u8 mData[20];
 };
 
-/// @unofficial
-struct sMapActorData {
+struct ActorInitDat_s {
 
     ProfileName getProfileName() {
         return dActorData_c::getMapActorInfo(mMapActorID)->mProfileName;
