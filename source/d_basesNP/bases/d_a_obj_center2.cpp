@@ -46,18 +46,18 @@ int daObjCenter2_c::create() {
     if (m_flag_keep[1] != 0 && dSwitchFlagMng_c::m_instance->mFlag & m_flagbit_keep) {
         if (mRotationMode == MODE_BACK_AND_FORTH) {
             mAngle.z = mHomeRotation + l_EnMuki[mRotDir] * (ACTOR_PARAM(TargetRotationOffset) * 0x1000);
-            mStateMgr.changeState(StateID_GoAim);
+            changeState(StateID_GoAim);
             return SUCCEEDED;
         } else if (mRotationMode == MODE_PERMANENT) {
             mRotDir ^= 1;
         }
     }
     if (mRotationMode == MODE_BACK_AND_FORTH) {
-        mStateMgr.changeState(StateID_ReturnHome);
+        changeState(StateID_ReturnHome);
     } else if (mRotationMode == MODE_PERMANENT) {
-        mStateMgr.changeState(StateID_Move);
+        changeState(StateID_Move);
     } else {
-        mStateMgr.changeState(StateID_GoAim);
+        changeState(StateID_GoAim);
     }
     return SUCCEEDED;
 }
@@ -107,7 +107,7 @@ void daObjCenter2_c::finalizeState_ReturnHome() {}
 
 void daObjCenter2_c::executeState_ReturnHome() {
     if (dSwitchFlagMng_c::m_instance->mFlag & mEventMask) {
-        mStateMgr.changeState(StateID_GoAim);
+        changeState(StateID_GoAim);
         return;
     }
 
@@ -141,13 +141,13 @@ void daObjCenter2_c::finalizeState_GoAim() {}
 void daObjCenter2_c::executeState_GoAim() {
     if (mRotationMode == MODE_BACK_AND_FORTH) {
         if ((dSwitchFlagMng_c::m_instance->mFlag & mEventMask) == 0) {
-            mStateMgr.changeState(StateID_ReturnHome);
+            changeState(StateID_ReturnHome);
             return;
         }
     } else if (mAngle.z == mTargetRotation && dSwitchFlagMng_c::m_instance->mFlag & mEventMask) {
         mHomeRotation += l_EnMuki[mRotDir] * (ACTOR_PARAM(TargetRotationOffset) * 0x1000);
         // Restart the state to start another rotation.
-        mStateMgr.changeState(StateID_GoAim);
+        changeState(StateID_GoAim);
         return;
     }
 

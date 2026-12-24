@@ -30,7 +30,7 @@ int daRemoDoor_c::create() {
     mVisibleAreaOffset.y = 40.0f;
     mVisibleAreaSize.x = 96.0f;
     mVisibleAreaSize.y = 80.0f;
-    mStateMgr.changeState(StateID_OpenReady);
+    changeState(StateID_OpenReady);
     return SUCCEEDED;
 }
 
@@ -59,7 +59,7 @@ void daRemoDoor_c::finalizeState_OpenReady() {}
 void daRemoDoor_c::executeState_OpenReady() {
     // [Oversight: the player number check never fails]
     if (daPyMng_c::getCtrlPlrNo() < 4 && dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) >= 0x2000) {
-        mStateMgr.changeState(StateID_Open);
+        changeState(StateID_Open);
     }
 }
 
@@ -80,7 +80,7 @@ void daRemoDoor_c::executeState_Open() {
     // [Oversight: the player number check never fails]
     if (mAngle.y == mAng(0x8000) && daPyMng_c::getCtrlPlrNo() < 4 &&
         dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) <= 0x1000) {
-            mStateMgr.changeState(StateID_Close);
+            changeState(StateID_Close);
     }
 }
 
@@ -98,7 +98,7 @@ void daRemoDoor_c::executeState_Close() {
     }
     mAngle.y = newAngle;
     if (mAngle.y == mAng(0)) {
-        mStateMgr.changeState(StateID_OpenReady);
+        changeState(StateID_OpenReady);
     }
 }
 

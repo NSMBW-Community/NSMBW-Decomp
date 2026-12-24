@@ -25,7 +25,7 @@ int daBossDemo_c::create() {
 
     dActorMng_c::m_instance->mpCurrBossDemo = this;
     initialize();
-    mStateMgr.changeState(StateID_Ready);
+    changeState(StateID_Ready);
     mStateMgr.refreshState();
     return SUCCEEDED;
 }
@@ -123,7 +123,7 @@ void daBossDemo_c::executeState_Ready() {
     }
 
     if (mBossID != BASE_ID_NULL && checkBattleStDemo() && demoScroll()) {
-        mStateMgr.changeState(StateID_BattleStDemo);
+        changeState(StateID_BattleStDemo);
     }
 }
 
@@ -144,7 +144,7 @@ void daBossDemo_c::initializeState_BattleIn() {
 void daBossDemo_c::finalizeState_BattleIn() {}
 void daBossDemo_c::executeState_BattleIn() {
     if (checkBattleEdDemo()) {
-        mStateMgr.changeState(StateID_BattleEdDemo);
+        changeState(StateID_BattleEdDemo);
     }
 }
 

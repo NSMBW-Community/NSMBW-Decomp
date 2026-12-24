@@ -114,14 +114,14 @@ int daIceBall_c::create() {
 
     mHitEntity = false;
     mStartPos = mPos;
-    mStateMgr.changeState(StateID_FireMove);
+    changeState(StateID_FireMove);
 
     return SUCCEEDED;
 }
 
 int daIceBall_c::execute() {
     if (mHitEntity && !isState(StateID_Kill)) {
-        mStateMgr.changeState(StateID_Kill);
+        changeState(StateID_Kill);
     }
     mStateMgr.executeState();
     lightProc();
@@ -183,7 +183,7 @@ void daIceBall_c::lightProc() {
 void daIceBall_c::setEatTongue(dActor_c *actor) {
     this->removeCc();
 
-    mStateMgr.changeState(StateID_EatIn);
+    changeState(StateID_EatIn);
 }
 
 bool daIceBall_c::bgCheck() {
@@ -222,7 +222,7 @@ void daIceBall_c::ccCallback_Iceball(dCc_c *self, dCc_c *other) {
             }
 
             if (thisIceball->isState(StateID_FireMove)) {
-                thisIceball->mStateMgr.changeState(StateID_Move);
+                thisIceball->changeState(StateID_Move);
                 return;
             }
         }
@@ -382,7 +382,7 @@ void daIceBall_c::executeState_FireMove() {
 
     // Jump back up if we hit the ground
     if (mBc.mFlags & dBc_c::FLAG_FOOT) {
-        mStateMgr.changeState(StateID_Move);
+        changeState(StateID_Move);
         return;
     }
 
@@ -474,7 +474,7 @@ void daIceBall_c::finalizeState_EatIn() {}
 void daIceBall_c::executeState_EatIn() {
     EffectManager_c::SetIceBallEffect(&mPos);
     if (mEatState == EAT_STATE_EATEN) {
-        mStateMgr.changeState(StateID_EatNow);
+        changeState(StateID_EatNow);
     }
 }
 
