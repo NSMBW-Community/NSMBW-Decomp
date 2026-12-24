@@ -331,7 +331,7 @@ public:
     /// @unofficial
     enum BgCross2_e {
         BGC_SEMISOLID = BIT_FLAG(0),
-        BGC_LIFT = BIT_FLAG(1), ///< [Figure out a better name for this].
+        BGC_LIFT = BIT_FLAG(1), ///< @todo Figure out a better name for this.
         BGC_HANG_ROPE = BIT_FLAG(2),
         BGC_AUTOSLIP = BIT_FLAG(3),
         BGC_36 = BIT_FLAG(4),
@@ -373,7 +373,7 @@ public:
         STATUS_OUT_OF_PLAY, ///< The player is in a bubble or has died.
         STATUS_ALL_DOWN_FADE, ///< All players have died and the screen is transitioning.
         STATUS_STUNNED, ///< Stunned by electric shock or ice.
-        STATUS_07, ///< [Ice related]
+        STATUS_07, ///< @todo Ice related
         STATUS_QUAKE, ///< The player was stunned by an earthquake.
         STATUS_JUMP = 0x0a, ///< The player is jumping.
         STATUS_CAN_PENGUIN_SLIDE, ///< If the player can start sliding as a penguin.
@@ -388,7 +388,7 @@ public:
         STATUS_BIG_JUMP, ///< The player is doing a jump on a spring or another player.
         STATUS_SPRING_JUMP, ///< The player is doing a jump on a springboard.
         STATUS_PLAYER_JUMP, ///< The player is doing a jump on another player.
-        STATUS_17, ///< [Dokan related]
+        STATUS_17, ///< @todo Dokan related
         STATUS_THROW, ///< The player is throwing something.
         STATUS_KANI_WALK, ///< The player is doing a crab walk on a cliff.
         STATUS_SLOPE_HEAD_PUSH_L, ///< The player cannot move further left on a slope because of a ceiling.
@@ -399,7 +399,7 @@ public:
         STATUS_SPIN_HIP_ATTACK_FALL, ///< The player is falling while doing a down spin.
         STATUS_SPIN_HIP_ATTACK_LANDED,
         STATUS_SPIN_HIP_ATTACK_LANDING,
-        STATUS_PRESS_ATTACH, ///< The player is is attached to a enemy while ground pounding or doing a down spin. [Used for the big goombas].
+        STATUS_PRESS_ATTACH, ///< The player is is attached to a enemy while ground pounding or doing a down spin. @decompnote{Used for the big goombas.}
         STATUS_HIP_ATTACK_DAMAGE_PLAYER, ///< The player was ground pounded by another player.
         STATUS_24,
         STATUS_PROPEL = 0x26, ///< The player is flying with the propeller suit.
@@ -407,7 +407,7 @@ public:
         STATUS_PROPEL_SLOW_FALL = 0x29, ///< The player will fall slowly while spinning down with the propeller suit.
         STATUS_PROPEL_NO_ROLL, ///< Don't rotate the player because of the propeller suit.
         STATUS_SPIN, ///< The player is spinning, either from a spin jump, a propeller spin (upwards or downwards) or screw spinning.
-        STATUS_IS_SPIN_HOLD_REQ, ///< If the player spins, stay in place. [Used for the twisting screws].
+        STATUS_IS_SPIN_HOLD_REQ, ///< If the player spins, stay in place. @decompnote{Used for the twisting screws.}
         STATUS_TWIRL, ///< The player is twirling in midair.
         STATUS_WAS_TWIRL, ///< The player was twirling in midair the previous frame.
         STATUS_SLIP_ACTIVE = 0x30, ///< The player is sliding.
@@ -419,14 +419,14 @@ public:
         STATUS_TARZAN_ROPE,
         STATUS_KANI_HANG, ///< The player is hanging from a cliff.
         STATUS_KANI_HANG_ANIMATION, ///< The player is animating into the hanging pose on a cliff.
-        STATUS_39, ///< [Swim related]
+        STATUS_39, ///< @todo Swim related
         STATUS_SWIM, ///< The player is swimming.
         STATUS_PENGUIN_SWIM, ///< The player is swimming with the penguin suit.
         STATUS_PENGUIN_SLIDE, ///< The player is sliding with the penguin suit.
         STATUS_PENGUIN_SLIDE_JUMP, ///< The player is doing a penguin slide jump.
-        STATUS_INITIAL_SLIDE, ///< The player is in an initial slide action. [Used in 6-6 to slide all the way down automatically].
+        STATUS_INITIAL_SLIDE, ///< The player is in an initial slide action. @decompnote{Used in 6-6 to slide all the way down automatically.}
         STATUS_PENGUIN_RECOIL, ///< The player is bouncing back after hitting an enemy that cannot be killed by a penguin slide.
-        STATUS_40, ///< [Water jump?]
+        STATUS_40, ///< @todo Water jump?
         STATUS_SWIM_AGAINST_JET_H, ///< The player is swimming against a horizontal water jet stream.
         STATUS_SWIM_AGAINST_JET_V, ///< The player is swimming against a vertical water jet stream.
         STATUS_WIND_AIRBORNE, ///< The player is airborne while in a wind zone.
@@ -499,8 +499,8 @@ public:
         STATUS_8A,
         STATUS_QUAKE_BIG, ///< A big quake that stuns the player was triggered.
         STATUS_QUAKE_SMALL, ///< A small quake that makes the player do a hop was triggered.
-        STATUS_8D, ///< [Cannon shot related]
-        STATUS_8E, ///< [Cannon shot related]
+        STATUS_8D, ///< @todo Cannon shot related
+        STATUS_8E, ///< @todo Cannon shot related
         STATUS_CAN_LAND, ///< The player can land on Yoshi or another player.
         STATUS_91 = 0x91,
         STATUS_92,
@@ -521,7 +521,7 @@ public:
         STATUS_A2,
         STATUS_A3,
         STATUS_A4,
-        STATUS_A5, ///< [Jump moving up?]
+        STATUS_A5, ///< @todo Jump moving up?
         STATUS_FIREBALL_PREPARE_SHOOT, ///< The player is about to shoot a fireball.
         STATUS_A7,
         STATUS_A8,
@@ -531,7 +531,7 @@ public:
         STATUS_FOLLOW_MAME_KURIBO, ///< Mini Goombas are attached to the player.
         STATUS_IS_PENGUIN, ///< The player is in the penguin suit.
         STATUS_HIP_ATTACK, ///< The player is in the ground pound action and is not yet about to stand back up.
-        STATUS_B3 = 0xb3, /// [Yoshi only?]
+        STATUS_B3 = 0xb3, ///< @todo Yoshi only?
         STATUS_ABOUT_TO_BE_DELETED = 0xb5,
         STATUS_ITEM_KINOPIO_DISPLAY_OUT,
         STATUS_B7,
@@ -1327,7 +1327,7 @@ public:
     static const float scDokanInMoveSpeed;
     static const float scDokanWaitAnmFixFrame;
 
-    // [Inofficial constants]
+    // [Unofficial constants]
 
     /// Number of walking frames before being able to enter a pipe.
     /// @see mDokanCounterL, mDokanCounterR

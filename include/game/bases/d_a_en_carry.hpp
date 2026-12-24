@@ -1,7 +1,7 @@
 #include <game/bases/d_enemy.hpp>
 
 /// @brief A carryable enemy.
-/// [As opposed to dEnemyCarry_c, this class is used a bit more widely.]
+/// @decompnote{As opposed to dEnemyCarry_c, this class is used a bit more widely.}
 /// @statetable
 /// @ingroup bases
 class daEnCarry_c : public dEn_c {

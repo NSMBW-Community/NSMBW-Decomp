@@ -191,7 +191,7 @@ protected:
      * @return If the heap creation was successful.
      */
     virtual bool entryFrmHeapNonAdjust(u32 size, EGG::Heap *parentHeap);
-    virtual bool createHeap(); ///< [Does nothing]. @unused
+    virtual bool createHeap(); ///< Creates the heap for the base. @decompnote{Does nothing in the final game.} @unused
 
     virtual ~fBase_c(); ///< Destroys the base.
 

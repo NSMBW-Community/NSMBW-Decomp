@@ -30,7 +30,7 @@ public:
 
     static void initGame(); ///< Initializes the entire player state.
     static void initStage(); ///< Initializes the per-stage player state.
-    static void exitStage(); ///< To be called after destructing the stage. [Does nothing].
+    static void exitStage(); ///< To be called after destructing the stage. @decompnote{Does nothing}.
     static void courseIn(); ///< Spawns in the players.
     static void setDefaultParam(); ///< Initializes the player references, lives, coins and score.
 

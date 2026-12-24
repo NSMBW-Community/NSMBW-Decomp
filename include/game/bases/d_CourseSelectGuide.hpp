@@ -166,7 +166,7 @@ private:
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrLeft;
     /// @brief The state manager for the right arrow for the map view.
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrRight;
-    /// @brief The state manager for darkening the course view. [Unused?]
+    /// @brief The state manager for darkening the course view. @unused
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrShadow;
     /// @brief The state manager for the button legends during the map view.
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrScrollGuide;

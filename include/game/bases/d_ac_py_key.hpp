@@ -54,7 +54,7 @@ public:
     u8 mActiveShakeJump; ///< Whether a shake is active this frame.
     bool mActionTriggered; ///< Set if eat, fire or jump is triggered.
     int mShakeCooldown; ///< Cooldown counter for shake events.
-    int m_20; ///< [Unused].
+    int m_20; ///< @unused
 
     // [Were these meant to be static?]
     int mJumpTriggeredHistory[4][10]; ///< Stores the last 10 frames of jump events for each remote.
