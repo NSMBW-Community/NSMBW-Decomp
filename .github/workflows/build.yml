@@ -4,37 +4,22 @@ on: [push, pull_request_target]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   ci:
     runs-on: windows-2022
+    # PR builds have access to the secrets, wait for a maintainer to approve the run
+    environment: ${{ github.event_name == 'pull_request_target' && 'pr-build' || 'ci' }}
     steps:
-      - name: Get merge commit SHA
-        if: github.ref == 'refs/heads/master' && github.event_name == 'pull_request_target'
-        uses: actions/github-script@v7
-        id: pr
+      - name: Checkout repo
+        uses: actions/checkout@v7
         with:
-          script: |
-            const { data: pullRequest } = await github.rest.pulls.get({
-              ...context.repo,
-              pull_number: context.payload.pull_request.number,
-            });
-            return pullRequest
-
-      - name: Checkout repo (PR)
-        if: github.ref == 'refs/heads/master' && github.event_name == 'pull_request_target'
-        uses: actions/checkout@v4
-        with:
-          ref: ${{fromJSON(steps.pr.outputs.result).merge_commit_sha}}
-
-      - name: Checkout repo (non-PR)
-        if: github.event_name != 'pull_request_target'
-        uses: actions/checkout@v4
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          allow-unsafe-pr-checkout: true
 
       - name: Setup python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.14'
 
@@ -75,7 +60,7 @@ jobs:
           ./objdiff-cli.exe report generate | Out-File -Append -Encoding UTF8 ./bin/report.json
 
       - name: Upload progress artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: SMNP01-report
           path: bin/report.json
@@ -86,15 +71,16 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: true
+          persist-credentials: false
 
       - name: Setup python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.14'
 
       - name: Generate documentation
         run: |
@@ -129,7 +115,10 @@ jobs:
 
   deploy:
     needs: generate_docs
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request_target'
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
