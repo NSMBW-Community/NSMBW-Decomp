@@ -129,7 +129,7 @@ int daIce_c::create() {
 
 void daIce_c::createMdl() {
     int iceType = ACTOR_PARAM(IceType);
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
 
     mResFileMdl = dResMng_c::m_instance->getRes("ice", "g3d/ice.brres");
     const static char *cs_ice_mdl_name[daIce_c::ICE_TYPE_COUNT] = {

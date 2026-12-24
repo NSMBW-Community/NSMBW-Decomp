@@ -43,7 +43,7 @@ void daWmCannon_c::setClipSphere() {
 }
 
 void daWmCannon_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
 
     nw4r::g3d::ResFile resFile = dResMng_c::m_instance->getRes("cobCannon", "g3d/model.brres");
     nw4r::g3d::ResMdl resMdl = resFile.GetResMdl("cobCannon");

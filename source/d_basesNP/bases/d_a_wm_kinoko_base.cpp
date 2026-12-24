@@ -59,7 +59,7 @@ int daWmKinokoBase_c::doDelete() {
 void daWmKinokoBase_c::createModel() {
     setResNames();
 
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mResFile = dResMng_c::m_instance->getRes(mpResFileName, "g3d/model.brres");
     mAnimResFile = dResMng_c::m_instance->getRes("cobKinokoRed", "g3d/model.brres");
 

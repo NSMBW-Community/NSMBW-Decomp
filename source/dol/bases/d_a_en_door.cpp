@@ -125,7 +125,7 @@ int daEnDoor_c::create() {
 }
 
 void daEnDoor_c::allocate() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     createMdl();
     mAllocator.adjustFrmHeap();
 }

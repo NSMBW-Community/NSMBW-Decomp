@@ -8,5 +8,11 @@ public:
     virtual ~dHeapAllocator_c();
 
     size_t adjustFrmHeap();
-    EGG::FrmHeap *createFrmHeap(size_t size, EGG::Heap *parent, const char *name, size_t align);
+
+    EGG::FrmHeap *createFrmHeap(
+        size_t size = -1,
+        EGG::Heap *parent = mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT],
+        const char *name = nullptr,
+        size_t align = 0x20
+    );
 };

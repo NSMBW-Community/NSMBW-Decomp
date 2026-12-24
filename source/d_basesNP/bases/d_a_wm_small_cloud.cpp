@@ -75,7 +75,7 @@ int daWmSmallCloud_c::doDelete() {
 }
 
 void daWmSmallCloud_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
 
     char buffer[10];
     sprintf(buffer, "CS_W%d", dScWMap_c::m_WorldNo + 1);

@@ -64,7 +64,7 @@ int daEnTogezoBase_c::create() {
 }
 
 void daEnTogezoBase_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], 0, 0x20);
+    mAllocator.createFrmHeap();
 
     mTogezoResFile = dResMng_c::m_instance->getRes("togezo", "g3d/togezo.brres");
     nw4r::g3d::ResMdl mdl = mTogezoResFile.GetResMdl("togezo");

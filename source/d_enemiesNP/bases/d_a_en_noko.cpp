@@ -82,7 +82,7 @@ int daEnNoko_c::create() {
 }
 
 void daEnNoko_c::createModel() {
-    mNokoAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mNokoAllocator.createFrmHeap();
 
     mNokoResFile = dResMng_c::m_instance->getRes("nokonokoA", "g3d/nokonokoA.brres");
 

@@ -46,7 +46,7 @@ daEnShell_c::~daEnShell_c() {
 }
 
 void daEnShell_c::createShell(const char *arcName, const char *resPath, const char *modelName, const char *anmTexName, float animFrame) {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
 
     mResFile = dResMng_c::m_instance->getRes(arcName, resPath);
     nw4r::g3d::ResMdl mdl = mResFile.GetResMdl(modelName);
