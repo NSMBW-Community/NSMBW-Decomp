@@ -23,7 +23,7 @@ enum Mode_e {
     MODE_COUNT
 };
 
-static const Type_e scTypeBaseTable[] = {
+static const Type_e scTypeBaseTable[TYPE_COUNT] = {
     MARIO,
     LUIGI,
     BLUE_TOAD,
