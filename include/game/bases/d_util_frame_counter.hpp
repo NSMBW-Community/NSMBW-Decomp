@@ -63,7 +63,7 @@ public:
     bool getFinished() const { return m_finished; }
 
 private:
-    /// @brief The current frame in the interval [start, end].
+    /// @brief The current frame in the interval <tt>[start, end]</tt>.
     /// @details Initialized to the start frame by #init and/or #play.
     /// Updated based on the update rate and type behavior in #calc.
     /// Can optionally be set manually with #setFrame.

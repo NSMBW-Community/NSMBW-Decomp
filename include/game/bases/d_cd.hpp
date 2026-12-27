@@ -86,7 +86,8 @@ public:
 };
 
 /// @brief Current course data holder.
-/// A course is made up of multiple files [Reggie terminology: "areas"] - see dCdFile_c.
+/// @details The course data is made up of multiple course data files (see dCdFile_c).
+/// @decompnote{Course data files are known as areas in Reggie.}
 class dCd_c {
 public:
     dCd_c() { m_instance = this; }

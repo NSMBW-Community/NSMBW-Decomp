@@ -109,8 +109,7 @@ protected:
     fArcLoad_c *mpArcList; ///< See [Unused Content](#unused-content). @unused
     fLiMgBa_c mBaseLinks; ///< See [Unused Content](#unused-content). @unused
 
-    // [No p because of the string "fBase_c::mHeap"]
-    EGG::FrmHeap *mHeap; ///< The base's dedicated heap. @unused
+    EGG::FrmHeap *mpHeap; ///< The base's dedicated heap. @unused
 
 public:
     fBase_c(); ///< Constructs a new base.

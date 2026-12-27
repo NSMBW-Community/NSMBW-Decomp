@@ -289,8 +289,8 @@ public:
     float mAirSpeedMaxY; ///< The maximum Y speed before entering a liquid.
     float mAirMaxFallSpeed; ///< The maximum fall speed before entering a liquid.
     u32 mFlags; ///< Flags for this actor. See FLAGS_e.
-    u16 mTimer1; ///< [Used in EN_HATENA_BALLON, for example]
-    u16 mTimer2; ///< [Used in EN_HATENA_BALLON, for example]
+    u16 mTimer1; ///< @decompnote{Used in EN_HATENA_BALLON, for example.}
+    u16 mTimer2; ///< @decompnote{Used in EN_HATENA_BALLON, for example.}
 
     /// @brief Hit cooldown timers for each player.
     /// This is used to prevent, for example, a thrown shell from hitting

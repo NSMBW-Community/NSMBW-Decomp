@@ -22,7 +22,7 @@ private:
         float getX() const { return mPos.x; }
         float getY() const { return mPos.y; }
 
-        Entry_c *mpSelf; ///< A pointer to this entry. [Not sure why this is needed, always points to itself.]
+        Entry_c *mpSelf; ///< A pointer to this entry. @decompnote{Not sure why this is needed, always points to itself.}
         mVec3_c mPos; ///< The position of the related rotation controller.
         short mRotation; ///< The saved target rotation of the related rotation controller.
         u8 mRotationID; ///< The rotation ID of the related rotation controller.

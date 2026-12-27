@@ -174,7 +174,7 @@ public:
     s8 getContinue(int player) const; ///< Gets @p player 's continue count.
 
     void setStockItem(int item, s8 count); ///< Sets the inventory amount for the given item.
-    inline s8 getStockItem(int item) { return mStockItemCount[item]; } // [why was this inlined?]
+    inline s8 getStockItem(int item) { return mStockItemCount[item]; } ///< Gets the inventory amount for the given item.
 
     /// @brief Checks if the completion flag(s) for the given world is set. See WORLD_COMPLETION_e.
     u8 isWorldDataFlag(int world, u8 flag) const;
@@ -289,7 +289,7 @@ private:
     u8 mDeathCount[WORLD_COUNT][STAGE_COUNT];
     u8 mDeathCountSwitch; ///< The death count for the worldmap switch variant of World 3-4. See #mDeathCount.
 
-    u8 pad[0x13]; // [Aligns the data to 32]
+    u8 mPad[0x13]; ///< @decompnote{Aligns the data to 32 bits.}
     u32 mChecksum; ///< The CRC32 checksum of the above data.
 
     /// @brief The default character for each player.

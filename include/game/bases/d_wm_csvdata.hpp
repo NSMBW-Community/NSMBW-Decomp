@@ -111,9 +111,9 @@ public:
         char mFlagDataSecret[MAX_FLAG_DATA_COUNT][MAX_FLAG_DATA_LEN]; ///< The point flag data for the secret exit.
         int mFlagDataNumRegular; ///< The number of entries in mFlagDataRegular.
         int mFlagDataNumSecret; ///< The number of entries in mFlagDataSecret.
-        u32 mFlags; ///< A bitfield of PointFlag_e values.
-        u8 mParam; ///< A parameter value for the point. @decompnote{Seems to only be used for "anchor[0-9]" / "anchor[xy][0-9]" points}.
-        u32 mFlagsEnemy; ///< A bitfield of EnemyFlag_e values.
+        u32 mFlags; ///< A bitfield of Flag1_e values.
+        u8 mParam; ///< A parameter value for the point. @decompnote{Seems to only be used for <tt>anchor[0-9]</tt> / <tt>anchor[xy][0-9]</tt> points.}
+        u32 mFlagsEnemy; ///< A bitfield of Flag2_e values.
         u8 m_1bc;
     };
 

@@ -52,7 +52,7 @@ private:
     cOwnerSetNd_c* mpRoot; ///< The first element of the set.
 };
 
-/// @brief [Looks like a badly stripped assert].
+/// @decompnote{Looks like a badly stripped assert.}
 /// @ingroup clib
 /// @unofficial
 void UNK_80161880();

@@ -6,7 +6,7 @@
 /// @unofficial
 enum MAP_ACTOR_INFO_FLAG_e {
     ACTOR_CREATE_GLOBAL = BIT_FLAG(1), ///< The actor spawns regardless of its distance to the camera.
-    ACTOR_CREATE_UNK_4 = BIT_FLAG(2), ///< [Seemingly only used for sprites that mess with the camera (Zoom, Scroll Limiters).]
+    ACTOR_CREATE_UNK_4 = BIT_FLAG(2), ///< @todo Seemingly only used for sprites that mess with the camera (Zoom, Scroll Limiters).
     ACTOR_CREATE_MAPOBJ = BIT_FLAG(3), ///< Identifies the actor as a map object (blocks, surfaces and decorations) rather than an enemy.
     ACTOR_CREATE_GROUPABLE = BIT_FLAG(4) ///< Allows the actor to be managed by a Group Controller if a valid Group ID is provided.
 };

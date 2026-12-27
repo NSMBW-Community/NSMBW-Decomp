@@ -78,7 +78,7 @@ public:
     int mCharIDs[4];
     bool mIsWorldSelect; ///< Whether the World Select Menu is being displayed.
     u8 pad7[0x1e];
-    bool mClearCyuukan; ///< Clear the checkpoint data if this is @p true. [Used for the backdoor entrance of 7-C]
+    bool mClearCyuukan; ///< Clear the checkpoint data if this is @p true. @decompnote{Used for the backdoor entrance of 7-Castle.}
     int mDisplayCourseWorld;
     int mDisplayCourseNum;
     u8 pad8[0x14];

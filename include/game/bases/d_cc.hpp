@@ -282,12 +282,12 @@ public:
     dActor_c *mpOwner; ///< The actor this collider belongs to.
     dActor_c *mpFriendActor; ///< A second actor that this collider will not collide with.
 
-    u32 unk2; ///< [Unused (?)].
+    u32 mUnk; ///< @unused
 
     dCc_c *mpNext; ///< The next collider in the list.
     dCc_c *mpPrev; ///< The previous collider in the list.
 
-    u32 mCanBounce; ///< [used by Giant Wigglers to allow jumping].
+    u32 mCanBounce; ///< @decompnote{Used by Giant Wigglers to allow jumping.}
 
     sCcDatNewF mCcData; ///< The collision data of this collider.
 

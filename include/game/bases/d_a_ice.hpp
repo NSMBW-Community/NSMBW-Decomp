@@ -171,7 +171,7 @@ public:
     dIceMng_c *getManager(); ///< Gets the ice manager of the parent enemy.
 
     bool checkUnderBreak(dActor_c *actor); ///< Checks whether a falling block hits a player / Yoshi from above and causes daPlBase_c::DAMAGE_HEAD_BONK.
-    bool checkUpperBreak(dActor_c *actor); ///< Checks whether an actor landing on the block breaks it. [Always false].
+    bool checkUpperBreak(dActor_c *actor); ///< Checks whether an actor landing on the block breaks it. @decompnote{Always returns @p false.}
     bool checkSideBreak(dActor_c *actor, int direction); ///< Checks whether a thrown block hits a player / Yoshi from the side and causes daPlBase_c::DAMAGE_HIP_ATTACK.
 
     void breakEffect(); ///< Plays the break effect.

@@ -39,7 +39,7 @@ public:
     u8 mRotationMode; ///< The rotation mode. See RotationMode_e.
     u8 mRotDir; ///< The rotation direction. See DIRECTION_LR_e (right = clockwise, left = counter-clockwise).
     u8 mRotationID; ///< The rotation ID to be set on the affected objects.
-    u8 mZoomControl; ///< Whether the zoom level is controlled by the rotation controller. [Unknown what 1 and 2 mean].
+    u8 mZoomControl; ///< Whether the zoom level is controlled by the rotation controller. @todo Figure out the meaning of values 1 and 2.
 
     ACTOR_PARAM_CONFIG(RotationID, 0, 8); ///< @copydoc mRotationID
     ACTOR_PARAM_CONFIG(RotateShock, 8, 1); ///< Shakes the screen when the rotation is complete.

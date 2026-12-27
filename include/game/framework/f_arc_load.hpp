@@ -5,7 +5,7 @@
 /// @ingroup framework
 /// @unused
 class fArcLoad_c {
-    ///< @unofficial
+    /// @unofficial
     enum Status_e {
         STATUS_UNLOADED,
         STATUS_LOADING,
@@ -18,9 +18,9 @@ class fArcLoad_c {
     u8 mPad[6];
     s16 mUnknown;
 
-    virtual void vf_0x8(); ///< [Stripped out of binary]. @unofficial @unused
-    virtual int loadArc(const char *); ///< [Stripped out of binary]. @unofficial @unused
-    virtual void deleteArc(const char *); ///< [Stripped out of binary]. @unofficial @unused
+    virtual void vf_0x8(); ///< @decompnote{Stripped out of binary.} @unofficial @unused
+    virtual int loadArc(const char *); ///< @decompnote{Stripped out of binary.} @unofficial @unused
+    virtual void deleteArc(const char *); ///< @decompnote{Stripped out of binary.} @unofficial @unused
 
 public:
     void arcListDelete(); ///< @unused @todo Document this method.

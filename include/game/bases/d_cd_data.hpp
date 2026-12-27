@@ -3,10 +3,11 @@
 #include <types.h>
 #include <game/bases/d_actor_data.hpp>
 #include <game/mLib/m_vec.hpp>
+/// @file
 
 #define CD_BLOCK_COUNT 14
 
-// @unofficial
+/// @unofficial
 struct sBlockInfo {
     u32 mOffset;
     u32 mSize;

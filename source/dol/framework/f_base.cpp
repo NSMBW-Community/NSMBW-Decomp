@@ -147,8 +147,8 @@ void fBase_c::postDelete(MAIN_STATE_e state) {
         fManager_c::m_deleteManage.removeLineNode(&mMng.mMainNode);
 
         // Delete the heap
-        if (mHeap != nullptr) {
-            mHeap->destroy();
+        if (mpHeap != nullptr) {
+            mpHeap->destroy();
         }
 
         // Unload arc list if it exists
@@ -324,7 +324,7 @@ fBase_c *fBase_c::getConnectBrNext() const {
 bool fBase_c::entryFrmHeap(u32 size, EGG::Heap *parentHeap) {
 
     // Check if heap was already set
-    if (mHeap != nullptr) {
+    if (mpHeap != nullptr) {
         return true;
     }
 
@@ -345,7 +345,7 @@ bool fBase_c::entryFrmHeap(u32 size, EGG::Heap *parentHeap) {
             } else {
                 heapSize = mHeap::adjustFrmHeap(newHeap);
                 if (size == heapSize) {
-                    mHeap = newHeap;
+                    mpHeap = newHeap;
                     return true;
                 }
             }
@@ -384,7 +384,7 @@ bool fBase_c::entryFrmHeap(u32 size, EGG::Heap *parentHeap) {
                     mHeap::destroyFrmHeap(largerHeap);
                 } else {
                     mHeap::adjustFrmHeap(largerHeap);
-                    mHeap = largerHeap;
+                    mpHeap = largerHeap;
                     return true;
                 }
 
@@ -396,7 +396,7 @@ bool fBase_c::entryFrmHeap(u32 size, EGG::Heap *parentHeap) {
     }
 
     if (newHeap != nullptr) {
-        mHeap = newHeap;
+        mpHeap = newHeap;
         return true;
     }
 
@@ -408,7 +408,7 @@ bool fBase_c::entryFrmHeap(u32 size, EGG::Heap *parentHeap) {
 bool fBase_c::entryFrmHeapNonAdjust(u32 size, EGG::Heap *parentHeap) {
 
     // Check if heap was already set
-    if (mHeap != nullptr) {
+    if (mpHeap != nullptr) {
         return true;
     }
 
@@ -421,7 +421,7 @@ bool fBase_c::entryFrmHeapNonAdjust(u32 size, EGG::Heap *parentHeap) {
         if (!createSuccess) {
             mHeap::destroyFrmHeap(newHeap);
         } else {
-            mHeap = newHeap;
+            mpHeap = newHeap;
             return true;
         }
     }

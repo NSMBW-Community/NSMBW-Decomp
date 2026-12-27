@@ -114,7 +114,7 @@ public:
     bool mClose; ///< Whether the window was closed via the back button.
     bool mButtonHit; ///< Whether one of the buttons was hit.
     bool mIsAnimating; ///< Whether an animation is currently playing.
-    bool mToTitle; ///< Whether to show "Title Screen" instead of "Exit". [This seems to never be set in-game].
+    bool mToTitle; ///< Whether to show "Title Screen" instead of "Exit". @decompnote{This seems to never be set in-game.}
 
     static Pausewindow_c *m_instance; ///< The static instance of the pause window.
 };
