@@ -14,11 +14,11 @@ public:
     /// @param owner The node's owner.
     fLiNdBaLink_c(fBase_c *owner) : mpOwner(owner) {}
 
-    inline fLiNdBaLink_c *getPrev() const {
+    fLiNdBaLink_c *getPrev() const {
         return (fLiNdBaLink_c *) cLineNd_c::getPrev();
     }
 
-    inline fLiNdBaLink_c *getNext() const {
+    fLiNdBaLink_c *getNext() const {
         return (fLiNdBaLink_c *) cLineNd_c::getNext();
     }
 

@@ -203,7 +203,7 @@ public:
     float getCenterPosX(); ///< Gets the X position of the center of the collider.
 
     /// Gets the center of the collider as a vector.
-    inline mVec2_c getCenterVec() {
+    mVec2_c getCenterVec() {
         return mVec2_c(getCenterPosX(), getCenterPosY());
     }
 

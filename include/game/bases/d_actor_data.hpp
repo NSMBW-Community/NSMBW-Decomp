@@ -30,7 +30,7 @@ public:
 
 class dActorData_c {
 public:
-    static inline ActorData_s *getMapActorInfo(int idx) { return &l_actor_data_tbl[idx]; }
+    static ActorData_s *getMapActorInfo(int idx) { return &l_actor_data_tbl[idx]; }
 
     static ActorData_s l_actor_data_tbl[]; ///< The configuration for each map actor.
 };

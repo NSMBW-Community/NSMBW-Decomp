@@ -174,7 +174,7 @@ public:
     s8 getContinue(int player) const; ///< Gets @p player 's continue count.
 
     void setStockItem(int item, s8 count); ///< Sets the inventory amount for the given item.
-    inline s8 getStockItem(int item) { return mStockItemCount[item]; } ///< Gets the inventory amount for the given item.
+    s8 getStockItem(int item) { return mStockItemCount[item]; } ///< Gets the inventory amount for the given item.
 
     /// @brief Checks if the completion flag(s) for the given world is set. See WORLD_COMPLETION_e.
     u8 isWorldDataFlag(int world, u8 flag) const;
