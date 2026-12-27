@@ -233,12 +233,6 @@ public:
     /// @param playerId The player for whom the action prompt should never be shown again, or @p -1 if none.
     void carryFukidashiCancel(int fukidashiAction, int playerId);
 
-    /// @brief Kills the actor and optionally awards points to one or all players.
-    /// @unofficial
-    /// @param playerId The player to assign the score resulting from the kill, or @p -1 to award it to all players.
-    /// @param noScore Whether points should not be awarded from the kill.
-    void killActor(s8 playerId, int noScore);
-
     /// @brief Plays the combo kill sound effect.
     /// @param multiplier The combo multiplier.
     /// @param shortCombo Whether the combo starts at 1000 points instead of 200 points.
@@ -256,6 +250,12 @@ public:
     /// @param delta The vector where the distance between the actor and the player will be written to.
     /// @return The closest player, or @p nullptr .
     dAcPy_c *searchNearPlayer(mVec2_c &delta);
+
+    /// @brief Kills the given actor and optionally awards points to one or all players.
+    /// @param actor The actor to be killed.
+    /// @param playerId The player to assign the score resulting from the kill, or @p -1 to award it to all players.
+    /// @param noScore Whether points should not be awarded from the kill.
+    static void actor_kill(dActor_c *actor, s8 playerId, int noScore);
 
     /// @brief Gets the closest @ref dAcPy_c "player" to the given position and its distance.
     /// @details Centered positions are used to calculate the distance.

@@ -90,12 +90,11 @@ void dMultiMng_c::setCollectionCoin() {
         mCollectionCoin[i] = 0;
     }
 
-    /// @unofficial
-    static const int masks[STAR_COIN_COUNT] = { 1, 2, 4 };
+    static const int COLLECTION_COIN_BIT_DATA_TBL[STAR_COIN_COUNT] = { 1, 2, 4 };
     for (int i = 0; i < STAR_COIN_COUNT; i++) {
         int coin = dScStage_c::mCollectionCoin[i];
         if (coin != PLAYER_COUNT) {
-            mCollectionCoin[coin] |= masks[i];
+            mCollectionCoin[coin] |= COLLECTION_COIN_BIT_DATA_TBL[i];
         }
     }
 }

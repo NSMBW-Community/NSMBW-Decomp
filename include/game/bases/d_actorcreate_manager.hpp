@@ -59,18 +59,16 @@ public:
     void MapActorInital_next(); ///< Triggers actor creation on area reload.
 
     /// @brief Checks whether the profile associated to the map actor is allowed to ignore screen bounds on spawn.
-    /// @unofficial
     /// @returns @p true if the actor is in the "global" whitelist.
-    bool GlobalActorCheck(ActorInitDat_s *data);
+    bool CouseInGoAheadCheck(ActorInitDat_s *data);
 
     /**
      * @brief Adds a group-based map actor to the group manager.
-     * @unofficial
      * @param data The map actor to be added.
      * @param file The course file the map actor is in.
      * @param mapActorIdx The index of the map actor in the level data.
      */
-    void processGroupId(ActorInitDat_s *data, u8 file, u32 mapActorIdx);
+    void CouseInGroupIdSet(ActorInitDat_s *data, u8 file, u32 mapActorIdx);
 
     /// @brief Checks whether the provided actor parameters contain a group ID definition.
     /// @returns @p true if the actor does NOT use groups, @p false otherwise.

@@ -571,9 +571,8 @@ void dAcPy_c::setJumpCommonBase() {
         if (v > 4) {
             v = 4;
         }
-        /// @unofficial
-        static const float speedMultiplier[] = { 0.84f, 0.81f, 0.78f, 0.75f, 0.72f };
-        mSpeed.y *= speedMultiplier[v];
+        static const float scMameKuriJumpRate[] = { 0.84f, 0.81f, 0.78f, 0.75f, 0.72f };
+        mSpeed.y *= scMameKuriJumpRate[v];
     }
     offNowBgCross(BGC_FOOT);
     setAddLiftSpeedF();
@@ -780,7 +779,6 @@ void dAcPy_c::setWallSlideEffect() {
     } else {
         jnt.x = mPos.x - mWallBcData.mOffset / 4096.0f;
     }
-    /// @unofficial
     static const char *sc_wallSlidEffectID[] = {
         "Wm_mr_wallslip_ss_r",
         "Wm_mr_wallslip_ss_l",
@@ -850,7 +848,6 @@ void dAcPy_c::initializeState_WallJump() {
                     pos.y = f + 8.0f;
                 }
             }
-            /// @unofficial
             static const char *sc_wallKickEffectID[] = {
                 "Wm_mr_wallkick_ss_r",
                 "Wm_mr_wallkick_ss_l",
@@ -2021,7 +2018,6 @@ void dAcPy_c::setWaitActionAnm(AnmBlend_e blendMode) {
         mPyMdlMng.setAnm(PLAYER_ANIM_WAIT_DUPLICATE2);
         return;
     }
-    /// @unofficial
     static const float scSakaCheckOffset[] = { 2.0f, 0.0f, -2.0f, 4.0f, 0.0f, -4.0f };
     s16 ang = mStillSakaAngle;
     int count = 0;
@@ -5861,9 +5857,9 @@ void dAcPy_c::executeState_Quake() {
 
 void dAcPy_c::setQuakeNumbEffect() {
     mVec3_c center = getCenterPos();
-    static const float sc_QuakeNumbScale[] = { 0.6f, 0.8f, 1.0f };
+    static const float scQuakeNumbEffectScaleDt[] = { 0.6f, 0.8f, 1.0f };
     u8 tallType = getTallType(-1);
-    float scale = sc_QuakeNumbScale[tallType];
+    float scale = scQuakeNumbEffectScaleDt[tallType];
     mVec3_c size(scale, scale, scale);
     static const char *sc_QuakeEffectID[] = {
         "Wm_mr_brosquake",
@@ -9397,8 +9393,9 @@ void dAcPy_c::setFireBallDamage(u8 type) {
     dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_7, 0, false);
 }
 
-///< @unofficial
-const int l_tall_type_offsets[] = { 0x8000, 0xF800, 0x1F800 };
+namespace {
+    const int scCarryBcAddY[] = { 0x8000, 0xF800, 0x1F800 };
+}
 
 const sCcSizeF l_cc_data_mame = {
     { 0.0f, 4.0f },
@@ -10218,8 +10215,8 @@ void dAcPy_c::setCarryPlayerBcSub(sBcMany &data1, sBcMany &data2, bool mode) {
         data1.mOffset = data->mWall.mOffset;
     }
 
-    int headOffset = data->mHead.mOffset + l_tall_type_offsets[getTallType(-1)];
-    int wallLMargin = data->mWall.mSupMargin + l_tall_type_offsets[getTallType(-1)];
+    int headOffset = data->mHead.mOffset + scCarryBcAddY[getTallType(-1)];
+    int wallLMargin = data->mWall.mSupMargin + scCarryBcAddY[getTallType(-1)];
 
     if (isStatus(STATUS_46)) {
         int thing = (int) (carryPlayer->mPos.y * 4096.0f) - (int) (mPos.y * 4096.0f);
@@ -11709,7 +11706,7 @@ bool dAcPy_c::isEnablePropelJump() {
         return false;
     }
 
-    if (isDemo() || isStatus(STATUS_AUTO_BOUNCE)) {
+    if (isDemo() || isStatus(STATUS_WHITE_BLOCK_REQ)) {
         return false;
     }
 
@@ -11762,7 +11759,7 @@ bool dAcPy_c::setSpinAction() {
         isStatus(STATUS_OUT_OF_PLAY) ||
         isStatus(STATUS_STUNNED) ||
         isStatus(STATUS_QUAKE) ||
-        isStatus(STATUS_AUTO_BOUNCE) ||
+        isStatus(STATUS_WHITE_BLOCK_REQ) ||
         !isStatus(STATUS_8A)
     ) {
         return false;

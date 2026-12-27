@@ -1686,8 +1686,7 @@ void daPlBase_c::grandPowerSet() {
 }
 
 void daPlBase_c::slipPowerSet(int mode) {
-    /// @unofficial
-    static const float sc_data[] = { 1.1f, 0.9f, 1.0f };
+    static const float scSakaAcceleKeyRate[] = { 1.1f, 0.9f, 1.0f };
     if (isSaka()) {
         int dir = 0;
         if (mSpeedF < 0.0f) {
@@ -1696,7 +1695,7 @@ void daPlBase_c::slipPowerSet(int mode) {
         mAccelF = getSakaMoveAccele(dir);
         int dir2;
         if (mKey.buttonWalk(&dir2)) {
-            mAccelF *= sc_data[mBc.getSakaUpDown(dir2)];
+            mAccelF *= scSakaAcceleKeyRate[mBc.getSakaUpDown(dir2)];
         }
         if (mode == 0) {
             if (!mKey.buttonWalk(&dir)) {
@@ -2845,11 +2844,10 @@ namespace {
 }
 
 float daPlBase_c::getWaterDokanCenterOffset(float param1) {
-    /// @unofficial
-    static const float l_maxOffsets[] = { 12.0f, 15.0f, 13.0f, 13.0f };
+    static const float scWaterDokanCenterOfsY[] = { 12.0f, 15.0f, 13.0f, 13.0f };
     float max = 16.0f;
     if (mKind == 1) {
-        max = l_maxOffsets[mPlayerType];
+        max = scWaterDokanCenterOfsY[mPlayerType];
     }
     float pos = getCenterY() - mPos.y;
     if (pos > max) {
@@ -4989,7 +4987,7 @@ void daPlBase_c::clearBgCheckInfo() {
 }
 
 void daPlBase_c::bgCheck(int i) {
-    offStatus(STATUS_AUTO_BOUNCE);
+    offStatus(STATUS_WHITE_BLOCK_REQ);
     offStatus(STATUS_86);
     offStatus(STATUS_IS_SPIN_HOLD_REQ);
     offStatus(STATUS_EXTRA_PUSH_FORCE);
@@ -5255,8 +5253,9 @@ void daPlBase_c::checkBgCross() {
                 onNowBgCross(BGC_WALL);
             }
         } else {
-            static const int flags[] = { 0x1, 0x2 };
-            if (bgFlags & flags[mDirection]) {
+            static const int deadstrippedLocal = 0;
+            static const int l_bg_wall_flag[] = { 0x1, 0x2 };
+            if (bgFlags & l_bg_wall_flag[mDirection]) {
                 onNowBgCross(BGC_WALL);
             }
         }
@@ -5944,8 +5943,8 @@ bool daPlBase_c::checkPressBg() {
     return false;
 }
 
-void daPlBase_c::setAutoBounce() {
-    onStatus(STATUS_AUTO_BOUNCE);
+void daPlBase_c::onStatWhiteBlockReq() {
+    onStatus(STATUS_WHITE_BLOCK_REQ);
 }
 
 bool daPlBase_c::isRideCheckEnable() {
@@ -6073,7 +6072,7 @@ dPyMdlBase_c * daPlBase_c::getModel() {
 }
 
 void daPlBase_c::calcPlayerSpeedXY() {
-    static const float ratios[] = { 0.6f, 0.55f, 0.5f, 0.45f, 0.4f };
+    static const float scMameKuriSpeedRate[] = { 0.6f, 0.55f, 0.5f, 0.45f, 0.4f };
     float extraXAccel = 0.0f;
     float ccRevShiftX = 0.0f;
     bool x = calcCcPlayerRev(&ccRevShiftX);
@@ -6091,7 +6090,7 @@ void daPlBase_c::calcPlayerSpeedXY() {
             v = 4;
         }
 
-        b = mMaxSpeedF * ratios[v];
+        b = mMaxSpeedF * scMameKuriSpeedRate[v];
     }
 
     if (x) {
@@ -6347,7 +6346,7 @@ bool daPlBase_c::setDelayHelpJump() {
 }
 
 bool daPlBase_c::checkJump(int blendMode, setJumpSE_e jumpType) {
-    if (isNowBgCross(BGC_WATER_SHALLOW) || isStatus(STATUS_AUTO_BOUNCE)) {
+    if (isNowBgCross(BGC_WATER_SHALLOW) || isStatus(STATUS_WHITE_BLOCK_REQ)) {
         return false;
     }
 

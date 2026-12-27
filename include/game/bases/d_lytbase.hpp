@@ -120,7 +120,7 @@ public:
 
     bool isAllAnime(); ///< Returns whether any animation is currently playing.
 
-    void SetScissorMask(const nw4r::lyt::Pane *pane, d2d::ScissorMask &scissorMask); ///< @unofficial
+    void ScissorSetUp(const nw4r::lyt::Pane *pane, d2d::Multi_c::Scissor_s &scissorMask);
 
     /// @brief Cleans up all resources used by the layout.
     bool doDelete();

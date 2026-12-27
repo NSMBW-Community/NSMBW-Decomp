@@ -244,7 +244,7 @@ bool dCourseSelectGuide_c::createLayout() {
 }
 
 void dCourseSelectGuide_c::ScissorMaskSet() {
-    d2d::ScissorMask scissorMask;
+    d2d::Multi_c::Scissor_s scissorMask;
     scissorMask.mPos.x = 0.0f;
     scissorMask.mPos.y = 0.0f;
     scissorMask.mSize.x = 0.0f;

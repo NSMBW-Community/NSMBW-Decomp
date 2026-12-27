@@ -33,7 +33,7 @@ public:
     virtual void offStarEffect();
     virtual void getJointMtx(mMtx_c *, int);
     virtual void getHeadPropelJointMtx(mMtx_c *);
-    virtual void vf58(); ///< @unofficial
+    virtual void setJumpAnmVariation(int, char *, int);
     virtual void setAnm(int, float, float, float);
     virtual void setPersonalAnm(int, nw4r::g3d::ResAnmChr *, int);
     virtual void setBodyAnm(int, float, float, float);

@@ -79,7 +79,6 @@ namespace dGameCom {
 
     /// @brief Hides the given action prompt for the given player for the rest of the current session.
     /// @details The action prompt remains hidden until the player returns to the main menu.
-    /// @unofficial
     /// @param playerId The player to hide the action prompt for.
     /// @param fukidashiAction The action prompt type to be hidden.
     void onFuKiDaShiFlag(int playerId, int fukidashiAction);
@@ -97,7 +96,7 @@ namespace dGameCom {
     void getGlbPosToLyt(mVec3_c &);
     bool someCheck(mVec3_c *a, sRangeDataF *b); ///< @unofficial
 
-    bool checkRectangleOverlap(mVec3_c *, mVec3_c *, mVec3_c *, mVec3_c *, float); ///< @unofficial
+    bool isCrossSquare(Vec &min1, Vec &max1, Vec &min2, Vec &max2, float); ///< Returns whether two rectangles overlap.
 
     void SelectCursorSetup();
     void SelectCursorSetup(nw4r::lyt::Pane *pane, int index, bool useSpecialDraw);

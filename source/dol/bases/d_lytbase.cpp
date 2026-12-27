@@ -219,7 +219,7 @@ bool LytBase_c::isAllAnime() {
     return false;
 }
 
-void LytBase_c::SetScissorMask(const nw4r::lyt::Pane *pane, d2d::ScissorMask &scissorMask) {
+void LytBase_c::ScissorSetUp(const nw4r::lyt::Pane *pane, d2d::Multi_c::Scissor_s &scissorMask) {
     nw4r::ut::Rect view = mDrawInfo.GetViewRect();
     mVec2_c paneSize;
     mVec2_c scissorPos;

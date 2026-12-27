@@ -184,7 +184,7 @@ public:
     virtual void hipatkEffect(const mVec3_c &pos);
     virtual void fumidamageSE(const mVec3_c &pos, int);
 
-    virtual void quakeAction(); ///< @unofficial
+    virtual void EnHane_init();
 
     virtual bool checkDispIn();
     virtual void setWaterSpeed();

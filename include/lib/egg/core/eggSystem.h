@@ -125,8 +125,11 @@ public:
             CoreControllerMgr::sWPADWorkSize = WPADGetWorkMemorySize() + 0xe8;
             CoreControllerMgr::createInstance();
 
+            static const u16 deadstrippedLocal = 0;
+            static const u16 deadstrippedLocal2 = 0;
+            static const u16 deadstrippedLocal3 = 0;
             // Button combo to trigger the exception handler
-            static const u16 s_PadInfoBp[] = {
+            static const u16 s_PadInfo[] = {
                 WPAD_BUTTON_HOME,
                 WPAD_BUTTON_MINUS,
                 WPAD_BUTTON_PLUS,
@@ -140,7 +143,7 @@ public:
                 0
             };
             Exception::create(0x40, 100, 1, currHeap, 1);
-            Exception::setPadInfo(s_PadInfoBp);
+            Exception::setPadInfo(s_PadInfo);
 
             nw4r::db::Exception_SetDisplayInfo(63);
             mRootHeapMem1->becomeCurrentHeap();

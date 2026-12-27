@@ -98,7 +98,7 @@ void dActorCreateMng_c::MapActorInital_next() {
     );
 }
 
-bool dActorCreateMng_c::GlobalActorCheck(ActorInitDat_s *data) {
+bool dActorCreateMng_c::CouseInGoAheadCheck(ActorInitDat_s *data) {
     ProfileName i = 0;
     while (l_GoAheadEnemy[i] != ARRAY_LAST(l_GoAheadEnemy)) {
         if (data->mMapActorID == l_GoAheadEnemy[i]) {
@@ -114,7 +114,7 @@ bool dActorCreateMng_c::GlobalActorCheck(ActorInitDat_s *data) {
     return false;
 }
 
-void dActorCreateMng_c::processGroupId(ActorInitDat_s *data, u8 file, u32 mapActorIdx) {
+void dActorCreateMng_c::CouseInGroupIdSet(ActorInitDat_s *data, u8 file, u32 mapActorIdx) {
     dActorGroupIdMng_c::m_instance->groupId_entry(data, GROUP_ID(data->mParam), file, mapActorIdx);
 }
 
@@ -167,10 +167,10 @@ void dActorCreateMng_c::ActorCreateInitCheck(ActorInitDat_s *levelData, u16 *del
                 // If the actor can be grouped and a group ID is defined, process the group
                 if (mapActorInfo->mFlags & ACTOR_CREATE_GROUPABLE) {
                     if (!GroupIdCheck(levelData->mParam)) {
-                        processGroupId(levelData, stage->mCurrFile, i);
+                        CouseInGroupIdSet(levelData, stage->mCurrFile, i);
                         groupedActor = true;
                     }
-                } else if (GlobalActorCheck(levelData)) {
+                } else if (CouseInGoAheadCheck(levelData)) {
                     globalActor = true;
                 }
 

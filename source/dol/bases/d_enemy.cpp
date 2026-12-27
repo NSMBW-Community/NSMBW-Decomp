@@ -75,7 +75,7 @@ int dEn_c::preExecute() {
                 setDeathInfo_Quake(1);
             }
         } else if (dQuake_c::m_instance->mFlags & dQuake_c::FLAG_0) {
-            quakeAction();
+            EnHane_init();
         }
     }
 
@@ -141,7 +141,7 @@ void dEn_c::fumidamageSE(const mVec3_c &, int) {
     dAudio::SoundEffectID_t(SE_EMY_DOWN).playEmySound(mPos, 0);
 }
 
-void dEn_c::quakeAction() {
+void dEn_c::EnHane_init() {
     mSpeed.y += 2.0f;
 }
 
@@ -542,9 +542,8 @@ void dEn_c::setFumiComboScore(dActor_c *actor) {
 }
 
 bool dEn_c::checkComboClap(int num) {
-    /// @unofficial
-    static const int claps[] = { 7, 7, 4 };
-    return num >= claps[mCombo.mType];
+    static const int cs_comb_clap_count[] = { 7, 7, 4 };
+    return num >= cs_comb_clap_count[mCombo.mType];
 }
 
 void dEn_c::fumiSE(dActor_c *actor) {

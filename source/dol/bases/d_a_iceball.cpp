@@ -359,11 +359,11 @@ void daIceBall_c::poisonSplash(float height) {
 }
 
 void daIceBall_c::initializeState_FireMove() {
-    static const float x_speeds[] = {3.6f, -3.6f};
+    static const float csFireSpeedDt[] = {3.6f, -3.6f};
 
     mAccelY = -0.4375f;
     mMaxFallSpeed = -4.0f;
-    mSpeed.set(x_speeds[mDirection], -3.0f, 0.0f);
+    mSpeed.set(csFireSpeedDt[mDirection], -3.0f, 0.0f);
 }
 
 void daIceBall_c::finalizeState_FireMove() {}

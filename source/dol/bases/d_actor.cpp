@@ -503,7 +503,7 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
                 dGameCom::CreateFuKiDaShi(mCarryFukidashiPlayerNo, fukidashiAction);
             }
 
-            bool overlap = dGameCom::checkRectangleOverlap(&minTriggerPos, &maxTriggerPos, &minPlayerPos, &maxPlayerPos, 0.0f);
+            bool overlap = dGameCom::isCrossSquare(minTriggerPos, maxTriggerPos, minPlayerPos, maxPlayerPos, 0.0f);
             if ((!canDrawFukidashi) || (!overlap)) {
                 dGameCom::OnlyExitFuKiDaShi(mCarryFukidashiPlayerNo, fukidashiAction, 0);
                 mCarryFukidashiPlayerNo = -1;
@@ -526,7 +526,7 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
             mVec3_c minPlayerPos(playerPos.x - playerBoundBox.mSize.x, playerPos.y - playerBoundBox.mSize.y, playerPos.z);
             mVec3_c maxPlayerPos(playerPos.x + playerBoundBox.mSize.x, playerPos.y + playerBoundBox.mSize.y, playerPos.z);
 
-            bool overlap = dGameCom::checkRectangleOverlap(&minTriggerPos, &maxTriggerPos, &minPlayerPos, &maxPlayerPos, 0.0f);
+            bool overlap = dGameCom::isCrossSquare(minTriggerPos, maxTriggerPos, minPlayerPos, maxPlayerPos, 0.0f);
             if (canDrawFukidashi && overlap) {
                 mCarryFukidashiPlayerNo = player->getPlrNo();
             }
@@ -584,27 +584,27 @@ void dActor_c::allEnemyDeathEffSet() {
     mEf::createEffect("Wm_en_burst_s", 0, &effPos, nullptr, nullptr);
 }
 
-void dActor_c::killActor(s8 playerId, int noScore) {
-    mVec3_c effPos = mPos;
-    mVec3_c centerOffs = mCenterOffs;
+void dActor_c::actor_kill(dActor_c *actor, s8 playerId, int noScore) {
+    mVec3_c effPos = actor->mPos;
+    mVec3_c centerOffs = actor->mCenterOffs;
 
-    mNoRespawn = true;
+    actor->mNoRespawn = true;
     for (int i = 0; i < daPyMng_c::getNum(); i++) {
         dAcPy_c *player = daPyMng_c::getPlayer(i);
-        if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == this) {
-            player->cancelCarry(this);
+        if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == actor) {
+            player->cancelCarry(actor);
         }
     }
 
     effPos += centerOffs;
     mEf::createEffect("Wm_en_burst_s", 0, &effPos, nullptr, nullptr);
-    deleteActor(1);
+    actor->deleteActor(1);
 
     if (!noScore) {
         if (playerId < 0) {
-            dScoreMng_c::m_instance->UnKnownScoreSet(this, 1);
+            dScoreMng_c::m_instance->UnKnownScoreSet(actor, 1);
         } else {
-            dScoreMng_c::m_instance->ScoreSet(this, 1, playerId);
+            dScoreMng_c::m_instance->ScoreSet(actor, 1, playerId);
         }
     }
 }

@@ -1239,16 +1239,16 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
 }
 
 bool daIce_c::checkPlHasami_Wall(dActor_c *actor, int dir) {
-    const static float sc_dir[] = { 1.0f, -1.0f };
+    const static float cs_check_dir_prm[] = { 1.0f, -1.0f };
 
     daPlBase_c *pl = (daPlBase_c *) actor;
 
     bool result = false;
     float margin = -2.0f;
-    if (mPosDelta.x * sc_dir[dir] > 0.0f) {
+    if (mPosDelta.x * cs_check_dir_prm[dir] > 0.0f) {
         margin = 0.0f;
         result = true;
-    } else if (pl->m_d80[(u8) dir] * sc_dir[dir] < 0.0f) {
+    } else if (pl->m_d80[(u8) dir] * cs_check_dir_prm[dir] < 0.0f) {
         margin = -1.0f;
         result = true;
     }

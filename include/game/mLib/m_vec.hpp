@@ -162,6 +162,12 @@ public:
     /// @brief Const Vec cast operator.
     operator const Vec*() const { return (const Vec*)&x; }
 
+    /// @brief Vec ref cast operator.
+    operator Vec&() { return *(Vec*)&x; }
+
+    /// @brief Const Vec ref cast operator.
+    operator const Vec&() const { return *(const Vec*)&x; }
+
     /// @brief nw4r::math::VEC3 cast operator.
     operator nw4r::math::VEC3*() { return (nw4r::math::VEC3*)&x; }
 

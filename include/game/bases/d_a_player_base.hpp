@@ -493,7 +493,7 @@ public:
         STATUS_84,
         STATUS_85,
         STATUS_86,
-        STATUS_AUTO_BOUNCE,
+        STATUS_WHITE_BLOCK_REQ,
         STATUS_88,
         STATUS_89,
         STATUS_8A,
@@ -998,7 +998,7 @@ public:
     float getWaterCheckPosY();
     void checkWater();
     bool isHitWallKinopioWalk(int);
-    bool isHitGroundKinopioWalk(int, float, int); ///< @unofficial
+    bool isHitGroundKinopioWalk(int, float, int);
     bool checkKinopioWaitBG(int);
     void underOverCheck();
     void checkDispOver();
@@ -1021,7 +1021,7 @@ public:
     void changeNormalAction();
     void stopOther();
     void playOther();
-    void setAutoBounce(); ///< @unofficial
+    void onStatWhiteBlockReq();
     void setIceBlockAddJumpX(float f);
 
     daPlBase_c *getHipAttackDamagePlayer();

@@ -16,8 +16,8 @@ STATE_VIRTUAL_DEFINE(daEnShell_c, WakeupReverse);
 STATE_VIRTUAL_DEFINE(daEnShell_c, WakeupTurn);
 STATE_VIRTUAL_DEFINE(daEnShell_c, DieFall);
 
-static const float l_slide_throw_speed[] = { 2.5f, -2.5f };
-static const float l_slide_max_speed[] = { 3.0f, -3.0f };
+static const float l_base_slid_spdX[] = { 2.5f, -2.5f };
+static const float l_base_slid2_spdX[] = { 3.0f, -3.0f };
 
 template <>
 const daEnShellAdjM_c mADJValue_c<daEnShellAdjM_c>::m_member = {
@@ -634,7 +634,7 @@ void daEnShell_c::block_hit_init() {
 
 void daEnShell_c::setSlideThrowSpeed(dActor_c *actor) {
     float baseSpeed = actor->mSpeed.x;
-    float speed = l_slide_throw_speed[mDirection];
+    float speed = l_base_slid_spdX[mDirection];
     if (mDirection == baseSpeed < 0.0f) {
         speed += baseSpeed * 0.35f;
     }
@@ -673,7 +673,7 @@ void daEnShell_c::setSlideThrowSpeed(dActor_c *actor) {
 
 void daEnShell_c::setSlideKickSpeed(dActor_c *actor) {
     float baseSpeed = actor->mSpeed.x;
-    float speed = l_slide_throw_speed[mDirection];
+    float speed = l_base_slid_spdX[mDirection];
     if (mDirection == baseSpeed < 0.0f) {
         speed += baseSpeed * 0.5f;
     }
@@ -1133,13 +1133,13 @@ void daEnShell_c::executeState_Slide() {
         if (std::fabs(mMugenComboSpeed) > max) {
             mAccelF = 0.15f;
             mNoHitPlayer.mTimer[mPlayerNo] = 16;
-            mSpeedMax.x = l_slide_max_speed[mDirection];
+            mSpeedMax.x = l_base_slid2_spdX[mDirection];
             mIsMugenCombo = 0;
         } else {
             dAcPy_c *player = daPyMng_c::getPlayer(mPlayerNo);
             if (player->isNowBgCross(daPlBase_c::BGC_FOOT)) {
                 mAccelF = 0.15f;
-                mSpeedMax.x = l_slide_max_speed[mDirection];
+                mSpeedMax.x = l_base_slid2_spdX[mDirection];
                 mIsMugenCombo = 0;
                 mNoHitPlayer.mTimer[mPlayerNo] = 16;
             }

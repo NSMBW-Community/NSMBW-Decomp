@@ -105,6 +105,4 @@ BOOL chaseAngle(s16 *value, s16 target, s16 step);
  */
 BOOL chaseAngleByRotDir(s16 *value, s16 target, s16 step);
 
-extern vprintfFunc p_VPrintfFuncPtr; ///< Pointer to std::printf. @unofficial
-
 } // namespace sLib
