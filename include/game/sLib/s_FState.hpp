@@ -17,7 +17,7 @@ public:
     };
 
     /// @brief Performs a state action.
-    /// @details [Gets inlined, needed for function order to match].
+    /// @decompnote{Gets inlined, needed for function order to match.}
     /// @param action The action to perform.
     void performAction(STATE_ACTION_e action) {
         if (action == FINALIZE) {

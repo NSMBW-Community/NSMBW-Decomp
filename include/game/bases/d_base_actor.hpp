@@ -11,7 +11,7 @@ class dBaseActor_c : public dBase_c {
 public:
 
     /// @brief An identifier that represents the actor's kind.
-    /// @details [This is only used in worldmaps].
+    /// @decompnote{This is only used in worldmaps.}
     enum ACTOR_KIND_e {
         ACTOR_MAP_GENERIC, ///< A generic map actor (dWmActor_c).
         ACTOR_MAP_DEMO, ///< A map actor affected by cutscenes (dWmDemoActor_c).

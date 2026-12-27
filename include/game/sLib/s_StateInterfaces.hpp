@@ -42,7 +42,8 @@ public:
 };
 
 /// @brief The interface for state ID checkers.
-/// @details [This class is not really used, but it seems to be intended for testing if a state is "normal", most likely a debug leftover].
+/// @decompnote{This class is not really used, but it seems to be intended for testing if a state is "normal", most likely a debug leftover.}
+/// @ingroup state
 class sStateIDChkIf_c {
 public:
     virtual ~sStateIDChkIf_c() {}

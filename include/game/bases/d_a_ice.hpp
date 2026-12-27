@@ -7,6 +7,7 @@
 #include <game/bases/d_ice_param.hpp>
 
 /// @brief Ice blocks for enemies.
+/// @ingroup bases
 /// @statetable
 /// @paramtable
 class daIce_c : public dActorState_c {
@@ -210,8 +211,8 @@ public:
     fBaseID_e getParentID(); ///< Gets the ID of the parent enemy.
 
     STATE_FUNC_DECLARE(daIce_c, Freeze); ///< Frozen in place.
-    STATE_FUNC_DECLARE(daIce_c, Cover); ///< Following the parent enemy. [Used for Fuzzies].
-    STATE_FUNC_DECLARE(daIce_c, Hop); ///< Being launched with the parent enemy's speed. [Used for the Pokey segments].
+    STATE_FUNC_DECLARE(daIce_c, Cover); ///< Following the parent enemy. @decompnote{Used for Fuzzies.}
+    STATE_FUNC_DECLARE(daIce_c, Hop); ///< Being launched with the parent enemy's speed. @decompnote{Used for the Pokey segments.}
     STATE_FUNC_DECLARE(daIce_c, Sink); ///< Slowing down after being created underwater.
     STATE_FUNC_DECLARE(daIce_c, PushSink); ///< Being pushed under the water surface.
     STATE_FUNC_DECLARE(daIce_c, Float); ///< Floating up to the water surface while tilting back and forth.

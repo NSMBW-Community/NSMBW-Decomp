@@ -4,7 +4,7 @@
 #include <game/mLib/m_adj_value.hpp>
 /// @file
 
-///< @unofficial
+/// @unofficial
 class U32Holder {
 public:
     U32Holder(u32 value) : mValue(value) {}
@@ -22,7 +22,7 @@ public:
 
 class dActor_c;
 
-///< @unofficial
+/// @unofficial
 enum CC_SHAPE_e {
     CC_SHAPE_BOX, ///< Rectangular collider
     CC_SHAPE_CIRCLE, ///< Circular / elliptical collider
@@ -30,7 +30,7 @@ enum CC_SHAPE_e {
     CC_SHAPE_DAIKEI_LR, ///< Trapezoid-shaped collider (top/bottom sides are parallel)
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_STATUS_FLAG_e {
     CC_STATUS_NONE = 0,
     CC_STATUS_NO_REVISION = BIT_FLAG(0), ///< Don't set the collision offset if a collision occurs
@@ -44,12 +44,12 @@ enum CC_STATUS_FLAG_e {
     CC_STATUS_9 = BIT_FLAG(9),
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_INFO_e {
     CC_NO_HIT = BIT_FLAG(1), ///< Disables all collisions with this collider
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_KIND_e {
     CC_KIND_PLAYER,
     /**
@@ -67,7 +67,7 @@ enum CC_KIND_e {
     CC_KIND_COUNT = CC_KIND_GOAL_POLE // Goal pole is special and doesn't count
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_ATTACK_e {
     CC_ATTACK_NONE,
     CC_ATTACK_FIREBALL,

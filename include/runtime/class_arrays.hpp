@@ -6,7 +6,7 @@ typedef void (*ctorPtr)(void *, int); ///< Constructor function pointer.
 typedef void (*dtorPtr)(void *, int); ///< Destructor function pointer.
 
 /// @brief Guarantees the correct destruction of an array if an exception is thrown during its construction.
-/// @details [Since the game doesn't support exceptions, this is unused].
+/// @unused{Since the game doesn't support exceptions, this is unused}.
 class __partial_array_destructor {
 public:
     /**

@@ -2,7 +2,7 @@
 #include <game/sLib/s_StateMethod.hpp>
 
 /// @brief An extension to sStateMethod_c that implements the remaining abstract methods.
-/// @details [Name might mean "Functionality implementation"].
+/// @decompnote{Name might mean "Functionality implementation".}
 /// @ingroup state
 class sStateMethodUsr_FI_c : public sStateMethod_c {
 public:

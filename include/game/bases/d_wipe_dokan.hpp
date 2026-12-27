@@ -5,8 +5,8 @@
 
 /// @brief A fader that animates a wavy texture across the screen.
 /// @details Seen when entering a cloud area, for example.
-/// [This transition was used for the pipe transition earlier in development,
-/// which is why this class is called "dWipeDokan_c" (Dokan means "pipe")].
+/// @decompnote{This transition was used for the pipe transition earlier in development,
+/// which is why this class is called "dWipeDokan_c" (Dokan means "pipe").}
 /// @ingroup bases
 class dWipeDokan_c : public mFaderBase_c {
 public:
