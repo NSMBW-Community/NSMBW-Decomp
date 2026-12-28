@@ -229,14 +229,14 @@ public:
 
     void hitdamageEffect(const mVec3_c &pos);
 
-    u32 checkWallAndBg(); ///< @unofficial
+    u32 PutThrow_InWallAction();
     int Enfumi_check(dCc_c *self, dCc_c *other, int step);
     u32 EnBgCheck();
     u32 EnBgCheckFoot();
     u32 EnBgCheckWall();
     bool LineBoundaryCheck(dActor_c *actor);
 
-    void WaterCheck(mVec3_c &pos, float h); ///< @unofficial
+    void BgCheck_1Point(mVec3_c &pos, float h);
     dBc_c::WATER_TYPE_e WaterLineProc(const mVec3_c &pos, float h);
     bool EnLavaCheck(const mVec3_c &pos);
     bool EnWaterCheck(const mVec3_c &pos);

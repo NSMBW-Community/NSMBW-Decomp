@@ -84,7 +84,7 @@ bool daBossDemo_c::checkStartRetry(bool b) {
         return true;
     }
 
-    if (isOtehonClear()) {
+    if (isRechallengeSequenceStart()) {
         dOtehonClear_c *otehon = dScStage_c::m_OtehonClear_p;
         otehon->m_b9 = b;
         otehon->m_b8 = true;
@@ -95,7 +95,7 @@ bool daBossDemo_c::checkStartRetry(bool b) {
     return false;
 }
 
-bool daBossDemo_c::isOtehonClear() {
+bool daBossDemo_c::isRechallengeSequenceStart() const {
     if (GLOBAL_DATA.mForceOtehonClear) {
         return true;
     }

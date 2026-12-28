@@ -640,7 +640,7 @@ void dEn_c::executeState_DieFumi() {
     mAngle.x += angDelta;
     calcSpeedY();
     posMove();
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
 }
 
 void dEn_c::initializeState_DieFall() {
@@ -707,7 +707,7 @@ void dEn_c::executeState_DieFall() {
 
     calcSpeedY();
     posMove();
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
 }
 
 void dEn_c::initializeState_DieBigFall() {
@@ -722,7 +722,7 @@ void dEn_c::executeState_DieBigFall() {
     mAngle.x += smc_DEADFALL_SPINSPEED;
     calcSpeedY();
     posMove();
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
 }
 
 void dEn_c::initializeState_DieSmoke() {

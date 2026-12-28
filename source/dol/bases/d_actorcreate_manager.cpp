@@ -242,8 +242,8 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
 
     dBgParameter_c *bgParam = dBgParameter_c::ms_Instance_p;
 
-    sMapActorCreateBounds::BOUND_SCROLL_DIR_X_e scrollDirX = sMapActorCreateBounds::BOUND_SCROLL_X_LEFT;
-    sMapActorCreateBounds::BOUND_SCROLL_DIR_Y_e scrollDirY = sMapActorCreateBounds::BOUND_SCROLL_Y_UP;
+    ActorSearchDat_s::BOUND_SCROLL_DIR_X_e scrollDirX = ActorSearchDat_s::BOUND_SCROLL_X_LEFT;
+    ActorSearchDat_s::BOUND_SCROLL_DIR_Y_e scrollDirY = ActorSearchDat_s::BOUND_SCROLL_Y_UP;
 
     float screenPosX = bgParam->pos().x;
     float screenPosY = bgParam->pos().y;
@@ -258,7 +258,7 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
     int tileTop = (screenTop - 16) >> 4;
     int tileBottom = (screenTop + (int) screenHeight + 32) >> 4;
 
-    sMapActorCreateBounds createBounds;
+    ActorSearchDat_s createBounds;
 
     int scrollBoundaryTileX, scrollBoundaryTileY;
 
@@ -269,11 +269,11 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
         createBounds.mTileRight = tileRight;
         createBounds.mTileTop = tileTop;
         createBounds.mTileBottom = tileBottom;
-        createBounds.mScrollDirX = sMapActorCreateBounds::BOUND_SCROLL_X_LEFT;
-        createBounds.mScrollDirY = sMapActorCreateBounds::BOUND_SCROLL_Y_DOWN;
-        MapActorScrollCreate(&createBounds, false);
+        createBounds.mScrollDirX = ActorSearchDat_s::BOUND_SCROLL_X_LEFT;
+        createBounds.mScrollDirY = ActorSearchDat_s::BOUND_SCROLL_Y_DOWN;
+        MapActorDataSearchCheck(&createBounds, false);
 
-        // [Possible optimization: MapActorScrollCreate can be called with scroll directions
+        // [Possible optimization: MapActorDataSearchCheck can be called with scroll directions
         // X_RIGHT and Y_UP, making the third call redundant as each axis is handled individually]
         createBounds.mScrollBoundaryTileX = tileRight;
         createBounds.mScrollBoundaryTileY = tileBottom;
@@ -281,9 +281,9 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
         createBounds.mTileRight = tileRight;
         createBounds.mTileTop = tileTop;
         createBounds.mTileBottom = tileBottom;
-        createBounds.mScrollDirX = sMapActorCreateBounds::BOUND_SCROLL_X_RIGHT;
-        createBounds.mScrollDirY = sMapActorCreateBounds::BOUND_SCROLL_Y_DOWN;
-        MapActorScrollCreate(&createBounds, false);
+        createBounds.mScrollDirX = ActorSearchDat_s::BOUND_SCROLL_X_RIGHT;
+        createBounds.mScrollDirY = ActorSearchDat_s::BOUND_SCROLL_Y_DOWN;
+        MapActorDataSearchCheck(&createBounds, false);
 
         mScreenLeftPos = screenLeft; // [Unnecessary assignment]
         mScreenTopPos = screenTop; // [Unnecessary assignment]
@@ -292,9 +292,9 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
 
         createBounds.mScrollBoundaryTileX = tileRight;
         createBounds.mScrollBoundaryTileY = tileTop;
-        createBounds.mScrollDirX = sMapActorCreateBounds::BOUND_SCROLL_X_RIGHT;
-        createBounds.mScrollDirY = sMapActorCreateBounds::BOUND_SCROLL_Y_UP;
-        MapActorScrollCreate(&createBounds, false);
+        createBounds.mScrollDirX = ActorSearchDat_s::BOUND_SCROLL_X_RIGHT;
+        createBounds.mScrollDirY = ActorSearchDat_s::BOUND_SCROLL_Y_UP;
+        MapActorDataSearchCheck(&createBounds, false);
     } else {
         int bgScrollDirY = bgParam->mScrollDirY;
         int bgScrollDirX = bgParam->mScrollDirX;
@@ -303,7 +303,7 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
             if (bgScrollDirX == dBgParameter_c::BG_SCROLL_X_RIGHT) {
                 // Right
                 scrollBoundaryTileX = tileRight;
-                scrollDirX = sMapActorCreateBounds::BOUND_SCROLL_X_RIGHT;
+                scrollDirX = ActorSearchDat_s::BOUND_SCROLL_X_RIGHT;
             } else {
                 // Left
                 scrollBoundaryTileX = tileLeft;
@@ -311,14 +311,14 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
         } else {
             // None
             scrollBoundaryTileX = mPrevScrollBoundaryTileY; // [Bug? Should be mPrevScrollBoundaryTileX]
-            scrollDirX = sMapActorCreateBounds::BOUND_SCROLL_X_NONE;
+            scrollDirX = ActorSearchDat_s::BOUND_SCROLL_X_NONE;
         }
 
         if (bgScrollDirY != dBgParameter_c::BG_SCROLL_Y_NONE) {
             if (bgScrollDirY == (u32)dBgParameter_c::BG_SCROLL_Y_DOWN) {
                 // Down
                 scrollBoundaryTileY = tileBottom;
-                scrollDirY = sMapActorCreateBounds::BOUND_SCROLL_Y_DOWN;
+                scrollDirY = ActorSearchDat_s::BOUND_SCROLL_Y_DOWN;
             } else {
                 // Up
                 scrollBoundaryTileY = tileTop;
@@ -326,7 +326,7 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
         } else {
             // None
             scrollBoundaryTileY = mPrevScrollBoundaryTileY;
-            scrollDirY = sMapActorCreateBounds::BOUND_SCROLL_Y_NONE;
+            scrollDirY = ActorSearchDat_s::BOUND_SCROLL_Y_NONE;
         }
 
         // Only spawn actors if the camera has moved from the previous frame
@@ -339,7 +339,7 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
             createBounds.mTileBottom = tileBottom;
             createBounds.mScrollDirX = scrollDirX;
             createBounds.mScrollDirY = scrollDirY;
-            MapActorScrollCreate(&createBounds, true);
+            MapActorDataSearchCheck(&createBounds, true);
         }
     }
 
@@ -349,7 +349,7 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
     mPrevScrollBoundaryTileY = scrollBoundaryTileY;
 }
 
-void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds, int isScreenScroll) {
+void dActorCreateMng_c::MapActorDataSearchCheck(ActorSearchDat_s *createBounds, int isScreenScroll) {
     dScStage_c *stage = dScStage_c::m_instance;
     u8 areaNo = stage->mCurrAreaNo;
     dCdFile_c *file = dCd_c::m_instance->getFileP(stage->mCurrFile);
@@ -378,8 +378,8 @@ void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds
     int boundsRight = createBounds->mTileRight;
     int boundsTop = createBounds->mTileTop;
     int boundsBottom = createBounds->mTileBottom;
-    sMapActorCreateBounds::BOUND_SCROLL_DIR_X_e scrollDirX = createBounds->mScrollDirX;
-    sMapActorCreateBounds::BOUND_SCROLL_DIR_Y_e scrollDirY = createBounds->mScrollDirY;
+    ActorSearchDat_s::BOUND_SCROLL_DIR_X_e scrollDirX = createBounds->mScrollDirX;
+    ActorSearchDat_s::BOUND_SCROLL_DIR_Y_e scrollDirY = createBounds->mScrollDirY;
 
     for (u32 i = 0; i != mapActorCount; i++) {
         if ((*spawnFlags & dActor_c::ACTOR_SPAWNED) == 0) {
@@ -392,11 +392,11 @@ void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds
             actorTileTop = (actorCenterY - mapActorInfo->mSpawnRangeHalfHeight - mapActorInfo->mSpawnMarginTop) >> 4;
             actorTileBottom = (actorCenterY + mapActorInfo->mSpawnRangeHalfHeight + mapActorInfo->mSpawnMarginBottom) >> 4;
             scrollBoundaryTileX = actorTileRight;
-            if (scrollDirX != sMapActorCreateBounds::BOUND_SCROLL_X_LEFT) {
+            if (scrollDirX != ActorSearchDat_s::BOUND_SCROLL_X_LEFT) {
                 scrollBoundaryTileX = actorTileLeft;
             }
             scrollBoundaryTileY = actorTileBottom;
-            if (scrollDirY != sMapActorCreateBounds::BOUND_SCROLL_Y_UP) {
+            if (scrollDirY != ActorSearchDat_s::BOUND_SCROLL_Y_UP) {
                 scrollBoundaryTileY = actorTileTop;
             }
 
@@ -410,7 +410,7 @@ void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds
             if (!groupedActor) {
                 if (isScreenScroll) {
                     if (scrollBoundaryTileX == createBoundaryTileX) {
-                        if (scrollDirX != sMapActorCreateBounds::BOUND_SCROLL_X_NONE) {
+                        if (scrollDirX != ActorSearchDat_s::BOUND_SCROLL_X_NONE) {
                             if (scrollDirX < 0) {
                                 spawnActor = ScroolAreaInCheck(boundsRight, actorTileLeft, boundsTop, boundsBottom, actorTileTop, actorTileBottom);
                             } else {
@@ -418,7 +418,7 @@ void dActorCreateMng_c::MapActorScrollCreate(sMapActorCreateBounds *createBounds
                             }
                         }
                     } else if (scrollBoundaryTileY == createBoundaryTileY) {
-                        if (scrollDirY != sMapActorCreateBounds::BOUND_SCROLL_Y_NONE) {
+                        if (scrollDirY != ActorSearchDat_s::BOUND_SCROLL_Y_NONE) {
                             if (scrollDirY < 0) {
                                 spawnActor = ScroolAreaInLoopCheck(boundsBottom, actorTileTop, boundsLeft, boundsRight, actorTileLeft, actorTileRight);
                             } else {

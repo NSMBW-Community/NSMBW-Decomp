@@ -59,6 +59,7 @@ void dSys_c::beginRender() {
     EGG::TSystem<>::sConfiguration->mpDisplay->beginRender();
 }
 
+/// @unofficial
 class dummy_unused_static_local {
 public:
     dummy_unused_static_local() {}
@@ -68,9 +69,9 @@ public:
 
 void dSys_c::endRender() {
     // [@LOCAL@ gets deadstripped, but the guard stays]
-    static const dummy_unused_static_local a;
-    static const dummy_unused_static_local b;
-    static const dummy_unused_static_local c;
+    static const dummy_unused_static_local a; ///< @unofficial
+    static const dummy_unused_static_local b; ///< @unofficial
+    static const dummy_unused_static_local c; ///< @unofficial
     EGG::TSystem<>::sConfiguration->mpDisplay->endRender();
 }
 

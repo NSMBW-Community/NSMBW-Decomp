@@ -153,7 +153,6 @@ public:
         ANIME_PLAY_ACTION_2
     };
 
-    /// @unofficial
     enum DemoType_e {
         DEMO_0,
         DEMO_1,

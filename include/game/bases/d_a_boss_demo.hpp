@@ -54,7 +54,7 @@ public:
     void setMultiCourseClear(); ///< Marks the course as cleared.
     bool checkStartRetry(bool b); ///< Returns whether to show the "Want to try without Super Guide?" prompt.
 
-    bool isOtehonClear(); ///< Returns whether this course was only cleared by the Super Guide. @unofficial
+    bool isRechallengeSequenceStart() const; ///< Returns whether the popup to retry the level after the boss battle should appear.
 
     u32 m_3d0;
     BOOL mBattleEnd; ///< Whether the boss battle has ended.

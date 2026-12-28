@@ -64,8 +64,13 @@ public:
         SMC_DEMO_COUNT
     };
 
+    enum Priority_e {
+        PRIORITY_NORMAL = 128,
+        PRIORITY_HIGH = 200
+    };
+
     dWmDemo::Cut_e GetCutName();
-    void FUN_801017c0(CUTSCENE_e cutscene, dWmDemoActor_c *, void *, int priority); ///< @unofficial
+    void OrderDemo(int cutscene, dWmDemoActor_c *, dWmDemoActor_c *, Priority_e priority);
     bool FUN_80915600(); ///< @unofficial
 
     u8 mPad1[0x164];

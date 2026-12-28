@@ -581,7 +581,7 @@ void daEnNoko_c::executeState_Turn() {
         mSpeed.y = 0.0f;
     }
 
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
     if (turnProc()) {
         changeState(StateID_Walk);
     }

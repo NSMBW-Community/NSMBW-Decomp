@@ -41,7 +41,7 @@ void dEnCastleDoor_c::initCcData() {
 }
 
 void dEnCastleDoor_c::initialize() {
-    mDestroyBound = sRangeDataF(smc_CULL_YLIMIT, smc_CULL_YLIMIT, smc_CULL_XLIMIT + 128.0f, smc_CULL_XLIMIT + 128.0f);
+    mDestroyBound = dLib_CullLimit(smc_CULL_YLIMIT, smc_CULL_YLIMIT, smc_CULL_XLIMIT + 128.0f, smc_CULL_XLIMIT + 128.0f);
 }
 
 void dEnCastleDoor_c::setOpenAnm() {

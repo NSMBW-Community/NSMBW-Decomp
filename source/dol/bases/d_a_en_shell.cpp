@@ -130,7 +130,7 @@ void daEnShell_c::postExecute(fBase_c::MAIN_STATE_e status) {
             if (mShellMode == SHELL_MODE_BASE) {
                 pos = getCenterPos();
             }
-            WaterCheck(pos, 1.0f);
+            BgCheck_1Point(pos, 1.0f);
             if (mIsCarryFall && mBc.isFoot()) {
                 mIsCarryFall = 0;
             }
@@ -283,7 +283,7 @@ void daEnShell_c::Normal_VsPlHitCheck(dCc_c *self, dCc_c *other) {
         setKickSlide(self, player);
         changeState(StateID_Slide);
     } else if (!isState(daEnCarry_c::StateID_Carry) && !player->isNoDamage()) {
-        if (isState(StateID_Slide) && isSlideTowards(player)) {
+        if (isState(StateID_Slide) && nidogeriCheck(player)) {
             if (!mIsMugenCombo) {
                 setKickSlide(self, player);
                 if (mInLiquid) {
@@ -327,7 +327,7 @@ void daEnShell_c::Normal_VsYoshiHitCheck(dCc_c *self, dCc_c *other) {
         setKickSlide(self, yoshi);
         changeState(StateID_Slide);
     } else if (!isState(daEnCarry_c::StateID_Carry) && !yoshi->isNoDamage()) {
-        if (isState(StateID_Slide) && isSlideTowards(yoshi)) {
+        if (isState(StateID_Slide) && nidogeriCheck(yoshi)) {
             if (!mIsMugenCombo) {
                 setKickSlide(self, yoshi);
             }
@@ -429,7 +429,7 @@ void daEnShell_c::setKickSlide(dCc_c *self, dActor_c *other) {
     kickEffect(mVec3_c(collX, collY, 5500.0f));
 }
 
-bool daEnShell_c::isSlideTowards(dActor_c *actor) {
+bool daEnShell_c::nidogeriCheck(dActor_c *actor) {
     if (mPlayerNo == -1) {
         return false;
     }
@@ -438,10 +438,10 @@ bool daEnShell_c::isSlideTowards(dActor_c *actor) {
         return false;
     }
 
-    static const float dir[] = { 1.0f, -1.0f };
+    static const float cs_dir_prm[] = { 1.0f, -1.0f };
 
     u8 idx = !(actor->mPos.x < mPos.x);
-    if (mSpeed.x * dir[idx] >= 0.0f) {
+    if (mSpeed.x * cs_dir_prm[idx] >= 0.0f) {
         return true;
     }
 
@@ -996,7 +996,7 @@ void daEnShell_c::executeState_Carry() {
     if (mCarryingFlags & CARRY_RELEASE) {
         mDirection = mThrowDirection;
         mAngle.y = l_base_angleY[mDirection];
-        if (checkWallAndBg()) {
+        if (PutThrow_InWallAction()) {
             setDeathInfo_CarryBgIn(player);
         } else {
             if (!(mBc.mFlags & (0x15 << mDirection))) {
@@ -1011,7 +1011,7 @@ void daEnShell_c::executeState_Carry() {
         }
     } else if (checkSleep()) {
         mDirection = player->mDirection;
-        if (checkWallAndBg()) {
+        if (PutThrow_InWallAction()) {
             setDeathInfo_CarryBgIn(player);
         } else if (mIsFlipped) {
             changeState(StateID_WakeupReverse);
@@ -1093,7 +1093,7 @@ void daEnShell_c::initializeState_Slide() {
 
 void daEnShell_c::finalizeState_Slide() {
     if (mIsMugenCombo) {
-        static const float speeds[] = { 0.375f, -0.375f };
+        static const float speeds[] = { 0.375f, -0.375f }; ///< @unofficial
         mSpeed.x = speeds[mDirection];
         mFumiProc.refresh(new NonUniqueFumiCheck_c());
     } else {

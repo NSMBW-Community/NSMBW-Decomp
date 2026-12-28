@@ -97,7 +97,7 @@ int daEnDoor_c::create() {
     mCenterOffs.set(0.0f, 24.0f, 0.0f);
     mVisibleAreaOffset.set(0.0f, 24.0f);
     mVisibleAreaSize.set(32.0f, 48.0f);
-    mMaxBound.mOffset.set(smc_CULL_XLIMIT, smc_CULL_YLIMIT);
+    mCullLimit.set(smc_CULL_XLIMIT, smc_CULL_YLIMIT);
 
     initCcData();
 

@@ -8,8 +8,7 @@
 
 #define GROUP_ID(param) (param >> 24)
 
-/// @unofficial
-struct sMapActorCreateBounds {
+struct ActorSearchDat_s {
     enum BOUND_SCROLL_DIR_X_e {
         BOUND_SCROLL_X_RIGHT = -1,
         BOUND_SCROLL_X_LEFT,
@@ -88,10 +87,9 @@ public:
     void MapActorScroolCreateCheck();
 
     /// @brief Performs spawning of nearby actors as they enter the screen via scrolling or zoom changes.
-    /// @unofficial
     /// @param createBounds The boundary data required to perform the screen-based checks.
     /// @param isScreenScroll Whether the actor spawning is triggered by screen scrolling (1) or zoom changes (0).
-    void MapActorScrollCreate(sMapActorCreateBounds *createBounds, int isScreenScroll);
+    void MapActorDataSearchCheck(ActorSearchDat_s *createBounds, int isScreenScroll);
 
     void incZposCount(); ///< Updates the Z-position index for the next spawned actor.
     float addZposCount(); ///< Gets the Z position for the next spawned actor.

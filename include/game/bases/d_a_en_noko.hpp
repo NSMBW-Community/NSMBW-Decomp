@@ -66,7 +66,7 @@ public:
         }
     }
 
-    virtual void checkWaterEntry() { WaterCheck(mPos, 1.0f); }
+    virtual void checkWaterEntry() { BgCheck_1Point(mPos, 1.0f); }
 
     void setAfterSleepState() override { changeState(StateID_Walk); }
 

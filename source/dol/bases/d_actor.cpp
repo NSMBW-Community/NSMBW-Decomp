@@ -46,7 +46,7 @@ u8 dActor_c::m_mbgchoice_keep;
 dActor_c::dActor_c() :
     m_00(0), mCarryFukidashiPlayerNo(-1), m_17(0), m_1b(1.0f),
     mVisibleAreaSize(0.0f, 0.0f), mVisibleAreaOffset(0.0f, 0.0f),
-    mMaxBound(0.0f, 0.0f, 0.0f, 0.0f),
+    mCullLimit(0.0f, 0.0f), mCullAreaLimit(0.0f, 0.0f),
     mpSpawnFlags(nullptr), mpDeleteVal(nullptr),
     mEatenByID(BASE_ID_NULL), mEatBehavior(EAT_TYPE_DRINK),
     mAttentionMode(0), mPlayerNo(-1),
@@ -55,8 +55,8 @@ dActor_c::dActor_c() :
     setKind(STAGE_ACTOR_GENERIC);
     mExecStopMask = BIT_FLAG(STAGE_ACTOR_GENERIC);
 
-    setDefaultMaxBound();
-    mDestroyBound = sRangeDataF(256.0f, 256.0f, 80.0f, 80.0f);
+    setDefaultCullLimits();
+    mDestroyBound = dLib_CullLimit(256.0f, 256.0f, 80.0f, 80.0f);
 
     dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
     mAreaNo = file->getAreaNo(&mPos);
@@ -375,35 +375,32 @@ void dActor_c::deleteActor(u8 deleteForever) {
     }
 }
 
-bool dActor_c::areaCullCheck(const mVec3_c &pos, const sRangeDataF &bound, u8 areaID) const {
+bool dActor_c::ActorScrOutAreaCheck(const mVec3_c &pos, const dLib_CullInfo_c &bound, u8 areaID) {
     dCdFile_c *course = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
     sAreaData *area = course->getAreaDataP(areaID, nullptr);
     if (area == nullptr) {
         return true;
     }
 
-    // [Probably some more inlining going on here]
-    mVec2_c b;
-    mVec2_c bt;
-    bt.x = pos.x + bound.mOffset.x - bound.mSize.x;
-    bt.y = pos.y + bound.mOffset.y + bound.mSize.y;
-    b.set(bt.x, bt.y);
+    mVec2_c areaPos;
+    mVec2_c leftTop;
+    leftTop.x = pos.x + bound.mOffsetX - bound.mSizeX;
+    leftTop.y = pos.y + bound.mOffsetY + bound.mSizeY;
+    areaPos.x = leftTop.x - area->mRangeData.mX;
+    areaPos.y = leftTop.y + area->mRangeData.mY;
 
-    b.x -= area->mRangeData.mX;
-    b.y += area->mRangeData.mY;
+    mVec2_c boundSize;
+    boundSize.x = 2.0f * bound.mSizeX;
+    boundSize.y = 2.0f * bound.mSizeY;
 
-    mVec2_c doubleBoundSize = bound.getSize();
-    doubleBoundSize.x = 2.0f * doubleBoundSize.x;
-    doubleBoundSize.y = 2.0f * doubleBoundSize.y;
-
-    mVec2_c maxBoundSize = mMaxBound.getSize();
+    mVec2_c limit(mCullAreaLimit.x, mCullAreaLimit.y);
 
     if (!(course->mpOptions->mFlags & sOptionData::WRAP_AROUND_EDGES)) {
-        if (b.x + doubleBoundSize.x < -maxBoundSize.x || b.x > area->mRangeData.mWidth + maxBoundSize.x) {
+        if (areaPos.x + boundSize.x < -limit.x || areaPos.x > area->mRangeData.mWidth + limit.x) {
             return true;
         }
     }
-    if (b.y - doubleBoundSize.y > maxBoundSize.y || b.y < -(area->mRangeData.mHeight + maxBoundSize.y)) {
+    if (areaPos.y - boundSize.y > limit.y || areaPos.y < -(area->mRangeData.mHeight + limit.y)) {
         return true;
     }
 
@@ -419,17 +416,18 @@ bool dActor_c::ActorScrOutCheck(u16 flags) {
         return false;
     }
 
-    sRangeDataF visibleBound;
-    visibleBound.mOffset.x = mVisibleAreaOffset.x;
-    visibleBound.mOffset.y = mVisibleAreaOffset.y;
-    visibleBound.mSize.x = mVisibleAreaSize.x * 0.5f;
-    visibleBound.mSize.y = mVisibleAreaSize.y * 0.5f;
+    dLib_CullInfo_c visibleBound = {
+        mVisibleAreaOffset.x,
+        mVisibleAreaOffset.y,
+        mVisibleAreaSize.x * 0.5f,
+        mVisibleAreaSize.y * 0.5f
+    };
 
     bool outOfScreen = false;
-    if (areaCullCheck(mPos, visibleBound, mAreaNo)) {
+    if (ActorScrOutAreaCheck(mPos, visibleBound, mAreaNo)) {
         outOfScreen = true;
     } else if (!(flags & SKIP_SCREEN_CHECK)) {
-        if (screenCullCheck(mPos, visibleBound, getDestroyBound(), mAreaNo)) {
+        if (dCull_c::CheckEx(mPos, visibleBound, getDestroyBound(), mAreaNo)) {
             outOfScreen = true;
         }
     }
@@ -442,16 +440,17 @@ bool dActor_c::ActorScrOutCheck(u16 flags) {
 }
 
 bool dActor_c::ActorDrawCullCheck() {
-    sRangeDataF bound;
-    bound.mOffset.x = mVisibleAreaOffset.x;
-    bound.mOffset.y = mVisibleAreaOffset.y;
-    bound.mSize.x = mVisibleAreaSize.x * 0.5f;
-    bound.mSize.y = mVisibleAreaSize.y * 0.5f + 16.0f;
+    dLib_CullInfo_c bound = {
+        mVisibleAreaOffset.x,
+        mVisibleAreaOffset.y,
+        mVisibleAreaSize.x * 0.5f,
+        mVisibleAreaSize.y * 0.5f + 16.0f
+    };
 
     mVec3_c pos = mPos;
     changePosAngle(&pos, nullptr, 1);
 
-    return dGameCom::someCheck(&pos, &bound);
+    return dCull_c::CheckDr(pos, bound);
 }
 
 bool dActor_c::HasamareBgCheck() {
@@ -689,7 +688,7 @@ void dActor_c::eatMove(dActor_c *eatingActor) {
     mPos.y = tongueTipMtx.transY() - mCenterOffs.y;
 }
 
-void dActor_c::vfb4() {}
+void dActor_c::setFunsuiAct(FunsuiStat_e status) {}
 
 void dActor_c::cancelFunsuiActUpper() {}
 

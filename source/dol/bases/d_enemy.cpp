@@ -426,7 +426,7 @@ bool dEn_c::carry_check(dActor_c *actor) {
     return false;
 }
 
-u32 dEn_c::checkWallAndBg() {
+u32 dEn_c::PutThrow_InWallAction() {
     float dir = l_EnMuki[mDirection];
     mBc.checkWall(&dir);
     mVec3_c truePos = mPos;
@@ -725,7 +725,7 @@ u32 dEn_c::EnBgCheckWall() {
     return flags;
 }
 
-void dEn_c::WaterCheck(mVec3_c &pos, float h) {
+void dEn_c::BgCheck_1Point(mVec3_c &pos, float h) {
     if (mKilled) {
         return;
     }

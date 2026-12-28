@@ -9242,8 +9242,8 @@ void dAcPy_c::initChangeNormal() {
     int prevTallType = getTallType(mPowerupCopy);
     int currTallType = getTallType(-1);
     if (isStatus(STATUS_HANG)) {
-        static const float offsets[3] = { 21.0f, 11.0f, 0.0f };
-        mPos.y += offsets[currTallType] - offsets[prevTallType];
+        static const float l_monkeyChangeOffset[3] = { 21.0f, 11.0f, 0.0f };
+        mPos.y += l_monkeyChangeOffset[currTallType] - l_monkeyChangeOffset[prevTallType];
     }
     static const int l_change_type_data[3][3] = {
         {7, 7, 1},

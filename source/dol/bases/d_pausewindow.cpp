@@ -85,6 +85,7 @@ int Pausewindow_c::create() {
         "W_N_pauseMenu_00"
     };
 
+    /// @unofficial
     static const char *T_PANE_NAME_TBL[T_COUNT] = {
         "T_tuzukeru_00", "T_tuzukeru_01",
         "T_modoru_00", "T_modoru_01",

@@ -41,7 +41,7 @@ const sCcDatNewF l_fball_cc_data = {
     daIceBall_c::ccCallback_Iceball
 };
 
-const float l_cull_data[4] = { 0.0f, 0.0f, 8.0f, 8.0f };
+const dLib_CullInfo_c l_cull_data = { 0.0f, 0.0f, 8.0f, 8.0f };
 
 STATE_DEFINE(daIceBall_c, FireMove);
 STATE_DEFINE(daIceBall_c, Move);
@@ -259,7 +259,7 @@ void daIceBall_c::chgZpos() {
 }
 
 bool daIceBall_c::cullCheck() {
-    return dActor_c::screenCullCheck(mPos, (const sRangeDataF &) l_cull_data, sRangeDataF(64.0f, 64.0f, 32.0f, 32.0f), mAreaNo);
+    return dCull_c::CheckEx(mPos, l_cull_data, dLib_CullLimit(64.0f, 64.0f, 32.0f, 32.0f), mAreaNo);
 }
 
 void daIceBall_c::eatMove(dActor_c *actor) {

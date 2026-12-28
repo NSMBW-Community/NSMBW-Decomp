@@ -86,7 +86,7 @@ void dEnemyCarry_c::executeState_Carry() {
     if (mCarryingFlags & CARRY_RELEASE) {
         mDirection = mThrowDirection;
         mAngle.y = l_base_angleY[mDirection];
-        if (checkWallAndBg()) {
+        if (PutThrow_InWallAction()) {
             setDeathInfo_CarryBgIn(player);
         } else {
             if (!(mBc.mFlags & 0x15 << mDirection)) {

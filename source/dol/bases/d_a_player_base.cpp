@@ -1939,6 +1939,7 @@ void daPlBase_c::setNormalJumpGravity() {
     }
 }
 
+/// @unofficial
 float fn_8004c700(float v) {
     bool isNeg = false;
     if (v < 0.0f) {

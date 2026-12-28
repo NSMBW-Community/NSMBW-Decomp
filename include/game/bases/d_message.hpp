@@ -7,6 +7,11 @@
 /// @ingroup bases
 class dMessage_c {
 public:
+    enum FillType {
+        FILL_TYPE_ZERO,
+        FILL_TYPE_NONE
+    };
+
     dMessage_c(); ///< Constructs a new @p dMessage_c instance.
     ~dMessage_c(); ///< Destroys the @p dMessage_c instance.
 
@@ -19,22 +24,20 @@ public:
     static MsgRes_c *getMesRes(); ///< Gets the @p MsgRes_c instance used.
 
     /**
-     * @brief Writes @p num into @p dst with @p digitCount decimal digits, replacing
-     * suppressed leading zeros with spaces. At most @p writeLimit characters are
+     * @brief Writes @p num into @p dst with @p digitCount decimal digits, padding it
+     * to the right with zeros or spaces. At most @p writeLimit characters are
      * written, followed by a null terminator.
-     * @unofficial
      *
      * @param num The number to convert.
      * @param dst The destination buffer.
      * @param writeLimit The maximum number of characters to write.
      * @param digitCount The number of digits to write.
-     * @param suppressLeadingZero Whether to suppress leading zeros (1) or not (0).
+     * @param fillType Whether to pad with zeros or spaces.
      */
-    static void numToString(int num, wchar_t *dst, size_t writeLimit, int digitCount, int suppressLeadingZero);
+    static void getStringHalfSizeNumberDigit(s32 num, wchar_t *dst, size_t writeLimit, s32 digitCount, FillType fillType);
 
-    /// @brief Same as ::numToString, but uses full-width characters.
-    /// @unofficial
-    static void numToFullWidth(int num, wchar_t *dst, size_t writeLimit, int digitCount, int suppressLeadingZero);
+    /// @brief Same as ::getStringHalfSizeNumberDigit, but uses full-width characters.
+    static void getStringFullSizeNumberDigit(s32 num, wchar_t *dst, size_t writeLimit, s32 digitCount, FillType fillType);
 
     static void changetoFullSize(wchar_t *str); ///< Converts regular ASCII characters in @p str to full-width characters.
 

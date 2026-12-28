@@ -94,7 +94,7 @@ public:
     void calcShellMdl();
     bool drawShell();
     void setKickSlide(dCc_c *self, dActor_c *other);
-    bool isSlideTowards(dActor_c *actor); ///< @unofficial
+    bool nidogeriCheck(dActor_c *actor);
     bool checkMugenCombo(dActor_c *player); ///< Checks if the player is performing the staircase infinite jump trick.
     bool cullCheck();
     bool cullCheck_Shell();

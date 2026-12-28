@@ -94,7 +94,6 @@ namespace dGameCom {
     bool PlayerEnterCheck(int);
     void Player1upColor(LytTextBox_c *, int);
     void getGlbPosToLyt(mVec3_c &);
-    bool someCheck(mVec3_c *a, sRangeDataF *b); ///< @unofficial
 
     bool isCrossSquare(Vec &min1, Vec &max1, Vec &min2, Vec &max2, float); ///< Returns whether two rectangles overlap.
 
