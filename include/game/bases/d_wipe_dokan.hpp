@@ -82,6 +82,6 @@ private:
     LytBase_c mLyt; ///< The layout for the fader.
     nw4r::lyt::Pane *mpRootPane; ///< The root pane of the fader layout.
     nw4r::lyt::Picture *mpPic[P_COUNT]; ///< The picture panes.
-    ACTION_e mAction; ///< The action to be performed in calc().
+    ACTION_e mAction; ///< The action to be performed in #calc.
     bool mIsCreated; ///< Whether the layout for the fader has been created.
 };
