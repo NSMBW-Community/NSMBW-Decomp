@@ -270,6 +270,13 @@ const paramEntries = new Array(32).fill(null).map(() => ({
 
 // Find member rows
 const memberRows = [...document.querySelectorAll('table.memberdecls tr[class^="memitem"]')];
+
+memberRows.sort((a, b) => {
+    const aInherited = a.closest('.inherit') != null;
+    const bInherited = b.closest('.inherit') != null;
+    return bInherited - aInherited;
+});
+
 memberRows.forEach(memItem => {
     const memRight = memItem.querySelector('.memItemRight');
     if (!memRight) {
@@ -284,6 +291,10 @@ memberRows.forEach(memItem => {
     const offset = parseInt(match[2]);
     const size = parseInt(match[3]);
     const isInherited = memItem.closest('.inherit') != null;
+
+    if (skipInheritedParams && isInherited) {
+        return;
+    }
 
     // Fill bit table
     for (let i = offset; i < offset + size; i++) {
@@ -314,6 +325,7 @@ memberRows.forEach(memItem => {
 });
 
 const paramTablePlaceholder = document.getElementById('param-table-placeholder');
+const skipInheritedParams = document.getElementById('param-table-noinherit') != null;
 
 // Only generate if placeholder was found and at least one field is present
 if (paramTablePlaceholder != null && paramEntries.some(e => !e.empty)) {

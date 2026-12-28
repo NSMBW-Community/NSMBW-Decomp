@@ -29,6 +29,7 @@ public:
 * obtained via the bone name. Each index corresponds to a specific, predefined location on the World Map.
 * @ingroup bases
 * @paramtable
+* @paramtablenoinherit
 */
 class daWmDokanRoute_c : public dWmObjActor_c {
 public:

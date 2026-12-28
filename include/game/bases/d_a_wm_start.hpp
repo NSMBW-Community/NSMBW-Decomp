@@ -16,6 +16,7 @@ public:
 /// @brief The start node world map actor.
 /// @ingroup bases
 /// @paramtable
+/// @paramtablenoinherit
 class daWmStart_c : public dWmObjActor_c {
 public:
     SET_GLOBAL_DATA(daWmStartAdjMembers_c);
