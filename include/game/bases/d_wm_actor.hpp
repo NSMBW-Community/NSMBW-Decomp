@@ -11,7 +11,6 @@ public:
     dWmActor_c(); ///< @copydoc dBaseActor_c::dBaseActor_c
 
 protected:
-
     virtual int preCreate();
     virtual void postCreate(fBase_c::MAIN_STATE_e status);
 

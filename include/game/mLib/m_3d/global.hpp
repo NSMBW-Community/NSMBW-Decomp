@@ -6,10 +6,8 @@
 #include <lib/egg/gfxe/eggScreen.h>
 #include <nw4r/g3d.h>
 
-/// @addtogroup mlib
-/// @{
-
 /// @brief mLib 3D library
+/// @ingroup mlib
 namespace m3d {
     class bmdl_c;
 
@@ -58,4 +56,3 @@ namespace m3d {
 
     void screenEffectReset(int cameraID, EGG::Screen &screen);
 }
-/// @}

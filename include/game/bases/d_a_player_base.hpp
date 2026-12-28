@@ -13,10 +13,10 @@
 #include <game/bases/d_audio.hpp>
 #include <constants/game_constants.h>
 
-/**
- * @brief The base class for the player and Yoshi.
- * @statetable
- */
+/// @brief The base class for the player and Yoshi.
+/// @ingroup bases
+/// @statetable
+/// @paramtable
 class daPlBase_c : public dActor_c {
 public:
     enum DamageType_e {

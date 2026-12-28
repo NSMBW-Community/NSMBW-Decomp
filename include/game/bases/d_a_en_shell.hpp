@@ -16,11 +16,10 @@ public:
     float mSlideSpeedNoPowerup;
 };
 
-/**
- * @brief Base implementation of a shell enemy.
- * @statetable
- * @paramtable
- */
+/// @brief The base class for shell-based enemies.
+/// @ingroup bases
+/// @statetable
+/// @paramtable
 class daEnShell_c : public daEnCarry_c {
 public:
     SET_GLOBAL_DATA(daEnShellAdjM_c);
@@ -145,8 +144,7 @@ public:
 
     ACTOR_PARAM_CONFIG(MugenComboAllowed, 20, 1);
 
-    // Unofficial constants
-
+    // [Unofficial constants]
     static const u16 smc_SLEEP_TIMER = 511;
     static const u16 smc_SLEEP_TIMER_SHAKE = 96;
 };

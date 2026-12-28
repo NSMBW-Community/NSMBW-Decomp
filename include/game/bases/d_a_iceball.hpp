@@ -15,7 +15,7 @@ public:
 
     /// Up to this speed, the iceball's speed boost is calculated by multiplying
     /// the player's speed by mMoveBoostScale.
-    float moveBoostThreshold;
+    float mMoveBoostThreshold;
 
     /// Any speed between 0 and moveBoostThreshold is multiplied by this scale
     /// to determine the iceball's speed boost on bounce.

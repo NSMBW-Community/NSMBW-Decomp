@@ -365,8 +365,8 @@ public:
     void calcJumpCount();
     float getJumpSpeed();
     void setJumpSpeed();
-    void jumpSelect(setJumpSE_e jumpType, int blendMode); ///< Jump animation set, some enum as first param
-    void setJumpSE(setJumpSE_e jumpType); ///< Jump voice, some enum as param
+    void jumpSelect(setJumpSE_e jumpType, int blendMode);
+    void setJumpSE(setJumpSE_e jumpType);
     bool checkCarryThrow();
     void jumpExeTakeOff();
     void jumpExecAir();
@@ -737,7 +737,9 @@ public:
         mtx.concat(getModel()->getMtx());
         return mtx;
     }
+
     daPyLabel::Mode_e getPowerupCopy() { return mPowerupCopy; }
+
     bool isClimbing() {
         return
             isStatus(STATUS_TARZAN_ROPE) ||
@@ -746,6 +748,7 @@ public:
             isStatus(STATUS_KANI_HANG) ||
             isStatus(STATUS_POLE);
     }
+
     float getDirSpeed() const {
         return sc_DirSpeed[mDirection];
     }
@@ -875,8 +878,7 @@ public:
     fBaseID_e mCarryActorID;
     int mFastRunFrames; ///< How many frames the player has been running at over 1 unit/frame.
     int m_15a8;
-    /// Disables interaction with other players and enemies while the timer is non-zero.
-    short mNoInteractTimer;
+    short mNoInteractTimer; ///< Disables interaction with other players and enemies while the timer is non-zero.
     short m_15ae;
     short m_15b0;
     short m_15b2;

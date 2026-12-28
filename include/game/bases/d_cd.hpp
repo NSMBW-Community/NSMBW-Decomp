@@ -6,6 +6,7 @@
 #include <lib/egg/core/eggHeap.h>
 
 /// @brief Course data file holder.
+/// @ingroup bases
 /// A course data file contains the actual course elements -
 /// areas, map actor information, background data, etc.
 class dCdFile_c {
@@ -86,6 +87,7 @@ public:
 };
 
 /// @brief Current course data holder.
+/// @ingroup bases
 /// @details The course data is made up of multiple course data files (see dCdFile_c).
 /// @decompnote{Course data files are known as areas in Reggie.}
 class dCd_c {

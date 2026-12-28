@@ -16,7 +16,7 @@ public:
 /**
 * @brief The actor for small moving clouds on the World 6 and World 7 maps.
 * @details Loads a cloud model and animation based on the chosen cloud variant.
-* For the World 6 cloud, visibility depends on whether World 6's castle has been cleared.
+* For the World 6 cloud, visibility depends on whether World 6-Castle has been cleared.
 * Animation playback is synchronized with background music using #mpBgmSync, which adjusts animation rate dynamically.
 * @ingroup bases
 * @paramtable

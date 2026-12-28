@@ -2,11 +2,10 @@
 #include <game/mLib/m_effect.hpp>
 #include <lib/MSL/string.h>
 
-/**
- * @brief Koopa Troopa
- * @statetable
- * @paramtable
- */
+/// @brief The Koopa Troopa actor.
+/// @ingroup bases
+/// @statetable
+/// @paramtable
 class daEnNoko_c : public daEnShell_c {
 public:
     class nodeCallback_c : public m3d::mdl_c::callback_c {
@@ -29,7 +28,7 @@ public:
 
     enum DANCE_MOVE_e {
         BGM_anim_walkA_1,
-        BGM_anim_walkA_2, ///< Actually uses the same animation as BGM_anim_walkA_1.
+        BGM_anim_walkA_2, ///< @decompnote{Actually uses the same animation as BGM_anim_walkA_1.}
         BGM_anim_walkA_3,
         DANCE_MOVE_COUNT,
     };

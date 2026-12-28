@@ -5,6 +5,10 @@
 /// @brief Wrapper around the runtime's formatted print function.
 /// @ingroup slib
 namespace sPrintf {
+
+    /// @brief The signature of the function used to print formatted output.
+    typedef int (*vprintfFunc)(const char *format, va_list *args);
+
     /// @brief Gets the function used to print formatted output.
     vprintfFunc GetVPrintfFunc();
 

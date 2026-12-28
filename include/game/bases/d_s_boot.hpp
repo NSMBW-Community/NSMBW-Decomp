@@ -31,12 +31,14 @@ public:
         return *mStateMgr.getStateID() == state;
     }
 
-    /// @brief Deadstripped dummy function to force weak function order
+    /// @cond
+    // [Deadstripped dummy function to force weak function order]
     void DUMMY_FUNCTION_ORDER() {
         mStateMgr.initializeState();
         mStateMgr.finalizeState();
         mStateMgr.getOldStateID();
     }
+    /// @endcond
 
 private:
     STATE_FUNC_DECLARE(dScBoot_c, ResetWait); ///< Waiting for a reset event.

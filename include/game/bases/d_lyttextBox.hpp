@@ -3,6 +3,7 @@
 #include <game/bases/d_message.hpp>
 
 /// @brief A text box class with BMG message support.
+/// @ingroup bases
 class LytTextBox_c : public nw4r::lyt::TextBox {
 public:
     /// @brief Sets the message to display in the text box.

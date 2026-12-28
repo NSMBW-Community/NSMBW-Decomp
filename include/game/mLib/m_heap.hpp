@@ -6,6 +6,7 @@
 
 /**
  * @brief Provides high-level heap management utilities built on top of the EGG heap system.
+ * @ingroup mlib
  * @details The mHeap namespace wraps and extends the functionality of the EGG heap framework, providing
  * helper functions for creating and managing different heap types used by the game.
  *

@@ -4,6 +4,8 @@
 
 /// @brief An event-activated d-pad door.
 /// @ingroup bases
+/// @paramtable
+/// @statetable
 /// @unofficial
 class dEnSwitchDoor_c : public dEnDoor_c {
 public:

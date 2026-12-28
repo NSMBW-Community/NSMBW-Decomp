@@ -3,9 +3,8 @@
 #include <game/mLib/m_heap.hpp>
 #include <lib/egg/core/eggAllocator.h>
 
-/**
- * @brief An allocator class that wraps an EGG:Allocator .
- */
+/// @brief An allocator class that wraps an EGG:Allocator.
+/// @ingroup mlib
 class mAllocator_c : public EGG::Allocator {
 public:
     mAllocator_c(); ///< Constructs a new allocator.
@@ -19,10 +18,9 @@ public:
     static void init(EGG::Heap *heap);
 };
 
-/**
- * @brief An allocator with some helper functions that manage the heap
- * from which it allocates memory.
- */
+/// @brief An allocator with some helper functions that manage the heap
+/// from which it allocates memory.
+/// @ingroup mlib
 class mHeapAllocator_c : public mAllocator_c {
 public:
     mHeapAllocator_c(); ///< Constructs a new heap allocator.

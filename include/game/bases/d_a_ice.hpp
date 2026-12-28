@@ -291,8 +291,8 @@ private:
     BOOL mBreakRequested; ///< Whether the ice block should break.
     float mPrevPosX; ///< The X position before running execute().
 
-    InitType_e mInitType; ///< The initial behavior. @see InitType_e
-    IceWeight_e mWeightType; ///< The weight class. @see IceWeight_e
+    InitType_e mInitType; ///< The initial behavior.
+    IceWeight_e mWeightType; ///< The weight class.
 
     dIceMng_c *mpIceMng; ///< The ice manager.
     dIceEfMaker_c mIceEfMaker; ///< The ice effect maker.

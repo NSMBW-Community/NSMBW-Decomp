@@ -109,9 +109,7 @@ struct sCcSizeF {
     }
 };
 
-/**
-* @brief A structure that contains information about a collider.
-*/
+/// @brief A structure that contains information about a collider.
 struct sCcDatNewF {
     sCcSizeF mBase; ///< Base collider data.
 

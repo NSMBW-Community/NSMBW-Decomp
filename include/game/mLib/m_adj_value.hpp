@@ -2,6 +2,7 @@
 
 /**
  * @brief A templated data holder class for HIO-adjustable values.
+ * @ingroup mlib
  * @tparam T The class that contains the global data struct.
  * Create a typedef of this class with the desired struct to enable quick access to the adjustable data.
  */

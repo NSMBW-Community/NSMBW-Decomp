@@ -220,7 +220,6 @@ private:
     static void (*mSetCallback)(const char *arcName, EGG::Heap *heap);
 };
 
-
 /// @brief A callback class for EGG::Archive::searchInside.
 class SearchInsideCallback_c {
 public:

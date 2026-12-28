@@ -5,6 +5,9 @@
 #include <game/sLib/s_FStateVirtualID.hpp>
 /// @file
 
+/// @addtogroup state
+/// @{
+
 /// @brief Declares a state.
 /// @param class The class name.
 /// @param name The state name.
@@ -80,3 +83,5 @@
         &class::executeState_##name, \
         &class::finalizeState_##name \
     );
+
+/// @}

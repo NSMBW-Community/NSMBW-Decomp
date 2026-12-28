@@ -1,7 +1,8 @@
 #include <game/bases/d_a_en_shell.hpp>
 #include <game/bases/d_effect.hpp>
 
-/// @brief Base class for spinys.
+/// @brief The base class for Spinys.
+/// @ingroup bases
 /// @statetable
 /// @paramtable
 class daEnTogezoBase_c : public daEnShell_c {

@@ -407,7 +407,7 @@ void daIceBall_c::initializeState_Move() {
     static const float cs_max_speed_x[] = {1.5f, -1.5f};
 
     float playerXSpeed = daPyMng_c::getPlayer(mPlayerNo)->mSpeed.x;
-    float moveBoostThreshold = GLOBAL_DATA.moveBoostThreshold;
+    float moveBoostThreshold = GLOBAL_DATA.mMoveBoostThreshold;
     float moveBoostScale = GLOBAL_DATA.mMoveBoostScale;
 
     float speedBoost;

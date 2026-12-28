@@ -1,9 +1,6 @@
 #pragma once
 #include <types.h>
 
-/// @brief The signature of the function used to print formatted output.
-typedef int (*vprintfFunc)(const char *format, va_list *args);
-
 /**
  * @brief A collection of motion and interpolation utilities.
  * @details Provides utilities for timer management, proportional smoothing and fixed step movement

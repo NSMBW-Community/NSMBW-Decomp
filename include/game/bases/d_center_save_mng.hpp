@@ -2,7 +2,7 @@
 #include <game/cLib/c_line.hpp>
 #include <game/mLib/m_vec.hpp>
 
-/// @brief A manager for saving and restoring rotation state of daObjCenter2_c actors.
+/// @brief A manager for saving and restoring the rotation state of daObjCenter2_c actors.
 /// @ingroup bases
 class dCenterSaveMng_c {
 private:
@@ -10,8 +10,7 @@ private:
     /// @unofficial
     class Entry_c : public cLineNd_c {
     public:
-        Entry_c() {
-            mpSelf = this;
+        Entry_c() : mpSelf(this) {
             ms_linkManager.addLastLineNode(this);
         }
 

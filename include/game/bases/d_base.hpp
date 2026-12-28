@@ -6,8 +6,7 @@
 /// @ingroup bases
 class dBase_c : public fBase_c, public cOwnerSetMg_c {
 public:
-    /// @copydoc fBase_c::fBase_c
-    dBase_c();
+    dBase_c(); ///< @copydoc fBase_c::fBase_c
 
     virtual int preCreate();
     virtual void postCreate(fBase_c::MAIN_STATE_e status);
@@ -21,8 +20,7 @@ public:
     virtual int preDraw();
     virtual void postDraw(fBase_c::MAIN_STATE_e status);
 
-    /// @copydoc fBase_c::~fBase_c
-    virtual ~dBase_c();
+    virtual ~dBase_c(); ///< @copydoc fBase_c::~fBase_c
 
     /// @brief Gets the base's kind string.
     virtual const char *getKindString() const;

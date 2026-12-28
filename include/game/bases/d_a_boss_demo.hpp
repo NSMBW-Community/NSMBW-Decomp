@@ -4,12 +4,14 @@
 #include <game/bases/d_enemy_boss.hpp>
 #include <game/mLib/m_adj_value.hpp>
 
+/// @brief The configuration for daBossDemo_c.
+/// @ingroup bases
 class daBossDemoAdjMembers_c {
 public:
     bool mForceOtehonClear;
 };
 
-/// @brief Base class for boss battle cutscene managers.
+/// @brief The base class for boss battle cutscene managers.
 /// @statetable
 /// @ingroup bases
 class daBossDemo_c : public dActorState_c {

@@ -2,6 +2,7 @@
 #include <types.h>
 
 /// @brief A class for managing controller input.
+/// @ingroup bases
 class dAcPyKey_c {
 public:
     /// @brief Status flags for the controller manager.

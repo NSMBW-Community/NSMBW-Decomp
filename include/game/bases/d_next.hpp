@@ -5,6 +5,7 @@
 #include <lib/egg/core/eggHeap.h>
 
 /// @brief Manager for scene changes triggered by entrances.
+/// @ingroup bases
 class dNext_c {
 public:
     /// @brief The different types of scene changes.

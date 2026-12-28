@@ -6,6 +6,7 @@
 #include <game/bases/d_cc.hpp>
 #include <game/bases/d_bc.hpp>
 #include <game/bases/d_rc.hpp>
+/// @file
 
 class dAcPy_c;
 class dPropelParts_c;

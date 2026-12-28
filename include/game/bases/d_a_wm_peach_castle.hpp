@@ -5,11 +5,9 @@
 #include <game/mLib/m_3d/mdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 
-/**
-* @brief The actor for Peach's Castle found on the World Map.
-* @ingroup bases
-* @paramtable
-*/
+/// @brief The actor for Peach's Castle found on the World Map.
+/// @ingroup bases
+/// @paramtable
 class daWmPeachCastle_c : public dWmObjActor_c {
 public:
     /// @brief The available animations for this actor.

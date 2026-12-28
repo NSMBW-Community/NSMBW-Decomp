@@ -4,6 +4,8 @@
 
 /// @brief A red door used in castles.
 /// @ingroup bases
+/// @paramtable
+/// @statetable
 /// @unofficial
 class dEnCastleDoor_c : public daEnDoor_c {
 public:

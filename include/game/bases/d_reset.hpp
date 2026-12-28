@@ -7,6 +7,7 @@
 namespace dReset {
 
     /// @brief System reset management class.
+    /// @ingroup bases
     class Manage_c {
     public:
 

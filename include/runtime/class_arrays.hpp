@@ -6,6 +6,7 @@ typedef void (*ctorPtr)(void *, int); ///< Constructor function pointer.
 typedef void (*dtorPtr)(void *, int); ///< Destructor function pointer.
 
 /// @brief Guarantees the correct destruction of an array if an exception is thrown during its construction.
+/// @ingroup stdlib
 /// @unused{Since the game doesn't support exceptions, this is unused}.
 class __partial_array_destructor {
 public:
@@ -17,7 +18,7 @@ public:
      * @param elCount The total number of array elements.
      * @param pDtor A pointer to the elements' default destructor, or @p nullptr .
      */
-    __partial_array_destructor::__partial_array_destructor(void *pArray, u32 elSize, u32 elCount, dtorPtr pDtor) :
+    __partial_array_destructor(void *pArray, u32 elSize, u32 elCount, dtorPtr pDtor) :
         mpArray(pArray),
         mSize(elSize),
         mCount(elCount),
@@ -27,7 +28,7 @@ public:
 
     /// @brief Destroys each array element in reverse order.
     /// @details The function only acts if the array isn't fully constructed.
-    __partial_array_destructor::~__partial_array_destructor() {
+    ~__partial_array_destructor() {
         if (mCurrNum < mCount && mpDtor) {
             for (char *ptr = (char *)mpArray + mSize * mCurrNum; mCurrNum > 0; mCurrNum--) {
                 ptr -= mSize;

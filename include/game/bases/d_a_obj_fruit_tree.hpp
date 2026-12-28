@@ -8,7 +8,7 @@
  * @details The actor can be placed in layer 2.
  * @paramtable
  * @bug Bushes with sizes larger than #SIZE_SMALL spawn too late when approached from above due
- * to the bounding box not being updated.
+ * to the bounding box not being adjusted.
  */
 class daObjFruitTree_c : public dEn_c {
 public:

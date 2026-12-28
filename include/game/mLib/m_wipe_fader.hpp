@@ -5,8 +5,7 @@
 /// @ingroup mlib
 class mWipeFader_c : public mFaderBase_c {
 public:
-
-    mWipeFader_c(mColor col, mFaderBase_c::EStatus status);
+    mWipeFader_c(mColor color, mFaderBase_c::EStatus status); ///< @copydoc mFaderBase_c::mFaderBase_c
 
     virtual ~mWipeFader_c();
     virtual void setStatus(EStatus status);

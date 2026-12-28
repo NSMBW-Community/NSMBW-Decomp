@@ -1,6 +1,6 @@
 #include <game/bases/d_enemy.hpp>
 
-/// @brief A carryable enemy.
+/// @brief The base class for carryable enemies.
 /// @decompnote{As opposed to dEnemyCarry_c, this class is used a bit more widely.}
 /// @statetable
 /// @ingroup bases

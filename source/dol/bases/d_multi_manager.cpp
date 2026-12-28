@@ -4,6 +4,7 @@
 #include <game/bases/d_bg_parameter.hpp>
 #include <game/bases/d_game_com.hpp>
 #include <game/bases/d_info.hpp>
+#include <game/bases/d_mj2d_data.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/bases/d_SmallScore.hpp>
 #include <constants/sound_list.h>
@@ -90,11 +91,16 @@ void dMultiMng_c::setCollectionCoin() {
         mCollectionCoin[i] = 0;
     }
 
-    static const int COLLECTION_COIN_BIT_DATA_TBL[STAR_COIN_COUNT] = { 1, 2, 4 };
+    static const int COLLECTION_COIN_BIT_DATA_TBL[STAR_COIN_COUNT] = {
+        dMj2dGame_c::COIN1_COLLECTED,
+        dMj2dGame_c::COIN2_COLLECTED,
+        dMj2dGame_c::COIN3_COLLECTED
+    };
+
     for (int i = 0; i < STAR_COIN_COUNT; i++) {
-        int coin = dScStage_c::mCollectionCoin[i];
-        if (coin != PLAYER_COUNT) {
-            mCollectionCoin[coin] |= COLLECTION_COIN_BIT_DATA_TBL[i];
+        daPyLabel::Type_e plrNo = dScStage_c::mCollectionCoin[i];
+        if (plrNo != PLAYER_COUNT) {
+            mCollectionCoin[plrNo] |= COLLECTION_COIN_BIT_DATA_TBL[i];
         }
     }
 }

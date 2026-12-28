@@ -12,7 +12,7 @@ vprintfFunc l_VPrintfFunc = std::vprintf;
 
 } // namespace sPrintf
 
-vprintfFunc sPrintf::GetVPrintfFunc() {
+sPrintf::vprintfFunc sPrintf::GetVPrintfFunc() {
     return l_VPrintfFunc;
 }
 

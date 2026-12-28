@@ -131,7 +131,7 @@ private:
     fLiNdBaLink_c mLinkActor; ///< The node in #m_actorManage.
 
 public:
-    mMtx_c mMatrix; ///< The actor's partial transformation matrix. See makeMtx() for details.
+    mMtx_c mMatrix; ///< The actor's partial transformation matrix. See #makeMtx for details.
 
     mVec3_c mPos; ///< The actor's position.
     mVec3_c mLastPos; ///< The actor's position in the previous frame.

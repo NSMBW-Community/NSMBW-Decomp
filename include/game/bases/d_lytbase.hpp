@@ -6,6 +6,7 @@
 #include <nw4r/lyt.h>
 
 /// @brief A 2D layout.
+/// @ingroup bases
 class LytBase_c : public d2d::Multi_c {
 public:
     LytBase_c(); ///< Constructs a new layout.

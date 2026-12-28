@@ -2,6 +2,7 @@
 
 #include <types.h>
 #include <game/framework/f_profile.hpp>
+/// @file
 
 /// @unofficial
 enum MAP_ACTOR_INFO_FLAG_e {
@@ -12,8 +13,7 @@ enum MAP_ACTOR_INFO_FLAG_e {
 };
 
 /// @brief The configuration for a map actor.
-class ActorData_s {
-public:
+struct ActorData_s {
     ProfileName mProfileName; ///< The profile spawned by the map actor.
     int mSpawnOffsetX; ///< The horizontal offset from the map actor to the actor's spawn position.
     int mSpawnOffsetY; ///< The vertical offset from the map actor to the actor's spawn position.
@@ -28,6 +28,7 @@ public:
     u16 mFlags; ///< Various flags that control map actor spawning behaviour. Value is a bitfield from MAP_ACTOR_INFO_FLAG_e.
 };
 
+/// @ingroup bases
 class dActorData_c {
 public:
     static ActorData_s *getMapActorInfo(int idx) { return &l_actor_data_tbl[idx]; }

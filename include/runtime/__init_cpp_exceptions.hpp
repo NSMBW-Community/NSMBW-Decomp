@@ -5,6 +5,7 @@
 extern "C" {
 
 /// @brief C++ exception table info.
+/// @ingroup stdlib
 /// @unused{Since the game doesn't support exceptions, this table is unused}.
 typedef struct __eti_init_info {
     void *eti_start; ///< The address where the exception data for the code segment begins.

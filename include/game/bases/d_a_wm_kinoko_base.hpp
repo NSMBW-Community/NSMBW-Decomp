@@ -7,11 +7,10 @@
 
 /**
  * @brief The base class for Toad House world map objects.
- * @details Derived classes must implement #setResNames() to configure #mpResFileName and #mpResAnimNames,
- * and #getNodeName() to supply the target node name for cutscene effects.
- *
- * Although this class registers an actor profile, it should not be instantiated directly because
- * #mpResFileName and @ref mpResAnimNames are not initialized in the base class, which will crash the game.
+ * @details Derived classes must implement #setResNames to configure #mpResFileName and #mpResAnimNames,
+ * and #getNodeName to supply the target node name for cutscene effects.
+ * @decompnote{Although this class registers an actor profile, it should not be instantiated directly because
+ * #mpResFileName and #mpResAnimNames are not initialized in the base class, which will crash the game.}
  * @ingroup bases
  * @paramtable
  */

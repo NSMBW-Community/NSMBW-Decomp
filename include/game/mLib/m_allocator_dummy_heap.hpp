@@ -2,10 +2,9 @@
 #include <types.h>
 #include <lib/egg/core/eggHeap.h>
 
-/**
- * @brief A non-functional heap to be used when mHeapAllocator_c
- * does not have a proper heap.
- */
+/// @brief A non-functional heap to be used when mHeapAllocator_c
+/// does not have a proper heap.
+/// @ingroup mlib
 class mAllocatorDummyHeap_c : public EGG::Heap {
 public:
     mAllocatorDummyHeap_c();

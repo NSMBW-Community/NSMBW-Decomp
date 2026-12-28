@@ -8,10 +8,6 @@
 #include <nw4r/snd.h>
 #include <nw4r/math.h>
 
-/// @file
-
-/// @ingroup bases
-
 class NMSndObjectBase : public nw4r::snd::SoundActor {
 public:
     enum OBJ_TYPE {

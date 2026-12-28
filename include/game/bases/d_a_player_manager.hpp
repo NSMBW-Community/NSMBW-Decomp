@@ -9,6 +9,7 @@
 #include <constants/game_constants.h>
 
 /// @brief Manages player-related game state.
+/// @ingroup bases
 class daPyMng_c {
 public:
     /// @brief BGM state flags.

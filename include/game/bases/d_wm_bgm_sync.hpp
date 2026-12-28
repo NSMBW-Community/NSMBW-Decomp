@@ -4,6 +4,7 @@
 #include <game/mLib/m_angle.hpp>
 
 /// @brief Utility class for managing BGM-synchronized world map animations.
+/// @ingroup bases
 class dWmBgmSync_c {
 public:
     /// @brief Creates a new BGM sync object with default values.
