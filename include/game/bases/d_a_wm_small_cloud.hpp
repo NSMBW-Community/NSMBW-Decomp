@@ -20,6 +20,7 @@ public:
 * Animation playback is synchronized with background music using #mpBgmSync, which adjusts animation rate dynamically.
 * @ingroup bases
 * @paramtable
+* @paramtablenoinherit
 */
 class daWmSmallCloud_c : public dWmObjActor_c {
 public:

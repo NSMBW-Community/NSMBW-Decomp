@@ -30,6 +30,7 @@ public:
 /// @brief The sand pillar world map actor.
 /// @ingroup bases
 /// @paramtable
+/// @paramtablenoinherit
 /// @statetable
 class daWmSandPillar_c : public dWmObjActor_c {
 public:
