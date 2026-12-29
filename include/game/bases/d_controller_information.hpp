@@ -30,10 +30,10 @@ public:
 
     dControllerInformation_c(); ///< @copydoc fBase_c::fBase_c
     virtual ~dControllerInformation_c(); ///< @copydoc fBase_c::~fBase_c
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
 
     void setVisible(bool visible) { mVisible = visible; }
     void setState(STATE_e state) { mState = state; }

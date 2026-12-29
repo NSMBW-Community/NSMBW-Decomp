@@ -11,7 +11,7 @@ namespace m3d {
 
         /// @brief Updates the animation.
         /// Call this function every frame to update the animation.
-        virtual void play();
+        virtual void play() override;
 
         /**
          * @brief Starts the animation with the given parameters.

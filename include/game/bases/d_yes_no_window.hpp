@@ -144,10 +144,10 @@ public:
 
     dYesNoWindow_c();
     virtual ~dYesNoWindow_c();
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
 private:
     /// @brief Fills out the window content according to the settings.

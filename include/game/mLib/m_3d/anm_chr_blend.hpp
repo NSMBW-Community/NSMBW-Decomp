@@ -6,7 +6,7 @@
 namespace m3d {
     class anmChrBlend_c : public banm_c {
     public:
-        virtual banm_c::anmType_e getType() const { return banm_c::TYPE_ANM_CHR; };
+        virtual banm_c::anmType_e getType() const override { return banm_c::TYPE_ANM_CHR; };
 
         bool create(nw4r::g3d::ResMdl mdl, int count, mAllocator_c *allocator, size_t *objSize);
         void attach(int idx, nw4r::g3d::AnmObjChrRes *chrRes, float weight);

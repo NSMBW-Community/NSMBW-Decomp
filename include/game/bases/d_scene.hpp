@@ -10,24 +10,24 @@ public:
     dScene_c(); ///< Creates a new scene.
     ~dScene_c(); ///< Destroys the scene.
 
-    virtual int preCreate();
+    virtual int preCreate() override;
 
     /// @copybrief fBase_c::postCreate
     /// @details Appends a LASTACTOR child base to this scene.
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDelete();
-    virtual void postDelete(fBase_c::MAIN_STATE_e status);
+    virtual int preDelete() override;
+    virtual void postDelete(fBase_c::MAIN_STATE_e status) override;
 
     /// @copybrief fBase_c::preExecute
     /// @details If #m_nextScene is set, prepares to transition to the next scene.
     /// Once all initial child bases have been added, the execute and draw operations are enabled on this base
     /// and its children.
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDraw();
-    virtual void postDraw(fBase_c::MAIN_STATE_e status);
+    virtual int preDraw() override;
+    virtual void postDraw(fBase_c::MAIN_STATE_e status) override;
 
     static void setStartScene(); ///< Sets up the scene to be shown when the game boots up.
     static void setResetScene(); ///< Sets up the scene to be shown after a game reset.

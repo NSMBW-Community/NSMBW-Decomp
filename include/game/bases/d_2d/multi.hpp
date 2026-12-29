@@ -37,7 +37,7 @@ public:
 
     Multi_c(); ///< Creates a layout.
     virtual ~Multi_c(); ///< Destroys the layout.
-    virtual void draw(); ///< Draws the layout.
+    virtual void draw() override; ///< Draws the layout.
     virtual void calc(); ///< Applies the view matrix.
 
     /// @brief Builds the layout from a binary layout file.

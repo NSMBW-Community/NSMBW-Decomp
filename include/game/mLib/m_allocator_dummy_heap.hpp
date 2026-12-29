@@ -10,19 +10,19 @@ public:
     mAllocatorDummyHeap_c();
     virtual ~mAllocatorDummyHeap_c();
 
-    virtual EHeapKind getHeapKind() const;
+    virtual EHeapKind getHeapKind() const override;
 
-    virtual void initAllocator(EGG::Allocator *allocator, s32 alignment);
+    virtual void initAllocator(EGG::Allocator *allocator, s32 alignment) override;
 
-    virtual void *alloc(size_t bytes, s32 alignment);
-    virtual void free(void *ptr);
+    virtual void *alloc(size_t bytes, s32 alignment) override;
+    virtual void free(void *ptr) override;
 
-    virtual void destroy();
-    virtual int resizeForMBlock(void *ptr, size_t newSize);
+    virtual void destroy() override;
+    virtual int resizeForMBlock(void *ptr, size_t newSize) override;
 
-    virtual u32 getTotalFreeSize();
-    virtual size_t getAllocatableSize(s32 alignment);
-    virtual size_t adjust();
+    virtual u32 getTotalFreeSize() override;
+    virtual size_t getAllocatableSize(s32 alignment) override;
+    virtual size_t adjust() override;
 
     static void *AllocatorAllocForDummyHeap(MEMAllocator *, size_t);
     static void AllocatorFreeForDummyHeap(MEMAllocator *, void *);

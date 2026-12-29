@@ -350,19 +350,19 @@ public:
 
 class SndObjctCmnEmy : public NMSndObjectCmn<12> {
 public:
-    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
-    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, short p3, u32 p4);
-    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4);
-    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3) override;
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, short p3, u32 p4) override;
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4) override;
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5) override;
     virtual nw4r::snd::SoundHandle *stopSound(u32 p1);
 };
 
 class SndObjctCmnMap : public NMSndObjectCmn<12> {
 public:
-    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3);
-    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, short p3, u32 p4);
-    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4);
-    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5);
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, u32 p3) override;
+    virtual nw4r::snd::SoundHandle *startSound(u32 p1, const nw4r::math::VEC2 &p2, short p3, u32 p4) override;
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, u32 p4) override;
+    virtual nw4r::snd::SoundHandle *holdSound(u32 p1, int p2, const nw4r::math::VEC2 &p3, short p4, u32 p5) override;
     virtual nw4r::snd::SoundHandle *stopSound(u32 p1);
 };
 
@@ -407,16 +407,16 @@ namespace dAudio {
 
     class SndObjctPly_c : public SndObjctPlyBase_c {
     public:
-        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) {
+        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) override {
             return SndObjctPly::startSound(p1, p2);
         }
-        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) {
+        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override {
             return SndObjctPly::startSound(p1, p2, p3);
         }
-        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) {
+        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) override {
             return SndObjctPly::holdSound(p1, p2);
         }
-        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) {
+        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) override {
             return SndObjctPly::holdSound(p1, p2, p3);
         }
     };
@@ -433,16 +433,16 @@ namespace dAudio {
 
     class SndObjctEmy_c : public SndObjctEmy {
     public:
-        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) {
+        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) override {
             return SndObjctEmy::startSound(p1, p2);
         }
-        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) {
+        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override {
             return SndObjctEmy::startSound(p1, p2, p3);
         }
-        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) {
+        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) override {
             return SndObjctEmy::holdSound(p1, p2);
         }
-        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) {
+        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) override {
             return SndObjctEmy::holdSound(p1, p2, p3);
         }
     };

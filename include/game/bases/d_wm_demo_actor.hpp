@@ -11,11 +11,11 @@ public:
     dWmDemoActor_c(); ///< @copydoc dWmActor_c::dWmActor_c
 
     virtual ~dWmDemoActor_c() {} ///< @copydoc dWmActor_c::~dWmActor_c
-    virtual int create() { return SUCCEEDED; }
-    virtual int draw() { return SUCCEEDED; }
-    virtual int doDelete() { return SUCCEEDED; }
-    virtual int execute() = 0;
-    virtual int GetActorType() { return ACTOR_MAP_DEMO; }
+    virtual int create() override { return SUCCEEDED; }
+    virtual int draw() override { return SUCCEEDED; }
+    virtual int doDelete() override { return SUCCEEDED; }
+    virtual int execute() override = 0;
+    virtual int GetActorType() override { return ACTOR_MAP_DEMO; }
 
     /// @brief Contains the actor-specific logic for processing the current world map cutscene.
     /// @param cutsceneCommandId The cutscene type.

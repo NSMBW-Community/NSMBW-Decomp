@@ -11,11 +11,11 @@ public:
     daWmKinoko1Up_c(); ///< @copydoc daWmKinokoBase_c::daWmKinokoBase_c
     ~daWmKinoko1Up_c(); ///< @copydoc daWmKinokoBase_c::~daWmKinokoBase_c
 
-    virtual void vf_78();
-    virtual void vf_7c();
+    virtual void vf_78() override;
+    virtual void vf_7c() override;
 
-    virtual void setResNames();
-    virtual const char *getNodeName() { return "cobKinoko1up"; }
+    virtual void setResNames() override;
+    virtual const char *getNodeName() override { return "cobKinoko1up"; }
 
     u32 mUnk290; ///< @unused
 

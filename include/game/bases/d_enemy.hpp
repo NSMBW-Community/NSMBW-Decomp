@@ -102,23 +102,23 @@ public:
 
     // Base class overrides
 
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
-    virtual int preDraw();
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
+    virtual int preDraw() override;
 
-    virtual void block_hit_init();
+    virtual void block_hit_init() override;
 
-    virtual void setEatTongue(dActor_c *);
-    virtual void setEatTongueOff(dActor_c *);
-    virtual bool setEatSpitOut(dActor_c *);
+    virtual void setEatTongue(dActor_c *) override;
+    virtual void setEatTongueOff(dActor_c *) override;
+    virtual bool setEatSpitOut(dActor_c *) override;
 
-    virtual void calcEatInScale(dActor_c *);
+    virtual void calcEatInScale(dActor_c *) override;
 
-    virtual void yoganSplashEffect(const mVec3_c&, float);
-    virtual void poisonSplashEffect(const mVec3_c&, float);
+    virtual void yoganSplashEffect(const mVec3_c&, float) override;
+    virtual void poisonSplashEffect(const mVec3_c&, float) override;
 
-    virtual void changeState(const sStateIDIf_c &newState);
+    virtual void changeState(const sStateIDIf_c &newState) override;
 
     // New virtual functions
 

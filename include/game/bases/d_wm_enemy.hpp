@@ -13,11 +13,11 @@ public:
     dWmEnemy_c() {}
     ~dWmEnemy_c();
 
-    virtual int create() { return SUCCEEDED; }
-    virtual int execute();
-    virtual int draw() { return SUCCEEDED; }
-    virtual int doDelete() { return SUCCEEDED; }
-    virtual int GetActorType() { return ACTOR_MAP_ENEMY; }
+    virtual int create() override { return SUCCEEDED; }
+    virtual int execute() override;
+    virtual int draw() override { return SUCCEEDED; }
+    virtual int doDelete() override { return SUCCEEDED; }
+    virtual int GetActorType() override { return ACTOR_MAP_ENEMY; }
 
     virtual int GetIndex() { return isDead() ? -1 : mPath.mpCurrentPoint->mPointIndex; }
     virtual int GetNextIndex() { return mPath.GetNextPointIdx(); }

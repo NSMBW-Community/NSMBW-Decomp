@@ -59,11 +59,11 @@ public:
     /// @brief Prepares the fade-in transition.
     void CloseSetup();
 
-    virtual int calc();
-    virtual void draw();
-    virtual void setStatus(mFaderBase_c::EStatus status); ///< @copydoc mFaderBase_c::setStatus
-    virtual bool fadeIn();
-    virtual bool fadeOut();
+    virtual int calc() override;
+    virtual void draw() override;
+    virtual void setStatus(mFaderBase_c::EStatus status) override;
+    virtual bool fadeIn() override;
+    virtual bool fadeOut() override;
 
     static dWipeCircle_c *m_instance; ///< The instance of the fader.
 

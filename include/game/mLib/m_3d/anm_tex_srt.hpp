@@ -8,9 +8,9 @@ namespace m3d {
     public:
         anmTexSrt_c() : mpChildren(nullptr) {}
         virtual ~anmTexSrt_c();
-        virtual void remove();
-        virtual void play();
-        virtual banm_c::anmType_e getType( void ) const { return TYPE_ANM_TEX_SRT; };
+        virtual void remove() override;
+        virtual void play() override;
+        virtual banm_c::anmType_e getType( void ) const override { return TYPE_ANM_TEX_SRT; };
 
         static size_t heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, s32 count, bool calcAligned);
         bool create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, mAllocator_c *allocator, size_t *objSize, s32 count);
@@ -37,7 +37,7 @@ namespace m3d {
 
         class child_c : public fanm_c {
         public:
-            virtual banm_c::anmType_e getType( void ) const { return TYPE_ANM_TEX_SRT; };
+            virtual banm_c::anmType_e getType( void ) const override { return TYPE_ANM_TEX_SRT; };
             virtual ~child_c() {}
 
             static size_t heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexSrt anmTexSrt, bool calcAligned);

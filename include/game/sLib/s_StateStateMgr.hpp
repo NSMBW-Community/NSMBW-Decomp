@@ -17,9 +17,9 @@ public:
         subMgr(owner, initialState),
         currentMgr(&mainMgr) {}
 
-    virtual void initializeState() { currentMgr->initializeState(); }
-    virtual void executeState() { currentMgr->executeState(); }
-    virtual void finalizeState() {
+    virtual void initializeState() override { currentMgr->initializeState(); }
+    virtual void executeState() override { currentMgr->executeState(); }
+    virtual void finalizeState() override {
         if (isSubState()) {
             returnState();
         } else {
@@ -27,29 +27,29 @@ public:
         }
     }
 
-    virtual bool isSubState() const { return currentMgr == &subMgr; }
+    virtual bool isSubState() const override { return currentMgr == &subMgr; }
 
-    virtual void returnState() {
+    virtual void returnState() override {
         if (isSubState()) {
             currentMgr->finalizeState();
             currentMgr = &mainMgr;
         }
     }
 
-    virtual const sStateIDIf_c *getOldStateID() const { return currentMgr->getOldStateID(); }
+    virtual const sStateIDIf_c *getOldStateID() const override { return currentMgr->getOldStateID(); }
 
-    virtual void refreshState() { currentMgr->refreshState(); }
+    virtual void refreshState() override { currentMgr->refreshState(); }
 
-    virtual void changeToSubState(const sStateIDIf_c &newState) {
+    virtual void changeToSubState(const sStateIDIf_c &newState) override {
         currentMgr = &subMgr;
         currentMgr->changeState(newState);
     }
 
-    virtual void changeState(const sStateIDIf_c &newState) { currentMgr->changeState(newState); }
-    virtual sStateIf_c *getState() const { return currentMgr->getState(); }
-    virtual const sStateIDIf_c *getNewStateID() const { return currentMgr->getNewStateID(); }
-    virtual const sStateIDIf_c *getStateID() const { return currentMgr->getStateID(); }
-    virtual const sStateIDIf_c *getMainStateID() const { return mainMgr.getStateID(); }
+    virtual void changeState(const sStateIDIf_c &newState) override { currentMgr->changeState(newState); }
+    virtual sStateIf_c *getState() const override { return currentMgr->getState(); }
+    virtual const sStateIDIf_c *getNewStateID() const override { return currentMgr->getNewStateID(); }
+    virtual const sStateIDIf_c *getStateID() const override { return currentMgr->getStateID(); }
+    virtual const sStateIDIf_c *getMainStateID() const override { return mainMgr.getStateID(); }
 
     Manager<T, Method1> mainMgr;
     Manager<T, Method2> subMgr;

@@ -118,6 +118,8 @@
 
 - In game code, class names must have the `_c` suffix and struct names must have the `_s` suffix, unless an official symbol specifies otherwise.
 - When referencing a class member, do **not** use `this->` unless required for compilation.
+- Functions that override a virtual function of a base class must be marked with `override`. Do not use `override` for destructors.
+  - For virtual states that override a state of a base class, use `STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE` instead of `STATE_VIRTUAL_FUNC_DECLARE`.
 - Try to use constructor initializers as much as possible.
 - Class members must be placed in the following order:
   - Nested Classes / Structures / Enumerations

@@ -46,13 +46,13 @@ public:
     daWmSandPillar_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmSandPillar_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
 
-    virtual void finalUpdate();
+    virtual void finalUpdate() override;
 
-    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void createEffect(); ///< Creates the sand effects.

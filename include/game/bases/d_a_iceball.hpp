@@ -45,13 +45,13 @@ public:
     daIceBall_c() {} ///< Creates a new iceball actor.
     virtual ~daIceBall_c() {} ///< Destroys the iceball actor.
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
-    virtual void deleteReady();
-    virtual void setEatTongue(dActor_c *eatingActor);
-    virtual void eatMove(dActor_c *eatingActor);
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual void deleteReady() override;
+    virtual void setEatTongue(dActor_c *eatingActor) override;
+    virtual void eatMove(dActor_c *eatingActor) override;
 
     STATE_FUNC_DECLARE(daIceBall_c, EatIn); ///< The iceball is being eaten.
     STATE_FUNC_DECLARE(daIceBall_c, EatNow); ///< The iceball has been eaten.

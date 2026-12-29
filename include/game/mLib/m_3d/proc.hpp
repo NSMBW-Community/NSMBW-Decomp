@@ -7,7 +7,7 @@
 namespace m3d {
     class proc_c : public scnLeaf_c {
     public:
-        virtual scnLeaf_c::leafType_e getType() const { return scnLeaf_c::TYPE_PROC; };
+        virtual scnLeaf_c::leafType_e getType() const override { return scnLeaf_c::TYPE_PROC; };
 
         virtual void drawOpa();
         virtual void drawXlu();

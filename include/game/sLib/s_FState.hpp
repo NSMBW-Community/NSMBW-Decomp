@@ -29,9 +29,9 @@ public:
         }
     }
 
-    virtual void initialize() { performAction(INITIALIZE); }
-    virtual void execute() { performAction(EXECUTE); }
-    virtual void finalize() { performAction(FINALIZE); }
+    virtual void initialize() override { performAction(INITIALIZE); }
+    virtual void execute() override { performAction(EXECUTE); }
+    virtual void finalize() override { performAction(FINALIZE); }
 
     void setID(const sFStateID_c<T> *id) { mpID = id; }
 

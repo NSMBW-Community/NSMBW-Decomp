@@ -80,10 +80,10 @@ public:
     dSelectCursor_c(); ///< @copydoc dBase_c::dBase_c
     virtual ~dSelectCursor_c(); ///< @copydoc dBase_c::~dBase_c
 
-    int create();
-    int doDelete();
-    int execute();
-    int draw();
+    int create() override;
+    int doDelete() override;
+    int execute() override;
+    int draw() override;
 
     /// @brief Updates the position of an attached cursor layout.
     /// @param layoutId The cursor slot index.

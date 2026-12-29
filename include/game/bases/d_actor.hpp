@@ -87,19 +87,19 @@ public:
     dActor_c(); ///< @copydoc dBaseActor_c::dBaseActor_c
     ~dActor_c(); ///< @copydoc dBaseActor_c::~dBaseActor_c
 
-    virtual int preCreate();
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
+    virtual int preCreate() override;
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDelete();
-    virtual void postDelete(fBase_c::MAIN_STATE_e status);
+    virtual int preDelete() override;
+    virtual void postDelete(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDraw();
-    virtual void postDraw(fBase_c::MAIN_STATE_e status);
+    virtual int preDraw() override;
+    virtual void postDraw(fBase_c::MAIN_STATE_e status) override;
 
-    virtual const char *getKindString() const;
+    virtual const char *getKindString() const override;
 
     /// @brief Checks if the actor is out of view.
     /// @return @p true if the actor is out of view, else @p false.

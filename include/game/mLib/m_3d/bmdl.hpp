@@ -9,8 +9,8 @@ namespace m3d {
         bmdl_c() : mpAnm(nullptr) {}
         virtual ~bmdl_c();
 
-        virtual scnLeaf_c::leafType_e getType() const { return TYPE_BMDL; }
-        virtual void remove();
+        virtual scnLeaf_c::leafType_e getType() const override { return TYPE_BMDL; }
+        virtual void remove() override;
         virtual void setAnm(m3d::banm_c &anm);
         virtual void play();
 

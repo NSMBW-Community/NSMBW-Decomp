@@ -22,7 +22,7 @@ public:
         DOOR_STATUS_CLOSED ///< The door must close.
     };
 
-    virtual ~daEnDoor_c() override {}
+    virtual ~daEnDoor_c() {}
     virtual int create() override;
     virtual int doDelete() override;
     virtual int execute() override;

@@ -20,9 +20,9 @@ public:
     dWmObjActor_c() : mResNodeIdx(-1) {} ///< Constructs a new object.
     ~dWmObjActor_c() {} ///< Destroys the object.
 
-    virtual int doDelete() { return SUCCEEDED; }
+    virtual int doDelete() override { return SUCCEEDED; }
 
-    virtual int GetActorType() { return ACTOR_MAP_OBJECT; }
+    virtual int GetActorType() override { return ACTOR_MAP_OBJECT; }
 
     virtual void vf74() {} ///< @unofficial
     virtual bool vf78() { return false; } ///< @unofficial

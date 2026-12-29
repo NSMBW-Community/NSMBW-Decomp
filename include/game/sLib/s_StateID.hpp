@@ -19,15 +19,15 @@ public:
     sStateID_c(const char *name);
     virtual ~sStateID_c();
 
-    virtual bool isNull() const;
-    virtual bool isEqual(const sStateIDIf_c &other) const;
+    virtual bool isNull() const override;
+    virtual bool isEqual(const sStateIDIf_c &other) const override;
 
-    virtual int operator==(const sStateIDIf_c &other) const;
-    virtual int operator!=(const sStateIDIf_c &other) const;
+    virtual int operator==(const sStateIDIf_c &other) const override;
+    virtual int operator!=(const sStateIDIf_c &other) const override;
 
-    virtual bool isSameName(const char *name) const;
-    virtual const char *name() const;
-    virtual u32 number() const;
+    virtual bool isSameName(const char *name) const override;
+    virtual const char *name() const override;
+    virtual u32 number() const override;
 
 protected:
     const char *mpName; ///< The name of this state ID.

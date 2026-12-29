@@ -27,10 +27,10 @@ public:
     dSmallScoreManager_c(); ///< @copydoc fBase_c::fBase_c
     virtual ~dSmallScoreManager_c(); ///< @copydoc fBase_c::~fBase_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
     /// @brief Creates a blue small score popup.
     /// @param pos The position of the popup.

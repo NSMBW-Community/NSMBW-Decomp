@@ -16,9 +16,9 @@ public:
     daRemoDoor_c() : mRes(nullptr) {} ///< @copydoc dActorState_c::dActorState_c
     ~daRemoDoor_c() {} ///< @copydoc dActorState_c::~dActorState_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
 
     void init(); ///< Initializes the resources for the actor.
 

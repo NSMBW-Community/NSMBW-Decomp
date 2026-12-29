@@ -568,13 +568,13 @@ public:
     daPlBase_c();
     virtual ~daPlBase_c();
 
-    virtual int create();
-    virtual int preExecute();
-    virtual int execute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
-    virtual int doDelete();
-    virtual int preDraw();
-    virtual int draw();
+    virtual int create() override;
+    virtual int preExecute() override;
+    virtual int execute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
+    virtual int doDelete() override;
+    virtual int preDraw() override;
+    virtual int draw() override;
 
     virtual void executeMain() {}
     virtual void executeLastPlayer() {}

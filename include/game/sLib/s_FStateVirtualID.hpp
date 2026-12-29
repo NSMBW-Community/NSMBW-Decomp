@@ -14,7 +14,7 @@ public:
         sFStateID_c<T>(name, initialize, execute, finalize),
         mSuperState(superState) {}
 
-    virtual u32 number() const {
+    virtual u32 number() const override {
         return superID()->numberBase();
     }
 

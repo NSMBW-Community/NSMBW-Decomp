@@ -10,8 +10,8 @@ public:
     mAllocator_c(); ///< Constructs a new allocator.
     virtual ~mAllocator_c(); ///< Destroys the allocator.
 
-    virtual void *alloc(size_t size);
-    virtual void free(void *ptr);
+    virtual void *alloc(size_t size) override;
+    virtual void free(void *ptr) override;
 
     bool attach(EGG::Heap *heap, int alignment);
 

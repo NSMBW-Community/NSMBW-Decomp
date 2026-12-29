@@ -9,8 +9,8 @@ public:
     sStateMethodUsr_FI_c(sStateIDChkIf_c &checker, sStateFctIf_c &factory, const sStateIDIf_c &initialState);
     virtual ~sStateMethodUsr_FI_c() {}
 
-    virtual int initializeStateLocalMethod();
-    virtual void executeStateLocalMethod();
-    virtual void finalizeStateLocalMethod();
-    virtual void changeStateLocalMethod(const sStateIDIf_c &newStateID);
+    virtual int initializeStateLocalMethod() override;
+    virtual void executeStateLocalMethod() override;
+    virtual void finalizeStateLocalMethod() override;
+    virtual void changeStateLocalMethod(const sStateIDIf_c &newStateID) override;
 };

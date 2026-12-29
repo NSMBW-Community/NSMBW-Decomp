@@ -12,7 +12,7 @@ class dLevelEffect_c : public mEf::levelEffect_c {
 public:
     dLevelEffect_c() {}
     virtual ~dLevelEffect_c() {}
-    virtual bool isActive();
+    virtual bool isActive() override;
 };
 
 void createPlayerEffect(int, char const *, u32, const mVec3_c *, const mAng3_c *, const mVec3_c *);

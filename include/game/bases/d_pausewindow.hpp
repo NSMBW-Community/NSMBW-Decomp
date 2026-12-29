@@ -75,10 +75,10 @@ public:
 
     Pausewindow_c();
     virtual ~Pausewindow_c();
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
 private:
     void setWorldCourseWrite(); ///< Sets the world number and course number / icon.

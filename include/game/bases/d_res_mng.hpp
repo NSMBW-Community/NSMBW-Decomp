@@ -12,8 +12,8 @@ private:
     /// @brief A callback class for processing resources that handles loading g3d data.
     class resCallback_c : public dRes_c::callback_c {
     public:
-        virtual void init(const char *name);
-        virtual void *execute(void *data, u32 folderSig, const char *path);
+        virtual void init(const char *name) override;
+        virtual void *execute(void *data, u32 folderSig, const char *path) override;
     };
 
 public:

@@ -29,10 +29,10 @@ public:
 
     daObjFruitTree_c() {} ///< Creates a new daObjFruitTree_c.
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
     virtual ~daObjFruitTree_c() {} ///< Deletes the daObjFruitTree_c.
 
     dHeapAllocator_c mHeapAllocator; ///< The allocator.

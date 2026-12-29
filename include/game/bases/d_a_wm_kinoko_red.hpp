@@ -11,11 +11,11 @@ public:
     daWmKinokoRed_c(); ///< @copydoc daWmKinokoBase_c::daWmKinokoBase_c
     ~daWmKinokoRed_c(); ///< @copydoc daWmKinokoBase_c::~daWmKinokoBase_c
 
-    virtual void vf_78();
-    virtual void vf_7c();
+    virtual void vf_78() override;
+    virtual void vf_7c() override;
 
-    virtual void setResNames();
-    virtual const char *getNodeName() { return "cobKinokoRed"; }
+    virtual void setResNames() override;
+    virtual const char *getNodeName() override { return "cobKinokoRed"; }
 
     static const char *scResAnimNames[ANIM_COUNT]; ///< The animation names.
     static const char *scResFileName; ///< The resource file name.

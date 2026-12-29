@@ -46,12 +46,12 @@ public:
     daWmSmallCloud_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmSmallCloud_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
-    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void initState(); ///< Sets up the actor's initial state.

@@ -8,9 +8,9 @@ namespace m3d {
     public:
         anmMatClr_c() : mpChildren(nullptr) {}
         virtual ~anmMatClr_c();
-        virtual void remove();
-        virtual void play();
-        virtual banm_c::anmType_e getType() const { return banm_c::TYPE_ANM_MAT_CLR; };
+        virtual void remove() override;
+        virtual void play() override;
+        virtual banm_c::anmType_e getType() const override { return banm_c::TYPE_ANM_MAT_CLR; };
 
         static size_t heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr anmClr, s32 count, bool calcAligned);
         bool create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr anmClr, mAllocator_c *allocator, size_t *objSize, s32 count);
@@ -29,7 +29,7 @@ namespace m3d {
 
         class child_c : public fanm_c {
         public:
-            virtual banm_c::anmType_e getType() const { return banm_c::TYPE_ANM_MAT_CLR; };
+            virtual banm_c::anmType_e getType() const override { return banm_c::TYPE_ANM_MAT_CLR; };
             virtual ~child_c() {}
 
             static size_t heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr anmClr, bool calcAligned);

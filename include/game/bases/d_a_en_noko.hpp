@@ -11,7 +11,7 @@ public:
     class nodeCallback_c : public m3d::mdl_c::callback_c {
     public:
         nodeCallback_c(daEnNoko_c *owner) : mpOwner(owner) {}
-        virtual void timingB(u32 nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl);
+        virtual void timingB(u32 nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl) override;
 
         daEnNoko_c *mpOwner;
     };
@@ -52,8 +52,8 @@ public:
     STATE_FUNC_DECLARE(daEnNoko_c, SpitOut_Ready); ///< About to be spit out by Yoshi.
     STATE_FUNC_DECLARE(daEnNoko_c, BgmDance); ///< Doing a dance move to the background music.
     STATE_FUNC_DECLARE(daEnNoko_c, BgmDanceEd); ///< Returning from a dance move to walking.
-    STATE_VIRTUAL_FUNC_DECLARE(daEnNoko_c, Wakeup);
-    STATE_VIRTUAL_FUNC_DECLARE(daEnNoko_c, WakeupTurn);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(daEnNoko_c, Wakeup);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(daEnNoko_c, WakeupTurn);
 
     bool setPlayerDamage(dActor_c *actor) override;
     bool checkSleep() override;

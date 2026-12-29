@@ -11,7 +11,7 @@ class sFStateFct_c : public sStateFctIf_c {
 public:
     sFStateFct_c(T &owner) : mState(owner) {}
 
-    virtual sStateIf_c *build(const sStateIDIf_c &id) {
+    virtual sStateIf_c *build(const sStateIDIf_c &id) override {
         if (!id.isNull()) {
             mState.setID((const sFStateID_c<T> *) &id);
             return &mState;
@@ -19,7 +19,7 @@ public:
         return nullptr;
     }
 
-    virtual void dispose(sStateIf_c *&id) { id = nullptr; }
+    virtual void dispose(sStateIf_c *&id) override { id = nullptr; }
 
 private:
     sFState_c<T> mState;

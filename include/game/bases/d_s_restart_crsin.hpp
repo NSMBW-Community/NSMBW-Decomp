@@ -14,11 +14,11 @@ public:
     dScRestartCrsin_c(); ///< @copydoc dScene_c::dScene_c
     virtual ~dScRestartCrsin_c(); ///< @copydoc dScene_c::~dScene_c
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int preExecute();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int preExecute() override;
+    virtual int execute() override;
+    virtual int draw() override;
 
     /// @brief Starts the title screen stage or a title replay.
     /// @param isReplay Whether it will start a random replay or the title screen.

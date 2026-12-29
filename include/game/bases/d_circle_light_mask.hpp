@@ -24,9 +24,9 @@ public:
     dCircleLightMask_c() { reset(); };
     virtual ~dCircleLightMask_c() {}
 
-    virtual u32 create(mHeapAllocator_c *, dMask::TexName_e);
-    virtual u32 execute();
-    virtual u32 draw();
+    virtual u32 create(mHeapAllocator_c *, dMask::TexName_e) override;
+    virtual u32 execute() override;
+    virtual u32 draw() override;
 
     void reset() {
         mRadius = 0.0f;

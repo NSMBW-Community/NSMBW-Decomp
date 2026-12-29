@@ -8,9 +8,9 @@ public:
     mWipeFader_c(mColor color, mFaderBase_c::EStatus status); ///< @copydoc mFaderBase_c::mFaderBase_c
 
     virtual ~mWipeFader_c();
-    virtual void setStatus(EStatus status);
-    virtual int calc();
-    virtual void draw();
+    virtual void setStatus(EStatus status) override;
+    virtual int calc() override;
+    virtual void draw() override;
     virtual void setTexture(void *data, int width, int height); ///< Sets the texture to use for the fader.
 
 private:

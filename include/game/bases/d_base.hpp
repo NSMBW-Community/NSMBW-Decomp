@@ -8,17 +8,17 @@ class dBase_c : public fBase_c, public cOwnerSetMg_c {
 public:
     dBase_c(); ///< @copydoc fBase_c::fBase_c
 
-    virtual int preCreate();
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
+    virtual int preCreate() override;
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDelete();
-    virtual void postDelete(fBase_c::MAIN_STATE_e status);
+    virtual int preDelete() override;
+    virtual void postDelete(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDraw();
-    virtual void postDraw(fBase_c::MAIN_STATE_e status);
+    virtual int preDraw() override;
+    virtual void postDraw(fBase_c::MAIN_STATE_e status) override;
 
     virtual ~dBase_c(); ///< @copydoc fBase_c::~fBase_c
 

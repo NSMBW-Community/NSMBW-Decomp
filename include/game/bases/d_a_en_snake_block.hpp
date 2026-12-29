@@ -125,11 +125,11 @@ public:
     /// @brief Destroys the Snake Block.
     virtual ~daEnSnakeBlock_c() {}
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
-    virtual void deleteReady();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual void deleteReady() override;
 
     /// @brief Rasterizes the rail path into the @ref mpMoveSequence "sequence of movements".
     /// @details Diagonal steps are converted automatically to a staircase pattern.

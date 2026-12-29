@@ -11,7 +11,7 @@ class LytBase_c : public d2d::Multi_c {
 public:
     LytBase_c(); ///< Constructs a new layout.
     virtual ~LytBase_c(); ///< Destroys the layout.
-    virtual bool build(const char *name, d2d::ResAccMult_c *resAcc);
+    virtual bool build(const char *name, d2d::ResAccMult_c *resAcc) override;
 
     /// @brief Finds a text box by name.
     LytTextBox_c *findTextBox(const char *name);

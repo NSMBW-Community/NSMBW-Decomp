@@ -26,7 +26,7 @@ public:
         mpFinalize(finalize) {}
 
     /// @brief Returns true if the given name matches this state ID's name.
-    virtual bool isSameName(const char *otherName) const {
+    virtual bool isSameName(const char *otherName) const override {
         char *part = strrchr(otherName, ':');
         if (part != nullptr) {
             otherName = part + 1;
