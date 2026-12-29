@@ -27,7 +27,7 @@ dWmDemoActor_c *dWmDemoActor_c::searchDemoActorAll(dWmActor_c *prev, dWmDemoActo
             *next = nullptr;
             break;
     }
-    return (dWmDemoActor_c *)actor;
+    return (dWmDemoActor_c *) actor;
 }
 
 void dWmDemoActor_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {

@@ -16,17 +16,17 @@ dBase_c::dBase_c() :
 
 dBase_c::~dBase_c() {}
 
-dBase_c* dBase_c::searchBaseByProfName(ProfileName profile, const dBase_c *parent) {
+dBase_c *dBase_c::searchBaseByProfName(ProfileName profile, const dBase_c *parent) {
 
     // [Possibly a stripped assert? No way someone is this dumb]
-    const dBase_c* searchParent;
+    const dBase_c *searchParent;
     if (parent != nullptr) {
         searchParent = parent;
     } else {
         searchParent = nullptr;
     }
 
-    dBase_c* foundBase = (dBase_c*) fManager_c::searchBaseByProfName(profile, searchParent);
+    dBase_c *foundBase = (dBase_c *) fManager_c::searchBaseByProfName(profile, searchParent);
 
     // [Same here]
     if (foundBase != nullptr) {
@@ -94,9 +94,9 @@ void dBase_c::initLoader() {
 }
 
 dBase_c *dBase_c::createBase(ProfileName profName, dBase_c *parent, u32 param, u8 groupType) {
-    return (dBase_c*)fBase_c::createChild(profName, parent, param, groupType);
+    return (dBase_c *) fBase_c::createChild(profName, parent, param, groupType);
 }
 
 dBase_c *dBase_c::createRoot(ProfileName profName, u32 param, u8 groupType) {
-    return (dBase_c*)fBase_c::createRoot(profName, param, groupType);
+    return (dBase_c *) fBase_c::createRoot(profName, param, groupType);
 }

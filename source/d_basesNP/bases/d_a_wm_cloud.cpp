@@ -29,7 +29,7 @@ const char *daWmCloud_c::sGroupNodeNames[] = {
 };
 
 void DUMMY_UNUSED() {
-    static const float UNUSED[] = { 200.0f, 0.0f };
+    static const float scUnused[] = { 200.0f, 0.0f };
 }
 
 template <>
@@ -125,18 +125,18 @@ void daWmCloud_c::createModel() {
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("CS_W7_Cloud");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const char *resAnmNames[ANIM_COUNT] = {
+    static const char *scResAnmNames[ANIM_COUNT] = {
         "CS_W7_Cloud"
     };
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_LOOP
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(resAnmNames[i]);
+        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(scResAnmNames[i]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
         mModel.setAnm(mChrAnim[i]);

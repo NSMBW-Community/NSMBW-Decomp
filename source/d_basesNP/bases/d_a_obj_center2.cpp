@@ -28,15 +28,15 @@ int daObjCenter2_c::create() {
         mHomeRotation = l_EnMuki[mRotDir] * (ACTOR_PARAM(InitialRotation) * 0x1000) + 0xc000;
     }
 
-    static const s16 l_RotSpeed[] = {
+    static const s16 scRotSpeed[] = {
         0x40, 0x80, 0xc0, 0x100, 0x20, 0x200, 0x400
     };
 
     u32 rotSpeedMode = ACTOR_PARAM(RotationSpeed);
-    if (rotSpeedMode >= ARRAY_SIZE(l_RotSpeed)) {
+    if (rotSpeedMode >= ARRAY_SIZE(scRotSpeed)) {
         rotSpeedMode = 0;
     }
-    mRotationSpeed = l_RotSpeed[rotSpeedMode];
+    mRotationSpeed = scRotSpeed[rotSpeedMode];
 
     mRotationMode = ACTOR_PARAM(RotationMode);
     mAngle.z = mHomeRotation;

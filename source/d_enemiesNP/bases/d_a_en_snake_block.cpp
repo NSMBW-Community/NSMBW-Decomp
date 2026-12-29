@@ -104,7 +104,7 @@ void daEnSnakeBlock_c::dBlock_c::calcFallSpeed() {
 }
 
 void daEnSnakeBlock_c::dBlock_c::calcCollapse1(s8 *moveSequence) {
-    static mVec2_c offsets[MOVE_DIR_COUNT] = {
+    static mVec2_c sOffsets[MOVE_DIR_COUNT] = {
         mVec2_c(0.0f, 0.0f),
         mVec2_c(0.0f, 2.0f),
         mVec2_c(0.0f, -2.0f),
@@ -119,8 +119,8 @@ void daEnSnakeBlock_c::dBlock_c::calcCollapse1(s8 *moveSequence) {
         calcFallSpeed();
         mPos += mSpeed;
     } else {
-        mPos.x += offsets[dir].x;
-        mPos.y += offsets[dir].y;
+        mPos.x += sOffsets[dir].x;
+        mPos.y += sOffsets[dir].y;
         mVec2_c delta(mPos.x - mLastPos.x, mPos.y - mLastPos.y);
         if (delta.length() >= 16.0f) {
             mLastPos = mPos;
@@ -342,14 +342,14 @@ void daEnSnakeBlock_c::deleteBlocks() {
 }
 
 void daEnSnakeBlock_c::setStopState() {
-    static sStateID_c *l_StopStates[4] = {
+    static sStateID_c *sStopStates[4] = {
         &StateID_Stop,
         &StateID_Collapse1,
         &StateID_Collapse2,
         &StateID_Collapse3
     };
 
-    mpStopState = l_StopStates[ACTOR_PARAM(StopMode)];
+    mpStopState = sStopStates[ACTOR_PARAM(StopMode)];
 }
 
 void daEnSnakeBlock_c::calcCollision() {
@@ -594,7 +594,7 @@ void daEnSnakeBlock_c::finalizeState_Stop() {}
 void daEnSnakeBlock_c::executeState_Stop() {}
 
 void daEnSnakeBlock_c::initializeState_Collapse1() {
-    static mVec2_c sc_collapseSpeeds[MOVE_DIR_COUNT] = {
+    static mVec2_c sCollapseSpeeds[MOVE_DIR_COUNT] = {
         mVec2_c(0.0f, 0.0f),
         mVec2_c(1.0f, 3.0f),
         mVec2_c(0.0f, -1.0f),
@@ -619,7 +619,7 @@ void daEnSnakeBlock_c::initializeState_Collapse1() {
     getTailBlock().mMoveSequenceIdx = idx;
 
     int dir = mpMoveSequence[mMoveSequenceIdx];
-    mVec2_c collapseSpeed = sc_collapseSpeeds[dir];
+    mVec2_c collapseSpeed = sCollapseSpeeds[dir];
     getHeadBlock().mSpeed.set(collapseSpeed.x, collapseSpeed.y, 0.0f);
     getTailBlock().mSpeed.set(collapseSpeed.x, collapseSpeed.y, 0.0f);
     for (u32 i = 0; (int) i < mBlockCount; i++) { // [fake match]

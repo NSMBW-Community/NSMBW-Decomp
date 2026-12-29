@@ -1,4 +1,5 @@
 #pragma once
+#include <constants/game_constants.h>
 
 class dfukidashiInfo_c {
 public:
@@ -32,7 +33,7 @@ public:
 class dfukidashiManager_c {
 public:
     char pad[0x381];
-    dfukidashiInfo_c mInfos[4];
+    dfukidashiInfo_c mInfos[PLAYER_COUNT];
 
     static dfukidashiManager_c *m_instance;
 };

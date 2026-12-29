@@ -37,11 +37,11 @@ u32 cRandom_c::getRandomByAsm(u32 max) {
 float cRandom_c::getRandomFByAsm() {
     mSeed = ranqdStep();
     u32 tmp = 0x3f800000 | (mSeed >> 9 & 0x7fffff);
-    return (*(float *)&tmp)-1.0f;
+    return (*(float *) &tmp) - 1.0f;
 }
 
 float cRandom_c::getRandomF2ByAsm() {
     mSeed = ranqdStep();
     u32 tmp = 0x3f800000 | (mSeed >> 9 & 0x7fffff);
-    return (*(float *)&tmp)-1.5f;
+    return (*(float *) &tmp) - 1.5f;
 }

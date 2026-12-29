@@ -143,7 +143,11 @@ void daWmKinokoBase_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirs
                 break;
 
             case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
-                if (GetCourseNo() == dWmLib::c_StartPointKinokoHouseID && !IsCourseClear() && ACTOR_PARAM(CreateStartKinokoHouse)) {
+                if (
+                    GetCourseNo() == dWmLib::c_StartPointKinokoHouseID &&
+                    !IsCourseClear() &&
+                    ACTOR_PARAM(CreateStartKinokoHouse)
+                ) {
                     mAnimChr[KINOKO_APPEAR].setRate(1.0f);
                     mAnimChr[KINOKO_APPEAR].setFrame(0.0f);
                     mAnimChr[KINOKO_APPEAR].mPlayMode = m3d::FORWARD_ONCE;

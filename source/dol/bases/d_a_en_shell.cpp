@@ -86,7 +86,12 @@ void daEnShell_c::calcShellMdl() {
     changePosAngle(&pos, &angle, 1);
 
     float wakeupShakeYOffset = 0.0f;
-    if (mSleepTimer < smc_SLEEP_TIMER_SHAKE && mSleepTimer != 0 && mSpeed.y == 0.0f && mIsFlipped != 0) {
+    if (
+        mSleepTimer < smc_SLEEP_TIMER_SHAKE &&
+        mSleepTimer != 0 &&
+        mSpeed.y == 0.0f &&
+        mIsFlipped != 0
+    ) {
         wakeupShakeYOffset = 16.0f;
     }
 
@@ -1093,8 +1098,8 @@ void daEnShell_c::initializeState_Slide() {
 
 void daEnShell_c::finalizeState_Slide() {
     if (mIsMugenCombo) {
-        static const float speeds[] = { 0.375f, -0.375f }; ///< @unofficial
-        mSpeed.x = speeds[mDirection];
+        static const float scSpeeds[] = { 0.375f, -0.375f }; ///< @unofficial
+        mSpeed.x = scSpeeds[mDirection];
         mFumiProc.refresh(new NonUniqueFumiCheck_c());
     } else {
         clrComboCnt();

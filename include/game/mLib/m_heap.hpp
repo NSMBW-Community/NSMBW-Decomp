@@ -152,7 +152,7 @@ namespace mHeap {
     * @param parent The parent heap.
     * @return A pointer to the created heap, or @p nullptr if invalid index.
     */
-    EGG::Heap *createGameHeap(int idx, size_t size, EGG::Heap* parent);
+    EGG::Heap *createGameHeap(int idx, size_t size, EGG::Heap *parent);
     EGG::Heap *createGameHeap1(size_t size, EGG::Heap *parent); ///< Creates the MEM1 game heap. See createGameHeap().
     EGG::Heap *createGameHeap2(size_t size, EGG::Heap *parent); ///< Creates the MEM2 game heap. See createGameHeap().
     EGG::Heap *createArchiveHeap(size_t size, EGG::Heap *parent); ///< Creates the archive heap. See createHeap().

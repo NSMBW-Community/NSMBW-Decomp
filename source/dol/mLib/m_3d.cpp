@@ -87,13 +87,18 @@ bool m3d::create(EGG::Heap *heap, GXPixelFmt fmt, GXColor col, u32 maxChildren, 
 }
 
 bool m3d::createLightMgr(EGG::Heap *heap, u16 lmArg1, u16 lmArg2, u8 lmArg3, bool createFogMgr, int idx) {
-    if (internal::l_lightMgr_pp == nullptr ||
+    if (
+        internal::l_lightMgr_pp == nullptr ||
 
         // Bounds checking
-        idx < 0 || idx >= internal::l_numLightMgr || idx >= internal::l_numFogMgr ||
+        idx < 0 ||
+        idx >= internal::l_numLightMgr ||
+        idx >= internal::l_numFogMgr ||
 
         // Light / fog manager must not already exist
-        internal::l_lightMgr_pp[idx] != nullptr || internal::l_fogMgr_pp[idx] != nullptr) {
+        internal::l_lightMgr_pp[idx] != nullptr ||
+        internal::l_fogMgr_pp[idx] != nullptr
+    ) {
         return false;
     }
 

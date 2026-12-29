@@ -67,22 +67,22 @@ void daWmPeachCastle_c::createModel() {
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobPeachCastle");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC);
 
-    static const char *resAnmNames[ANIM_COUNT] = {
+    static const char *scResAnmNames[ANIM_COUNT] = {
         "cobPeachCastleFlag",
         "cobPeachCastleOpen",
         "cobPeachCastleClose"
     };
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_LOOP,
         m3d::FORWARD_ONCE,
         m3d::FORWARD_ONCE
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(resAnmNames[i]);
+        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(scResAnmNames[i]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
     }
@@ -159,7 +159,7 @@ void daWmPeachCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFir
 }
 
 void daWmPeachCastle_c::initFlagAnim() {
-    static const char *nodeNames[] = {
+    static const char *scNodeNames[] = {
         "FlagA0", "FlagA1", "FlagA2",
         "FlagB0", "FlagB1", "FlagB2",
         "FlagC0", "FlagC1", "FlagC2",
@@ -168,7 +168,7 @@ void daWmPeachCastle_c::initFlagAnim() {
     };
 
     dsChrLib::releaseAnim(&mChrAnim[cobPeachCastleFlag]);
-    dsChrLib::bindAnimToNodeList(&mModel, &mChrAnim[cobPeachCastleFlag], ARRAY_SIZE(nodeNames), nodeNames, nw4r::g3d::AnmObjChr::BIND_ONE);
+    dsChrLib::bindAnimToNodeList(&mModel, &mChrAnim[cobPeachCastleFlag], ARRAY_SIZE(scNodeNames), scNodeNames, nw4r::g3d::AnmObjChr::BIND_ONE);
     mChrAnim[cobPeachCastleFlag].setRate(1.0f);
     mChrBlendAnim.attach(0, &mChrAnim[cobPeachCastleFlag], 1.0f);
 }

@@ -57,7 +57,7 @@ void daWmPeach_c::createModel() {
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("peach");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_ONCE,
         m3d::FORWARD_ONCE
     };
@@ -65,7 +65,7 @@ void daWmPeach_c::createModel() {
     for (int i = 0; i < ANIM_COUNT; i++) {
         nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(smc_resAnmNames[i]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
     }

@@ -109,9 +109,9 @@ public:
 
     virtual void block_hit_init();
 
-    virtual void setEatTongue(dActor_c*);
-    virtual void setEatTongueOff(dActor_c*);
-    virtual bool setEatSpitOut(dActor_c*);
+    virtual void setEatTongue(dActor_c *);
+    virtual void setEatTongueOff(dActor_c *);
+    virtual bool setEatSpitOut(dActor_c *);
 
     virtual void calcEatInScale(dActor_c *);
 

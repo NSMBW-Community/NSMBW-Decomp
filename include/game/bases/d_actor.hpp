@@ -413,7 +413,7 @@ public:
     static u8 m_tmpCtLayerNo; ///< Temporary storage for the next constructed actor's layer. See #mLayer.
 
     /// @brief Temporary storage for the next created sprite actor's spawn flags. See #mpSpawnFlags.
-    static u8* m_read_p_keep;
+    static u8 *m_read_p_keep;
 
     /// @brief Temporary storage for the next created sprite actor's tracked event IDs. See #mEventNums.
     static u8 m_flag_keep[2];

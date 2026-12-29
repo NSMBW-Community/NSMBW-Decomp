@@ -602,7 +602,11 @@ void daPlBase_c::setSlipActionViewLimitEnd() {
     offStatus(STATUS_SLIP_ACTIVE);
     if (!mKey.buttonCrouch()) {
         setSlipAction_ToEnd();
-    } else if (dScStage_c::m_instance->mCurrWorld == WORLD_1 && dScStage_c::m_instance->mCurrCourse == STAGE_6 && dScStage_c::m_instance->mCurrFile == 1) {
+    } else if (
+        dScStage_c::m_instance->mCurrWorld == WORLD_1 &&
+        dScStage_c::m_instance->mCurrCourse == STAGE_6 &&
+        dScStage_c::m_instance->mCurrFile == 1
+    ) {
         if (isNowBgCross(BGC_LIFT)) {
             setSlipAction_ToEnd();
         }
@@ -639,10 +643,13 @@ void daPlBase_c::slipActionMove(int param) {
                 if (param == 0) {
                     mAccelF = 0.5f * mAccelF;
                 }
-                if (std::fabs(mSpeedF) < 1.0f &&
-                    ((mCc.getXOffset(0) < 0.0f && mSpeedF >= 0.0f) ||
-                    (mCc.getXOffset(0) > 0.0f && mSpeedF <= 0.0f)))
-                {
+                if (
+                    std::fabs(mSpeedF) < 1.0f &&
+                    (
+                        (mCc.getXOffset(0) < 0.0f && mSpeedF >= 0.0f) ||
+                        (mCc.getXOffset(0) > 0.0f && mSpeedF <= 0.0f)
+                    )
+                ) {
                     setSlipActionEnd();
                 }
                 if (!mSpeedF && checkBGCrossWall(mDirection)) {
@@ -2538,12 +2545,22 @@ bool daPlBase_c::isDemoType(DemoType_e type) {
             }
             break;
         case DEMO_PLAYER:
-            if (!isItemKinopio() && (isStatus(STATUS_72) || isStatus(STATUS_71)) && mDemoState >= CONTROL_DEMO_WAIT && mDemoState <= CONTROL_DEMO_4) {
+            if (
+                !isItemKinopio() &&
+                (isStatus(STATUS_72) || isStatus(STATUS_71)) &&
+                mDemoState >= CONTROL_DEMO_WAIT &&
+                mDemoState <= CONTROL_DEMO_4
+            ) {
                 return true;
             }
             break;
         case DEMO_KINOPIO:
-            if (isItemKinopio() && (isStatus(STATUS_72) || isStatus(STATUS_71)) && mDemoState >= CONTROL_DEMO_WAIT && mDemoState <= CONTROL_DEMO_KINOPIO_SINK_SAND) {
+            if (
+                isItemKinopio() &&
+                (isStatus(STATUS_72) || isStatus(STATUS_71)) &&
+                mDemoState >= CONTROL_DEMO_WAIT &&
+                mDemoState <= CONTROL_DEMO_KINOPIO_SINK_SAND
+            ) {
                 return true;
             }
             break;
@@ -2920,7 +2937,11 @@ void daPlBase_c::executeDemoInDokan(u8 dir) {
             }
         case 2:
             onStatus(STATUS_79);
-            if (isStatus(STATUS_PROPEL_NO_ROLL) && (dir == 2 || dir == 3) && std::fabs(mPos.x - mWarpPos.x) <= 20.0f) {
+            if (
+                isStatus(STATUS_PROPEL_NO_ROLL) &&
+                (dir == 2 || dir == 3) &&
+                std::fabs(mPos.x - mWarpPos.x) <= 20.0f
+            ) {
                 offStatus(STATUS_PROPEL_NO_ROLL);
             }
             if (isStatus(STATUS_5E) && std::fabs(mPos.x - mWarpPos.x) <= 20.0f) {
@@ -3684,7 +3705,8 @@ void daPlBase_c::setObjDokanIn(dBg_ctr_c *bgCtr, mVec3_c &pos, int nextGotoID) {
 }
 
 bool daPlBase_c::isDispOutCheckOn() {
-    if (isStatus(STATUS_OUT_OF_PLAY) ||
+    if (
+        isStatus(STATUS_OUT_OF_PLAY) ||
         isStatus(STATUS_STUNNED) ||
         isStatus(STATUS_53) ||
         isStatus(STATUS_GOAL_POLE_NOT_GOAL_NO_MOVE) ||
@@ -3959,7 +3981,10 @@ void daPlBase_c::executeDemoGoal_KimePose() {
                     }
                 }
             } else {
-                if (dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_MULTIPLAYER_MODE && dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE) {
+                if (
+                    dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_MULTIPLAYER_MODE &&
+                    dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE
+                ) {
                     if (mGoalDemoIndex == 0) {
                         SndAudioMgr::sInstance->startSystemSe(SE_OBJ_GOAL_GET_COIN_BONUS, 1);
                     }
@@ -4181,7 +4206,12 @@ bool daPlBase_c::isBossDemoLand() {
     if (!isNowBgCross(BGC_FOOT)) {
         return false;
     }
-    if (isStatus(STATUS_BIG_JUMP) || isStatus(STATUS_4E) || isOnSinkSand() || mBossDemoLandTimer != 0) {
+    if (
+        isStatus(STATUS_BIG_JUMP) ||
+        isStatus(STATUS_4E) ||
+        isOnSinkSand() ||
+        mBossDemoLandTimer != 0
+    ) {
         return false;
     }
     return true;
@@ -4203,7 +4233,8 @@ bool daPlBase_c::isHitGroundKinopioWalk(int dir, float f, int i2) {
         if (i2 == 1) {
             tmp.y = mPos.y - 4.0f;
             float y2;
-            if (dBc_c::checkWater(tmp.x, tmp.y, mLayer, &y2) &&
+            if (
+                dBc_c::checkWater(tmp.x, tmp.y, mLayer, &y2) &&
                 mLastPosDelta.y >= 0.0f &&
                 y <= y2 &&
                 mPos.y <= y2 - 4.0f
@@ -4341,7 +4372,10 @@ void daPlBase_c::executeState_DemoControl() {
             if (isHitWallKinopioWalk(mItemKinopioDirection) || mItemKinopioTurnTimer == 0) {
                 mItemKinopioDirection ^= 1;
                 mControlDemoTargetPos.x = mPos.x + sc_DirSpeed[mItemKinopioDirection] * 24.0f;
-            } else if (!isHitGroundKinopioWalk(mItemKinopioDirection, 4.0f, 1) && !isHitGroundKinopioWalk(mItemKinopioDirection, 8.0f, 1)) {
+            } else if (
+                !isHitGroundKinopioWalk(mItemKinopioDirection, 4.0f, 1) &&
+                !isHitGroundKinopioWalk(mItemKinopioDirection, 8.0f, 1)
+            ) {
                 mItemKinopioDirection ^= 1;
                 mControlDemoTargetPos.x = mPos.x + sc_DirSpeed[mItemKinopioDirection] * 24.0f;
             }
@@ -4653,14 +4687,13 @@ void daPlBase_c::setCcAtHipAttack() {
 
 void daPlBase_c::setCcAtStar() {
     mCc.mCcData.mAttack = CC_ATTACK_STAR;
-    if ((mAttCc2.mCcData.mVsKind & (
-        BIT_FLAG(CC_KIND_PLAYER) |
-        BIT_FLAG(CC_KIND_PLAYER_ATTACK) |
-        BIT_FLAG(CC_KIND_YOSHI)
-    )) == 0) {
+    if (
+        (mAttCc2.mCcData.mVsKind & (BIT_FLAG(CC_KIND_PLAYER) | BIT_FLAG(CC_KIND_PLAYER_ATTACK) | BIT_FLAG(CC_KIND_YOSHI))) == 0
+    ) {
         mCc1.mCcData.mAttack = CC_ATTACK_STAR;
     }
-    if (mAttCc1.mCcData.mAttack != CC_ATTACK_NONE &&
+    if (
+        mAttCc1.mCcData.mAttack != CC_ATTACK_NONE &&
         mAttCc1.mCcData.mAttack != CC_ATTACK_YOSHI_EAT
     ) {
         mAttCc3.mCcData.mBase.mOffset.set(mAttCc1.mCcData.mBase.mOffset);
@@ -5073,7 +5106,8 @@ void daPlBase_c::checkBgCross() {
                     onNowBgCross(BGC_57);
                     break;
             }
-            if (mBc.mpCtrFoot != nullptr &&
+            if (
+                mBc.mpCtrFoot != nullptr &&
                 mBc.mpCtrFoot->mpActor != nullptr &&
                 !(
                     mBc.mpCtrFoot->mpActor->mProfName != fProf::EN_HATENA_BLOCK_LINE &&
@@ -5332,7 +5366,7 @@ bool daPlBase_c::isCarryObjBgCarried(u8 side) {
         mVec2_c diff = ctrWall->m_a0 - ctrWall->m_ac;
         set_m_d80(side, diff.x);
         if (ctrWall->mFlags & 0x800) {
-            dActor_c* carriedActor = ctrWall->mpActor;
+            dActor_c *carriedActor = ctrWall->mpActor;
             if (carriedActor != nullptr && carriedActor->checkCarried(nullptr)) {
                 return true;
             }
@@ -5482,7 +5516,8 @@ void daPlBase_c::checkWater() {
 }
 
 void daPlBase_c::checkDamageBg() {
-    if (isStatus(STATUS_OUT_OF_PLAY) ||
+    if (
+        isStatus(STATUS_OUT_OF_PLAY) ||
         isStatus(STATUS_STUNNED) ||
         isStatus(STATUS_53) ||
         isStatus(STATUS_GOAL_POLE_NOT_GOAL_NO_MOVE)
@@ -5730,7 +5765,8 @@ void daPlBase_c::checkDispOver() {
     }
     if (!isStatus(STATUS_7E)) {
         float adj = dBgParameter_c::ms_Instance_p->yStart() + 96.0f;
-        if (dScStage_c::m_instance->mCurrWorld == WORLD_1 &&
+        if (
+            dScStage_c::m_instance->mCurrWorld == WORLD_1 &&
             dScStage_c::m_instance->mCurrCourse == STAGE_CASTLE &&
             dScStage_c::m_instance->mCurrFile == 0
         ) {
@@ -5888,7 +5924,8 @@ bool daPlBase_c::checkPressBg() {
     ) {
         return true;
     }
-    if (dScStage_c::m_instance->mCurrWorld == WORLD_6 &&
+    if (
+        dScStage_c::m_instance->mCurrWorld == WORLD_6 &&
         dScStage_c::m_instance->mCurrCourse == STAGE_CASTLE &&
         dScStage_c::m_instance->mCurrFile == 1 &&
         mPos.y >= -1420.0f

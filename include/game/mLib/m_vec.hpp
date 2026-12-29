@@ -70,10 +70,10 @@ public:
     operator const Vec2*() const { return (const Vec2*)&x; }
 
     /// @brief nw4r::math::VEC2 cast operator.
-    operator nw4r::math::VEC2*() { return (nw4r::math::VEC2*)&x; }
+    operator nw4r::math::VEC2*() { return (nw4r::math::VEC2 *) &x; }
 
     /// @brief Const nw4r::math::VEC2 cast operator.
-    operator const nw4r::math::VEC2*() const { return (const nw4r::math::VEC2*)&x; }
+    operator const nw4r::math::VEC2*() const { return (const nw4r::math::VEC2 *) &x; }
 
     /// @brief Augmented addition operator.
     mVec2_c &operator+=(const mVec2_c &v) { x += v.x; y += v.y; return *this; }
@@ -169,10 +169,10 @@ public:
     operator const Vec&() const { return *(const Vec*)&x; }
 
     /// @brief nw4r::math::VEC3 cast operator.
-    operator nw4r::math::VEC3*() { return (nw4r::math::VEC3*)&x; }
+    operator nw4r::math::VEC3*() { return (nw4r::math::VEC3 *) &x; }
 
     /// @brief Const nw4r::math::VEC3 cast operator.
-    operator const nw4r::math::VEC3*() const { return (const nw4r::math::VEC3*)&x; }
+    operator const nw4r::math::VEC3*() const { return (const nw4r::math::VEC3 *) &x; }
 
     /// @brief Augmented addition operator.
     mVec3_c &operator+=(const mVec3_c &v) { x += v.x; y += v.y; z += v.z; return *this; }

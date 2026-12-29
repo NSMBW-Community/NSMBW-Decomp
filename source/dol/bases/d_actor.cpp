@@ -38,7 +38,7 @@ u8 dActor_c::m_tmpCtLayerNo;
 const u8 l_Ami_Line[] = { 1, 2 };
 const float l_Ami_Zpos[] = { 1500.0f, -2500.0f };
 
-u8* dActor_c::m_read_p_keep;
+u8 *dActor_c::m_read_p_keep;
 u8 dActor_c::m_flag_keep[2];
 u64 dActor_c::m_flagbit_keep;
 u8 dActor_c::m_mbgchoice_keep;
@@ -199,7 +199,7 @@ dAcPy_c *dActor_c::searchNearPlayer_Main(mVec2_c &delta, const mVec2_c &pos) {
 dAcPy_c *dActor_c::searchNearPlayerNormal(mVec2_c &delta, const mVec2_c &pos) {
     dAcPy_c *closestPlayer = nullptr;
     float closestDist = 1e9;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *player = daPyMng_c::getPlayer(i);
         if (player == nullptr || !daPyMng_c::checkPlayer(i)) {
             continue;
@@ -229,7 +229,7 @@ dAcPy_c *dActor_c::searchNearPlayerLoop(mVec2_c &delta, const mVec2_c &pos) {
     float closestDist = 1e9;
 
     dAcPy_c *player;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         if ((player = daPyMng_c::getPlayer(i)) == nullptr || !daPyMng_c::checkPlayer(i)) {
             continue;
         }
@@ -309,7 +309,7 @@ void dActor_c::setLoopFunc(int loopType) {
 }
 
 bool dActor_c::checkAreaNo() {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dActor_c *player = daPyMng_c::getPlayer(i);
         if (player != nullptr && player->mAreaNo == mAreaNo) {
             return true;
@@ -477,7 +477,11 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
     mVec3_c minTriggerPos(centerPos.x - fukidashiTriggerSize.x, centerPos.y - fukidashiTriggerSize.y, mPos.z);
     mVec3_c maxTriggerPos(centerPos.x + fukidashiTriggerSize.x, centerPos.y + fukidashiTriggerSize.y, mPos.z);
 
-    if (mCarryFukidashiPlayerNo >= 0 && mCarryFukidashiPlayerNo < PLAYER_COUNT && dInfo_c::m_instance->mFukidashiActionPerformed[mCarryFukidashiPlayerNo][fukidashiAction]) {
+    if (
+        mCarryFukidashiPlayerNo >= 0 &&
+        mCarryFukidashiPlayerNo < PLAYER_COUNT &&
+        dInfo_c::m_instance->mFukidashiActionPerformed[mCarryFukidashiPlayerNo][fukidashiAction]
+    ) {
         mCarryFukidashiPlayerNo = -1;
     }
 
@@ -536,7 +540,7 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
 }
 
 void dActor_c::carryFukidashiCancel(int fukidashiAction, int playerId) {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         if (i == playerId) {
             dGameCom::ExitFuKiDaShi(i, fukidashiAction, 0);
             dGameCom::onFuKiDaShiFlag(i, fukidashiAction);
@@ -552,7 +556,7 @@ dAcPy_c *dActor_c::searchCarryFukidashiPlayer(int fukidashiAction) {
 
     dAcPy_c *closestPlayer = nullptr;
     float closestDist = 1e9;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         if (daPyMng_c::checkPlayer(i) && !dInfo_c::m_instance->mFukidashiActionPerformed[i][fukidashiAction]) {
             dAcPy_c *player = daPyMng_c::getPlayer(i);
             if (player == nullptr) {
@@ -709,7 +713,7 @@ void dActor_c::slideComboSE(int multiplier, bool shortCombo) {
         SE_EMY_KAME_HIT_7
     };
 
-    if ((u8) mPlayerNo <= 3) {
+    if (mPlayerNo >= 0 && mPlayerNo < PLAYER_COUNT) {
         int combo = multiplier;
         if (combo >= ARRAY_SIZE(cs_combo_se)) {
             combo = ARRAY_SIZE(cs_combo_se) - 1;
@@ -781,7 +785,7 @@ void dActor_c::poisonSplashEffect(const mVec3_c &pos, float size) {
 }
 
 bool dActor_c::checkCarried(int *playerNum) {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *player = daPyMng_c::getPlayer(i);
         if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == this) {
             if (playerNum != nullptr) {

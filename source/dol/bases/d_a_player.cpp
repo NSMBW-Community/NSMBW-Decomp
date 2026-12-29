@@ -484,8 +484,8 @@ void dAcPy_c::jumpExeTakeOff() {
             mPyMdlMng.setAnm(PLAYER_ANIM_S_JUMP2);
         } else if (mJumpCounter != 2) {
             /// @unofficial
-            static const int l_AnmIDs[] = { PLAYER_ANIM_JUMP2, PLAYER_ANIM_2JMP_C_2, PLAYER_ANIM_2JUMP2 };
-            mPyMdlMng.setAnm(l_AnmIDs[mJumpCounter]);
+            static const int scAnmIDs[] = { PLAYER_ANIM_JUMP2, PLAYER_ANIM_2JMP_C_2, PLAYER_ANIM_2JUMP2 };
+            mPyMdlMng.setAnm(scAnmIDs[mJumpCounter]);
         }
         mSubstate = JUMP_AIR;
     }
@@ -705,11 +705,11 @@ int dAcPy_c::checkWallSlideEnable(int dir) {
         !isCarry()
     ) {
         /// @unofficial
-        static const BgCross1_e flags[] = {
+        static const BgCross1_e scWallTouchFlags[] = {
             BGC_WALL_TOUCH_R,
             BGC_WALL_TOUCH_L
         };
-        if (isNowBgCross(flags[mDirection]) && dir == mDirection) {
+        if (isNowBgCross(scWallTouchFlags[mDirection]) && dir == mDirection) {
             return 0;
         } else {
             return 1;
@@ -1989,7 +1989,12 @@ void dAcPy_c::setWalkActionAnm(AnmBlend_e blendMode) {
         f = (tmp < 2.0f) ? 2.0f : ((tmp > g) ? g : tmp);
     }
     float h = f;
-    if (isSaka() && mBc.getSakaUpDown(mDirection) == 1 && mMaxSpeedF && mSpeedF * sc_DirSpeed[mDirection] >= 0.0f) {
+    if (
+        isSaka() &&
+        mBc.getSakaUpDown(mDirection) == 1 &&
+        mMaxSpeedF &&
+        mSpeedF * sc_DirSpeed[mDirection] >= 0.0f
+    ) {
         h = f * 2.0f;
         if (h > g) {
             h = g;
@@ -2567,10 +2572,10 @@ dActor_c *dAcPy_c::getCarryPropelActor() {
 
 dActor_c *dAcPy_c::getCarryHardBlock() {
     dActor_c *actor = (dActor_c *) fManager_c::searchBaseByID(mCarryActorID);
-    if (actor != nullptr && (
-        actor->mProfName == fProf::AC_LIGHT_BLOCK ||
-        actor->mProfName == fProf::AC_PROP_BLOCK
-    )) {
+    if (
+        actor != nullptr &&
+        (actor->mProfName == fProf::AC_LIGHT_BLOCK || actor->mProfName == fProf::AC_PROP_BLOCK)
+    ) {
         return actor;
     }
     return nullptr;
@@ -6300,7 +6305,12 @@ void dAcPy_c::executeState_Balloon() {
 }
 
 void dAcPy_c::setBalloonHelpVoice() {
-    if (isStatus(STATUS_53) && mSubstate == 1 && !isStatus(STATUS_DISPLAY_OUT_DEAD) && mBalloonHelpVoiceCooldown == 0) {
+    if (
+        isStatus(STATUS_53) &&
+        mSubstate == 1 &&
+        !isStatus(STATUS_DISPLAY_OUT_DEAD) &&
+        mBalloonHelpVoiceCooldown == 0
+    ) {
         startVoicePlayer(SndObjctPly::VOICE_BALLOON_HELP_2, SOUND_OFF_CHECK_YES);
         mBalloonHelpVoiceCooldown = 120;
     }
@@ -8333,10 +8343,13 @@ void dAcPy_c::executeState_DemoInDoor() {
                     mDemoSubstate = 5;
                     if (mRelatedActorID != BASE_ID_NULL) {
                         daEnDoor_c *tmpDoor = (daEnDoor_c *) fManager_c::searchBaseByID(mRelatedActorID);
-                        if (tmpDoor != nullptr && (
-                            tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_OUT ||
-                            tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_IN
-                        )) {
+                        if (
+                            tmpDoor != nullptr &&
+                            (
+                                tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_OUT ||
+                                tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_IN
+                            )
+                        ) {
                             tmpDoor->mDoorStatus = daEnDoor_c::DOOR_STATUS_CLOSED;
                         }
                     }
@@ -8476,7 +8489,9 @@ bool dAcPy_c::setDoorDemo(dActor_c *door) {
             mPos.z
         );
         int nextGoto;
-        if (dNext_c::m_instance->searchNextNum(dScStage_c::m_instance->mCurrFile, doorEnterPos.x, doorEnterPos.y + 1.0f, &nextGoto)) {
+        if (
+            dNext_c::m_instance->searchNextNum(dScStage_c::m_instance->mCurrFile, doorEnterPos.x, doorEnterPos.y + 1.0f, &nextGoto)
+        ) {
             mDokanEnterNextGotoID = nextGoto;
             if (dNext_c::m_instance->isDifferNextDataSet(dScStage_c::m_instance->mCurrFile, mDokanEnterNextGotoID)) {
                 return false;
@@ -11409,7 +11424,12 @@ bool dAcPy_c::setDamage2(dActor_c *actor, daPlBase_c::DamageType_e damageType) {
         return false;
     }
     releaseCarryActor();
-    if (damageType == DAMAGE_DEFAULT && isStatus(STATUS_PENGUIN_SLIDE) && actor != nullptr && actor->mActorProperties & 0x200) {
+    if (
+        damageType == DAMAGE_DEFAULT &&
+        isStatus(STATUS_PENGUIN_SLIDE) &&
+        actor != nullptr &&
+        actor->mActorProperties & 0x200
+    ) {
         if (setFlyDamageAction(3, actor)) {
             onStatus(STATUS_PENGUIN_RECOIL);
             return true;

@@ -149,7 +149,7 @@ void dSmallScore_c::chgColor() {
     int type = mPlayerColor;
 
     while (true) {
-        if (++type >= 4) {
+        if (++type >= PLAYER_COUNT) {
             type = 0;
             break;
         }
@@ -314,7 +314,7 @@ void dSmallScore_c::DispWait() {
     chgColor();
 
     mDispWaitCounter++;
-    if (mPlayerType == 4) {
+    if (mPlayerType == PLAYER_COUNT) {
         if (mDispWaitCounter < 60) {
             return;
         }

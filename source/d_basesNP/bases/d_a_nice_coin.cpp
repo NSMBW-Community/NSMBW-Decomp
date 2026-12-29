@@ -58,7 +58,11 @@ void daNiceCoin_c::executeState_Search() {
     if ((mCollectType == TYPE_NORMAL || mCollectType == TYPE_BOTH) && mCollectedCoinNum < mReqCoinNum) {
         notCompleted = true;
     }
-    if (!notCompleted && (mCollectType == TYPE_BLUE || mCollectType == TYPE_BOTH) && mCollectedBlueCoinNum < mReqBlueCoinNum) {
+    if (
+        !notCompleted &&
+        (mCollectType == TYPE_BLUE || mCollectType == TYPE_BOTH) &&
+        mCollectedBlueCoinNum < mReqBlueCoinNum
+    ) {
         notCompleted = true;
     }
 

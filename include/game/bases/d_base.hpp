@@ -26,7 +26,7 @@ public:
     virtual const char *getKindString() const;
 
     /// @copydoc fManager_c::searchBaseByProfName
-    static dBase_c *searchBaseByProfName(ProfileName profile, const dBase_c* parent);
+    static dBase_c *searchBaseByProfName(ProfileName profile, const dBase_c *parent);
 
     /// @brief Sets the callbacks for the scrapped relocatable profile system.
     /// @unused
@@ -39,6 +39,6 @@ public:
     static dBase_c *createRoot(ProfileName profName, u32 param, u8 groupType);
 
 protected:
-    const char* mpKindString; ///< The base's kind string. @unused
-    const char* mpNameString; ///< The base's profile name string. @unused
+    const char *mpKindString; ///< The base's kind string. @unused
+    const char *mpNameString; ///< The base's profile name string. @unused
 };

@@ -30,7 +30,7 @@ public:
     /// @details The function only acts if the array isn't fully constructed.
     ~__partial_array_destructor() {
         if (mCurrNum < mCount && mpDtor) {
-            for (char *ptr = (char *)mpArray + mSize * mCurrNum; mCurrNum > 0; mCurrNum--) {
+            for (char *ptr = (char *) mpArray + mSize * mCurrNum; mCurrNum > 0; mCurrNum--) {
                 ptr -= mSize;
                 mpDtor(ptr, -1);
             }

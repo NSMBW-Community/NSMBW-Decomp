@@ -14,8 +14,8 @@
 
 ACTOR_PROFILE(ICEBALL, daIceBall_c, 2);
 
-int daIceBall_c::sm_IceBallCount[4];
-int daIceBall_c::sm_IceBallAliveCount[4];
+int daIceBall_c::sm_IceBallCount[PLAYER_COUNT];
+int daIceBall_c::sm_IceBallAliveCount[PLAYER_COUNT];
 
 template <>
 const daIceBallAdjMembers_c mADJValue_c<daIceBallAdjMembers_c>::m_member = {

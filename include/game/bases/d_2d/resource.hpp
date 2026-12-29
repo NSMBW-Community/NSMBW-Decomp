@@ -10,7 +10,7 @@ namespace d2d {
 class ResAccMult_c : public m2d::ResAccIf_c {
     class InternalAccessor : public nw4r::lyt::ArcResourceAccessor {
     public:
-        virtual void* GetResource(u32 type, const char *name, size_t *size);
+        virtual void *GetResource(u32 type, const char *name, size_t *size);
         virtual nw4r::ut::Font *GetFont(const char *name);
     };
 

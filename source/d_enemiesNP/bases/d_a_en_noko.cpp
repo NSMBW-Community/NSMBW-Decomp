@@ -353,7 +353,7 @@ void daEnNoko_c::walkTurn() {
 
 bool daEnNoko_c::createIceActor() {
     static const int sc_iceMode[2] = { 0, 1 };
-    static const float cs_iceOffsetY[2] = { -2.0f, -4.0f };
+    static const float sc_iceOffsetY[2] = { -2.0f, -4.0f };
 
     int iceMode;
     mVec3_c icePos;
@@ -364,7 +364,7 @@ bool daEnNoko_c::createIceActor() {
         iceSize.set(1.05f, 1.0f, 1.75f);
     } else {
         iceMode = sc_iceMode[mShellMode];
-        icePos.set(mPos.x, mPos.y + cs_iceOffsetY[mShellMode], mPos.z);
+        icePos.set(mPos.x, mPos.y + sc_iceOffsetY[mShellMode], mPos.z);
         iceSize.set(1.05f, 1.0f, 1.05f);
     }
 

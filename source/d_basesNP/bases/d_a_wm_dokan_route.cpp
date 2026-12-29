@@ -82,24 +82,24 @@ void daWmDokanRoute_c::createModel() {
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobDokanRoute");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::ANM_TEXSRT | nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const char *resAnmNames[ANIM_COUNT] = {
+    static const char *scResAnmNames[ANIM_COUNT] = {
         "cobDokanRoute"
     };
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_ONCE
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(resAnmNames[i]);
+        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(scResAnmNames[i]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
 
-        nw4r::g3d::ResAnmTexSrt resAnmTexSrt = mResFile.GetResAnmTexSrt(resAnmNames[i]);
+        nw4r::g3d::ResAnmTexSrt resAnmTexSrt = mResFile.GetResAnmTexSrt(scResAnmNames[i]);
         mSrtAnim[i].create(resMdl, resAnmTexSrt, &mAllocator, nullptr, 1);
-        mSrtAnim[i].setPlayMode(playModes[i], 0);
+        mSrtAnim[i].setPlayMode(scPlayModes[i], 0);
         mSrtAnim[i].setRate(0.0f, 0);
         mSrtAnim[i].setFrame(0.0f, 0);
 
@@ -205,7 +205,8 @@ void daWmDokanRoute_c::initAnim() {
     float frame = 0.0f;
     switch (sExitTypes[nodeNum]) {
         case EXIT_TYPE_NORMAL:
-            if (dWmLib::IsCourseOmoteClear(dScWMap_c::m_WorldNo, courseNo) &&
+            if (
+                dWmLib::IsCourseOmoteClear(dScWMap_c::m_WorldNo, courseNo) &&
                 !dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
             ) {
                 frame = getEndFrame();
@@ -213,7 +214,8 @@ void daWmDokanRoute_c::initAnim() {
         break;
 
         case EXIT_TYPE_SECRET:
-            if (dWmLib::IsCourseUraClear(dScWMap_c::m_WorldNo, courseNo) &&
+            if (
+                dWmLib::IsCourseUraClear(dScWMap_c::m_WorldNo, courseNo) &&
                 !dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
             ) {
                 frame = getEndFrame();
@@ -234,8 +236,12 @@ void daWmDokanRoute_c::onCourseUnlockInit() {
     dInfo_c *info = dInfo_c::getInstance();
 
     mState = STATE_IDLE;
-    if (sExitTypes[nodeNum] != EXIT_TYPE_SECRET && dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode) ||
-        sExitTypes[nodeNum] == EXIT_TYPE_SECRET && dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)) {
+    if (
+        sExitTypes[nodeNum] != EXIT_TYPE_SECRET &&
+        dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode) ||
+        sExitTypes[nodeNum] == EXIT_TYPE_SECRET &&
+        dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
+    ) {
         mStateTimer = GLOBAL_DATA.mNodeConfigs[nodeNum].mInitialDelay;
         mState = STATE_WAIT_DELAY;
     }

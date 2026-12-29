@@ -11,8 +11,8 @@ public:
     cOwnerSetNd_c *getNext() const { return mpNext; }
 
 private:
-    void* mpOwner; ///< The set that contains this node.
-    cOwnerSetNd_c* mpNext; ///< The next node in the set.
+    void *mpOwner; ///< The set that contains this node.
+    cOwnerSetNd_c *mpNext; ///< The next node in the set.
 
     friend class cOwnerSetMg_c;
 };
@@ -49,7 +49,7 @@ private:
     /// @brief Clears out the set and unlinks all child nodes.
     void clear();
 
-    cOwnerSetNd_c* mpRoot; ///< The first element of the set.
+    cOwnerSetNd_c *mpRoot; ///< The first element of the set.
 };
 
 /// @decompnote{Looks like a badly stripped assert.}

@@ -289,12 +289,12 @@ static const int StartingCursorPositions[dYesNoWindow_c::WINDOW_TYPE_COUNT] = {
 const int SoundEffects[] = { SE_SYS_BACK, SE_SYS_DECIDE, SE_SYS_CURSOR, SE_SYS_DIALOGUE_IN };
 
 void dYesNoWindow_c::populateLayout() {
-    static int fillLeftReqStarCoins = 2;
+    static int sFillLeftReqStarCoins = 2;
     MsgRes_c *msgRes = dMessage_c::getMesRes();
 
     int mainMsgID = MainMsgIDs[mType];
     if (mType == WATCH_HINT_MOVIE) {
-        dGameCom::LayoutDispNumber(mStarCoinsRequired, fillLeftReqStarCoins, mpTextBoxes[T_needCoin_00], true);
+        dGameCom::LayoutDispNumber(mStarCoinsRequired, sFillLeftReqStarCoins, mpTextBoxes[T_needCoin_00], true);
 
         mpTextBoxes[T_otehonTextS_01]->setMessage(msgRes, BMG_CATEGORY_HINT_MOVIES, MSG_STAR_COINS_REQUIRED, 0);
         mpTextBoxes[T_otehonText_01]->setMessage(msgRes, BMG_CATEGORY_HINT_MOVIES, MSG_STAR_COINS_REQUIRED, 0);
@@ -305,10 +305,11 @@ void dYesNoWindow_c::populateLayout() {
         if (mType == GOT_ALL_STAR_COINS_ALL_WORLDS) {
             dInfo_c::m_instance->mDisplayCourseWorld = dScWMap_c::m_WorldNo + 1;
         }
-        if (mType == SKIP_COURSE_CONFIRM &&
+        if (
+            mType == SKIP_COURSE_CONFIRM &&
             dInfo_c::m_startGameInfo.mWorld1 == WORLD_8 &&
-            dInfo_c::m_startGameInfo.mLevel1 == STAGE_CASTLE)
-        {
+            dInfo_c::m_startGameInfo.mLevel1 == STAGE_CASTLE
+        ) {
             mainMsgID = MSG_SKIP_FINAL_COURSE;
         }
 

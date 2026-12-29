@@ -292,9 +292,5 @@ private:
     u8 mPad[0x13]; ///< @decompnote{Aligns the data to 32 bits.}
     u32 mChecksum; ///< The CRC32 checksum of the above data.
 
-    /// @brief The default character for each player.
-    /// @unofficial
-    static const u32 sDefaultCharacters[4];
-
     friend class dSaveMng_c;
 };

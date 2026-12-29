@@ -395,7 +395,12 @@ bool daIce_c::checkPlayerIn() {
             float plRight = playerColl->getRightPos();
             float plTop = playerColl->getLeftPos(); // [???]
             float plBottom = playerColl->getRightPos(); // [???]
-            if (plLeft > boundRight || plRight < boundLeft || plBottom > boundTop || plTop < boundBottom) {
+            if (
+                plLeft > boundRight ||
+                plRight < boundLeft ||
+                plBottom > boundTop ||
+                plTop < boundBottom
+            ) {
                 continue;
             }
             return true;
@@ -789,7 +794,10 @@ bool daIce_c::checkPushSink(dActor_c *actor) {
                 result = true;
             }
         } else {
-            if (player->isStatus(daPlBase_c::STATUS_HIP_ATTACK_FALL) || player->isStatus(daPlBase_c::STATUS_SPIN_HIP_ATTACK_FALL)) {
+            if (
+                player->isStatus(daPlBase_c::STATUS_HIP_ATTACK_FALL) ||
+                player->isStatus(daPlBase_c::STATUS_SPIN_HIP_ATTACK_FALL)
+            ) {
                 mPushSinkType = PUSH_SINK_HIP_ATTACK;
                 result = true;
             } else if (player->mSpeed.y < -3.0f) {
@@ -1168,7 +1176,10 @@ bool daIce_c::checkPlAttach_Head(BOOL *playerTouchingCeiling) {
 
     bool result = false;
     for (dBc_c *curr = mBgCtr.mpTriggeredHead; curr != nullptr; curr = curr->mTriggeredHeadSensor) {
-        if (curr->mpOwner != nullptr && !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)) {
+        if (
+            curr->mpOwner != nullptr &&
+            !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
+        ) {
             daPlBase_c *pl = (daPlBase_c *) curr->mpOwner;
             if (playerTouchingCeiling != nullptr && pl->isNowBgCross(daPlBase_c::BGC_HEAD)) {
                 *playerTouchingCeiling = TRUE;
@@ -1189,7 +1200,10 @@ bool daIce_c::checkPlAttach_Foot(BOOL *playerTouchingFloor, int *plrNo) {
 
     bool result = false;
     for (dBc_c *curr = mBgCtr.mpTriggeredFoot; curr != nullptr; curr = curr->mTriggeredFootSensor) {
-        if (curr->mpOwner != nullptr && !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)) {
+        if (
+            curr->mpOwner != nullptr &&
+            !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
+        ) {
             daPlBase_c *pl = (daPlBase_c *) curr->mpOwner;
             if (playerTouchingFloor != nullptr && pl->isNowBgCross(daPlBase_c::BGC_FOOT)) {
                 *playerTouchingFloor = TRUE;
@@ -1210,11 +1224,20 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
 
     bool result = false;
     for (dBc_c *curr = mBgCtr.mpTriggeredWall; curr != nullptr; curr = curr->getLinkW(&mBgCtr)) {
-        if (curr->mpOwner != nullptr && !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)) {
+        if (
+            curr->mpOwner != nullptr &&
+            !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
+        ) {
             daPlBase_c *pl = (daPlBase_c *) curr->mpOwner;
             if (dir == DIR_LR_R) {
                 if (pl->mPos.x >= mPos.x) {
-                    if (checkResult != nullptr && (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_R_2) || pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_R))) {
+                    if (
+                        checkResult != nullptr &&
+                        (
+                            pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_R_2) ||
+                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_R)
+                        )
+                    ) {
                         *checkResult = WALL_ATTACH_TOUCH;
                         if (checkPlHasami_Wall(pl, dir)) {
                             *checkResult = WALL_ATTACH_STUCK;
@@ -1224,7 +1247,13 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
                 }
             } else {
                 if (pl->mPos.x <= mPos.x) {
-                    if (checkResult != nullptr && (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_L_2) || pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_L))) {
+                    if (
+                        checkResult != nullptr &&
+                        (
+                            pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_L_2) ||
+                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_L)
+                        )
+                    ) {
                         *checkResult = WALL_ATTACH_TOUCH;
                         if (checkPlHasami_Wall(pl, dir)) {
                             *checkResult = WALL_ATTACH_STUCK;
@@ -1308,7 +1337,11 @@ void daIce_c::yoganEffect() {
     mVec3_c efPos(mPos.x, mPos.y, 6500.0f);
 
     bool cmn = false;
-    if (dScStage_c::m_instance != nullptr && dScStage_c::m_instance->mCurrWorld == WORLD_8 && dScStage_c::m_instance->mCurrCourse == STAGE_3) {
+    if (
+        dScStage_c::m_instance != nullptr &&
+        dScStage_c::m_instance->mCurrWorld == WORLD_8 &&
+        dScStage_c::m_instance->mCurrCourse == STAGE_3
+    ) {
         cmn = true;
     }
     if (cmn) {

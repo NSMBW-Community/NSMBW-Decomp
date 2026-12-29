@@ -192,7 +192,12 @@ void dNext_c::changeScene() {
 }
 
 void dNext_c::execute() {
-    if (dScStage_c::m_isCourseOut || !mNextDataSet || !mStartSceneChange || mSceneChangeDone) {
+    if (
+        dScStage_c::m_isCourseOut ||
+        !mNextDataSet ||
+        !mStartSceneChange ||
+        mSceneChangeDone
+    ) {
         return;
     }
 

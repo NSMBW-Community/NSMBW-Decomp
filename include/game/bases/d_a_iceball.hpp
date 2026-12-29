@@ -4,6 +4,7 @@
 #include <game/bases/d_circle_light_mask.hpp>
 #include <game/bases/d_heap_allocator.hpp>
 #include <game/mLib/m_adj_value.hpp>
+#include <constants/game_constants.h>
 
 /// @brief The configuration for daIceBall_c.
 /// @ingroup bases
@@ -113,8 +114,8 @@ public:
     ACTOR_PARAM_CONFIG(AmiLine, 12, 2); ///< The chainlink fence layer for the iceball.
     ACTOR_PARAM_CONFIG(LimitMode, 16, 2); ///< The limit mode for the iceball. @see CheckIceballLimit()
 
-    static int sm_IceBallCount[4]; ///< The number of iceballs that currently exist for each player.
-    static int sm_IceBallAliveCount[4]; ///< The number of "alive" iceballs for each player. @see #mAliveTimer
+    static int sm_IceBallCount[PLAYER_COUNT]; ///< The number of iceballs that currently exist for each player.
+    static int sm_IceBallAliveCount[PLAYER_COUNT]; ///< The number of "alive" iceballs for each player. @see #mAliveTimer
 
     static const int smc_MAX_ICEBALL_COUNT = 6; ///< @unofficial
     static const int smc_MAX_ALIVE_ICEBALL_COUNT = 2; ///< @unofficial

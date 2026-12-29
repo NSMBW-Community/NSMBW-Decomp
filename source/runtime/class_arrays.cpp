@@ -17,9 +17,9 @@ extern "C" {
  * @return A pointer to the first array element.
  */
 void *__construct_new_array(void *pBlock, ctorPtr pCtor, dtorPtr pDtor, u32 size, u32 n) {
-    char *ptr = (char *)pBlock;
+    char *ptr = (char *) pBlock;
     if (ptr != nullptr) {
-        u32 *p = (u32 *)ptr;
+        u32 *p = (u32 *) ptr;
         p[0] = size;
         p[1] = n;
         ptr += 16;
@@ -27,7 +27,7 @@ void *__construct_new_array(void *pBlock, ctorPtr pCtor, dtorPtr pDtor, u32 size
         if (pCtor != nullptr) {
             __partial_array_destructor pad(ptr, size, n, pDtor);
 
-            char *p = (char *)ptr;
+            char *p = (char *) ptr;
             for (pad.mCurrNum = 0; pad.mCurrNum < n; p += size) {
                 pCtor(p, 1);
                 pad.mCurrNum++;
@@ -51,7 +51,7 @@ void *__construct_new_array(void *pBlock, ctorPtr pCtor, dtorPtr pDtor, u32 size
 void __construct_array(void *pBlock, ctorPtr pCtor, dtorPtr pDtor, u32 size, u32 n) {
     __partial_array_destructor pad(pBlock, size, n, pDtor);
 
-    char *p = (char *)pBlock;
+    char *p = (char *) pBlock;
     for (pad.mCurrNum = 0; pad.mCurrNum < n; p += size) {
         pCtor(p, 1);
         pad.mCurrNum++;
@@ -69,7 +69,7 @@ void __construct_array(void *pBlock, ctorPtr pCtor, dtorPtr pDtor, u32 size, u32
  * @param n The number of array elements.
  */
 void __destroy_arr(void *pBlock, dtorPtr pDtor, u32 size, u32 n) {
-    for (char *p = (char *)pBlock + size * n; n > 0; n--) {
+    for (char *p = (char *) pBlock + size * n; n > 0; n--) {
         p -= size;
         pDtor(p, -1);
     }
@@ -96,7 +96,7 @@ void __destroy_new_array(void *pBlock, dtorPtr pDtor) {
             }
         }
 
-        delete[] ((char *)pBlock - 16);
+        delete[] ((char *) pBlock - 16);
     }
 }
 

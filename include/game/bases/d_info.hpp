@@ -75,7 +75,7 @@ public:
     u8 pad5[0x2c];
     int m_9c;
     u8 pad6[0x2e4];
-    int mCharIDs[4];
+    int mCharIDs[PLAYER_COUNT];
     bool mIsWorldSelect; ///< Whether the World Select Menu is being displayed.
     u8 pad7[0x1e];
     bool mClearCyuukan; ///< Clear the checkpoint data if this is @p true. @decompnote{Used for the backdoor entrance of 7-Castle.}
@@ -95,7 +95,7 @@ public:
     u8 pad12[0x4];
     u8 m_afc;
     u8 pad13[0x1];
-    bool mFukidashiActionPerformed[4][0x16];
+    bool mFukidashiActionPerformed[PLAYER_COUNT][0x16];
     u32 pad14;
 
     static dInfo_c *m_instance;

@@ -202,8 +202,8 @@ sPhase_c::STATUS_e myReadArc_PhaseHbm_0(void *) {
 
 sPhase_c::STATUS_e myReadArc_SaveBanner(void *) {
     const char *saveBannerPath = "/EU/save_banner";
-    static const char saveBannerName[] = "save_banner"; ///< @unofficial
-    dResMng_c::m_instance->setRes(saveBannerPath, saveBannerName, nullptr);
+    static const char scSaveBannerName[] = "save_banner"; ///< @unofficial
+    dResMng_c::m_instance->setRes(saveBannerPath, scSaveBannerName, nullptr);
     return sPhase_c::OK;
 }
 
@@ -582,7 +582,11 @@ void dScBoot_c::executeState_WiiStrapDispEndWait() {
         WPAD_BUTTON_PLUS | WPAD_BUTTON_MINUS |
         WPAD_BUTTON_FS_Z | WPAD_BUTTON_FS_C
     );
-    if (mAutoAdvanceTimer <= 0 || mPad::g_currentCore->downTrigger(buttons) || dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_AUTO_SKIP) {
+    if (
+        mAutoAdvanceTimer <= 0 ||
+        mPad::g_currentCore->downTrigger(buttons) ||
+        dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_AUTO_SKIP
+    ) {
         mStateMgr.changeState(StateID_WiiStrapFadeOut);
     }
 }

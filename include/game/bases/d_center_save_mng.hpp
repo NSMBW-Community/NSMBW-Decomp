@@ -36,13 +36,13 @@ public:
     /// @param id The ID to check.
     /// @param outRotation The output rotation value if a match is found.
     /// @return Whether a rotation was found and restored.
-    bool center_check(const mVec3_c* pos, u8 id, short *outRotation);
+    bool center_check(const mVec3_c *pos, u8 id, short *outRotation);
 
     /// @brief Saves the rotation state for a given position and ID.
     /// @param pos The position to save.
     /// @param id The ID to save.
     /// @param rotation The rotation value to save.
-    void center_entry(const mVec3_c* pos, u8 id, short rotation);
+    void center_entry(const mVec3_c *pos, u8 id, short rotation);
 
 private:
     static void allDoDelete(); ///< Clears all saved rotation states.

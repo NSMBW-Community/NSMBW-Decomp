@@ -33,7 +33,8 @@ const ProfileName sc_EnemyProfName[] = {
 
 bool isEnemyWalk() {
     int courseType = dWmLib::GetCourseTypeFromCourseNo(dInfo_c::m_instance->m_54);
-    if (dScWMap_c::m_WorldNo == dScWMap_c::m_PrevWorldNo &&
+    if (
+        dScWMap_c::m_WorldNo == dScWMap_c::m_PrevWorldNo &&
         dScWMap_c::m_SceneNo == dScWMap_c::m_PrevSceneNo &&
         dWmLib::GetCurrentPlayResultStatus() != 0 &&
         dWmLib::GetCurrentPlayResultStatus() != 9 &&
@@ -66,7 +67,7 @@ void dWmEnemy_c::initializeBase(const char **names, int count, bool cyclic) {
     }
     mPath.initialize(names, count, connect, cyclic, enData.mWalkDirection);
     mPath.SetStartPoint(getStartPoint());
-    dWmConnect_c::Point_s *point = connect.GetPointFromIndex(mPath.mpCurrentPoint->mPointIndex);
+    dWmConnect_c::Pnt_s *point = connect.GetPointFromIndex(mPath.mpCurrentPoint->mPointIndex);
     mPos = point->pos + getPointOffset(mPath.mpCurrentPoint->mIndex);
     bool enWalk = false;
     if (dWmEnemy::isEnemyWalk() && dWmLib::getEnemyRevivalCount(dScWMap_c::m_WorldNo, ACTOR_PARAM(enemyNo)) == 0) {
@@ -299,7 +300,7 @@ bool dWmEnemy_c::doWalk() {
 mVec3_c dWmEnemy_c::getNextPointInfo() {
     daWmMap_c *wmMap = daWmMap_c::m_instance;
     dWmConnect_c *connect = &wmMap->mWmConnect[wmMap->currIdx];
-    dWmConnect_c::Point_s *point = connect->GetPointFromIndex(mPath.GetNextPointIdx());
+    dWmConnect_c::Pnt_s *point = connect->GetPointFromIndex(mPath.GetNextPointIdx());
     int idx = mPath.GetNextPointInfo(false)->mIndex;
     return point->pos + getPointOffset(idx);
 }
@@ -307,7 +308,7 @@ mVec3_c dWmEnemy_c::getNextPointInfo() {
 mVec3_c dWmEnemy_c::getCurrentPointInfo() {
     daWmMap_c *wmMap = daWmMap_c::m_instance;
     dWmConnect_c *connect = &wmMap->mWmConnect[wmMap->currIdx];
-    dWmConnect_c::Point_s *point = connect->GetPointFromIndex(mPath.mpCurrentPoint->mPointIndex);
+    dWmConnect_c::Pnt_s *point = connect->GetPointFromIndex(mPath.mpCurrentPoint->mPointIndex);
     return point->pos + getPointOffset(mPath.mpCurrentPoint->mIndex);
 }
 

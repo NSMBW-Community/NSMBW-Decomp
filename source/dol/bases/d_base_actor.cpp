@@ -115,13 +115,13 @@ dBaseActor_c *dBaseActor_c::construct(ProfileName profName, u32 param, const mVe
 
     // Find the current scene actor and set it as parent
     dBase_c *parent = dBase_c::searchBaseByProfName(dScene_c::m_nowScene, nullptr);
-    return (dBaseActor_c *)dBase_c::createBase(profName, parent, param, ACTOR);
+    return (dBaseActor_c *) dBase_c::createBase(profName, parent, param, ACTOR);
 }
 
 void dBaseActor_c::draw2DActorOnLyt1() {
     dBaseActor_c *currActor = nullptr;
 
-    while (currActor = (dBaseActor_c *)fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
+    while (currActor = (dBaseActor_c *) fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
         currActor->draw2D();
     }
 }
@@ -129,14 +129,14 @@ void dBaseActor_c::draw2DActorOnLyt1() {
 void dBaseActor_c::draw2DActorOnLyt2() {
     dBaseActor_c *currActor = nullptr;
 
-    while (currActor = (dBaseActor_c *)fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
+    while (currActor = (dBaseActor_c *) fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
         currActor->draw2D_lyt2();
     }
 }
 
 dBaseActor_c *dBaseActor_c::construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     setTmpCtData(position, rotation);
-    return (dBaseActor_c *)dBase_c::createBase(profName, parent, param, ACTOR);
+    return (dBaseActor_c *) dBase_c::createBase(profName, parent, param, ACTOR);
 }
 
 void dBaseActor_c::calcSpeed() {

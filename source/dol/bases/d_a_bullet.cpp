@@ -141,7 +141,7 @@ void daBullet_c::revengeCallback(dCc_c *self, dCc_c *other) {
     }
 
     dActor_c *actor = other->getOwner();
-    daBullet_c* bullet = (daBullet_c *) self->getOwner();
+    daBullet_c *bullet = (daBullet_c *) self->getOwner();
 
     bool canHit = true;
 

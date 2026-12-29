@@ -208,17 +208,20 @@ bool dCc_c::checkCollision(dCc_c *c1, dCc_c *c2, int active) {
         u32 attInteract2 = collInfo2.mVsDamage;
         u32 attCatMask2 = 1 << collInfo2.mAttack;
 
-        if ((
-            // Collider 1 can collide with an attacker and collider 2 is of type attacker,
-            (catInteract1 & catMask2 & BIT_FLAG(CC_KIND_PLAYER_ATTACK))
-            // but the attack masks don't match
-            && (attCatMask2 & attInteract1) == 0
-        ) || ( // or
-            // Collider 2 can collide with an attacker and collider 1 is of type attacker,
-            (catInteract2 & catMask1 & BIT_FLAG(CC_KIND_PLAYER_ATTACK))
-            // but the attack masks don't match
-            && (attCatMask1 & attInteract2) == 0
-        )) {
+        if (
+            (
+                // Collider 1 can collide with an attacker and collider 2 is of type attacker,
+                (catInteract1 & catMask2 & BIT_FLAG(CC_KIND_PLAYER_ATTACK)) &&
+                // but the attack masks don't match
+                (attCatMask2 & attInteract1) == 0
+            ) ||
+            (
+                // Collider 2 can collide with an attacker and collider 1 is of type attacker,
+                (catInteract2 & catMask1 & BIT_FLAG(CC_KIND_PLAYER_ATTACK)) &&
+                // but the attack masks don't match
+                (attCatMask1 & attInteract2) == 0
+            )
+        ) {
             return false;
         }
 
@@ -283,8 +286,11 @@ bool dCc_c::_hitCheckSquare(dCc_c *c1, dCc_c *c2, mVec2_c pos1, mVec2_c pos2) {
         c2->mCollPos = pos2;
 
         // [Need to research what this check is for]
-        if ((ci1.mStatus & CC_STATUS_NO_REVISION || ci2.mStatus & CC_STATUS_NO_REVISION)
-        && ci1.mKind != CC_KIND_GOAL_POLE && ci2.mKind != CC_KIND_GOAL_POLE) {
+        if (
+            (ci1.mStatus & CC_STATUS_NO_REVISION || ci2.mStatus & CC_STATUS_NO_REVISION) &&
+            ci1.mKind != CC_KIND_GOAL_POLE &&
+            ci2.mKind != CC_KIND_GOAL_POLE
+        ) {
             return true;
         }
 
@@ -539,13 +545,17 @@ bool dCc_c::_hitCheckDaikeiUD(dCc_c *ccTrp, dCc_c * ccBox) {
     }
 
     if (!(boxLeft <= trpCorner1.x) || !(trpCorner3.x <= boxRight)) {
-        if (_lineCheckUD(trpCorner1, trpCorner3, boxLeft, boxBottom) != THREE
-         && _lineCheckUD(trpCorner1, trpCorner3, boxRight, boxBottom) != THREE) {
+        if (
+            _lineCheckUD(trpCorner1, trpCorner3, boxLeft, boxBottom) != THREE &&
+            _lineCheckUD(trpCorner1, trpCorner3, boxRight, boxBottom) != THREE
+        ) {
             return false;
         }
 
-        if (_lineCheckUD(trpCorner2, trpCorner4, boxLeft, boxTop) != TWO
-         && _lineCheckUD(trpCorner2, trpCorner4, boxRight, boxTop) != TWO) {
+        if (
+            _lineCheckUD(trpCorner2, trpCorner4, boxLeft, boxTop) != TWO &&
+            _lineCheckUD(trpCorner2, trpCorner4, boxRight, boxTop) != TWO
+        ) {
             return false;
         }
     }
@@ -611,13 +621,17 @@ bool dCc_c::_hitCheckDaikeiLR(dCc_c *ccTrp, dCc_c *ccBox) {
     }
 
     if (!(boxBottom <= trpCorner3.y) || !(trpCorner1.y <= boxTop)) {
-        if (_lineCheckLR(trpCorner1, trpCorner3, boxRight, boxTop) != ZERO
-         && _lineCheckLR(trpCorner1, trpCorner3, boxRight, boxBottom) != ZERO) {
+        if (
+            _lineCheckLR(trpCorner1, trpCorner3, boxRight, boxTop) != ZERO &&
+            _lineCheckLR(trpCorner1, trpCorner3, boxRight, boxBottom) != ZERO
+        ) {
             return false;
         }
 
-        if (_lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxTop) != ONE
-         && _lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxBottom) != ONE) {
+        if (
+            _lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxTop) != ONE &&
+            _lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxBottom) != ONE
+        ) {
             return false;
         }
     }

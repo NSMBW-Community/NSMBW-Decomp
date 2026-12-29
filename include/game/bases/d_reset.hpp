@@ -82,7 +82,7 @@ namespace dReset {
         bool mExecutingFade;
         bool mUnknown3E;
 
-        static dReset::Manage_c* GetInstance(); ///< Gets a pointer to the instance of this class.
+        static dReset::Manage_c *GetInstance(); ///< Gets a pointer to the instance of this class.
     };
 
 } // namespace dReset

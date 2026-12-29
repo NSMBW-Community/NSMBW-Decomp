@@ -379,8 +379,10 @@ bool dEn_c::EtcDamageCheck(dCc_c *self, dCc_c *other) {
     if (other->mCcData.mAttack == CC_ATTACK_FIRE_2 && owner->hitCallback_Fire(self, other)) {
         return true;
     }
-    if (other->mCcData.mAttack == CC_ATTACK_ICEBALL && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICEBALL) ||
-        other->mCcData.mAttack == CC_ATTACK_ICE_2 && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICE_2)) {
+    if (
+        other->mCcData.mAttack == CC_ATTACK_ICEBALL && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICEBALL) ||
+        other->mCcData.mAttack == CC_ATTACK_ICE_2 && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICE_2)
+    ) {
         if (owner->hitCallback_Ice(self, other)) {
             return true;
         }
@@ -740,7 +742,10 @@ void dEn_c::BgCheck_1Point(mVec3_c &pos, float h) {
 
 bool dEn_c::LineBoundaryCheck(dActor_c *actor) {
     daPlBase_c *pl = (daPlBase_c *) actor;
-    if ((pl->mPos.z > 0.0f && mAmiLayer == 1) || (pl->mPos.z < 0.0f && mAmiLayer == 0)) {
+    if (
+        (pl->mPos.z > 0.0f && mAmiLayer == 1) ||
+        (pl->mPos.z < 0.0f && mAmiLayer == 0)
+    ) {
         if (pl->isNowBgCross(daPlBase_c::BGC_VINE_TOUCH_L) || pl->isNowBgCross(daPlBase_c::BGC_VINE_TOUCH_R)) {
             return true;
         }

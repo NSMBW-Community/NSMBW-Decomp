@@ -36,7 +36,11 @@ int read(char *buffer, const char *csv, int bufferSize) {
     }
 
     while (true) {
-        if (*csv == ',' || *csv == '"' || *csv == '\r' && *(csv + 1) == '\n') {
+        if (
+            *csv == ',' ||
+            *csv == '"' ||
+            *csv == '\r' && *(csv + 1) == '\n'
+        ) {
             buffer[len] = '\0';
             break;
         }
@@ -479,7 +483,11 @@ void dCsvData_c::ReadFlagData(char *csv, int &pos, bool regularExit) {
     while (true) {
         i = 0;
         while (true) {
-            if (csv[pos] == ',' || csv[pos] == '"' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+            if (
+                csv[pos] == ',' ||
+                csv[pos] == '"' ||
+                csv[pos] == '\r' && csv[pos + 1] == '\n'
+            ) {
                 if (regularExit) {
                     mPoints[mPointCount].mFlagDataRegular[flagIndex][i] = '\0';
                 } else {
@@ -506,7 +514,10 @@ void dCsvData_c::ReadFlagData(char *csv, int &pos, bool regularExit) {
             pos++;
             break;
         }
-        if (!isStr && csv[pos] == ',' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+        if (
+            !isStr && csv[pos] == ',' ||
+            csv[pos] == '\r' && csv[pos + 1] == '\n'
+        ) {
             if (i == 0 && csv[pos] == ',') {
                 pos++;
             }
@@ -615,7 +626,11 @@ void dCsvData_c::ReadRouteFlag(char *csv, int &pos) {
         int i = 0;
         char buf[40];
         while (true) {
-            if (csv[pos] == ',' || csv[pos] == '"' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+            if (
+                csv[pos] == ',' ||
+                csv[pos] == '"' ||
+                csv[pos] == '\r' && csv[pos + 1] == '\n'
+            ) {
                 buf[i] = '\0';
                 break;
             }
@@ -636,7 +651,10 @@ void dCsvData_c::ReadRouteFlag(char *csv, int &pos) {
             pos++;
             break;
         }
-        if (!isStr && csv[pos] == ',' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+        if (
+            !isStr && csv[pos] == ',' ||
+            csv[pos] == '\r' && csv[pos + 1] == '\n'
+        ) {
             break;
         }
         pos++;
@@ -681,7 +699,11 @@ void dCsvData_c::SetRouteInfo(const m3d::mdl_c &model) {
         if (strlen(name) != 9) {
             continue;
         }
-        if (name[0] == 'R' && name[4] >= '0' && name[4] <= '9' && name[8] >= '0' && name[8] <= '9') {
+        if (
+            name[0] == 'R' &&
+            name[4] >= '0' && name[4] <= '9' &&
+            name[8] >= '0' && name[8] <= '9'
+        ) {
             strncpy(mRoutes[mRouteCount].mName, name, sizeof(mRoutes[mRouteCount].mName));
 
             char startPoint[MAX_POINT_NAME_LEN];
