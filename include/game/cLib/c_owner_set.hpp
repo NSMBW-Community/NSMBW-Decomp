@@ -2,54 +2,97 @@
 #include <types.h>
 /// @file
 
-/// @brief A set node with a pointer to the owning container. See cOwnerSetMg_c.
+/// @brief A weak pointer node. See cWeakPtrSet_c.
 /// @ingroup clib
 /// @unofficial
-class cOwnerSetNd_c {
+class cWeakPtr_c {
 public:
-    void *getOwner() const { return mpOwner; }
-    cOwnerSetNd_c *getNext() const { return mpNext; }
+    cWeakPtr_c() : mpPtr(nullptr), mpNext(nullptr) {}
 
-private:
-    void* mpOwner; ///< The set that contains this node.
-    cOwnerSetNd_c* mpNext; ///< The next node in the set.
-
-    friend class cOwnerSetMg_c;
+    void *mpPtr; ///< The pointer to the object being referenced.
+    cWeakPtr_c* mpNext; ///< The next weak pointer for the referenced object.
 };
 
-/// @brief A set container. See cOwnerSetNd_c.
+/// @brief A set container for weak references. See cWeakPtr_c.
 /// @details The set is implemented as a singly-linked list.
 /// @ingroup clib
 /// @unofficial
-class cOwnerSetMg_c {
+class cWeakPtrSet_c {
 public:
     /// @brief Constructs a new set container.
-    cOwnerSetMg_c() : mpRoot(nullptr) {}
+    cWeakPtrSet_c() : mpRoot(nullptr) {}
 
+    cWeakPtr_c* mpRoot; ///< The first element of the set.
+};
+
+namespace cWeak {
+
+/**
+* @brief Adds a weak pointer to the set.
+*
+* @param nd The weak pointer to add.
+* @param owner The owner of the node.
+*/
+void add(cWeakPtrSet_c *set, cWeakPtr_c *ptr, void *owner);
+
+/**
+* @brief Removes a node from the set.
+*
+* @param nd The node to remove.
+* @param owner The owner of the node.
+*/
+void remove(cWeakPtrSet_c *set, cWeakPtr_c *ptr, void *owner);
+
+/// @brief Clears out the set and unlinks all child nodes.
+void clear(cWeakPtrSet_c *ptr);
+
+} // namespace cWeak
+
+template <typename T>
+class TWeakPtr_c : public cWeakPtr_c {
+public:
+    TWeakPtr_c() : cWeakPtr_c() {}
+
+    ~TWeakPtr_c() {
+        T *ptr = (T *) mpPtr;
+        if (ptr != nullptr) {
+            ptr->remove(this);
+        }
+    }
+
+    T *get() const { return (T *) mpPtr; }
+
+    /// @brief Moves the node to the set of a new owner, or unlinks it if @p owner is @p nullptr .
+    TWeakPtr_c &operator=(T *owner) {
+        T *old = (T *) mpPtr;
+        if (owner != old) {
+            if (old != nullptr) {
+                old->remove(this);
+            }
+            if (owner != nullptr) {
+                owner->add(this);
+            }
+        }
+        return *this;
+    }
+};
+
+/// @brief Templated version of cWeakPtrSet_c.
+template <typename T>
+class TWeakReferenceable_c {
+public:
     /// @brief Destroys the set.
-    ~cOwnerSetMg_c() { clear(); }
+    ~TWeakReferenceable_c() { cWeak::clear(&mWeakPtrSet); }
 
-    /**
-     * @brief Adds a node to the set.
-     *
-     * @param nd The node to add.
-     * @param owner The owner of the node.
-     */
-    void add(cOwnerSetNd_c *nd, void *owner);
+    void addWeakPtr(cWeakPtr_c *node) {
+        addWeakPtr(&mWeakPtrSet, node, (T *) this);
+    }
 
-    /**
-     * @brief Removes a node from the set.
-     *
-     * @param nd The node to remove.
-     * @param owner The owner of the node.
-     */
-    void remove(cOwnerSetNd_c *nd, void *owner);
+    void removeWeakPtr(cWeakPtr_c *node) {
+        removeWeakPtr(&mWeakPtrSet, node, (T *) this);
+    }
 
-private:
-    /// @brief Clears out the set and unlinks all child nodes.
-    void clear();
-
-    cOwnerSetNd_c* mpRoot; ///< The first element of the set.
+    cWeakPtrSet_c mWeakPtrSet;
 };
 
 /// @decompnote{Looks like a badly stripped assert.}

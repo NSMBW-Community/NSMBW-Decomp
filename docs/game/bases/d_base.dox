@@ -9,7 +9,7 @@ provided for convenience.
 
 ## Unused Content
 ### Base Linking
-The @ref cOwnerSetMg_c "inherited owner set" can be used by bases to link themselves to a specific base
+The @ref TWeakReferenceable_c "inherited owner set" can be used by bases to link themselves to a specific base
 (called the owner base) anywhere in the @ref fManager_c::m_connectManage "connect tree", avoiding the
 parent/child relationship requirement. The owner base can then iterate through the set and interact with
 the linked bases. When the owner base is deleted, all the linked bases are unlinked automatically.

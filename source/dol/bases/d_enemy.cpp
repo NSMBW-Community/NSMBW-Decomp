@@ -7,7 +7,7 @@
 #include <game/bases/d_score_manager.hpp>
 #include <game/bases/d_ef.hpp>
 #include <game/bases/d_effectmanager.hpp>
-#include <game/bases/d_eff_actor_manager.hpp>
+#include <game/bases/d_effactor_mng.hpp>
 #include <game/bases/d_audio.hpp>
 #include <game/bases/d_multi_manager.hpp>
 #include <game/bases/d_bg_parameter.hpp>

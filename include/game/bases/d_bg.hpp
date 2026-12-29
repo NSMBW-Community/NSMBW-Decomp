@@ -1,7 +1,9 @@
 #pragma once
+#include <game/bases/d_base.hpp>
+#include <game/bases/d_panel_obj_mgr.hpp>
 #include <game/mLib/m_vec.hpp>
 
-class dBg_c {
+class dBg_c : public dBase_c {
     class dBg_autoScroll_c {
     public:
         dBg_autoScroll_c() {}
@@ -17,7 +19,9 @@ class dBg_c {
     };
 
 public:
-    u8 mPad1[0x8fe70];
+    dPanelObjMgr_c *getPanelObjMgr(int);
+
+    u8 mPad1[0x8fe00];
     float m_8fe00;
     u8 mPad2[0x2c];
     float mLoopOffset;

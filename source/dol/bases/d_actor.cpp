@@ -5,7 +5,7 @@
 #include <game/bases/d_audio.hpp>
 #include <game/bases/d_bg.hpp>
 #include <game/bases/d_cd.hpp>
-#include <game/bases/d_eff_actor_manager.hpp>
+#include <game/bases/d_effactor_mng.hpp>
 #include <game/bases/d_fukidashi_manager.hpp>
 #include <game/bases/d_game_com.hpp>
 #include <game/bases/d_info.hpp>

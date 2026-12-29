@@ -1,10 +1,10 @@
 #pragma once
 #include <game/framework/f_base.hpp>
-#include <game/cLib/c_owner_set.hpp>
+#include <game/cLib/c_weak_ptr.hpp>
 
 /// @brief The minimum required implementation for a base.
 /// @ingroup bases
-class dBase_c : public fBase_c, public cOwnerSetMg_c {
+class dBase_c : public fBase_c, public TWeakReferenceable_c<dBase_c> {
 public:
     dBase_c(); ///< @copydoc fBase_c::fBase_c
 

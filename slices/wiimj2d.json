@@ -33,7 +33,6 @@
         "__vt__12sStateIDIf_c",
         "__vt__18sStateStateMgrIf_c",
         "getOldStateID__14sStateMethod_cCFv",
-        "__dt__13cOwnerSetMg_cFv",
         "__vt__Q26dRes_c10callback_c",
         "List_Prepend__Q24nw4r2utFPQ34nw4r2ut4ListPv",
         "__vt__Q23EGG5Fader",
@@ -356,6 +355,16 @@
                 ".bss": "0x4928-0x4980",
                 ".sbss": "0x2f0-0x310",
                 ".sdata2": "0xfc8-0xfd0"
+            }
+        },
+        {
+
+            "source": "dol/bases/d_eff_block_frag.cpp",
+            "memoryRanges": {
+                ".text": "0x8a220-0x8a980",
+                ".rodata": "0x2478-0x2740",
+                ".data": "0x12fb8-0x12fe8",
+                ".sdata2": "0x1028-0x1048"
             }
         },
         {
@@ -864,7 +873,7 @@
             }
         },
         {
-            "source": "dol/cLib/c_owner_set.cpp",
+            "source": "dol/cLib/c_weak_ptr.cpp",
             "memoryRanges": {
                 ".text": "0x15b100-0x15b2e0"
             }

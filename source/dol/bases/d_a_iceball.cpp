@@ -2,7 +2,7 @@
 #include <game/bases/d_a_player_manager.hpp>
 #include <game/bases/d_audio.hpp>
 #include <game/bases/d_actor.hpp>
-#include <game/bases/d_eff_actor_manager.hpp>
+#include <game/bases/d_effactor_mng.hpp>
 #include <game/bases/d_effectmanager.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/bases/d_cd.hpp>

@@ -1,7 +1,7 @@
 #include <game/bases/d_a_bullet.hpp>
 #include <game/mLib/m_allocator_dummy_heap.hpp>
 #include <game/bases/d_a_player_base.hpp>
-#include <game/bases/d_eff_actor_manager.hpp>
+#include <game/bases/d_effactor_mng.hpp>
 #include <game/bases/d_bg.hpp>
 #include <constants/sound_list.h>
 
