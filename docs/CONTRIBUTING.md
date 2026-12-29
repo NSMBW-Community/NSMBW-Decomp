@@ -30,19 +30,19 @@
         run,
         ANIM_COUNT
     };
-    
-    const char* scAnimationNames[ANIM_COUNT] = {
+
+    const char *scAnimationNames[ANIM_COUNT] = {
         "idle", "walk", "run"
     };
-    
-    const char* name = scAnimationNames[run];
-    
+
+    const char *name = scAnimationNames[run];
+
     // Bad
-    const char* scAnimationNames[3] = {
+    const char *scAnimationNames[3] = {
         "idle", "walk", "run"
     };
-    
-    const char* name = scAnimationNames[2];
+
+    const char *name = scAnimationNames[2];
     ```
 - In general, keep the code flexible and reusable. One of the project's objectives is to provide a codebase that modders can use and build upon, rather than merely reproducing the original implementation. Avoid unnecessarily restrictive assumptions and hardcoded behaviour.
 
