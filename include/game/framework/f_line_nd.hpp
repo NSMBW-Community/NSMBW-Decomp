@@ -22,7 +22,7 @@ public:
         return (fLiNdBaLink_c *) cLineNd_c::getNext();
     }
 
-    /// @brief Removes this node from the owner's @ref fBase_c::mpArcList "mpArcList".
+    /// @brief Removes this node from the owner's @ref fBase_c::mBaseLinks "mBaseLinks".
     void clearData();
 
     fBase_c *mpOwner; ///< The owner of this node.
