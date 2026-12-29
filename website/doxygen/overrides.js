@@ -5,11 +5,6 @@
 
 function createCustomBubble(div, labelContent, shortText, extendedText) {
 
-    // Get inner text
-    if (div.innerHTML) {
-        extendedText += ' ' + div.innerHTML;
-    }
-
     // For functions and members
     if (div.parentElement.className === 'memdoc') {
         const memproto = div.parentElement.closest('.memitem').querySelector('.memproto');
@@ -44,13 +39,19 @@ function createCustomBubble(div, labelContent, shortText, extendedText) {
                 span.insertBefore(label, span.firstChild);
             }
         }
+
+        if (div.innerHTML) {
+            note = document.createElement('dl');
+            note.innerHTML = `<dl class="decompnote"><dt>Decompilation Note</dt><dd>${div.innerHTML}</dd></dl>`;
+            div.parentElement.appendChild(note, div.parentElement.firstChild);
+        }
     }
 
     // For class/namespace/struct descriptions
     else if (div.parentElement.className === 'textblock') {
         note = document.createElement('dl');
-        note.innerHTML = `<dl class="decompnote"><dt>Decompilation Note</dt><dd>${extendedText}</dd></dl>`;
-        div.parentElement.insertBefore(note, div.parentElement.firstChild)
+        note.innerHTML = `<dl class="decompnote"><dt>Decompilation Note</dt><dd>${div.innerHTML || extendedText}</dd></dl>`;
+        div.parentElement.insertBefore(note, div.parentElement.firstChild);
     }
 
     // For enum fields
@@ -59,8 +60,10 @@ function createCustomBubble(div, labelContent, shortText, extendedText) {
         // If the detail text is empty, fill it with a placeholder
         if (!div.previousElementSibling) {
             const p = document.createElement('p');
-            p.textContent = shortText;
+            p.innerHTML = div.innerHTML || shortText;
             div.parentElement.appendChild(p);
+        } else {
+            div.previousElementSibling.innerHTML += ' ' + (div.innerHTML || shortText);
         }
     }
 

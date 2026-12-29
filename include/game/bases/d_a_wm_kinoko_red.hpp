@@ -17,6 +17,6 @@ public:
     virtual void setResNames() override;
     virtual const char *getNodeName() override { return "cobKinokoRed"; }
 
-    static const char *scResAnimNames[ANIM_COUNT]; ///< The animation names.
+    static const char *scResAnimNames[ANIM_COUNT]; ///< The animation names. @hideinitializer
     static const char *scResFileName; ///< The resource file name.
 };

@@ -34,7 +34,7 @@ public:
 
     virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
-    virtual void vf_78() {} ///< @unused Does nothing.
+    virtual void vf_78() {} ///< Does nothing. @unused
 
     /// @brief Optional per-frame hook called by execute().
     /// @decompnote{No functionality in the base game; available for derived classes to override.}
@@ -59,7 +59,7 @@ public:
     const char **mpResAnimNames; ///< The model animation names.
     const char *mpResFileName; ///< The name of the resource file to load assets from.
 
-    static const char *scResAnimNames[ANIM_COUNT]; ///< @unused The model animation names for the base class.
+    static const char *scResAnimNames[ANIM_COUNT]; ///< The model animation names for the base class. @hideinitializer @unused
 
     ACTOR_PARAM_CONFIG(CreateStartKinokoHouse, 0x10, 0x10); ///< Whether the start node Toad House can be created on the map.
 };

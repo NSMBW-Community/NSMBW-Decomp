@@ -7,7 +7,6 @@
 
 /// @brief A door that can be opened by tilting the Wii Remote.
 /// @details The door is otherwise non-functional and is always drawn over the player.
-/// @paramtable
 /// @statetable
 /// @ingroup bases
 /// @unused
