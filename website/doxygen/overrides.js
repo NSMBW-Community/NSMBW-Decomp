@@ -592,3 +592,28 @@ if (paramTablePlaceholder != null && paramEntries.some(e => !e.empty)) {
         subtree: true,
     });
 })();
+
+////////////////////////////////////////////
+// Expand inheritance diagrams by default //
+////////////////////////////////////////////
+
+// Doxygen collapses "Inheritance diagram" dynamic sections by default. Expand
+// them immediately on load so the diagram is visible without an extra click.
+// Credits: Kinoko
+document.querySelectorAll('.dynheader').forEach(header => {
+    if (!header.textContent.trim().startsWith('Inheritance diagram')) {
+        return;
+    }
+
+    const content = document.getElementById(header.id + '-content');
+    if (!content) {
+        return;
+    }
+
+    header.classList.remove('closed');
+    content.classList.remove('hidden');
+    header.querySelectorAll('.arrowhead').forEach(arrow => {
+        arrow.classList.remove('closed');
+        arrow.classList.add('opened');
+    });
+});
