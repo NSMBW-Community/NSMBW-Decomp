@@ -315,7 +315,8 @@ HTML_EXTRA_STYLESHEET  = website/doxygen/doxygen-awesome-css/doxygen-awesome.css
 # This tag requires that the tag GENERATE_HTML is set to YES.
 
 HTML_EXTRA_FILES       = website/doxygen/logo_big.png \
-                         website/doxygen/logo_card.png \
+                         website/doxygen/logo.ico \
+                         website/doxygen/logo.png \
                          website/doxygen/doxygen-awesome-css/doxygen-awesome-darkmode-toggle.js \
                          website/doxygen/doxygen-awesome-css/doxygen-awesome-fragment-copy-button.js \
                          website/doxygen/doxygen-awesome-css/doxygen-awesome-paragraph-link.js \

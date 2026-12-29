@@ -261,6 +261,7 @@ if (tablePlaceholder) {
 // Create parameter table //
 ////////////////////////////
 
+const skipInheritedParams = document.getElementById('param-table-noinherit') != null;
 const paramDescInfo = new Map();
 const paramEntries = new Array(32).fill(null).map(() => ({
     name: "",
@@ -325,7 +326,6 @@ memberRows.forEach(memItem => {
 });
 
 const paramTablePlaceholder = document.getElementById('param-table-placeholder');
-const skipInheritedParams = document.getElementById('param-table-noinherit') != null;
 
 // Only generate if placeholder was found and at least one field is present
 if (paramTablePlaceholder != null && paramEntries.some(e => !e.empty)) {

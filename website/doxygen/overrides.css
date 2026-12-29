@@ -108,11 +108,6 @@ div.memtemplate {
     color: var(--page-foreground-color) !important;
 }
 
-/* Reduce padding between definitions */
-table.memberdecls .memSeparator {
-    height: var(--spacing-small);
-}
-
 /* Remove nav-sync button */
 #nav-sync {
     display: none;
@@ -383,7 +378,7 @@ span.lineno {
 }
 
 #fold_all.minus,
-.foldopen span.fold[onclick] {
+.foldopen span.fold.minus {
     --open-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%0A%20%20%3Cpath%20d%3D%22M12.78%205.22a.749.749%200%200%201%200%201.06l-4.25%204.25a.749.749%200%200%201-1.06%200L3.22%206.28a.749.749%200%201%201%201.06-1.06L8%208.939l3.72-3.719a.749.749%200%200%201%201.06%200Z%22%2F%3E%0A%3C%2Fsvg%3E");
     background-color: var(--page-foreground-color);
     -webkit-mask: var(--open-svg) no-repeat center;
@@ -393,7 +388,7 @@ span.lineno {
 }
 
 #fold_all.plus,
-.foldclosed span.fold[onclick] {
+.foldclosed span.fold.plus {
     --closed-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Cpath%20d%3D%22M6.22%203.22a.75.75%200%200%201%201.06%200l4.25%204.25a.75.75%200%200%201%200%201.06l-4.25%204.25a.751.751%200%200%201-1.042-.018.751.751%200%200%201-.018-1.042L9.94%208%206.22%204.28a.75.75%200%200%201%200-1.06Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
     background-color: var(--page-foreground-color);
     -webkit-mask: var(--closed-svg) no-repeat center;
@@ -541,6 +536,6 @@ div.toc li {
 }
 
 /* Revert compact submenus */
-.sm-dox ul a,.sm-dox ul a.highlighted,.sm-dox ul a:active,.sm-dox ul a:focus,.sm-dox ul a:hover {
-    line-height: 36px;
+.sm-dox ul a {
+    line-height: 36px !important;
 }
