@@ -3,13 +3,15 @@
 #include <game/bases/d_heap_allocator.hpp>
 
 namespace dMask {
-    enum TexName_e {
-        TEX_NAME_0,
-        TEX_NAME_1,
-        TEX_NAME_2,
-        TEX_NAME_3
-    };
+
+enum TexName_e {
+    TEX_NAME_0,
+    TEX_NAME_1,
+    TEX_NAME_2,
+    TEX_NAME_3
 };
+
+} // namespace dMask
 
 class dLightMask_c {
 public:
@@ -41,6 +43,6 @@ public:
 
     mVec3_c mPos;
     float mRadius;
-    void * mMask; // actually a dMask_c *
-    void * mQuad; // actually a quad_c *
+    void *mMask; // actually a dMask_c *
+    void *mQuad; // actually a quad_c *
 };

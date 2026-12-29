@@ -70,7 +70,7 @@ void dEnObakeDoor_c::setOpenSE() {
     dAudio::g_pSndObjMap->startSound(SE_OBJ_DOOR_OPEN, mPos, 0);
 }
 
-bool dEnObakeDoor_c::isDummyOpen() { 
+bool dEnObakeDoor_c::isDummyOpen() {
     return ACTOR_PARAM(IsDummy);
 }
 

@@ -5,15 +5,17 @@
 #include <nw4r/g3d.h>
 
 namespace m3d {
-    class proc_c : public scnLeaf_c {
-    public:
-        virtual scnLeaf_c::leafType_e getType() const override { return scnLeaf_c::TYPE_PROC; };
 
-        virtual void drawOpa();
-        virtual void drawXlu();
+class proc_c : public scnLeaf_c {
+public:
+    virtual scnLeaf_c::leafType_e getType() const override { return scnLeaf_c::TYPE_PROC; };
 
-        bool create(mAllocator_c *allocator, size_t *size);
-    };
+    virtual void drawOpa();
+    virtual void drawXlu();
 
-    void proc_c_drawProc(nw4r::g3d::ScnProc *proc, bool drawOpa);
-}
+    bool create(mAllocator_c *allocator, size_t *size);
+};
+
+void proc_c_drawProc(nw4r::g3d::ScnProc *proc, bool drawOpa);
+
+} // namespace m3d

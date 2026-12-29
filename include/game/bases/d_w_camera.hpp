@@ -4,7 +4,7 @@
 
 class dWmViewClip_c {
 public:
-    void set( float, float, float, float, const mMtx_c& );
+    void set(float, float, float, float, const mMtx_c &);
     bool CheckClipSphere(const mSphere_c *);
 
     u8 pad[0xF4];

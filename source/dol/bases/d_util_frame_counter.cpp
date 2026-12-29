@@ -2,12 +2,12 @@
 
 namespace Util {
 
-FrameCounter_c::FrameCounter_c()
-    : m_frame(0.0f),
-      m_startFrame(0.0f),
-      m_endFrame(0.0f),
-      m_updateRate(0.0f),
-      m_type(TYPE_ONETIME) {
+FrameCounter_c::FrameCounter_c() :
+    m_frame(0.0f),
+    m_startFrame(0.0f),
+    m_endFrame(0.0f),
+    m_updateRate(0.0f),
+    m_type(TYPE_ONETIME) {
     m_finished = true;
 }
 

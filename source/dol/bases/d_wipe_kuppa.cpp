@@ -7,7 +7,7 @@
 dWipeKuppa_c *dWipeKuppa_c::m_instance;
 
 dWipeKuppa_c::dWipeKuppa_c(nw4r::ut::Color color, mFaderBase_c::EStatus status) :
-mFaderBase_c(mColor(color), status) {
+    mFaderBase_c(mColor(color), status) {
     m_instance = this;
     mIsCreated = false;
 }

@@ -1903,7 +1903,7 @@ void dAcPy_c::setPenguinSlideEffect() {
                 dEf::createPlayerEffect(mPlayerNo, &mLevelEf5, "Wm_mr_p_iceslip", 0, &efPos, &ang, nullptr);
                 break;
             default:
-            break;
+                break;
         }
     }
 }
@@ -5230,10 +5230,8 @@ void dAcPy_c::KaniAction_Hang() {
             int dir;
             if (
                 !isNowBgCross(BGC_HEAD) &&
-                (
-                    mKey.buttonUp() ||
-                    mKey.buttonWalk(&dir) && checkBGCrossWall(dir)
-                )
+                (mKey.buttonUp() ||
+                    mKey.buttonWalk(&dir) && checkBGCrossWall(dir))
             ) {
                 setKaniAction_HangUp();
             }
@@ -6468,7 +6466,7 @@ void dAcPy_c::initializeState_IceDamage() {
     onStatus(STATUS_07);
     onStatus(STATUS_NO_ANIM);
     onStatus(STATUS_DISABLE_STATE_CHANGE);
-    dActor_c *ice = dActor_c::construct(fProf::PLAYER_ICE, this, 0,& mPos, nullptr, 0);
+    dActor_c *ice = dActor_c::construct(fProf::PLAYER_ICE, this, 0, &mPos, nullptr, 0);
     mIceActorID = ice->mUniqueID;
     dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_4, 0, false);
     mPyMdlMng.setAnm(PLAYER_ANIM_JUMP, 0.0f, 0.0f, 0.0f);
@@ -6875,7 +6873,7 @@ void dAcPy_c::executeState_CarryPlayer() {
     }
 }
 
-void dAcPy_c::setCarryPlayerMode_Move(float f)  {
+void dAcPy_c::setCarryPlayerMode_Move(float f) {
     mPyMdlMng.mpMdl->m_17c &= ~BIT_FLAG(7);
     mPyMdlMng.setAnmOnlyRate(PLAYER_ANIM_WAIT, f, 0.0f);
     mSubstate = 0;
@@ -7323,10 +7321,7 @@ void dAcPy_c::executeState_Fire() {
             } else if (isNowBgCross(BGC_FOOT)) {
                 if (
                     !checkJumpTrigger() &&
-                    (
-                        mPyMdlMng.mpMdl->mAnm.getFrame() >= 10.0f && mSpeedF ||
-                        mPyMdlMng.isAnmStop()
-                    )
+                    ((mPyMdlMng.mpMdl->mAnm.getFrame() >= 10.0f && mSpeedF) || mPyMdlMng.isAnmStop())
                 ) {
                     changeState(StateID_Walk, BLEND_DEFAULT);
                 }
@@ -7526,10 +7521,7 @@ void dAcPy_c::PropelActionFall() {
         }
         if (
             mPyMdlMng.mpMdl->mCurrAnmID == PLAYER_ANIM_SPIN_JUMP3 &&
-            (
-                mPyMdlMng.mpMdl->mAnm.checkFrame(8.0f) ||
-                mPyMdlMng.mpMdl->mAnm.checkFrame(19.0f)
-            )
+            (mPyMdlMng.mpMdl->mAnm.checkFrame(8.0f) || mPyMdlMng.mpMdl->mAnm.checkFrame(19.0f))
         ) {
             startSoundPlayer(SE_PLY_PRPL_FLY, SOUND_OFF_CHECK_YES);
         }
@@ -8345,10 +8337,8 @@ void dAcPy_c::executeState_DemoInDoor() {
                         daEnDoor_c *tmpDoor = (daEnDoor_c *) fManager_c::searchBaseByID(mRelatedActorID);
                         if (
                             tmpDoor != nullptr &&
-                            (
-                                tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_OUT ||
-                                tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_IN
-                            )
+                            (tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_OUT ||
+                                tmpDoor->mDoorStatus == daEnDoor_c::DOOR_STATUS_OPEN_IN)
                         ) {
                             tmpDoor->mDoorStatus = daEnDoor_c::DOOR_STATUS_CLOSED;
                         }
@@ -9190,6 +9180,7 @@ int dAcPy_c::change_reverse_scale_set() {
         float startScaleX, endScaleX;
         float unk;
     };
+    // clang-format off
     static const ScaleData_s scChangeScaleData[] = {
         {
             0.6f, 1.0f,
@@ -9232,6 +9223,7 @@ int dAcPy_c::change_reverse_scale_set() {
             0.0f
         }
     };
+    // clang-format on
     if (mChangeTimer != 0) {
         if (m_67 != 7) {
             float ratioA = 1.0f - scChangeScaleRate[res];
@@ -9261,9 +9253,9 @@ void dAcPy_c::initChangeNormal() {
         mPos.y += l_monkeyChangeOffset[currTallType] - l_monkeyChangeOffset[prevTallType];
     }
     static const int l_change_type_data[3][3] = {
-        {7, 7, 1},
-        {2, 7, 3},
-        {4, 5, 6}
+        { 7, 7, 1 },
+        { 2, 7, 3 },
+        { 4, 5, 6 }
     };
     m_67 = l_change_type_data[prevTallType][currTallType];
     switch (m_67) {
@@ -9409,7 +9401,7 @@ void dAcPy_c::setFireBallDamage(u8 type) {
 }
 
 namespace {
-    const int scCarryBcAddY[] = { 0x8000, 0xF800, 0x1F800 };
+const int scCarryBcAddY[] = { 0x8000, 0xF800, 0x1F800 };
 }
 
 const sCcSizeF l_cc_data_mame = {
@@ -9502,7 +9494,7 @@ const CcSizeDataIndex_e l_mode_cc_size_data[] = {
 const sCcDatNewF scCcData = {
     {
         { 0.0f, 8.0f },
-        { 3.0f, 8.0f }
+        { 3.0f, 8.0f },
     },
     CC_KIND_PLAYER,
     CC_ATTACK_NONE,
@@ -9515,7 +9507,7 @@ const sCcDatNewF scCcData = {
 const sCcDatNewF scAtCcData = {
     {
         { 0.0f, 8.0f },
-        { 6.0f, 6.0f }
+        { 6.0f, 6.0f },
     },
     CC_KIND_PLAYER_ATTACK,
     CC_ATTACK_NONE,
@@ -9913,31 +9905,31 @@ const sBcPlayerPointData scBgPointData_Mame[5] = {
         { 0xC8001, -0x1800, 0x1000, 0x0 },
         { 0x5C0001, -0x1000, 0x0, 0x7A00 },
         { 0xC0001, 0x3000, 0x4000, 0x5000 },
-        { 0xC0001, 0x4000, 0x1000, 0x0 }
+        { 0xC0001, 0x4000, 0x1000, 0x0 },
     },
     {
         { 0xC8001, -0x1800, 0x1000, 0x0 },
         { 0x5C0001, -0x1000, 0x0, 0x7A00 },
         { 0xC0001, 0x2800, 0x3800, 0x5000 },
-        { 0xC0001, 0x4000, 0x1000, 0x0 }
+        { 0xC0001, 0x4000, 0x1000, 0x0 },
     },
     {
         { 0xC8001, -0x2000, 0x1000, 0x0 },
         { 0x5C0001, -0x1000, 0x0, 0x1000 },
         { 0xC0001, -0x4000, -0x4000, 0x3000 },
-        { 0xC0001, 0x4000, 0x1000, 0x0 }
+        { 0xC0001, 0x4000, 0x1000, 0x0 },
     },
     {
         { 0xC8001, -0x1800, 0x1000, 0x0 },
         { 0x5C0001, -0x1000, 0x0, 0x7800 },
         { 0xC0001, 0x3000, 0x4000, 0x5000 },
-        { 0xC0001, 0x4000, 0x1000, 0x0 }
+        { 0xC0001, 0x4000, 0x1000, 0x0 },
     },
     {
         { 0xC8001, -0x1800, 0x1000, 0x0 },
         { 0x5C0001, -0x1000, 0x0, 0x7800 },
         { 0xC0001, 0x2800, 0x3800, 0x5000 },
-        { 0xC0001, 0x4000, 0x1000, 0x0 }
+        { 0xC0001, 0x4000, 0x1000, 0x0 },
     }
 };
 
@@ -9946,31 +9938,31 @@ const sBcPlayerPointData scBgPointData_Normal[5] = {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x5C0001, -0x2000, 0x1000, 0x10000 },
         { 0xC0001, 0x4000, 0xB000, 0x8000 },
-        { 0xC0001, 0x8000, 0x1000, 0x2000 }
+        { 0xC0001, 0x8000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x5C0001, -0x2000, 0x1000, 0xC000 },
         { 0xC0001, 0x4000, 0x8800, 0x8000 },
-        { 0xC0001, 0x8000, 0x1000, 0x2000 }
+        { 0xC0001, 0x8000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x5C0001, -0x2000, 0x1000, 0x1000 },
         { 0xC0001, -0x4000, -0xE000, 0x8000 },
-        { 0xC0001, 0x8000, 0x1000, 0x2000 }
+        { 0xC0001, 0x8000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x5C0001, -0x2000, 0x1000, 0x10000 },
         { 0xC0001, 0x4000, 0xA000, 0x8000 },
-        { 0xC0001, 0x8000, 0x1000, 0x2000 }
+        { 0xC0001, 0x8000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x5C0001, -0x2000, 0x1000, 0xC000 },
         { 0xC0001, 0x4000, 0xA000, 0x8000 },
-        { 0xC0001, 0x8000, 0x1000, 0x2000 }
+        { 0xC0001, 0x8000, 0x1000, 0x2000 },
     }
 };
 
@@ -9979,31 +9971,31 @@ const sBcPlayerPointData scBgPointData_Super[5] = {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x9C0001, -0x2000, 0x1000, 0x1B000 },
         { 0xC0001, 0x4000, 0x13000, 0x8000 },
-        { 0xC0001, 0x10000, 0x1000, 0x2000 }
+        { 0xC0001, 0x10000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x9C0001, -0x2000, 0x1000, 0x10000 },
         { 0xC0001, 0x4000, 0xB000, 0x8000 },
-        { 0xC0001, 0xC000, 0x1000, 0x2000 }
+        { 0xC0001, 0xC000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x9C0001, -0x2000, 0x1000, 0x1000 },
         { 0xC0001, -0x4000, -0x18000, 0x8000 },
-        { 0xC0001, 0x10000, 0x1000, 0x2000 }
+        { 0xC0001, 0x10000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x9C0001, -0x2000, 0x1000, 0x1B000 },
         { 0xC0001, 0x4000, 0x13000, 0x8000 },
-        { 0xC0001, 0x10000, 0x1000, 0x2000 }
+        { 0xC0001, 0x10000, 0x1000, 0x2000 },
     },
     {
         { 0xC8001, -0x5000, 0x4000, 0x0 },
         { 0x9C0001, -0x2000, 0x1000, 0x12000 },
         { 0xC0001, 0x4000, 0x10000, 0x8000 },
-        { 0xC0001, 0x10000, 0x1000, 0x2000 }
+        { 0xC0001, 0x10000, 0x1000, 0x2000 },
     }
 };
 
@@ -10690,7 +10682,8 @@ bool dAcPy_c::setPressBgDamage(int a, int b) {
     return daPlBase_c::setPressBgDamage(a, b);
 }
 
-template<>
+// clang-format off
+template <>
 const dAcPy_HIO_Base_c mADJValue_c<dAcPy_HIO_Base_c>::m_member = {
     {
         // no star
@@ -10781,15 +10774,16 @@ const dAcPy_HIO_Base_c mADJValue_c<dAcPy_HIO_Base_c>::m_member = {
     { 0.7f, 1.5f, 2.8f },
     { 0.0f, 0.18f, 0.24f, 0.3f }
 };
+// clang-format on
 
-template<>
+template <>
 const dAcPy_HIO_Pro_c mADJValue_c<dAcPy_HIO_Pro_c>::m_member = {
     0.0f, 0.08f, 0.07f, 0.11f, -1.5f, -1.25f,
     -1.0f, -0.1f, 1.5f, 1.5f, 2.5f, 2.5f,
     1.0f, -6.0f, 35
 };
 
-template<>
+template <>
 const dAcPy_HIO_Pen_c mADJValue_c<dAcPy_HIO_Pen_c>::m_member = {
     25.0f, 3.627f, 3.0f, 0.6f,
     1,
@@ -10861,7 +10855,7 @@ const dAcPy_HIO_c mADJValue_c<dAcPy_HIO_c>::m_member = {
     {
         mVec3_c(0.0f, 10.0f, 0.0f),
         mVec3_c(0.0f, 16.0f, 0.0f),
-        mVec3_c(0.0f, 28.0f, 0.0f)
+        mVec3_c(0.0f, 28.0f, 0.0f),
     },
     -3.0f, 3.0f, 3.2f,
     0.5f, 3.2f, 3.0f, 1.2f,
@@ -11537,8 +11531,8 @@ void dAcPy_c::setCenterOffset() {
 
 void dAcPy_c::setPlayerData() {
     static const mVec2_POD_c l_player_cull_data[] = {
-        {0.0f, 20.0f},
-        {15.0f, 22.0f}
+        { 0.0f, 20.0f },
+        { 15.0f, 22.0f }
     };
     setVisibleArea(l_player_cull_data[0], l_player_cull_data[1]);
 }
@@ -11917,7 +11911,7 @@ bool dAcPy_c::isNoClear1_1() {
     }
     if (
         dScStage_c::m_instance->mCurrWorld == WORLD_1 &
-        dScStage_c::m_instance->mCurrCourse == STAGE_1 &&
+            dScStage_c::m_instance->mCurrCourse == STAGE_1 &&
         !dSaveMng_c::m_instance->getSaveGame(-1)->isCourseDataFlag(0, 0, 0x10)
     ) {
         return true;

@@ -160,11 +160,13 @@ void daWmPeachCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFir
 
 void daWmPeachCastle_c::initFlagAnim() {
     static const char *scNodeNames[] = {
+        // clang-format off
         "FlagA0", "FlagA1", "FlagA2",
         "FlagB0", "FlagB1", "FlagB2",
         "FlagC0", "FlagC1", "FlagC2",
         "FlagD0", "FlagD1", "FlagD2",
         "FlagE0", "FlagE1", "FlagE2",
+        // clang-format on
     };
 
     dsChrLib::releaseAnim(&mChrAnim[cobPeachCastleFlag]);

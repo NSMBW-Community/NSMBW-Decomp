@@ -38,7 +38,7 @@ bool dControllerInformation_c::createLayout() {
         "ControllerInformation_07_hit2btn.brlan"
     };
 
-    static const int ANIME_INDEX_TBL[] = {0, 1, 2};
+    static const int ANIME_INDEX_TBL[] = { 0, 1, 2 };
     static const char *GROUP_NAME_DT[] = {
         "A00_2btn_00",
         "A00_2btn_00",

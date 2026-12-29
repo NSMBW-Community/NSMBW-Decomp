@@ -94,7 +94,7 @@ public:
     bool link();
 
     /// @brief Unlinks and unloads the module if needed.
-    /// @decompnote{This function is not present in the final binary and was reconstructed based on 
+    /// @decompnote{This function is not present in the final binary and was reconstructed based on
     /// surrounding logic and expected behavior.}
     /// @return Whether the operation was successful.
     bool unlink();

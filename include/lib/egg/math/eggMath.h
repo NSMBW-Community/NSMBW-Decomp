@@ -1,20 +1,20 @@
 #pragma once
 
-#include <math.h>
-
 namespace EGG {
-    /// @note Unfinished
-    template <class T>
-    class Math {
-    public:
-        static T sqrt(T v);
 
-        static T abs(T v) {
-            return v < 0 ? -v : v;
-        }
+/// @decompnote{Unfinished}
+template <class T>
+class Math {
+public:
+    static T sqrt(T v);
 
-        static T zero() { return 0; }
-    };
+    static T abs(T v) {
+        return v < 0 ? -v : v;
+    }
 
-    typedef Math<float> Mathf;
-}
+    static T zero() { return 0; }
+};
+
+typedef Math<float> Mathf;
+
+} // namespace EGG

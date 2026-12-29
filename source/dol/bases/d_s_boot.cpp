@@ -359,8 +359,7 @@ STATE_DEFINE(dScBoot_c, ErrorInfinityDisp);
 
 dScBoot_c::dScBoot_c() :
     mStateMgr(*this, StateID_FadeOutWait),
-    mResetStateMgr(*this, StateID_ResetWait)
-{
+    mResetStateMgr(*this, StateID_ResetWait) {
     mpPhase = &myCreate_InitPhase;
     m_instance = this;
 }
@@ -576,12 +575,10 @@ void dScBoot_c::initializeState_WiiStrapDispEndWait() {}
 
 void dScBoot_c::executeState_WiiStrapDispEndWait() {
     mAutoAdvanceTimer--;
-    u32 buttons = (
-        WPAD_BUTTON_LEFT | WPAD_BUTTON_RIGHT | WPAD_BUTTON_DOWN | WPAD_BUTTON_UP |
-        WPAD_BUTTON_A | WPAD_BUTTON_B | WPAD_BUTTON_1 | WPAD_BUTTON_2 |
-        WPAD_BUTTON_PLUS | WPAD_BUTTON_MINUS |
-        WPAD_BUTTON_FS_Z | WPAD_BUTTON_FS_C
-    );
+    u32 buttons = WPAD_BUTTON_LEFT | WPAD_BUTTON_RIGHT | WPAD_BUTTON_DOWN | WPAD_BUTTON_UP |
+                  WPAD_BUTTON_A | WPAD_BUTTON_B | WPAD_BUTTON_1 | WPAD_BUTTON_2 |
+                  WPAD_BUTTON_PLUS | WPAD_BUTTON_MINUS |
+                  WPAD_BUTTON_FS_Z | WPAD_BUTTON_FS_C;
     if (
         mAutoAdvanceTimer <= 0 ||
         mPad::g_currentCore->downTrigger(buttons) ||
@@ -674,12 +671,10 @@ void dScBoot_c::executeState_ControllerInformationDispEndWait() {
     if (mAutoAdvanceTimer != 0) {
         mAutoAdvanceTimer--;
     }
-    u32 buttons = (
-        WPAD_BUTTON_LEFT | WPAD_BUTTON_RIGHT | WPAD_BUTTON_DOWN | WPAD_BUTTON_UP |
-        WPAD_BUTTON_A | WPAD_BUTTON_B | WPAD_BUTTON_1 | WPAD_BUTTON_2 |
-        WPAD_BUTTON_PLUS | WPAD_BUTTON_MINUS |
-        WPAD_BUTTON_FS_Z | WPAD_BUTTON_FS_C
-    );
+    u32 buttons = WPAD_BUTTON_LEFT | WPAD_BUTTON_RIGHT | WPAD_BUTTON_DOWN | WPAD_BUTTON_UP |
+                  WPAD_BUTTON_A | WPAD_BUTTON_B | WPAD_BUTTON_1 | WPAD_BUTTON_2 |
+                  WPAD_BUTTON_PLUS | WPAD_BUTTON_MINUS |
+                  WPAD_BUTTON_FS_Z | WPAD_BUTTON_FS_C;
     if (mPad::g_currentCore->downTrigger(buttons) || dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_AUTO_SKIP) {
         mpControllerInformation->mState = dControllerInformation_c::END;
         mAutoAdvanceTimer = 0;

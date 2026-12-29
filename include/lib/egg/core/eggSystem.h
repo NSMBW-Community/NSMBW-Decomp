@@ -65,8 +65,7 @@ template <
     class TXfbManager = XfbManager,
     class TAudioMgr = SimpleAudioMgr,
     class TSceneManager = SceneManager,
-    class TPerformanceView = ProcessMeter
->
+    class TPerformanceView = ProcessMeter>
 class TSystem : public BaseSystem {
 public:
     class Configuration : public ConfigurationData {

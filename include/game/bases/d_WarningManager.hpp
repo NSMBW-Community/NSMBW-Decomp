@@ -5,13 +5,20 @@
 class dWarningManager_c {
 public:
     void AllWarningEnd(bool);
-    void setError(int errorID) { m_b8f = true; mErrorID = errorID; }
+    void setError(int errorID) {
+        m_b8f = true;
+        mErrorID = errorID;
+    }
     static void CreateWarningManager();
 
     static dWarningManager_c *getInstance() { return m_instance; }
 
     static void addWarningForbid() { m_WarningForbid++; }
-    static void subWarningForbid() { if (m_WarningForbid > 0) m_WarningForbid--; }
+    static void subWarningForbid() {
+        if (m_WarningForbid > 0) {
+            m_WarningForbid--;
+        }
+    }
     static bool isWarning() { return m_Created && m_WarningCheck; }
 
     u8 mPad1[0xb00];

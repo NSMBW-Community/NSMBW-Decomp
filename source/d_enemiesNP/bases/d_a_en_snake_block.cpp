@@ -17,9 +17,11 @@ void daEnSnakeBlock_c::dBlock_c::createMdl(mAllocator_c *allocator) {
     mResFile = dResMng_c::m_instance->getRes("block_snake_ice", "g3d/block_snake_ice.brres");
 
     nw4r::g3d::ResMdl mdl = mResFile.GetResMdl("block_snake_ice");
-    mModel.create(mdl, allocator,
-                  nw4r::g3d::ScnMdl::ANM_TEXSRT | nw4r::g3d::ScnMdl::ANM_MATCLR | nw4r::g3d::ScnMdl::BUFFER_RESMATMISC,
-                  1, nullptr);
+    mModel.create(
+        mdl, allocator,
+        nw4r::g3d::ScnMdl::ANM_TEXSRT | nw4r::g3d::ScnMdl::ANM_MATCLR | nw4r::g3d::ScnMdl::BUFFER_RESMATMISC,
+        1, nullptr
+    );
     dActor_c::setSoftLight_MapObj(mModel);
 
     mResTexSrt = mResFile.GetResAnmTexSrt("block_snake_ice");
@@ -75,8 +77,10 @@ void daEnSnakeBlock_c::dBlock_c::initCollision(daEnSnakeBlock_c *owner, mVec3_c 
     float dx = mPos.x - mpOwner->mPos.x;
     float dy = mPos.y - mpOwner->mPos.y;
 
-    mBgCtr.set(mpOwner, dx - 8.0f, dy + 8.0f, dx + 8.0f, dy - 8.0f,
-               callBackF, callBackH, callBackW, 1, 0, nullptr);
+    mBgCtr.set(
+        mpOwner, dx - 8.0f, dy + 8.0f, dx + 8.0f, dy - 8.0f,
+        callBackF, callBackH, callBackW, 1, 0, nullptr
+    );
     mBgCtr.mFlags = 0;
 
     // [The unused parameter was probably used to set the collision to icy before it was
@@ -254,7 +258,7 @@ int daEnSnakeBlock_c::draw() {
     return SUCCEEDED;
 }
 
-void daEnSnakeBlock_c::deleteReady() { }
+void daEnSnakeBlock_c::deleteReady() {}
 
 int daEnSnakeBlock_c::doDelete() {
     if (mAllocator.mpHeap != mAllocatorDummyHeap_c::getInstance()) {

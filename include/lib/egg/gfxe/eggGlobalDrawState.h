@@ -6,9 +6,11 @@
 namespace EGG {
 
 namespace GlobalDrawState {
-    void beginDrawView(unsigned short, const nw4r::math::MTX34 &, const EGG::Screen &);
 
-    extern u32 sDrawFlag;
-};
+void beginDrawView(unsigned short, const nw4r::math::MTX34 &, const EGG::Screen &);
+
+extern u32 sDrawFlag;
+
+} // namespace GlobalDrawState
 
 } // namespace EGG

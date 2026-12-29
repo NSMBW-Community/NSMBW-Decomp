@@ -60,11 +60,26 @@ public:
         mFrameCtrl.mRate = 1.0f;
     }
 
-    void play() { mpFrameCtrl->play(); updateFrame(); }
-    void setStart() { mpFrameCtrl->setFrame(1.0f); updateFrame(); }
-    void setLast() { mpFrameCtrl->setFrame(mpFrameCtrl->getLastActiveFrame()); updateFrame(); }
-    void setEnd() { mpFrameCtrl->setFrame(mpFrameCtrl->getLastFrame()); updateFrame(); }
-    void setAndUpdate(float frame) { mpFrameCtrl->setFrame(frame); updateFrame(); }
+    void play() {
+        mpFrameCtrl->play();
+        updateFrame();
+    }
+    void setStart() {
+        mpFrameCtrl->setFrame(1.0f);
+        updateFrame();
+    }
+    void setLast() {
+        mpFrameCtrl->setFrame(mpFrameCtrl->getLastActiveFrame());
+        updateFrame();
+    }
+    void setEnd() {
+        mpFrameCtrl->setFrame(mpFrameCtrl->getLastFrame());
+        updateFrame();
+    }
+    void setAndUpdate(float frame) {
+        mpFrameCtrl->setFrame(frame);
+        updateFrame();
+    }
 
     FrameCtrl_c mFrameCtrl;
 };

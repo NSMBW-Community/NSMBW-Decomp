@@ -2,7 +2,7 @@
 #include <constants/sjis_constants.h>
 
 u8 mHeap::g_DefaultGameHeapId = GAME_HEAP_MEM1;
-const char * const mHeap::s_GameHeapNames[GAME_HEAP_COUNT] = {
+const char *const mHeap::s_GameHeapNames[GAME_HEAP_COUNT] = {
     nullptr,
     GAME_HEAP_1_NAME,
     GAME_HEAP_2_NAME,

@@ -22,7 +22,7 @@ fBase_c::fBase_c() :
     // Update the unique ID. If it maxes out the counter, stall the game
     m_rootUniqueID = (fBaseID_e) (m_rootUniqueID + 1);
     if (m_rootUniqueID == BASE_ID_MAX) {
-        while (true);
+        while (true) {}
     }
 
     // Add the base to the connect and search trees
@@ -109,8 +109,8 @@ void fBase_c::postCreate(MAIN_STATE_e state) {
             mLifecycleState = ACTIVE;
         }
 
-    // Something went wrong, the base must be discarded
     } else if (state == ERROR) {
+        // Something went wrong, the base must be discarded
         deleteRequest();
     }
 }
@@ -268,8 +268,8 @@ int fBase_c::connectProc() {
                 fManager_c::m_drawManage.insertLineNodePriority(drawNode2);
             }
 
-        // Process deferred operation scheduling requests
         } else if (mLifecycleState != DELETING) {
+            // Process deferred operation scheduling requests
             if (mDeferRetryCreate) {
                 mDeferRetryCreate = false;
                 fManager_c::m_createManage.addLastLineNode(&mMng.mMainNode);

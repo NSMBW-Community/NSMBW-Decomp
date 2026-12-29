@@ -9,8 +9,7 @@ class TBitFlag {
 public:
     TBitFlag() { makeAllZero(); }
 
-    TBitFlag(T value)
-        : mValue(value) {}
+    TBitFlag(T value) : mValue(value) {}
 
     operator T() const { return mValue; }
 

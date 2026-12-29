@@ -748,12 +748,11 @@ public:
     daPyLabel::Mode_e getPowerupCopy() { return mPowerupCopy; }
 
     bool isClimbing() {
-        return
-            isStatus(STATUS_TARZAN_ROPE) ||
-            isStatus(STATUS_VINE) ||
-            isStatus(STATUS_HANG) ||
-            isStatus(STATUS_KANI_HANG) ||
-            isStatus(STATUS_POLE);
+        return isStatus(STATUS_TARZAN_ROPE) ||
+               isStatus(STATUS_VINE) ||
+               isStatus(STATUS_HANG) ||
+               isStatus(STATUS_KANI_HANG) ||
+               isStatus(STATUS_POLE);
     }
 
     float getDirSpeed() const {

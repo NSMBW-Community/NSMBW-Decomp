@@ -5,20 +5,20 @@
 class daWmPlayer_c : public dWmDemoActor_c {
 public:
     class Sub29C {
-        public:
-            u32 mUnk00;
+    public:
+        u32 mUnk00;
 
-            virtual void vf08();
-            virtual void vf0C();
-            virtual void vf10();
-            virtual void vf14();
-            virtual void vf18();
-            virtual void vf1C();
-            virtual void vf20();
-            virtual void vf24();
-            virtual void vf28();
-            virtual void vf2C();
-            virtual mVec3_c vf30();
+        virtual void vf08();
+        virtual void vf0C();
+        virtual void vf10();
+        virtual void vf14();
+        virtual void vf18();
+        virtual void vf1C();
+        virtual void vf20();
+        virtual void vf24();
+        virtual void vf28();
+        virtual void vf2C();
+        virtual mVec3_c vf30();
     };
 
     void setEnemyDieByStar(dWmEnemy_c *);

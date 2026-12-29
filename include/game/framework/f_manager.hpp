@@ -17,17 +17,22 @@ private:
 
     /// @brief The operation types.
     enum LOOP_PROC_e {
-        NONE, CONNECT, CREATE, EXECUTE, DELETE, DRAW
+        NONE,
+        CONNECT,
+        CREATE,
+        EXECUTE,
+        DELETE,
+        DRAW
     };
 
     /// @brief The operation disable flags, induced from LOOP_PROC_e.
     enum PROC_FLAGS_e {
-        PROC_FLAG_NONE    = GET_PROC_FLAG(NONE),
+        PROC_FLAG_NONE = GET_PROC_FLAG(NONE),
         PROC_FLAG_CONNECT = GET_PROC_FLAG(CONNECT),
-        PROC_FLAG_CREATE  = GET_PROC_FLAG(CREATE),
+        PROC_FLAG_CREATE = GET_PROC_FLAG(CREATE),
         PROC_FLAG_EXECUTE = GET_PROC_FLAG(EXECUTE),
-        PROC_FLAG_DELETE  = GET_PROC_FLAG(DELETE),
-        PROC_FLAG_DRAW    = GET_PROC_FLAG(DRAW)
+        PROC_FLAG_DELETE = GET_PROC_FLAG(DELETE),
+        PROC_FLAG_DRAW = GET_PROC_FLAG(DRAW)
     };
 
     /// @brief Constructs a new manager.

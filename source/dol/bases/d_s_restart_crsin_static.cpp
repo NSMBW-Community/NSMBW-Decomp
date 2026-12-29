@@ -6,21 +6,21 @@ dInfo_c::StartGameInfo_s dScRestartCrsin_c::m_startGameInfo;
 
 void dScRestartCrsin_c::startTitle(u8 isReplay, bool forceChange) {
     static const u8 c_stage[][2] = {
-        {WORLD_1, STAGE_4},
-        {WORLD_1, STAGE_6},
-        {WORLD_2, STAGE_1},
-        {WORLD_2, STAGE_4},
-        {WORLD_3, STAGE_1},
-        {WORLD_3, STAGE_5},
-        {WORLD_3, STAGE_TOWER},
-        {WORLD_4, STAGE_1},
-        {WORLD_4, STAGE_5},
-        {WORLD_5, STAGE_4},
-        {WORLD_5, STAGE_5},
-        {WORLD_5, STAGE_GHOST_HOUSE},
-        {WORLD_6, STAGE_CASTLE},
-        {WORLD_7, STAGE_6},
-        {WORLD_8, STAGE_7}
+        { WORLD_1, STAGE_4 },
+        { WORLD_1, STAGE_6 },
+        { WORLD_2, STAGE_1 },
+        { WORLD_2, STAGE_4 },
+        { WORLD_3, STAGE_1 },
+        { WORLD_3, STAGE_5 },
+        { WORLD_3, STAGE_TOWER },
+        { WORLD_4, STAGE_1 },
+        { WORLD_4, STAGE_5 },
+        { WORLD_5, STAGE_4 },
+        { WORLD_5, STAGE_5 },
+        { WORLD_5, STAGE_GHOST_HOUSE },
+        { WORLD_6, STAGE_CASTLE },
+        { WORLD_7, STAGE_6 },
+        { WORLD_8, STAGE_7 }
     };
 
     if (!isReplay) {

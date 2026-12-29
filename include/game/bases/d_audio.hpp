@@ -28,7 +28,7 @@ public:
     OBJ_TYPE mObjType;
 };
 
-template<int T>
+template <int T>
 class NMSndObject : public NMSndObjectBase {
 public:
     class SoundHandlePrm : public nw4r::snd::SoundHandle {
@@ -40,8 +40,7 @@ public:
 
     NMSndObject() :
         NMSndObjectBase(NMSndObjectBase::OBJ_TYPE_0, SndAudioMgr::sInstance->mArcPlayer),
-        m_64(1.0f), m_68(0), m_6c(1.0f), m_70(0.0f)
-    {
+        m_64(1.0f), m_68(0), m_6c(1.0f), m_70(0.0f) {
         SetPlayableSoundCount(0, T);
         mTotalCount = T + 2;
         m_58 = 1;
@@ -227,7 +226,7 @@ public:
     nw4r::math::VEC2 mPos;
 };
 
-template<int T>
+template <int T>
 class NMSndObjectCmn : public NMSndObjectBase {
 public:
     class SoundHandlePrm;
@@ -367,142 +366,144 @@ public:
 };
 
 namespace dAudio {
-    void init(EGG::Heap *heap);
-    void execute();
-    void requestStartScene(ProfileName sceneProf); ///< Sets up game audio for the given scene.
-    void createSndObjctCmn();
-    void deleteSndObjctCmn();
-    void setNextScene(ProfileName prof, u32 bgmIndex);
-    void pauseOffGameWithReset();
-    void boot();
-    void loadSceneSnd();
-    bool isLoadedSceneSnd();
-    void changeScene(SndSceneMgr::ESnd_Scene scene);
-    void setMainBgmNo(int);
-    void setBgmMode(int);
-    void updateBgmInfo();
-    u8 getBgmAccentSign();
-    bool isBgmAccentSign(u8);
-    u8 getBgmBeatTrg();
-    void pauseOffMove(int);
-    void pauseMove(int);
-    u16 getBgmTempo();
 
-    int getRemotePlayer(int);
-    mVec2_c cvtSndObjctPos(const mVec2_c &);
-    mVec2_c cvtSndObjctPos(const mVec3_c &);
+void init(EGG::Heap *heap);
+void execute();
+void requestStartScene(ProfileName sceneProf); ///< Sets up game audio for the given scene.
+void createSndObjctCmn();
+void deleteSndObjctCmn();
+void setNextScene(ProfileName prof, u32 bgmIndex);
+void pauseOffGameWithReset();
+void boot();
+void loadSceneSnd();
+bool isLoadedSceneSnd();
+void changeScene(SndSceneMgr::ESnd_Scene scene);
+void setMainBgmNo(int);
+void setBgmMode(int);
+void updateBgmInfo();
+u8 getBgmAccentSign();
+bool isBgmAccentSign(u8);
+u8 getBgmBeatTrg();
+void pauseOffMove(int);
+void pauseMove(int);
+u16 getBgmTempo();
 
-    class SndObjctPlyBase_c : public SndObjctPly {
-    public:
-        SndObjctPlyBase_c() {
-            m_00 = 5;
-            m_04 = 6;
-            m_08 = 0;
-        }
+int getRemotePlayer(int);
+mVec2_c cvtSndObjctPos(const mVec2_c &);
+mVec2_c cvtSndObjctPos(const mVec3_c &);
 
-        u32 m_00;
-        u32 m_04;
-        u8 m_08;
-    };
+class SndObjctPlyBase_c : public SndObjctPly {
+public:
+    SndObjctPlyBase_c() {
+        m_00 = 5;
+        m_04 = 6;
+        m_08 = 0;
+    }
 
-    class SndObjctPly_c : public SndObjctPlyBase_c {
-    public:
-        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) override {
-            return SndObjctPly::startSound(p1, p2);
-        }
-        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override {
-            return SndObjctPly::startSound(p1, p2, p3);
-        }
-        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) override {
-            return SndObjctPly::holdSound(p1, p2);
-        }
-        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) override {
-            return SndObjctPly::holdSound(p1, p2, p3);
-        }
-    };
-
-    class SndObjctCmnEmy_c : public SndObjctCmnEmy {
-    public:
-        nw4r::snd::SoundHandle *startSound(u32 soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
-            return SndObjctCmnEmy::startSound(soundID, pos, remPlayer);
-        }
-        nw4r::snd::SoundHandle *startSound(u32 soundID, const mVec3_c &pos, int remPlayer) {
-            return SndObjctCmnEmy::startSound(soundID, dAudio::cvtSndObjctPos(pos), remPlayer);
-        }
-    };
-
-    class SndObjctEmy_c : public SndObjctEmy {
-    public:
-        virtual SoundHandlePrm *startSound(u32 p1, u32 p2) override {
-            return SndObjctEmy::startSound(p1, p2);
-        }
-        virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override {
-            return SndObjctEmy::startSound(p1, p2, p3);
-        }
-        virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) override {
-            return SndObjctEmy::holdSound(p1, p2);
-        }
-        virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) override {
-            return SndObjctEmy::holdSound(p1, p2, p3);
-        }
-    };
-
-    class SndObjctCmnMap_c : public SndObjctCmnMap {
-    public:
-        void startSound(u32 soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
-            SndObjctCmnMap::startSound(soundID, pos, remPlayer);
-        }
-        void startSound(u32 soundID, const mVec3_c &pos, int remPlayer) {
-            SndObjctCmnMap::startSound(soundID, dAudio::cvtSndObjctPos(pos), remPlayer);
-        }
-        void holdSound(u32 soundID, int id, const nw4r::math::VEC2 &pos, int remPlayer) {
-            SndObjctCmnMap::holdSound(soundID, id, pos, remPlayer);
-        }
-        void holdSound(u32 soundID, int id, const mVec3_c &pos, int remPlayer) {
-            SndObjctCmnMap::holdSound(soundID, id, dAudio::cvtSndObjctPos(pos), remPlayer);
-        }
-    };
-
-    extern SndObjctCmnEmy_c *g_pSndObjEmy;
-    extern SndObjctCmnMap_c *g_pSndObjMap;
-
-    /// @unofficial
-    class SoundEffectID_t {
-    public:
-        SoundEffectID_t(u32 soundID) : mID(soundID) {}
-
-        operator u32() const {
-            return mID;
-        }
-
-    private:
-        template<class T, class TVec>
-        void playObjSound(T *obj, const TVec &pos, int playerNo) const {
-            obj->startSound(mID, dAudio::cvtSndObjctPos(pos), playerNo);
-        }
-
-        template<class T, class TVec>
-        void holdObjSound(T *obj, int id, const TVec &pos, int playerNo) const {
-            obj->holdSound(mID, id, dAudio::cvtSndObjctPos(pos), playerNo);
-        }
-
-    public:
-        template<class TVec>
-        void playEmySound(const TVec &pos, int playerNo) const {
-            playObjSound(dAudio::g_pSndObjEmy, pos, playerNo);
-        }
-
-        template<class TVec>
-        void playMapSound(const TVec &pos, int playerNo) const {
-            playObjSound(dAudio::g_pSndObjMap, pos, playerNo);
-        }
-
-        template<class TVec>
-        void holdMapSound(int id, const TVec &pos, int playerNo) const {
-            holdObjSound(dAudio::g_pSndObjMap, id, pos, playerNo);
-        }
-
-    private:
-        u32 mID;
-    };
+    u32 m_00;
+    u32 m_04;
+    u8 m_08;
 };
+
+class SndObjctPly_c : public SndObjctPlyBase_c {
+public:
+    virtual SoundHandlePrm *startSound(u32 p1, u32 p2) override {
+        return SndObjctPly::startSound(p1, p2);
+    }
+    virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override {
+        return SndObjctPly::startSound(p1, p2, p3);
+    }
+    virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) override {
+        return SndObjctPly::holdSound(p1, p2);
+    }
+    virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) override {
+        return SndObjctPly::holdSound(p1, p2, p3);
+    }
+};
+
+class SndObjctCmnEmy_c : public SndObjctCmnEmy {
+public:
+    nw4r::snd::SoundHandle *startSound(u32 soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
+        return SndObjctCmnEmy::startSound(soundID, pos, remPlayer);
+    }
+    nw4r::snd::SoundHandle *startSound(u32 soundID, const mVec3_c &pos, int remPlayer) {
+        return SndObjctCmnEmy::startSound(soundID, dAudio::cvtSndObjctPos(pos), remPlayer);
+    }
+};
+
+class SndObjctEmy_c : public SndObjctEmy {
+public:
+    virtual SoundHandlePrm *startSound(u32 p1, u32 p2) override {
+        return SndObjctEmy::startSound(p1, p2);
+    }
+    virtual SoundHandlePrm *startSound(u32 p1, short p2, u32 p3) override {
+        return SndObjctEmy::startSound(p1, p2, p3);
+    }
+    virtual SoundHandlePrm *holdSound(u32 p1, u32 p2) override {
+        return SndObjctEmy::holdSound(p1, p2);
+    }
+    virtual SoundHandlePrm *holdSound(u32 p1, short p2, u32 p3) override {
+        return SndObjctEmy::holdSound(p1, p2, p3);
+    }
+};
+
+class SndObjctCmnMap_c : public SndObjctCmnMap {
+public:
+    void startSound(u32 soundID, const nw4r::math::VEC2 &pos, int remPlayer) {
+        SndObjctCmnMap::startSound(soundID, pos, remPlayer);
+    }
+    void startSound(u32 soundID, const mVec3_c &pos, int remPlayer) {
+        SndObjctCmnMap::startSound(soundID, dAudio::cvtSndObjctPos(pos), remPlayer);
+    }
+    void holdSound(u32 soundID, int id, const nw4r::math::VEC2 &pos, int remPlayer) {
+        SndObjctCmnMap::holdSound(soundID, id, pos, remPlayer);
+    }
+    void holdSound(u32 soundID, int id, const mVec3_c &pos, int remPlayer) {
+        SndObjctCmnMap::holdSound(soundID, id, dAudio::cvtSndObjctPos(pos), remPlayer);
+    }
+};
+
+extern SndObjctCmnEmy_c *g_pSndObjEmy;
+extern SndObjctCmnMap_c *g_pSndObjMap;
+
+/// @unofficial
+class SoundEffectID_t {
+public:
+    SoundEffectID_t(u32 soundID) : mID(soundID) {}
+
+    operator u32() const {
+        return mID;
+    }
+
+private:
+    template <class T, class TVec>
+    void playObjSound(T *obj, const TVec &pos, int playerNo) const {
+        obj->startSound(mID, dAudio::cvtSndObjctPos(pos), playerNo);
+    }
+
+    template <class T, class TVec>
+    void holdObjSound(T *obj, int id, const TVec &pos, int playerNo) const {
+        obj->holdSound(mID, id, dAudio::cvtSndObjctPos(pos), playerNo);
+    }
+
+public:
+    template <class TVec>
+    void playEmySound(const TVec &pos, int playerNo) const {
+        playObjSound(dAudio::g_pSndObjEmy, pos, playerNo);
+    }
+
+    template <class TVec>
+    void playMapSound(const TVec &pos, int playerNo) const {
+        playObjSound(dAudio::g_pSndObjMap, pos, playerNo);
+    }
+
+    template <class TVec>
+    void holdMapSound(int id, const TVec &pos, int playerNo) const {
+        holdObjSound(dAudio::g_pSndObjMap, id, pos, playerNo);
+    }
+
+private:
+    u32 mID;
+};
+
+} // namespace dAudio

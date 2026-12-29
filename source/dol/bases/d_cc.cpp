@@ -17,10 +17,12 @@ const dCc_ADJ_c mADJValue_c<dCc_ADJ_c>::m_member = {
 
 // Note that for trapezoid checking, the second collider is always treated as a rectangular collider.
 dCc_c::hitCheck dCc_c::_hitCheck[4][4] = {
+    // clang-format off
     {&dCc_c::_hitCheckNormal,     &dCc_c::_hitCheckBoxCircle,  &dCc_c::_hitCheckDaikeiUD,   &dCc_c::_hitCheckDaikeiLR},
     {&dCc_c::_hitCheckBoxCircle,  &dCc_c::_hitCheckCircle,     &dCc_c::_hitCheckDaikeiUD,   &dCc_c::_hitCheckDaikeiLR},
     {&dCc_c::_hitCheckDaikeiUD_R, &dCc_c::_hitCheckDaikeiUD_R, &dCc_c::_hitCheckDaikeiUD_R, &dCc_c::_hitCheckDaikeiUD_R},
     {&dCc_c::_hitCheckDaikeiLR_R, &dCc_c::_hitCheckDaikeiLR_R, &dCc_c::_hitCheckDaikeiLR_R, &dCc_c::_hitCheckDaikeiLR_R}
+    // clang-format on
 };
 
 dCc_c::dCc_c() {
@@ -514,7 +516,7 @@ bool dCc_c::_hitCheckDaikeiUD_R(dCc_c *ccBox, dCc_c *ccTrp) {
     return _hitCheckDaikeiUD(ccTrp, ccBox);
 }
 
-bool dCc_c::_hitCheckDaikeiUD(dCc_c *ccTrp, dCc_c * ccBox) {
+bool dCc_c::_hitCheckDaikeiUD(dCc_c *ccTrp, dCc_c *ccBox) {
     mVec2_c trpCenter = ccTrp->getCenterVec();
     mVec2_c boxCenter = ccBox->getCenterVec();
 

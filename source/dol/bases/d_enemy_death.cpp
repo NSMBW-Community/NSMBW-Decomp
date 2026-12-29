@@ -377,7 +377,7 @@ bool dEn_c::hitCallback_Fire(dCc_c *self, dCc_c *other) {
 }
 
 bool dEn_c::hitCallback_Ice(dCc_c *self, dCc_c *other) {
-    if (!mIceMng.mActive){
+    if (!mIceMng.mActive) {
         daPlBase_c *player = (daPlBase_c *) other->getOwner();
 
         if (player->mSpeed.x >= 0.0f) {

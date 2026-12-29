@@ -45,8 +45,10 @@ bool m3d::create(EGG::Heap *heap, u32 maxChildren, u32 maxScnObj, u32 numLightOb
     return true;
 }
 
-bool m3d::create(EGG::Heap *heap, GXPixelFmt fmt, GXColor col, u32 maxChildren, u32 maxScnObj,
-                 u32 numLightObj, u32 numLightSet, u32 numLightMgr, u32 numFogMgr) {
+bool m3d::create(
+    EGG::Heap *heap, GXPixelFmt fmt, GXColor col, u32 maxChildren, u32 maxScnObj,
+    u32 numLightObj, u32 numLightSet, u32 numLightMgr, u32 numFogMgr
+) {
     if (internal::l_lightMgr_pp != nullptr && internal::l_fogMgr_pp != nullptr) {
         return false;
     }

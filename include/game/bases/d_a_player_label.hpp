@@ -30,4 +30,4 @@ static const Type_e scTypeBaseTable[TYPE_COUNT] = {
     YELLOW_TOAD
 };
 
-}
+} // namespace daPyLabel

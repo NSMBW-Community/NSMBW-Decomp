@@ -64,4 +64,4 @@ public:
 
 bool createEffect(const char *, u32, const mVec3_c *, const mAng3_c *, const mVec3_c *);
 
-}; // namespace mEf
+} // namespace mEf

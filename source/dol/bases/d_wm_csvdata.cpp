@@ -146,41 +146,69 @@ void dCsvData_c::ReadCsvData() {
         pos++;
 
         ReadPointName(csv, pos);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadPointType(csv, pos);
-        if (isLineEnd(csv, pos)) goto end;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         // Regular exit data
 
         ReadOpenPointName(csv, pos, true);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadOpenRouteName(csv, pos, true);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadFlagData(csv, pos, true);
-        if (isLineEnd(csv, pos)) goto end;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         // Secret exit data
 
         ReadOpenPointName(csv, pos, false);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadOpenRouteName(csv, pos, false);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadFlagData(csv, pos, false);
 

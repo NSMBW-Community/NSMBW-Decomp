@@ -187,9 +187,8 @@ void dActorCreateMng_c::ActorCreateInitCheck(ActorInitDat_s *levelData, u16 *del
                         canSpawn = true;
                     }
                 }
-
-            // On zone reload, spawn all non-grouped actors
             } else {
+                // On zone reload, spawn all non-grouped actors
                 if (mapActorInfo->mFlags & ACTOR_CREATE_GROUPABLE) {
                     if (GroupIdCheck(levelData->mParam)) {
                         canSpawn = true;
@@ -315,7 +314,7 @@ void dActorCreateMng_c::MapActorScroolCreateCheck() {
         }
 
         if (bgScrollDirY != dBgParameter_c::BG_SCROLL_Y_NONE) {
-            if (bgScrollDirY == (u32)dBgParameter_c::BG_SCROLL_Y_DOWN) {
+            if (bgScrollDirY == (u32) dBgParameter_c::BG_SCROLL_Y_DOWN) {
                 // Down
                 scrollBoundaryTileY = tileBottom;
                 scrollDirY = ActorSearchDat_s::BOUND_SCROLL_Y_DOWN;

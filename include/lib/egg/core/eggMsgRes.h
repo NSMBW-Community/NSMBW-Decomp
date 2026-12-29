@@ -21,7 +21,6 @@ public:
 
     wchar_t *getMsg(u32 messageGroup, u32 messageID);
     MsgEntry *getMsgEntry(u32 messageGroup, u32 messageID);
-
 };
 
 } // namespace EGG

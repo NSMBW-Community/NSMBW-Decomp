@@ -127,11 +127,11 @@ nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, u32 
     return nw4r::g3d::ResFile(data);
 }
 
- void dRes_c::copyRes(const void *from, void *to, int size) {
+void dRes_c::copyRes(const void *from, void *to, int size) {
     memcpy(to, from, size);
 }
 
- void dRes_c::copyRes(const void *from, void *to, int size, int compressionType) {
+void dRes_c::copyRes(const void *from, void *to, int size, int compressionType) {
     if (compressionType == CX_COMPRESSION_NONE) {
         copyRes(from, to, size);
     } else {

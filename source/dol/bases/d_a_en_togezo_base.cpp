@@ -280,7 +280,7 @@ bool daEnTogezoBase_c::createIceActor() {
         {
             0,
             offset,
-            cs_size_tbl[mShellMode]
+            cs_size_tbl[mShellMode],
         }
     };
     return mIceMng.createIce(iceInfo, ARRAY_SIZE(iceInfo));

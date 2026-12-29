@@ -23,8 +23,7 @@ Pausewindow_c *Pausewindow_c::m_instance = nullptr;
 
 Pausewindow_c::Pausewindow_c() :
     mStateMgr(*this, StateID_InitWait),
-    mHasLoadedLayout(false)
-{
+    mHasLoadedLayout(false) {
     Pausewindow_c::m_instance = this;
 }
 

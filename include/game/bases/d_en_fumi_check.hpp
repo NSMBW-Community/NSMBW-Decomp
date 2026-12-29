@@ -30,7 +30,10 @@ class NonUniqueFumiCheck_c : public FumiCheckBase_c {
 public:
     NonUniqueFumiCheck_c() {}
     virtual ~NonUniqueFumiCheck_c() {}
-    virtual bool operate(int &i, dEn_c *, FumiCcInfo_c &) override { i = 0; return false; }
+    virtual bool operate(int &i, dEn_c *, FumiCcInfo_c &) override {
+        i = 0;
+        return false;
+    }
 };
 
 class MugenComboFumiCheck_c : public FumiCheckBase_c {

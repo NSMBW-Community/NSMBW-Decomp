@@ -29,31 +29,33 @@ public:
 /// @brief System initialization and management functions.
 /// @ingroup bases
 namespace dSystem {
-    sPhase_c::STATUS_e createFontManagerPhase(void *);
-    sPhase_c::STATUS_e createMessageManagerPhase(void *);
-    sPhase_c::STATUS_e createEffectManagerPhase1(void *);
-    sPhase_c::STATUS_e createEffectManagerPhase2(void *);
-    void createEffectManagerHeap(EGG::Heap *heap1, EGG::Heap *heap2);
 
-    void fixArena();
-    void fixHeapsSub(EGG::ExpHeap *heap, int size);
-    void fixHeaps();
+sPhase_c::STATUS_e createFontManagerPhase(void *);
+sPhase_c::STATUS_e createMessageManagerPhase(void *);
+sPhase_c::STATUS_e createEffectManagerPhase1(void *);
+sPhase_c::STATUS_e createEffectManagerPhase2(void *);
+void createEffectManagerHeap(EGG::Heap *heap1, EGG::Heap *heap2);
 
-    extern const char sc_EffectManagerHeap1Name[];
-    extern const char sc_EffectManagerHeap2Name[];
-    extern const char sc_FontManagerHeapName[];
-    extern const char sc_MessageManagerHeapName[];
+void fixArena();
+void fixHeapsSub(EGG::ExpHeap *heap, int size);
+void fixHeaps();
 
-    extern mDvd_toMainRam_c *l_breffCommand;
-    extern mDvd_toMainRam_c *l_breftCommand;
+extern const char sc_EffectManagerHeap1Name[];
+extern const char sc_EffectManagerHeap2Name[];
+extern const char sc_FontManagerHeapName[];
+extern const char sc_MessageManagerHeapName[];
 
-    extern EGG::Heap *s_FontManagerHeap;
-    extern EGG::Heap *s_EffectManagerHeap1;
-    extern EGG::Heap *s_EffectManagerHeap2;
-    extern EGG::Heap *s_MessageManagerHeap;
+extern mDvd_toMainRam_c *l_breffCommand;
+extern mDvd_toMainRam_c *l_breftCommand;
 
-    extern void *s_OrgMEM1ArenaLo;
-    extern void *s_NewMEM1ArenaLo;
-    extern void *s_OrgMEM1ArenaHi;
-    extern void *s_NewMEM1ArenaHi;
-}
+extern EGG::Heap *s_FontManagerHeap;
+extern EGG::Heap *s_EffectManagerHeap1;
+extern EGG::Heap *s_EffectManagerHeap2;
+extern EGG::Heap *s_MessageManagerHeap;
+
+extern void *s_OrgMEM1ArenaLo;
+extern void *s_NewMEM1ArenaLo;
+extern void *s_OrgMEM1ArenaHi;
+extern void *s_NewMEM1ArenaHi;
+
+} // namespace dSystem

@@ -23,7 +23,7 @@ template <>
 const daEnShellAdjM_c mADJValue_c<daEnShellAdjM_c>::m_member = {
     0xc00,
     0x1d00,
-    1.5f,1.0f
+    1.5f, 1.0f
 };
 
 daEnShell_c::daEnShell_c() : mYoshiKickable(false), mJumpPlayerCarryActorID(BASE_ID_NULL), mIsMugenCombo(false), mMugenComboSpeed(0.0f) {

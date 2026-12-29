@@ -40,7 +40,7 @@ EGG::Heap *dSystem::s_EffectManagerHeap2;
 
 OSThread *s_MainThread;
 
-template<> EGG::TSystem<>::Configuration *EGG::TSystem<>::sConfiguration = nullptr;
+template <> EGG::TSystem<>::Configuration *EGG::TSystem<>::sConfiguration = nullptr;
 
 static EGG::TSystem<>::Configuration s_configuration;
 
@@ -361,7 +361,7 @@ void dSystem::fixHeapsSub(EGG::ExpHeap *heap, int size) {
 
     void *block = heap->alloc(size, -0x20);
     if (block == nullptr) {
-        while (true);
+        while (true) {}
     }
 
     while (true) {

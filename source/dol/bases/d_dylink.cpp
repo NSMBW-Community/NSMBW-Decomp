@@ -23,8 +23,10 @@ mDvd_callback_c *dDyl::DVD;
 
 bool dDyl::cCc_Init(int profileCount, const dDyl::DynamicName_t *pNameTable, int nNameTable, EGG::Heap *heap) {
     // [Memory waste: profileCount * 4 would have been enough space to allocate pDMC]
-    cCc_frmHeap = mHeap::createFrmHeap(profileCount * 16 + nNameTable * sizeof(DynamicModuleControl),
-                               heap, DYL_FRM_HEAP_NAME, 0x20, mHeap::OPT_NONE);
+    cCc_frmHeap = mHeap::createFrmHeap(
+        profileCount * 16 + nNameTable * sizeof(DynamicModuleControl),
+        heap, DYL_FRM_HEAP_NAME, 0x20, mHeap::OPT_NONE
+    );
     EGG::Heap *prevHeap = mHeap::setCurrentHeap(cCc_frmHeap);
 
     nDMC = profileCount;
@@ -97,7 +99,7 @@ void *DynamicModuleCallback::InitCallback(void *heap) {
     }
 
     bool res = s_ProfileDMC.link();
-    while (!res); // Infinite loop if the profile module fails to link
+    while (!res) {} // Infinite loop if the profile module fails to link
 
     dDyl::Initialized = true;
     return (void *) true;

@@ -11,10 +11,12 @@
 #include <constants/sound_list.h>
 
 namespace {
-    static int scRestMax = MAX_LIVES;
-    static int scCoinMax = MAX_COINS;
-    static int scScoreMax = MAX_SCORE;
-}
+
+static int scRestMax = MAX_LIVES;
+static int scCoinMax = MAX_COINS;
+static int scScoreMax = MAX_SCORE;
+
+} // namespace
 
 fBaseID_e daPyMng_c::m_playerID[PLAYER_COUNT];
 fBaseID_e daPyMng_c::m_yoshiID[PLAYER_COUNT];
@@ -980,7 +982,6 @@ void daPyMng_c::setHipAttackQuake(int quakeType, u8 plrNo) {
                 dQuake_c::m_instance->shockMotor(plrNo, dQuake_c::TYPE_4, 0, 0);
             }
         }
-
     }
 }
 

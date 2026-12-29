@@ -6,7 +6,9 @@
 namespace EGG {
 
 namespace DrawGX {
-    void Initialize(EGG::Heap *);
-}
+
+void Initialize(EGG::Heap *);
+
+} // namespace DrawGX
 
 } // namespace EGG

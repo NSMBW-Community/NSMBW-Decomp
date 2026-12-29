@@ -14,6 +14,7 @@ public:
     /// @brief The text boxes used in the layout.
     /// @unofficial
     enum T_PANE_e {
+        // clang-format off
         T_tuzukeru_00, T_tuzukeru_01,
         T_modoru_00, T_modoru_01,
         T_worldNum_00,
@@ -21,6 +22,7 @@ public:
         T_corsePic_00,
         T_osusumeText_00,
         T_COUNT
+        // clang-format on
     };
 
     /// @brief The null panes used in the layout.
@@ -65,12 +67,14 @@ public:
     /// @brief The animations used for the layout.
     /// @unofficial
     enum ANIM_e {
+        // clang-format off
         ANIM_IN_WINDOW, ANIM_LOOP_WINDOW, ANIM_OUT_WINDOW,
         ANIM_ON_TUZUKU, ANIM_ON_MENU,
         ANIM_IDLE_TUZUKU, ANIM_IDLE_MENU,
         ANIM_OFF_TUZUKU, ANIM_OFF_MENU,
         ANIM_HIT_TUZUKU, ANIM_HIT_MENU,
         ANIM_COUNT
+        // clang-format on
     };
 
     Pausewindow_c();

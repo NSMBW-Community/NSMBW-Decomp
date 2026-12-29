@@ -5,7 +5,7 @@
 /// @brief A state holder for a given class.
 /// @tparam T The class that this state belongs to.
 /// @ingroup state
-template<class T>
+template <class T>
 class sFState_c : public sStateIf_c {
 public:
     sFState_c(T &owner) : mpOwner(owner), mpID(nullptr) {}

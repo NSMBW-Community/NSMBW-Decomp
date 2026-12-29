@@ -7,8 +7,10 @@
 namespace EGG {
 
 namespace StateGX {
-    void initialize(unsigned short, unsigned short, GXColor, GXPixelFmt);
-    void resetGXCache();
-}
+
+void initialize(unsigned short, unsigned short, GXColor, GXPixelFmt);
+void resetGXCache();
+
+} // namespace StateGX
 
 } // namespace EGG

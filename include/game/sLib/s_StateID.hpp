@@ -38,6 +38,7 @@ protected:
 
 namespace sStateID {
 
-    /// @ingroup state
-    extern sStateID_c null; ///< A null state instance.
-}
+/// @ingroup state
+extern sStateID_c null; ///< A null state instance.
+
+} // namespace sStateID

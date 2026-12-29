@@ -36,4 +36,4 @@ void __destroy_global_chain() {
 #pragma section ".dtors$10"
 DECL_SECTION(".dtors$10")
 DECL_WEAK
-extern void * const __destroy_global_chain_reference = __destroy_global_chain;
+extern void *const __destroy_global_chain_reference = __destroy_global_chain;

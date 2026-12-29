@@ -83,7 +83,8 @@ EGG::ExpHeap *DynamicModuleControl::sDylinkHeap;
 size_t DynamicModuleControl::sHeapMinAllocatableSize;
 size_t DynamicModuleControl::sHeapMinTotalFreeSize;
 
-DynamicModuleControl::DynamicModuleControl(const char *name, EGG::ExpHeap *heap) : DynamicModuleControlBase(),
+DynamicModuleControl::DynamicModuleControl(const char *name, EGG::ExpHeap *heap) :
+    DynamicModuleControlBase(),
     mpModule(nullptr),
     mpBss(nullptr),
     mPrologReturn(0),

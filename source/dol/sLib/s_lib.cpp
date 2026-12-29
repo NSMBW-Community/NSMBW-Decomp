@@ -48,8 +48,7 @@ T sLib::addCalcAngleT(T *value, T target, T smoothing, T maxStep, T minStep) {
         if (step > minStep || step < -minStep) {
             if (step > maxStep) {
                 step = maxStep;
-            }
-            else if (step < -maxStep) {
+            } else if (step < -maxStep) {
                 step = -maxStep;
             }
 
@@ -166,7 +165,7 @@ BOOL sLib::chaseAngleByRotDir(s16 *value, s16 target, s16 step) {
 
         // Get absolute step value, accounting for overflow
         if (step < 0) {
-            step = (step == 0x8000) ? 0x7fff : (s16)-step;
+            step = (step == 0x8000) ? 0x7fff : (s16) -step;
         }
 
         // If the distance to the target is negative, then negate step to move towards it

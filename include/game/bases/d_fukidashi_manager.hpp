@@ -6,6 +6,7 @@ public:
     bool mVisible;
     char pad[0x23b];
 
+    // clang-format off
     static float
         c_MARIO_NORMAL_OFFSET_X,    c_MARIO_NORMAL_OFFSET_Y,
         c_MARIO_SUPER_OFFSET_X,     c_MARIO_SUPER_OFFSET_Y,
@@ -28,6 +29,7 @@ public:
         c_KINOPIO_PROPEL_OFFSET_X,  c_KINOPIO_PROPEL_OFFSET_Y,
         c_KINOPIO_PENGUIN_OFFSET_X, c_KINOPIO_PENGUIN_OFFSET_Y,
         c_KINOPIO_ICE_OFFSET_X,     c_KINOPIO_ICE_OFFSET_Y;
+    // clang-format on
 };
 
 class dfukidashiManager_c {

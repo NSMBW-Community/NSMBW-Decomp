@@ -73,6 +73,7 @@ public:
         FLAG_29 = BIT_FLAG(29),
         FLAG_30 = BIT_FLAG(30),
 
+        // clang-format off
         FLAG_WALL_R =
             FLAG_0 | FLAG_2 | FLAG_4,
         FLAG_WALL_L =
@@ -83,6 +84,7 @@ public:
             FLAG_20,
         FLAG_HEAD =
             FLAG_26 | FLAG_27 | FLAG_28 | FLAG_29
+        // clang-format on
     };
 
     enum WATER_TYPE_e {
@@ -139,7 +141,7 @@ public:
     float get_4c() const { return m_4c; }
 
     u32 isWallR() { return mFlags & FLAG_WALL_R; }
-    u32 isWallL()  { return mFlags & FLAG_WALL_L; }
+    u32 isWallL() { return mFlags & FLAG_WALL_L; }
     u32 isWall() { return mFlags & (FLAG_WALL_R | FLAG_WALL_L); }
     u32 isWall(u8 dir) { return mFlags & (FLAG_WALL_R << dir); }
     bool isFoot(); // { return mFlags & FLAG_FOOT; }

@@ -118,7 +118,7 @@ void dRail_c::calcSpeed() {
 
     *mpSpeedF = newSpeed;
 
-    if (mAngleCalcTimer > 0){
+    if (mAngleCalcTimer > 0) {
         mAngleCalcTimer--;
     } else {
         mAngleCalcTimer = 8;

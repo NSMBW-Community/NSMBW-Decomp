@@ -31,7 +31,9 @@ const fTrNdBa_c *fTrMgBa_c::searchNodeByProfName(ProfileName prof, const fTrNdBa
 
     const fTrNdBa_c *curr = root;
     while (curr != nullptr) {
-        if (curr->mpOwner->mProfName == prof) return curr;
+        if (curr->mpOwner->mProfName == prof) {
+            return curr;
+        }
         curr = curr->getTreeNext();
     }
     return nullptr;
@@ -48,7 +50,9 @@ const fTrNdBa_c *fTrMgBa_c::searchNodeByGroupType(u8 groupType, const fTrNdBa_c 
 
     const fTrNdBa_c *curr = root;
     while (curr != nullptr) {
-        if (curr->mpOwner->mGroupType == groupType) return curr;
+        if (curr->mpOwner->mGroupType == groupType) {
+            return curr;
+        }
         curr = curr->getTreeNext();
     }
     return nullptr;

@@ -12,8 +12,8 @@ void cOwnerSetMg_c::add(cOwnerSetNd_c *nd, void *owner) {
         if (mpRoot == nullptr) {
             mpRoot = nd;
 
-        // Else check if it's in the set
         } else {
+            // Else check if it's in the set
             cOwnerSetNd_c *curr = mpRoot;
             while (curr->mpNext != nullptr) {
                 if (curr->mpNext == nd) {
@@ -43,12 +43,13 @@ void cOwnerSetMg_c::remove(cOwnerSetNd_c *nd, void *owner) {
         if (mpRoot == nd) {
             mpRoot = nd->mpNext;
 
-        // Else check if it's in the set
         } else {
+            // Else check if it's in the set
             cOwnerSetNd_c *curr = mpRoot;
             while (curr->mpNext != nd) {
-                if (!curr->mpNext)
+                if (!curr->mpNext) {
                     return;
+                }
                 curr = curr->mpNext;
             }
 

@@ -29,8 +29,7 @@ dEn_c::dEn_c() :
     m_24(0), mFootPush(mVec3_c(0.0f, 0.0f, 0.0f)),
     mKilled(false), mFootAttr3(false), mFootAttr1(false), mDeathInfo(),
     mBoyoMng(this), mIceMng(this),
-    mTimer1(0), mTimer2(0), mCombo(dEnCombo_c::COMBO_REGULAR), mFumiProc(this)
-{
+    mTimer1(0), mTimer2(0), mCombo(dEnCombo_c::COMBO_REGULAR), mFumiProc(this) {
     mFumiProc.refresh(new NonUniqueFumiCheck_c());
 
     mAccelY = -0.1875f;
@@ -278,14 +277,14 @@ void dEn_c::Normal_VsEnHitCheck(dCc_c *self, dCc_c *other) {}
 
 void dEn_c::Normal_VsPlHitCheck(dCc_c *self, dCc_c *other) {
     dActor_c *owner = (dActor_c *) other->getOwner();
-    if (!LineBoundaryCheck(owner)){
+    if (!LineBoundaryCheck(owner)) {
         setDamage(owner);
     }
 }
 
 void dEn_c::Normal_VsYoshiHitCheck(dCc_c *self, dCc_c *other) {
     dActor_c *owner = (dActor_c *) other->getOwner();
-    if (!LineBoundaryCheck(owner)){
+    if (!LineBoundaryCheck(owner)) {
         setDamage(owner);
     }
 }

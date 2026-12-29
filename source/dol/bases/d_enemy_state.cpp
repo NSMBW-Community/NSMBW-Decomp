@@ -81,11 +81,7 @@ void dEn_c::executeState_Ice() {
 
 bool dEn_c::createIceActor() {
     dIceInfo iceInfo[] = {
-        {
-            getIceMode(),
-            mPos,
-            mVec3_c(1.0f, 1.0f, 1.0f)
-        }
+        { getIceMode(), mPos, mVec3_c(1.0f, 1.0f, 1.0f) }
     };
     return mIceMng.createIce(iceInfo, ARRAY_SIZE(iceInfo));
 }

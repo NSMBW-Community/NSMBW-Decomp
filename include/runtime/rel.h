@@ -5,8 +5,8 @@
 extern "C" {
 #endif
 
-typedef void (*voidFctPtr) (void);
-typedef u32 (*u32FctPtr) (void);
+typedef void (*voidFctPtr)(void);
+typedef u32 (*u32FctPtr)(void);
 
 void ModuleConstructorsX(voidFctPtr *);
 void ModuleDestructorsX(voidFctPtr *);

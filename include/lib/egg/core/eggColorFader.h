@@ -23,7 +23,10 @@ public:
     void setColor(nw4r::ut::Color color);
 
 protected:
-    enum eFlag { SIGNAL_ON_FADE_IN, SIGNAL_ON_FADE_OUT };
+    enum eFlag {
+        SIGNAL_ON_FADE_IN,
+        SIGNAL_ON_FADE_OUT
+    };
 
     EStatus mStatus;
     TBitFlag<u8> mFlag;

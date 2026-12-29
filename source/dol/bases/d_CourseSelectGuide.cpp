@@ -26,8 +26,7 @@ dCourseSelectGuide_c::dCourseSelectGuide_c() :
     mStateMgrLeft(*this, StateID_LeftOnStageWait),
     mStateMgrRight(*this, StateID_RightOnStageWait),
     mStateMgrShadow(*this, StateID_ShadowOnStageWait),
-    mStateMgrScrollGuide(*this, StateID_ScrollGuideOnStageWait)
-{
+    mStateMgrScrollGuide(*this, StateID_ScrollGuideOnStageWait) {
     mVec3_c dummy; // [Unused - generate a constructor for mVec3_c in this TU].
     mInitialized = false;
     m_instance = this;
@@ -477,9 +476,9 @@ void dCourseSelectGuide_c::CollectionCoinSet() {
             if (collectCoin != 0) {
                 mpPicturePanes[P_cC_1_00 + i]->SetVisible(true);
             } else if (
-                mWorldNo == checkpoint->mWorldNo
-                && mCourseNo == checkpoint->mCourseNo
-                && checkpoint->mCoinCollection[i] != PLAYER_COUNT
+                mWorldNo == checkpoint->mWorldNo &&
+                mCourseNo == checkpoint->mCourseNo &&
+                checkpoint->mCoinCollection[i] != PLAYER_COUNT
             ) {
                 mpPicturePanes[P_cC_1s_00 + i]->SetAlpha(0);
                 mpPicturePanes[P_cC_1_00 + i]->SetVisible(true);
@@ -897,8 +896,8 @@ void dCourseSelectGuide_c::executeState_ScrollGuideOnStageWait() {
         mGuideRelated = false;
         mInMapView = false;
 #if (defined(VERSION_K) || defined(VERSION_W))
-    // Don't transition to the next state until the animation is finished.
-    // Otherwise, the "View Map" text would change to "Back to Mario" too early.
+        // Don't transition to the next state until the animation is finished.
+        // Otherwise, the "View Map" text would change to "Back to Mario" too early.
     } else if (mShowScrollGuide && !mLayout.isAnime(ANIM_OUT_UNDER)) {
 #else
     } else if (mShowScrollGuide) {

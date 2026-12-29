@@ -36,41 +36,42 @@ const float daPlBase_c::sc_MaxFallDownSpeed = -8.5f;
 const float daPlBase_c::scTurnPowerUpRate = 3.0f;
 
 namespace {
-    const float l_sakaMaxSpeedRatio[][3] = {
-        { 1.0f, 1.0f, 1.0f },
-        { 1.25f, 0.6875f, 1.0f },
-        { 1.25f, 0.6875f, 1.0f },
-        { 1.44f, 0.5f, 1.0f },
-        { 1.62f, 0.3f, 1.0f },
-    };
-    const float l_sakaStopAccele[][3] = {
-        {  0.035f, 0.035f, 0.035f },
-        {  0.0315f, 0.046f, 0.035f },
-        {  0.028f, 0.06f, 0.035f },
-        {  0.021f, 0.123f, 0.035f },
-        {  0.014f, 0.175f, 0.035f },
-    };
-    const float l_sakaMoveAccele[][3] = {
-        { 0.1f, 0.03f, 0.03f },
-        { 0.04f, 0.03f, 0.03f },
-        { 0.05f, 0.045f, 0.03f },
-        { 0.07f, 0.12f, 0.03f },
-        { 0.17f, 0.17, 0.03f },
-    };
-    const float l_sakaSlipOffSpeed[][3] = {
-        { 0.0f, 0.0f, 0.0f },
-        { 0.0f, 0.0f, 0.0f },
-        { 0.2f, -0.2f, 0.0f },
-        { 0.4f, -0.4f, 0.0f },
-        { 0.4f, -0.4f, 0.0f },
-    };
-}
+
+const float l_sakaMaxSpeedRatio[][3] = {
+    { 1.0f, 1.0f, 1.0f },
+    { 1.25f, 0.6875f, 1.0f },
+    { 1.25f, 0.6875f, 1.0f },
+    { 1.44f, 0.5f, 1.0f },
+    { 1.62f, 0.3f, 1.0f },
+};
+const float l_sakaStopAccele[][3] = {
+    { 0.035f, 0.035f, 0.035f },
+    { 0.0315f, 0.046f, 0.035f },
+    { 0.028f, 0.06f, 0.035f },
+    { 0.021f, 0.123f, 0.035f },
+    { 0.014f, 0.175f, 0.035f },
+};
+const float l_sakaMoveAccele[][3] = {
+    { 0.1f, 0.03f, 0.03f },
+    { 0.04f, 0.03f, 0.03f },
+    { 0.05f, 0.045f, 0.03f },
+    { 0.07f, 0.12f, 0.03f },
+    { 0.17f, 0.17, 0.03f },
+};
+const float l_sakaSlipOffSpeed[][3] = {
+    { 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f },
+    { 0.2f, -0.2f, 0.0f },
+    { 0.4f, -0.4f, 0.0f },
+    { 0.4f, -0.4f, 0.0f },
+};
+
+} // namespace
 
 daPlBase_c::daPlBase_c() :
     mpMdlMng(nullptr),
     mDemoStateMgr(*this, sStateID::null),
-    mStateMgr(*this, sStateID::null)
-{
+    mStateMgr(*this, sStateID::null) {
     mAreaNo = dScStage_c::m_instance->mCurrAreaNo;
     mLayer = dScStage_c::m_instance->mCurrLayer;
     mAmiLayer = 1;
@@ -645,10 +646,8 @@ void daPlBase_c::slipActionMove(int param) {
                 }
                 if (
                     std::fabs(mSpeedF) < 1.0f &&
-                    (
-                        (mCc.getXOffset(0) < 0.0f && mSpeedF >= 0.0f) ||
-                        (mCc.getXOffset(0) > 0.0f && mSpeedF <= 0.0f)
-                    )
+                    ((mCc.getXOffset(0) < 0.0f && mSpeedF >= 0.0f) ||
+                        (mCc.getXOffset(0) > 0.0f && mSpeedF <= 0.0f))
                 ) {
                     setSlipActionEnd();
                 }
@@ -680,7 +679,7 @@ void daPlBase_c::slipActionMove(int param) {
 void daPlBase_c::changeActionSlipEnd(AnmBlend_e param) {
     if (
         (mKey.buttonLeft() && mDirection == 0 && mSpeedF > 0.0f) ||
-        (mKey.buttonRight() &&mDirection == 1 && mSpeedF < 0.0f)
+        (mKey.buttonRight() && mDirection == 1 && mSpeedF < 0.0f)
     ) {
         mAngle.y = getMukiAngle(mDirection);
         mDirection ^= 1;
@@ -1647,7 +1646,7 @@ void daPlBase_c::moveSpeedSet() {
                 } else {
                     speed = sc_DirSpeed[dir] * getSpeedData()->mLowSpeed;
                 }
-                mMaxSpeedF = speed  * getSakaMaxSpeedRatio(dir);
+                mMaxSpeedF = speed * getSakaMaxSpeedRatio(dir);
             }
         } else {
             mMaxSpeedF = 0.0f;
@@ -2079,19 +2078,19 @@ void daPlBase_c::setSlipSE() {
 
 void daPlBase_c::setLandSmokeEffect(int param1) {
     static const char *sc_landSmokeEffectID[][3] = {
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_watersplash", "Wm_mr_watersplash", "Wm_mr_watersplash" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_beachlandsmk_ss", "Wm_mr_beachlandsmk_s", "Wm_mr_beachlandsmk" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" }
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_watersplash", "Wm_mr_watersplash", "Wm_mr_watersplash" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_beachlandsmk_ss", "Wm_mr_beachlandsmk_s", "Wm_mr_beachlandsmk" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" }
     };
     if (mGroundType == GROUND_TYPE_FUNSUI) {
         setSandFunsuiLandEffect();
@@ -2858,7 +2857,7 @@ const float daPlBase_c::scDokanInMoveSpeed = 0.75f;
 const float daPlBase_c::scDokanWaitAnmFixFrame = 85.0f;
 
 namespace {
-    const float scDokanOutTurnSpeed[] = { 2048.0f };
+const float scDokanOutTurnSpeed[] = { 2048.0f };
 }
 
 float daPlBase_c::getWaterDokanCenterOffset(float param1) {
@@ -3594,16 +3593,12 @@ void daPlBase_c::executeState_DemoOutWaterTank() {
 
 void daPlBase_c::initializeState_DemoRailDokan() {
     onStatus(STATUS_INVISIBLE);
-    sNextGotoData *nextGoto = dCd_c::m_instance->
-        getFileP(dScStage_c::m_instance->mCurrFile)->
-        getNextGotoP(mDokanEnterNextGotoID);
+    sNextGotoData *nextGoto = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->getNextGotoP(mDokanEnterNextGotoID);
 
     sRailInfoData *rail = dRail_c::getRailInfoP(nextGoto->mRailID);
 
     // @bug This line should appear after setting mRailDokanRailIndex, not before.
-    sRailNodeData *node = &dCd_c::m_instance->
-        getFileP(dScStage_c::m_instance->mCurrFile)->
-        mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
+    sRailNodeData *node = &dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
 
     if (nextGoto->mFlags & NEXT_GOTO_FLAG_RAIL_REVERSE) {
         mRailDokanRailIndex = rail->mCount - 2;
@@ -3653,14 +3648,10 @@ void daPlBase_c::setExitRailDokan() {
 
 void daPlBase_c::executeState_DemoRailDokan() {
     if (--mRailDokanNextNodeTimer < 0) {
-        sNextGotoData *ngt = dCd_c::m_instance->
-            getFileP(dScStage_c::m_instance->mCurrFile)->
-            getNextGotoP(mDokanEnterNextGotoID);
+        sNextGotoData *ngt = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->getNextGotoP(mDokanEnterNextGotoID);
         sRailInfoData *rail = dRail_c::getRailInfoP(ngt->mRailID);
 
-        sRailNodeData *currNode = &dCd_c::m_instance->
-            getFileP(dScStage_c::m_instance->mCurrFile)->
-            mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
+        sRailNodeData *currNode = &dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
         mPos.x = currNode->mX;
         mPos.y = -currNode->mY;
 
@@ -3682,9 +3673,7 @@ void daPlBase_c::executeState_DemoRailDokan() {
             return;
         }
 
-        sRailNodeData *nextNode = &dCd_c::m_instance->
-            getFileP(dScStage_c::m_instance->mCurrFile)->
-            mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
+        sRailNodeData *nextNode = &dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
 
         mVec2_c distToNext(nextNode->mX - mPos.x, -nextNode->mY - mPos.y);
 
@@ -3988,7 +3977,7 @@ void daPlBase_c::executeDemoGoal_KimePose() {
                     if (mGoalDemoIndex == 0) {
                         SndAudioMgr::sInstance->startSystemSe(SE_OBJ_GOAL_GET_COIN_BONUS, 1);
                     }
-                    static const int scGoalCoin[] = {20, 15, 10, 5 };
+                    static const int scGoalCoin[] = { 20, 15, 10, 5 };
                     dMultiMng_c::mspInstance->setBattleCoin(mPlayerNo, scGoalCoin[mGoalTouchOrder]);
                 }
             }
@@ -4344,7 +4333,7 @@ void daPlBase_c::executeState_DemoControl() {
             }
             mKey.onDemoTrigger(dAcPyKey_c::BUTTON_LEFT);
             mSpeedF = -mControlDemoSpeedF;
-                break;
+            break;
         }
         case CONTROL_DEMO_4: {
             if (mDemoSubstateTimer == 0) {
@@ -4660,11 +4649,12 @@ void daPlBase_c::setCcAtBody(int attackCategory) {
     mAttCc1.mCcData.mBase.mOffset.set(mCc.mCcData.mBase.mOffset);
     mAttCc1.mCcData.mBase.mSize.set(mCc.mCcData.mBase.mSize);
     mAttCc1.mCcData.mAttack = attackCategory;
-    mAttCc1.mCcData.mVsKind = mCc.mCcData.mVsKind & ~(
-        BIT_FLAG(CC_KIND_PLAYER) |
-        BIT_FLAG(CC_KIND_PLAYER_ATTACK) |
-        BIT_FLAG(CC_KIND_YOSHI)
-    );
+    mAttCc1.mCcData.mVsKind = mCc.mCcData.mVsKind &
+                              ~(
+                                  BIT_FLAG(CC_KIND_PLAYER) |
+                                  BIT_FLAG(CC_KIND_PLAYER_ATTACK) |
+                                  BIT_FLAG(CC_KIND_YOSHI)
+                              );
 }
 
 void daPlBase_c::setCcAtSlip() {
@@ -6105,7 +6095,7 @@ void daPlBase_c::calcTimerProc() {
     calcNoHitObjBgTimer();
 }
 
-dPyMdlBase_c * daPlBase_c::getModel() {
+dPyMdlBase_c *daPlBase_c::getModel() {
     return mpMdlMng->mpMdl;
 }
 
@@ -6539,9 +6529,9 @@ void daPlBase_c::holdVoicePlayer(SndObjctPly::ESnd_C_Voice voice, SoundOffCheck_
 }
 
 void daPlBase_c::startFootSoundPlayer(u32 a) {
-  if (!isSoundOff(SOUND_OFF_CHECK_NO)) {
-    mSndObj.startFootSound(a, std::fabs(mSpeedF), 0);
-  }
+    if (!isSoundOff(SOUND_OFF_CHECK_NO)) {
+        mSndObj.startFootSound(a, std::fabs(mSpeedF), 0);
+    }
 }
 
 void daPlBase_c::setItemCompleteVoice() {

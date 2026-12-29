@@ -6,7 +6,7 @@
 /// @details It adds the ability to call the three state methods on a state owner class.
 /// @tparam T The class that this state belongs to.
 /// @ingroup state
-template<class T>
+template <class T>
 class sFStateID_c : public sStateID_c {
 public:
     typedef void (T::*stateFunc)();

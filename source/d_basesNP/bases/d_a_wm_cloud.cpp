@@ -55,7 +55,7 @@ const daWmCloudAdjMembers_c mADJValue_c<daWmCloudAdjMembers_c>::m_member = {
         100.0f,
         100.0f,
         100.0f,
-        100.0f
+        100.0f,
     },
     { 8, 0 }
 };

@@ -8,7 +8,7 @@
 dWipeCircle_c *dWipeCircle_c::m_instance;
 
 dWipeCircle_c::dWipeCircle_c(nw4r::ut::Color color, mFaderBase_c::EStatus status) :
-mFaderBase_c(mColor(color), status) {
+    mFaderBase_c(mColor(color), status) {
     m_instance = this;
     mIsCreated = false;
 }
@@ -130,7 +130,7 @@ void dWipeCircle_c::CenterPosSet() {
                 dfukidashiInfo_c::c_MARIO_MAME_OFFSET_Y,
                 dfukidashiInfo_c::c_MARIO_PROPEL_OFFSET_Y,
                 dfukidashiInfo_c::c_MARIO_PENGUIN_OFFSET_Y,
-                dfukidashiInfo_c::c_MARIO_ICE_OFFSET_Y
+                dfukidashiInfo_c::c_MARIO_ICE_OFFSET_Y,
             },
             {
                 dfukidashiInfo_c::c_LUIGI_NORMAL_OFFSET_Y,
@@ -139,7 +139,7 @@ void dWipeCircle_c::CenterPosSet() {
                 dfukidashiInfo_c::c_LUIGI_MAME_OFFSET_Y,
                 dfukidashiInfo_c::c_LUIGI_PROPEL_OFFSET_Y,
                 dfukidashiInfo_c::c_LUIGI_PENGUIN_OFFSET_Y,
-                dfukidashiInfo_c::c_LUIGI_ICE_OFFSET_Y
+                dfukidashiInfo_c::c_LUIGI_ICE_OFFSET_Y,
             },
             {
                 dfukidashiInfo_c::c_KINOPIO_NORMAL_OFFSET_Y,
@@ -148,7 +148,7 @@ void dWipeCircle_c::CenterPosSet() {
                 dfukidashiInfo_c::c_KINOPIO_MAME_OFFSET_Y,
                 dfukidashiInfo_c::c_KINOPIO_PROPEL_OFFSET_Y,
                 dfukidashiInfo_c::c_KINOPIO_PENGUIN_OFFSET_Y,
-                dfukidashiInfo_c::c_KINOPIO_ICE_OFFSET_Y
+                dfukidashiInfo_c::c_KINOPIO_ICE_OFFSET_Y,
             },
             {
                 dfukidashiInfo_c::c_KINOPIO_NORMAL_OFFSET_Y,
@@ -157,7 +157,7 @@ void dWipeCircle_c::CenterPosSet() {
                 dfukidashiInfo_c::c_KINOPIO_MAME_OFFSET_Y,
                 dfukidashiInfo_c::c_KINOPIO_PROPEL_OFFSET_Y,
                 dfukidashiInfo_c::c_KINOPIO_PENGUIN_OFFSET_Y,
-                dfukidashiInfo_c::c_KINOPIO_ICE_OFFSET_Y
+                dfukidashiInfo_c::c_KINOPIO_ICE_OFFSET_Y,
             }
         };
         daPyLabel::Type_e targetPlayerType = daPyMng_c::getPlayerType(targetPlayerNo);

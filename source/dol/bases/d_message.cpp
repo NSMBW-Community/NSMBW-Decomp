@@ -31,7 +31,7 @@ bool dMessage_c::create(EGG::Heap *heap) {
 }
 
 void dMessage_c::buildMsgRes(EGG::Heap *heap) {
-    mpMsgRes = new (heap, 4) MsgRes_c(mpFileData, nullptr);
+    mpMsgRes = new(heap, 4) MsgRes_c(mpFileData, nullptr);
 }
 
 wchar_t *dMessage_c::getMsg(u32 messageGroup, u32 messageID) {

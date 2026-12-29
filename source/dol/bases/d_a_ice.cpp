@@ -30,7 +30,7 @@ const float l_attach_float_speed[daIce_c::ICE_WEIGHT_COUNT] = { 0.3f, 0.35f, 0.4
 const sCcDatNewF l_ice_cc = {
     {
         { 0.0f, 0.0f },
-        { 4.0f, 4.0f }
+        { 4.0f, 4.0f },
     },
     CC_KIND_ENEMY,
     CC_ATTACK_NONE,
@@ -208,7 +208,7 @@ int daIce_c::draw() {
 
 void daIce_c::deleteReady() {
     for (int i = 0; i < PLAYER_COUNT; i++) {
-       dAcPy_c *player = daPyMng_c::getPlayer(i);
+        dAcPy_c *player = daPyMng_c::getPlayer(i);
         if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == this) {
             player->cancelCarry(this);
         }
@@ -683,7 +683,7 @@ void daIce_c::setCarryBc() {
 
 void daIce_c::enlargeBgc() {
     const static EnlargeFunc cs_enlarge_f[] = {
-       &daIce_c::enlargeBgcLand, &daIce_c::enlargeBgcWater
+        &daIce_c::enlargeBgcLand, &daIce_c::enlargeBgcWater
     };
 
     (this->*cs_enlarge_f[mIsWater])();
@@ -1023,10 +1023,8 @@ void daIce_c::ccCallBack(dCc_c *self, dCc_c *other) {
 
     if (
         self->mCcData.mAttack == CC_ATTACK_SHELL &&
-        (
-            other->mCcData.mStatus & CC_STATUS_8 ||
-            other->mCcData.mKind == CC_KIND_BALLOON
-        )
+        (other->mCcData.mStatus & CC_STATUS_8 ||
+            other->mCcData.mKind == CC_KIND_BALLOON)
     ) {
         ice->breakReq(dir ^ 1, ice->getPlrNo());
         self->mInfo |= CC_NO_HIT;
@@ -1233,10 +1231,8 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
                 if (pl->mPos.x >= mPos.x) {
                     if (
                         checkResult != nullptr &&
-                        (
-                            pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_R_2) ||
-                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_R)
-                        )
+                        (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_R_2) ||
+                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_R))
                     ) {
                         *checkResult = WALL_ATTACH_TOUCH;
                         if (checkPlHasami_Wall(pl, dir)) {
@@ -1249,10 +1245,8 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
                 if (pl->mPos.x <= mPos.x) {
                     if (
                         checkResult != nullptr &&
-                        (
-                            pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_L_2) ||
-                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_L)
-                        )
+                        (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_L_2) ||
+                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_L))
                     ) {
                         *checkResult = WALL_ATTACH_TOUCH;
                         if (checkPlHasami_Wall(pl, dir)) {
@@ -2296,4 +2290,3 @@ void daIce_c::finalizeState_Melt_Normal() {}
 void daIce_c::executeState_Melt_Normal() {
     deleteRequest();
 }
-

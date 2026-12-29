@@ -44,7 +44,10 @@ typedef volatile f64 vf64;
 typedef int UNKWORD;
 typedef void UNKTYPE;
 
-enum { FALSE, TRUE };
+enum {
+    FALSE,
+    TRUE
+};
 typedef int BOOL;
 
 // Macros

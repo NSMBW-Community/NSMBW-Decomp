@@ -7,7 +7,7 @@
 dWipeDokan_c *dWipeDokan_c::m_instance;
 
 dWipeDokan_c::dWipeDokan_c(nw4r::ut::Color color, mFaderBase_c::EStatus status) :
-mFaderBase_c(mColor(color), status) {
+    mFaderBase_c(mColor(color), status) {
     m_instance = this;
     mIsCreated = false;
 }

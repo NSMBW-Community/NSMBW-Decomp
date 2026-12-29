@@ -372,7 +372,7 @@ bool daEnNoko_c::createIceActor() {
         {
             iceMode,
             icePos,
-            iceSize
+            iceSize,
         }
     };
 
@@ -631,7 +631,7 @@ void daEnNoko_c::initializeState_SpitOut_Ready() {
     mNoHitPlayer.mTimer[ACTOR_PARAM(BlockHitPlayer)] = 16;
 }
 
-void daEnNoko_c::finalizeState_SpitOut_Ready() { }
+void daEnNoko_c::finalizeState_SpitOut_Ready() {}
 
 void daEnNoko_c::executeState_SpitOut_Ready() {
     if (mEatenByID == BASE_ID_NULL) {

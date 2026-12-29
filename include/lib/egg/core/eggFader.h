@@ -8,7 +8,12 @@ namespace EGG {
 class Fader {
 public:
     /// @copydoc mFaderBase_c::EStatus
-    enum EStatus { OPAQUE, HIDDEN, FADE_IN, FADE_OUT };
+    enum EStatus {
+        OPAQUE,
+        HIDDEN,
+        FADE_IN,
+        FADE_OUT
+    };
 
     virtual void setStatus(EStatus status) = 0; /// @copydoc mFaderBase_c::setStatus
     virtual EStatus getStatus() const = 0;      /// @copydoc mFaderBase_c::getStatus

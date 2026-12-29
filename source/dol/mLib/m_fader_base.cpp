@@ -2,14 +2,13 @@
 #include <game/mLib/m_color.hpp>
 
 mFaderBase_c::mFaderBase_c(const mColor &color, mFaderBase_c::EStatus status) :
-mFlag(0),
-mFrameCount(20),
-mCurrFrame(0),
-mFaderColor()
-{
+    mFlag(0),
+    mFrameCount(20),
+    mCurrFrame(0),
+    mFaderColor() {
     setColor(color);
     mFlag |= FADE_OUT_COMPLETE;
-    switch(status) {
+    switch (status) {
         case OPAQUE: mStatus = OPAQUE; break;
         case HIDDEN: mStatus = HIDDEN; break;
     }

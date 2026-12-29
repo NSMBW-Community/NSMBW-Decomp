@@ -39,7 +39,10 @@ public:
     virtual bool hitCallback_HipAttk(dCc_c *self, dCc_c *other) override;
     virtual bool hitCallback_Spin(dCc_c *self, dCc_c *other) override;
     virtual bool hitCallback_Star(dCc_c *self, dCc_c *other) override;
-    virtual bool hitCallback_Ice(dCc_c *self, dCc_c *other) override { iceballInvalid(self, other); return false; }
+    virtual bool hitCallback_Ice(dCc_c *self, dCc_c *other) override {
+        iceballInvalid(self, other);
+        return false;
+    }
     virtual bool hitCallback_Slip(dCc_c *self, dCc_c *other) override { return false; }
     virtual bool hitCallback_WireNet(dCc_c *self, dCc_c *other) override { return false; }
     virtual bool hitCallback_PenguinSlide(dCc_c *self, dCc_c *other) override;
@@ -110,12 +113,12 @@ public:
     virtual void fumideadSE() { playSE(SE_BOSS_CMN_STOMPED_LAST1); }
     virtual void stardmgSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_DEF); }
     virtual void stardeadSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_LAST); }
-    virtual void shelldmgSE() { playSE(SE_BOSS_CMN_DAMAGE_DEF);}
-    virtual void shelldeadSE() { playSE(SE_BOSS_CMN_DAMAGE_LAST);}
+    virtual void shelldmgSE() { playSE(SE_BOSS_CMN_DAMAGE_DEF); }
+    virtual void shelldeadSE() { playSE(SE_BOSS_CMN_DAMAGE_LAST); }
     virtual void firedmgSE() { mpBossLife->isDmgSection() ? playSE(SE_BOSS_CMN_DAMAGE_FIRE_DEF) : playSE(SE_BOSS_CMN_DAMAGE_FIRE); }
     virtual void firedeadSE() { playSE(SE_BOSS_CMN_DAMAGE_FIRE_LAST); }
     virtual void quakedmgSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_DEF); }
-    virtual void quakedeadSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_LAST);}
+    virtual void quakedeadSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_LAST); }
 
     virtual void fumiDeadVo() {}
     virtual void damageSVo() {}

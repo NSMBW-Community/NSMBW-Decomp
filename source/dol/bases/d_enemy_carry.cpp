@@ -4,8 +4,8 @@
 STATE_VIRTUAL_DEFINE(dEnemyCarry_c, Carry);
 STATE_VIRTUAL_DEFINE(dEnemyCarry_c, Throw);
 
-const float dEnemyCarry_c::l_base_slid_spdX[2] = {2.5f, -2.5f};
-const float dEnemyCarry_c::l_base_slid2_spdX[2] = {3.0f, -3.0f};
+const float dEnemyCarry_c::l_base_slid_spdX[2] = { 2.5f, -2.5f };
+const float dEnemyCarry_c::l_base_slid2_spdX[2] = { 3.0f, -3.0f };
 
 dEnemyCarry_c::dEnemyCarry_c() {}
 

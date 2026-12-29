@@ -9,12 +9,11 @@ const mAng3_c *dBaseActor_c::m_tmpCtAngleP;
 fLiMgBa_c dBaseActor_c::m_actorManage;
 
 dBaseActor_c::dBaseActor_c() :
-mLinkActor(this),
-mPos(),
-mLastPos(),
-mAngle(),
-mAngle3D()
-{
+    mLinkActor(this),
+    mPos(),
+    mLastPos(),
+    mAngle(),
+    mAngle3D() {
     // Append the actor to the list
     m_actorManage.addLastLineNode(&mLinkActor);
 
@@ -73,10 +72,10 @@ int dBaseActor_c::preExecute() {
         dReset::Manage_c *manage = dReset::Manage_c::GetInstance();
         return !(
             (manage->mModeInit == dReset::Manage_c::SOFT_RESET ||
-            manage->mModeProc == dReset::Manage_c::SOFT_RESET) ||
+                manage->mModeProc == dReset::Manage_c::SOFT_RESET) ||
             (manage->mModeInit == dReset::Manage_c::SAFETY_WAIT ||
-            manage->mModeProc == dReset::Manage_c::SAFETY_WAIT)
-            );
+                manage->mModeProc == dReset::Manage_c::SAFETY_WAIT)
+        );
     }
 }
 

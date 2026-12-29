@@ -46,8 +46,10 @@ bool dWmDemoActor_c::isStaff() {
     return false;
 }
 
-void dWmDemoActor_c::InitJumpParam(const mVec3_c &startPos, const mVec3_c &targetPos,
-                                   int numFrames, float jumpSpeed, float maxYSpeed) {
+void dWmDemoActor_c::InitJumpParam(
+    const mVec3_c &startPos, const mVec3_c &targetPos,
+    int numFrames, float jumpSpeed, float maxYSpeed
+) {
     if (startPos.y == targetPos.y) {
         __initJumpParam1(startPos, targetPos, numFrames, jumpSpeed, maxYSpeed);
     } else {
@@ -55,9 +57,10 @@ void dWmDemoActor_c::InitJumpParam(const mVec3_c &startPos, const mVec3_c &targe
     }
 }
 
-void dWmDemoActor_c::__initJumpParam1(const mVec3_c &startPos, const mVec3_c &targetPos,
-                                      int numFrames, float jumpSpeed, float maxYSpeed) {
-
+void dWmDemoActor_c::__initJumpParam1(
+    const mVec3_c &startPos, const mVec3_c &targetPos,
+    int numFrames, float jumpSpeed, float maxYSpeed
+) {
     // The formula is derived from s = v₀ * t + ½ * a * t².
     // In this case, we land at the same height we started, so we have
     // 0 = v₀ * t + ½ * a * t², where
@@ -78,8 +81,10 @@ void dWmDemoActor_c::__initJumpParam1(const mVec3_c &startPos, const mVec3_c &ta
     mSpeed.y = jumpSpeed;
 }
 
-void dWmDemoActor_c::__initJumpParam2(const mVec3_c &startPos, const mVec3_c &targetPos,
-                                      int numFrames, float jumpSpeed, float maxYSpeed) {
+void dWmDemoActor_c::__initJumpParam2(
+    const mVec3_c &startPos, const mVec3_c &targetPos,
+    int numFrames, float jumpSpeed, float maxYSpeed
+) {
     // The formula is derived from s = v₀ * t + ½ * a * t², where:
     // s  = targetPos.y - startPos.y
     // t  = numFrames
@@ -194,8 +199,10 @@ void dWmDemoActor_c::DrawShadow(bool param1) {
     }
 }
 
-void dWmDemoActor_c::_initDemoJumpBaseCore(const mVec3_c &pos, int delay, int frames, float jumpSpeed,
-                                           float scaleStart, float scaleTarget, const short &angY) {
+void dWmDemoActor_c::_initDemoJumpBaseCore(
+    const mVec3_c &pos, int delay, int frames, float jumpSpeed,
+    float scaleStart, float scaleTarget, const short &angY
+) {
     mScaleCurr = scaleStart;
     mScale.x = scaleStart * 1.0;
     mScale.y = scaleStart * 1.0;
@@ -207,8 +214,10 @@ void dWmDemoActor_c::_initDemoJumpBaseCore(const mVec3_c &pos, int delay, int fr
     mAngle.y = angY;
 }
 
-void dWmDemoActor_c::_initDemoJumpBase(const mVec3_c &pos, int delay, int frames, float jumpSpeed,
-                                       float scaleStart, float scaleTarget, const mVec3_c &dir) {
+void dWmDemoActor_c::_initDemoJumpBase(
+    const mVec3_c &pos, int delay, int frames, float jumpSpeed,
+    float scaleStart, float scaleTarget, const mVec3_c &dir
+) {
     short ang = cM::atan2s(dir.x, dir.z);
     _initDemoJumpBaseCore(pos, delay, frames, jumpSpeed, scaleStart, scaleTarget, ang);
 }

@@ -18,7 +18,7 @@ static int fragmentID = -2;
 void __init_cpp_exceptions(void) {
     if (fragmentID == -2) {
         register char *temp; // r4
-        asm {mr temp, r2;};
+        asm {mr temp, r2;}
         void *r2 = temp;
 
         __eti_init_info *info = _eti_init_info;
@@ -38,11 +38,8 @@ void __fini_cpp_exceptions(void) {
 } // extern "C"
 
 #pragma section ".ctors$10"
-__declspec(section ".ctors$10")
-    extern void * const __init_cpp_exceptions_reference = __init_cpp_exceptions;
+__declspec(section ".ctors$10") extern void *const __init_cpp_exceptions_reference = __init_cpp_exceptions;
 #pragma section ".dtors$10"
-__declspec(section ".dtors$10")
-    extern void * const __destroy_global_chain_reference = __destroy_global_chain;
+__declspec(section ".dtors$10") extern void *const __destroy_global_chain_reference = __destroy_global_chain;
 #pragma section ".dtors$15"
-__declspec(section ".dtors$15")
-    extern void * const __fini_cpp_exceptions_reference = __fini_cpp_exceptions;
+__declspec(section ".dtors$15") extern void *const __fini_cpp_exceptions_reference = __fini_cpp_exceptions;

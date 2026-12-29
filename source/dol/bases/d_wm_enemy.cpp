@@ -422,7 +422,8 @@ bool dWmEnemy_c::procDemoAnger() {
 void dWmEnemy_c::initDemoLose() {}
 
 void dWmEnemy_c::initDemoLoseBase(const mVec3_c &pos, const dWmLib::JumpDemo_Param_t *jumpData, float scale) {
-    _initDemoJumpBase(pos, 0,
+    _initDemoJumpBase(
+        pos, 0,
         jumpData->mFrames, jumpData->mJumpSpeed,
         jumpData->mStartScale * scale, jumpData->mEndScale * scale,
         mVec3_c::Ey

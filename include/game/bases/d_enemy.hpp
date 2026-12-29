@@ -115,8 +115,8 @@ public:
 
     virtual void calcEatInScale(dActor_c *) override;
 
-    virtual void yoganSplashEffect(const mVec3_c&, float) override;
-    virtual void poisonSplashEffect(const mVec3_c&, float) override;
+    virtual void yoganSplashEffect(const mVec3_c &, float) override;
+    virtual void poisonSplashEffect(const mVec3_c &, float) override;
 
     virtual void changeState(const sStateIDIf_c &newState) override;
 

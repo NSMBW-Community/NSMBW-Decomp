@@ -95,7 +95,7 @@ int dYesNoWindow_c::create() {
         "A00_inWindow"
     };
 
-    static const int MESSAGE_DATA_TBL[] = {MSG_OK, MSG_OK, MSG_WATCH_HINT_MOVIE, MSG_WATCH_HINT_MOVIE};
+    static const int MESSAGE_DATA_TBL[] = { MSG_OK, MSG_OK, MSG_WATCH_HINT_MOVIE, MSG_WATCH_HINT_MOVIE };
     static const char *T_PANE_FIXED_NAME_TBL[] = {
         "T_center_00",
         "T_center_01",

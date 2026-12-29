@@ -21,12 +21,12 @@ template <>
 const daWmDokanRouteAdjMembers_c mADJValue_c<daWmDokanRouteAdjMembers_c>::m_member = {
     1.0f,
     {
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 60, 98, 30, daWmDokanRoute_c::EAST},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 30, 75, 15, daWmDokanRoute_c::SOUTH},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 90, 160, 15, daWmDokanRoute_c::WEST},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 120, 155, 15, daWmDokanRoute_c::SOUTH},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 110, 150, 15, daWmDokanRoute_c::SOUTH}, // [unused]
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 155, 175, 15, daWmDokanRoute_c::SOUTH}
+        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 60, 98, 30, daWmDokanRoute_c::EAST },
+        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 30, 75, 15, daWmDokanRoute_c::SOUTH },
+        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 90, 160, 15, daWmDokanRoute_c::WEST },
+        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 120, 155, 15, daWmDokanRoute_c::SOUTH },
+        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 110, 150, 15, daWmDokanRoute_c::SOUTH }, // [unused]
+        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 155, 175, 15, daWmDokanRoute_c::SOUTH },
     }
 };
 
@@ -211,7 +211,7 @@ void daWmDokanRoute_c::initAnim() {
             ) {
                 frame = getEndFrame();
             }
-        break;
+            break;
 
         case EXIT_TYPE_SECRET:
             if (
@@ -238,9 +238,9 @@ void daWmDokanRoute_c::onCourseUnlockInit() {
     mState = STATE_IDLE;
     if (
         sExitTypes[nodeNum] != EXIT_TYPE_SECRET &&
-        dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode) ||
+            dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode) ||
         sExitTypes[nodeNum] == EXIT_TYPE_SECRET &&
-        dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
+            dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
     ) {
         mStateTimer = GLOBAL_DATA.mNodeConfigs[nodeNum].mInitialDelay;
         mState = STATE_WAIT_DELAY;

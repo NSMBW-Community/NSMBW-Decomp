@@ -35,7 +35,7 @@ const sCcDatNewF l_fball_cc_data = {
     CC_KIND_TAMA,
     CC_ATTACK_ICEBALL,
     BIT_FLAG(CC_KIND_PLAYER_ATTACK) | BIT_FLAG(CC_KIND_ENEMY) |
-      BIT_FLAG(CC_KIND_BALLOON) | BIT_FLAG(CC_KIND_ITEM) | BIT_FLAG(CC_KIND_TAMA) | BIT_FLAG(CC_KIND_KILLER),
+        BIT_FLAG(CC_KIND_BALLOON) | BIT_FLAG(CC_KIND_ITEM) | BIT_FLAG(CC_KIND_TAMA) | BIT_FLAG(CC_KIND_KILLER),
     BIT_FLAG(CC_ATTACK_ICE_BREAK) | BIT_FLAG(CC_ATTACK_KOOPA_FIRE) | BIT_FLAG(CC_ATTACK_YOSHI_EAT),
     CC_STATUS_NONE,
     daIceBall_c::ccCallback_Iceball
@@ -229,7 +229,7 @@ void daIceBall_c::ccCallback_Iceball(dCc_c *self, dCc_c *other) {
 
         thisIceball->mHitEntity = true;
     } else if (other->mCcData.mAttack == CC_ATTACK_KOOPA_FIRE) {
-        if ((otherActor->mProfName == fProf::KOOPA_FIRE) && ((int)(otherActor->mParam & 0xF) == 1)) {
+        if ((otherActor->mProfName == fProf::KOOPA_FIRE) && ((int) (otherActor->mParam & 0xF) == 1)) {
             dAudio::SndObjctCmnMap_c *map = dAudio::g_pSndObjMap;
             dAudio::SoundEffectID_t(SE_OBJ_PNGN_ICEBALL_DISAPP).playMapSound(thisIceball->mPos, 0);
         }
@@ -359,7 +359,7 @@ void daIceBall_c::poisonSplash(float height) {
 }
 
 void daIceBall_c::initializeState_FireMove() {
-    static const float csFireSpeedDt[] = {3.6f, -3.6f};
+    static const float csFireSpeedDt[] = { 3.6f, -3.6f };
 
     mAccelY = -0.4375f;
     mMaxFallSpeed = -4.0f;
@@ -403,8 +403,8 @@ void daIceBall_c::executeState_FireMove() {
 }
 
 void daIceBall_c::initializeState_Move() {
-    static const float cs_speed_x[] = {3.0f, -3.0f};
-    static const float cs_max_speed_x[] = {1.5f, -1.5f};
+    static const float cs_speed_x[] = { 3.0f, -3.0f };
+    static const float cs_max_speed_x[] = { 1.5f, -1.5f };
 
     float playerXSpeed = daPyMng_c::getPlayer(mPlayerNo)->mSpeed.x;
     float moveBoostThreshold = GLOBAL_DATA.mMoveBoostThreshold;

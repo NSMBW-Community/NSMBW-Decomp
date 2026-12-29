@@ -38,10 +38,16 @@ struct mAng {
     }
 
     /// @brief Augmented addition operator.
-    mAng &operator+=(const mAng &v) { mAngle += v.mAngle; return *this; }
+    mAng &operator+=(const mAng &v) {
+        mAngle += v.mAngle;
+        return *this;
+    }
 
     /// @brief Augmented subtraction operator.
-    mAng &operator-=(const mAng &v) { mAngle -= v.mAngle; return *this; }
+    mAng &operator-=(const mAng &v) {
+        mAngle -= v.mAngle;
+        return *this;
+    }
 
     /// @brief Positive operator.
     mAng operator+() const { return *this; }
@@ -76,14 +82,23 @@ public:
     mAng3_c() {}
 
     /// @brief Constructs a vector from a short array.
-    mAng3_c(const s16 *p) { x = p[0]; y = p[1]; z = p[2]; }
+    mAng3_c(const s16 *p) {
+        x = p[0];
+        y = p[1];
+        z = p[2];
+    }
 
     /// @brief Constructs a vector from three short values.
-    mAng3_c(s16 fx, s16 fy, s16 fz) { x = fx; y = fy; z = fz; }
+    mAng3_c(s16 fx, s16 fy, s16 fz) {
+        x = fx;
+        y = fy;
+        z = fz;
+    }
 
     static mAng3_c onlyY(s16 fy) {
         mAng3_c tmp;
-        tmp.y = fy; tmp.x = tmp.z = mAng(0);
+        tmp.y = fy;
+        tmp.x = tmp.z = mAng(0);
         return tmp;
     }
 
@@ -100,7 +115,11 @@ public:
         return this;
     }
 
-    void set(const mAng3_c &v) { x = v.x; y = v.y; z = v.z; }
+    void set(const mAng3_c &v) {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+    }
 
     void set(s16 fx, s16 fy, s16 fz) {
         x = fx;
@@ -109,10 +128,20 @@ public:
     }
 
     /// @brief Augmented addition operator.
-    mAng3_c &operator+=(const mAng3_c &v) { x += v.x; y += v.y; z += v.z; return *this; }
+    mAng3_c &operator+=(const mAng3_c &v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
 
     /// @brief Augmented subtraction operator.
-    mAng3_c &operator-=(const mAng3_c &v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    mAng3_c &operator-=(const mAng3_c &v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
 
     /// @brief Positive operator.
     mAng3_c operator+() const { return *this; }
