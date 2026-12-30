@@ -118,7 +118,7 @@ if ret_code != 0:
     sys.exit()
 
 # Step 1: Get DTK, load slices and symbols
-dtk_path = get_dtk('v1.8.0')
+dtk_path = get_dtk('v1.9.1')
 
 slices: list[SliceFile] = []
 
