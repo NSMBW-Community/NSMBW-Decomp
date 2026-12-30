@@ -12,8 +12,8 @@ public:
     u8 mUnk[12];
     float mSmallScoreSize_4_3_X, mSmallScoreSize_4_3_Y;
     float mSmallScoreSize_16_9_X, mSmallScoreSize_16_9_Y;
-    float mSmallGoalScoreSize_16_9_X, mSmallGoalScoreSize_16_9_Y;
     float mSmallGoalScoreSize_4_3_X, mSmallGoalScoreSize_4_3_Y;
+    float mSmallGoalScoreSize_16_9_X, mSmallGoalScoreSize_16_9_Y;
     float mScissorSizeX, mScissorSizeY;
 };
 

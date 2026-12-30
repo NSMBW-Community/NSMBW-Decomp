@@ -12,8 +12,8 @@ dCourseSelectGuide_c *dCourseSelectGuide_c::m_instance;
 
 template <>
 const dCSGAdjMembers_c mADJValue_c<dCSGAdjMembers_c>::m_member = {
-    (short) dCourseSelectGuide_c::c_DISP_WAIT_TIMER,
-    (short) (dCourseSelectGuide_c::c_DISP_WAIT_TIMER + 50)
+    .mDispWaitTimer = (short) dCourseSelectGuide_c::c_DISP_WAIT_TIMER,
+    .mUnk = (short) (dCourseSelectGuide_c::c_DISP_WAIT_TIMER + 50)
 };
 
 const int dCourseSelectGuide_c::c_DISP_WAIT_TIMER = 20;

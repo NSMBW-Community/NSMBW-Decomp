@@ -10,9 +10,11 @@ dCc_c *dCc_c::mEntryB;
 
 template <>
 const dCc_ADJ_c mADJValue_c<dCc_ADJ_c>::m_member = {
-    0,
-    0xa000a0, 0xa00000a0,
-    true, true
+    .a = 0,
+    .b = 0xa000a0,
+    .c = 0xa00000a0,
+    .d = true,
+    .e = true
 };
 
 // Note that for trapezoid checking, the second collider is always treated as a rectangular collider.

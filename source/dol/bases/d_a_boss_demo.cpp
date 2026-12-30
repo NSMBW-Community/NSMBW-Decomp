@@ -14,7 +14,7 @@ STATE_VIRTUAL_DEFINE(daBossDemo_c, BattleEdDemo);
 
 template <>
 const daBossDemoAdjMembers_c mADJValue_c<daBossDemoAdjMembers_c>::m_member = {
-    false
+    .mForceOtehonClear = false
 };
 
 int daBossDemo_c::create() {

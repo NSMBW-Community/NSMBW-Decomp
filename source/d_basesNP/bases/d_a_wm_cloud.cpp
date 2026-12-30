@@ -34,8 +34,8 @@ void DUMMY_UNUSED() {
 
 template <>
 const daWmCloudAdjMembers_c mADJValue_c<daWmCloudAdjMembers_c>::m_member = {
-    0.0f,
-    {
+    .mUnk = 0.0f,
+    .mGroupNodeRadii = {
         300.0f,
         300.0f,
         500.0f,
@@ -57,7 +57,7 @@ const daWmCloudAdjMembers_c mADJValue_c<daWmCloudAdjMembers_c>::m_member = {
         100.0f,
         100.0f,
     },
-    { 8, 0 }
+    .mBgmSyncParam = { 8, 0 }
 };
 
 ACTOR_PROFILE(WM_CLOUD, daWmCloud_c, 0);

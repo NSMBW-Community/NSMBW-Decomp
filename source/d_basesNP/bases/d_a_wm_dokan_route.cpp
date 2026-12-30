@@ -19,14 +19,56 @@ ACTOR_PROFILE(WM_DOKANROUTE, daWmDokanRoute_c, 0);
 
 template <>
 const daWmDokanRouteAdjMembers_c mADJValue_c<daWmDokanRouteAdjMembers_c>::m_member = {
-    1.0f,
-    {
-        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 60, 98, 30, daWmDokanRoute_c::EAST },
-        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 30, 75, 15, daWmDokanRoute_c::SOUTH },
-        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 90, 160, 15, daWmDokanRoute_c::WEST },
-        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 120, 155, 15, daWmDokanRoute_c::SOUTH },
-        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 110, 150, 15, daWmDokanRoute_c::SOUTH }, // [unused]
-        { mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 155, 175, 15, daWmDokanRoute_c::SOUTH },
+    .mScaleMultiplier = 1.0f,
+    .mNodeConfigs = {
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 60,
+            .mAnimDuration = 98,
+            .mDecelDuration = 30,
+            .mDirection = daWmDokanRoute_c::EAST
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 30,
+            .mAnimDuration = 75,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 90,
+            .mAnimDuration = 160,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::WEST
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 120,
+            .mAnimDuration = 155,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
+        {   // [unused entry]
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 110,
+            .mAnimDuration = 150,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 155,
+            .mAnimDuration = 175,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
     }
 };
 

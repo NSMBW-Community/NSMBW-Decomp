@@ -6,7 +6,7 @@
 
 template <>
 const dEnBossAdjMembers_c mADJValue_c<dEnBossAdjMembers_c>::m_member = {
-    false
+    .mInstantKill = false
 };
 
 STATE_VIRTUAL_DEFINE(dEnBoss_c, DemoWait);

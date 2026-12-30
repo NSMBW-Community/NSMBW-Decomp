@@ -19,10 +19,10 @@ int daIceBall_c::sm_IceBallAliveCount[PLAYER_COUNT];
 
 template <>
 const daIceBallAdjMembers_c mADJValue_c<daIceBallAdjMembers_c>::m_member = {
-    0.75f,
-    1.05f,
-    0.6f,
-    120.0f
+    .mMoveBoostThreshold = 0.75f,
+    .mMoveBoostScale = 1.05f,
+    .mBoostExtraScale = 0.6f,
+    .mLightRadius = 120.0f
 };
 
 const sBcOne l_iceball_foot = { SENSOR_IS_ONE, 0, -0x3000 };
