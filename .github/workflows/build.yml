@@ -56,7 +56,7 @@ jobs:
         run: |
           pip install pyyaml
           python prepare_objdiff.py
-          Invoke-WebRequest 'https://github.com/encounter/objdiff/releases/download/v2.7.1/objdiff-cli-windows-x86_64.exe' -OutFile objdiff-cli.exe
+          Invoke-WebRequest 'https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-cli-windows-x86_64.exe' -OutFile objdiff-cli.exe
           ./objdiff-cli.exe report generate | Out-File -Append -Encoding UTF8 ./bin/report.json
 
       - name: Upload progress artifacts
