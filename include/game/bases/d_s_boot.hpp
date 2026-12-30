@@ -1,11 +1,11 @@
 #pragma once
 
-#include <game/bases/d_scene.hpp>
+#include <game/common/d_scene.hpp>
 #include <game/bases/d_WiiStrap.hpp>
 #include <game/bases/d_controller_information.hpp>
 #include <game/bases/d_SelectCursor.hpp>
 #include <game/bases/d_yes_no_window.hpp>
-#include <game/sLib/s_State.hpp>
+#include <game/SStandard/state/s_State.hpp>
 
 /// @brief This scene handles the game's boot process.
 /// It does the following:

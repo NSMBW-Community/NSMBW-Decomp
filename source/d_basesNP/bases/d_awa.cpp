@@ -1,7 +1,7 @@
-#include <game/bases/d_awa.hpp>
-#include <game/bases/d_bg.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/mLib/m_allocator_dummy_heap.hpp>
+#include <game/bases/d_actor/d_awa.hpp>
+#include <game/common/d_bg.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/SMachine/m_allocator_dummy_heap.hpp>
 
 ACTOR_PROFILE(AWA, dAwa_c, 2);
 

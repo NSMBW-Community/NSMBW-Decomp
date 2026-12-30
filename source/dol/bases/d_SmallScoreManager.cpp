@@ -1,6 +1,6 @@
 #include <game/bases/d_SmallScoreManager.hpp>
-#include <game/bases/d_game_com.hpp>
-#include <game/framework/f_profile.hpp>
+#include <game/common/d_game_com.hpp>
+#include <game/SFramework/f_profile.hpp>
 
 ACTOR_PROFILE(SMALL_SCORE_MANAGER, dSmallScoreManager_c, 0);
 
@@ -8,7 +8,7 @@ dSmallScoreManager_c *dSmallScoreManager_c::m_instance = nullptr;
 
 template <>
 const dSSMAdjMembers_c mADJValue_c<dSSMAdjMembers_c>::m_member = {
-    .mUnk = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    .mUnk = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     .mSmallScoreSize_4_3_X = dSmallScoreManager_c::c_SMALL_SCORE_SIZE_4_3_X,
     .mSmallScoreSize_4_3_Y = dSmallScoreManager_c::c_SMALL_SCORE_SIZE_4_3_Y,
     .mSmallScoreSize_16_9_X = dSmallScoreManager_c::c_SMALL_SCORE_SIZE_16_9_X,

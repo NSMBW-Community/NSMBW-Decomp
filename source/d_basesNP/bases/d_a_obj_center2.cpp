@@ -1,10 +1,10 @@
-#include <game/bases/d_a_obj_center2.hpp>
-#include <game/bases/d_audio.hpp>
-#include <game/bases/d_bg.hpp>
-#include <game/bases/d_center_save_mng.hpp>
-#include <game/bases/d_enemy.hpp>
-#include <game/bases/d_quake.hpp>
-#include <game/bases/d_switch_flag_mng.hpp>
+#include <game/bases/d_actor/d_a_obj_center2.hpp>
+#include <game/common/d_audio.hpp>
+#include <game/common/d_bg.hpp>
+#include <game/common/d_center_save_mng.hpp>
+#include <game/common/d_enemy/d_enemy.hpp>
+#include <game/common/d_quake.hpp>
+#include <game/common/d_switch_flag_mng.hpp>
 #include <constants/sound_list.h>
 
 ACTOR_PROFILE(OBJ_CENTER2, daObjCenter2_c, 0);

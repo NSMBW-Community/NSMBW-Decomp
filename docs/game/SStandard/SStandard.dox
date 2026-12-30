@@ -1,0 +1,9 @@
+/*!
+@ingroup game
+@defgroup sstandard SStandard
+@brief Provides various utilities (including the state system).
+
+@defgroup state sState
+@ingroup sstandard
+@brief A state system implementation.
+*/

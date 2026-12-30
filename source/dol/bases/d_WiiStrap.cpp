@@ -1,7 +1,7 @@
 #include <game/bases/d_WiiStrap.hpp>
-#include <game/bases/d_game_com.hpp>
-#include <game/bases/d_lytbase.hpp>
-#include <game/mLib/m_fader.hpp>
+#include <game/common/d_game_com.hpp>
+#include <game/common/d_lytbase.hpp>
+#include <game/SMachine/m_fader.hpp>
 #include <lib/revolution/SC.h>
 #include <MSL/string.h>
 

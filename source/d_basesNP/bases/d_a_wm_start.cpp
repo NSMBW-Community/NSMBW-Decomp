@@ -1,12 +1,12 @@
-#include <game/bases/d_a_wm_start.hpp>
-#include <game/bases/d_a_wm_map.hpp>
-#include <game/bases/d_a_wm_player.hpp>
-#include <game/bases/d_cs_seq_manager.hpp>
-#include <game/bases/d_mj2d_data.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/bases/d_w_camera.hpp>
-#include <game/bases/d_wm_effect_manager.hpp>
-#include <game/bases/d_wm_lib.hpp>
+#include <game/bases/d_actor/d_a_wm_start.hpp>
+#include <game/bases/d_actor/d_a_wm_map.hpp>
+#include <game/bases/d_actor/d_a_wm_player.hpp>
+#include <game/wm_support/d_cs_seq_mng.hpp>
+#include <game/common/d_mj2d_data.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/wm_support/d_world_camera.hpp>
+#include <game/common/d_wm/d_wm_effect_manager.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
 
 ACTOR_PROFILE(WM_START, daWmStart_c, 0);
 

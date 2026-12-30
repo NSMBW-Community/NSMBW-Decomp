@@ -1,8 +1,8 @@
 #pragma once
-#include <game/bases/d_base.hpp>
-#include <game/bases/d_2d.hpp>
-#include <game/bases/d_SmallScore.hpp>
-#include <game/mLib/m_adj_value.hpp>
+#include <game/common/d_base.hpp>
+#include <game/common/d_2d.hpp>
+#include <game/common/d_SmallScore.hpp>
+#include <game/SMachine/m_adj_value.hpp>
 #include <constants/game_constants.h>
 
 /// @brief The configuration for dSmallScoreManager_c.

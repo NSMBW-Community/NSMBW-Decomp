@@ -1,6 +1,6 @@
-#include <game/bases/d_en_obake_door.hpp>
-#include <game/bases/d_audio.hpp>
-#include <game/bases/d_res_mng.hpp>
+#include <game/bases/d_enemy/d_en_obake_door.hpp>
+#include <game/common/d_audio.hpp>
+#include <game/common/d_res_mng.hpp>
 #include <constants/sound_list.h>
 
 ACTOR_PROFILE(EN_OBAKEDOOR, dEnObakeDoor_c, 2);

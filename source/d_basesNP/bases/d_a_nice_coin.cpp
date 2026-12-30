@@ -1,6 +1,6 @@
-#include <game/bases/d_a_nice_coin.hpp>
-#include <game/bases/d_bg.hpp>
-#include <game/bases/d_multi_manager.hpp>
+#include <game/bases/d_actor/d_a_nice_coin.hpp>
+#include <game/common/d_bg.hpp>
+#include <game/common/d_multi_manager.hpp>
 
 typedef daNiceCoin_c daNiceCoinRegular_c;
 

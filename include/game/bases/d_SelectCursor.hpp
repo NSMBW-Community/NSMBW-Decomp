@@ -1,8 +1,8 @@
 #pragma once
 #include <types.h>
-#include <game/bases/d_base.hpp>
-#include <game/bases/d_lytbase.hpp>
-#include <game/bases/d_2d/multi.hpp>
+#include <game/common/d_base.hpp>
+#include <game/common/d_lytbase.hpp>
+#include <game/common/d_2d/d_2d_multi.hpp>
 
 /// @brief Manages the animated L-shaped corner rectangles around selected buttons.
 /// @details Owns and updates multiple @ref dSelectCursor_c::Layout_c "cursor layout instances"

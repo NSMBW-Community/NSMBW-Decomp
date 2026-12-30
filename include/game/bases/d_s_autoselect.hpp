@@ -1,5 +1,5 @@
 #pragma once
-#include <game/bases/d_scene.hpp>
+#include <game/common/d_scene.hpp>
 
 /**
  * @brief An empty scene that does nothing.

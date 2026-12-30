@@ -69,7 +69,7 @@
     ],
     "slices": [
         {
-            "source": "dol/bases/d_2d.cpp",
+            "source": "dol/common/d_2d.cpp",
             "memoryRanges": {
                 ".text": "0x10-0xd90",
                 ".data": "0x0-0x88",
@@ -79,7 +79,7 @@
             }
         },
         {
-            "source": "dol/bases/d_CourseSelectGuide.cpp",
+            "source": "dol/common/d_CourseSelectGuide.cpp",
             "memoryRanges": {
                 ".text": "0x9470-0xdbb0",
                 ".ctors": "0x8-0xc",
@@ -92,7 +92,7 @@
             }
         },
         {
-            "source": "dol/bases/d_SmallScore.cpp",
+            "source": "dol/common/d_SmallScore.cpp",
             "memoryRanges": {
                 ".text": "0xe790-0xf5e0",
                 ".bss": "0x828-0x868",
@@ -104,7 +104,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wipe_circle.cpp",
+            "source": "dol/common/d_WipeCircle.cpp",
             "memoryRanges": {
                 ".text": "0x14c20-0x15410",
                 ".rodata": "0x358-0x380",
@@ -116,7 +116,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wipe_dokan.cpp",
+            "source": "dol/common/d_WipeDokan.cpp",
             "memoryRanges": {
                 ".text": "0x15410-0x159f0",
                 ".rodata": "0x380-0x3b8",
@@ -126,7 +126,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wipe_kuppa.cpp",
+            "source": "dol/common/d_WipeKuppa.cpp",
             "memoryRanges": {
                 ".text": "0x159f0-0x15f10",
                 ".rodata": "0x3b8-0x3e0",
@@ -137,7 +137,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wipe_mario.cpp",
+            "source": "dol/common/d_WipeMario.cpp",
             "memoryRanges": {
                 ".text": "0x15f10-0x16430",
                 ".rodata": "0x3e0-0x408",
@@ -148,7 +148,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_boss_demo.cpp",
+            "source": "dol/common/d_actor/d_a_boss_demo.cpp",
             "memoryRanges": {
                 ".text": "0x16430-0x172d0",
                 ".ctors": "0x20-0x24",
@@ -161,7 +161,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_bullet.cpp",
+            "source": "dol/common/d_actor/d_a_bullet.cpp",
             "memoryRanges": {
                 ".text": "0x172d0-0x18f40",
                 ".ctors": "0x24-0x28",
@@ -171,7 +171,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_en_carry.cpp",
+            "source": "dol/common/d_actor/d_a_en_carry.cpp",
             "memoryRanges": {
                 ".text": "0x20430-0x20b70",
                 ".ctors": "0x34-0x38",
@@ -181,7 +181,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_en_door.cpp",
+            "source": "dol/common/d_actor/d_a_en_door.cpp",
             "memoryRanges": {
                 ".text": "0x243C0-0x256C0",
                 ".ctors": "0x40-0x44",
@@ -191,7 +191,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_en_shell.cpp",
+            "source": "dol/common/d_actor/d_a_en_shell.cpp",
             "memoryRanges": {
                 ".text": "0x31720-0x36270",
                 ".ctors": "0x60-0x64",
@@ -202,7 +202,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_en_togezo_base.cpp",
+            "source": "dol/common/d_actor/d_a_en_togezo_base.cpp",
             "memoryRanges": {
                 ".text": "0x37450-0x3a1a0",
                 ".ctors": "0x68-0x6c",
@@ -215,7 +215,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_player_base.cpp",
+            "source": "dol/common/d_actor/d_a_player_base.cpp",
             "memoryRanges": {
                 ".text": "0x3f950-0x54c20",
                 ".ctors": "0x7c-0x80",
@@ -227,13 +227,13 @@
             }
         },
         {
-            "source": "dol/bases/d_ac_py_key.cpp",
+            "source": "dol/common/d_actor/d_a_player_key.cpp",
             "memoryRanges": {
                 ".text": "0x57850-0x58220"
             }
         },
         {
-            "source": "dol/bases/d_a_player_manager.cpp",
+            "source": "dol/common/d_actor/d_a_player_manager.cpp",
             "memoryRanges": {
                 ".text": "0x58220-0x5ac30",
                 ".ctors": "0x88-0x8c",
@@ -246,7 +246,7 @@
             }
         },
         {
-            "source": "dol/bases/d_actor.cpp",
+            "source": "dol/common/d_actor/d_actor.cpp",
             "memoryRanges": {
                 ".text": "0x5d990-0x5f940",
                 ".ctors": "0x98-0x9c",
@@ -259,7 +259,7 @@
             }
         },
         {
-            "source": "dol/bases/d_actor_state.cpp",
+            "source": "dol/common/d_actor/d_actor_state.cpp",
             "memoryRanges": {
                 ".text": "0x60830-0x618c0",
                 ".ctors": "0xa0-0xa4",
@@ -268,7 +268,7 @@
             }
         },
         {
-            "source": "dol/bases/d_actorcreate_manager.cpp",
+            "source": "dol/common/d_actor/d_actorcreate_manager.cpp",
             "memoryRanges": {
                 ".text": "0x618c0-0x628a0",
                 ".rodata": "0x16a8-0x16b8",
@@ -277,7 +277,7 @@
             }
         },
         {
-            "source": "dol/bases/d_base.cpp",
+            "source": "dol/common/d_base.cpp",
             "memoryRanges": {
                 ".text": "0x65ca0-0x65f50",
                 ".data": "0x10e18-0x10e88",
@@ -285,7 +285,7 @@
             }
         },
         {
-            "source": "dol/bases/d_base_actor.cpp",
+            "source": "dol/common/d_base_actor.cpp",
             "memoryRanges": {
                 ".text": "0x65f50-0x667c0",
                 ".ctors": "0xa8-0xac",
@@ -295,7 +295,7 @@
             }
         },
         {
-            "source": "dol/bases/d_cc.cpp",
+            "source": "dol/common/d_cc.cpp",
             "memoryRanges": {
                 ".text": "0x85a80-0x87500",
                 ".ctors": "0xc0-c4",
@@ -306,7 +306,7 @@
             }
         },
         {
-            "source": "dol/bases/d_center_save_mng.cpp",
+            "source": "dol/common/d_center_save_mng.cpp",
             "memoryRanges": {
                 ".text": "0x87500-0x87750",
                 ".ctors": "0xc4-0xc8",
@@ -314,7 +314,7 @@
             }
         },
         {
-            "source": "dol/bases/d_coin.cpp",
+            "source": "dol/common/d_coin.cpp",
             "memoryRanges": {
                 ".text": "0x87750-0x87870",
                 ".ctors": "0xc8-0xcc",
@@ -323,7 +323,7 @@
             }
         },
         {
-            "source": "dol/bases/d_cd.cpp",
+            "source": "dol/common/d_course_data.cpp",
             "memoryRanges": {
                 ".text": "0x87870-0x88540",
                 ".rodata": "0x2418-0x2450",
@@ -332,14 +332,14 @@
             }
         },
         {
-            "source": "dol/bases/d_curtain_mng.cpp",
+            "source": "dol/common/d_curtain_mng.cpp",
             "memoryRanges": {
                 ".text": "0x88540-0x885f0",
                 ".sdata2": "0xfb8-0xfc0"
             }
         },
         {
-            "source": "dol/bases/d_cyuukan.cpp",
+            "source": "dol/common/d_cyuukan.cpp",
             "memoryRanges": {
                 ".text": "0x885f0-0x88990",
                 ".data": "0x12a90-0x12aa0",
@@ -347,7 +347,7 @@
             }
         },
         {
-            "source": "dol/bases/d_dylink.cpp",
+            "source": "dol/common/d_dylink.cpp",
             "memoryRanges": {
                 ".text": "0x88ce0-0x891a0",
                 ".ctors": "0xcc-0xd0",
@@ -359,7 +359,7 @@
             }
         },
         {
-            "source": "dol/bases/d_enemy.cpp",
+            "source": "dol/common/d_enemy/d_enemy.cpp",
             "memoryRanges": {
                 ".text": "0x8e700-0x91bd0",
                 ".rodata": "0x27b0-0x27e0",
@@ -370,7 +370,7 @@
             }
         },
         {
-            "source": "dol/bases/d_enemy_boss.cpp",
+            "source": "dol/common/d_enemy/d_enemy_boss.cpp",
             "memoryRanges": {
                 ".text": "0x91bd0-0x94520",
                 ".ctors": "0xd8-0xdc",
@@ -381,7 +381,7 @@
             }
         },
         {
-            "source": "dol/bases/d_enemy_carry.cpp",
+            "source": "dol/common/d_enemy/d_enemy_carry.cpp",
             "memoryRanges": {
                 ".text": "0x98370-0x98e70",
                 ".ctors": "0xe0-0xe4",
@@ -392,7 +392,7 @@
             }
         },
         {
-            "source": "dol/bases/d_enemy_death.cpp",
+            "source": "dol/common/d_enemy/d_enemy_death.cpp",
             "memoryRanges": {
                 ".text": "0x99040-0x9c0f0",
                 ".ctors": "0xe4-0xe8",
@@ -404,7 +404,7 @@
             }
         },
         {
-            "source": "dol/bases/d_enemy_state.cpp",
+            "source": "dol/common/d_enemy/d_enemy_state.cpp",
             "memoryRanges": {
                 ".text": "0xa1620-0xa1f90",
                 ".ctors": "0xec-0xf0",
@@ -414,7 +414,7 @@
             }
         },
         {
-            "source": "dol/bases/d_lytbase.cpp",
+            "source": "dol/common/d_lytbase.cpp",
             "memoryRanges": {
                 ".text": "0xc2220-0xc33d0",
                 ".ctors": "0x11c-0x120",
@@ -426,7 +426,7 @@
             }
         },
         {
-            "source": "dol/bases/d_lyttextbox.cpp",
+            "source": "dol/common/d_lyttextbox.cpp",
             "memoryRanges": {
                 ".text": "0xc33d0-0xc3880",
                 ".sdata": "0x598-0x5a0",
@@ -435,7 +435,7 @@
             }
         },
         {
-            "source": "dol/bases/d_main.cpp",
+            "source": "dol/common/d_main.cpp",
             "memoryRanges": {
                 ".text": "0xc3880-0xc39d0",
                 ".bss": "0x82b8-0x85d0",
@@ -443,7 +443,7 @@
             }
         },
         {
-            "source": "dol/bases/d_md_actor.cpp",
+            "source": "dol/common/d_md_actor.cpp",
             "memoryRanges": {
                 ".text": "0xc7080-0xc73e0",
                 ".ctors": "0x128-0x12c",
@@ -455,7 +455,7 @@
             }
         },
         {
-            "source": "dol/bases/d_message.cpp",
+            "source": "dol/common/d_message.cpp",
             "memoryRanges": {
                 ".text": "0xc73e0-0xc7830",
                 ".ctors": "0x12c-0x130",
@@ -464,7 +464,7 @@
             }
         },
         {
-            "source": "dol/bases/d_mj2d_data.cpp",
+            "source": "dol/common/d_mj2d_data.cpp",
             "memoryRanges": {
                 ".text": "0xc7830-0xc8070",
                 ".rodata": "0x3470-0x3480",
@@ -472,15 +472,14 @@
             }
         },
         {
-            "source": "dol/bases/d_msg_res.cpp",
+            "source": "dol/common/d_msg_res.cpp",
             "memoryRanges": {
                 ".text": "0xc8070-0xc8170",
                 ".data": "0x19618-0x19628"
             }
         },
         {
-
-            "source": "dol/bases/d_multi_manager.cpp",
+            "source": "dol/common/d_multi_manager.cpp",
             "memoryRanges": {
                 ".text": "0xc8170-0xc8580",
                 ".rodata": "0x3480-0x3490",
@@ -490,8 +489,7 @@
             }
         },
         {
-
-            "source": "dol/bases/d_next.cpp",
+            "source": "dol/common/d_next.cpp",
             "memoryRanges": {
                 ".text": "0xc9560-0xc9c40",
                 ".sbss": "0x400-0x408",
@@ -499,7 +497,7 @@
             }
         },
         {
-            "source": "dol/bases/d_rail.cpp",
+            "source": "dol/common/d_rail.cpp",
             "memoryRanges": {
                 ".text": "0xd2a30-0xd30d0",
                 ".data": "0x1a9f0-0x1aa00",
@@ -507,22 +505,16 @@
             }
         },
         {
-            "source": "dol/bases/d_res_info.cpp",
+            "source": "dol/common/d_res.cpp",
             "memoryRanges": {
-                ".text": "0xd82b0-0xd88c0",
-                ".data": "0x1b1a0-0x1b1c8"
-            }
-        },
-        {
-            "source": "dol/bases/d_res.cpp",
-            "memoryRanges": {
-                ".text": "0xd88c0-0xd8ff0",
+                ".text": "0xd82b0-0xd8ff0",
+                ".data": "0x1b1a0-0x1b1c8",
                 ".sdata": "0x908-0x910",
                 ".sbss": "0x470-0x478"
             }
         },
         {
-            "source": "dol/bases/d_res_mng.cpp",
+            "source": "dol/common/d_res_mng.cpp",
             "memoryRanges": {
                 ".text": "0xd8ff0-0xd91d0",
                 ".data": "0x1b1c8-0x1b1e8",
@@ -530,7 +522,7 @@
             }
         },
         {
-            "source": "dol/bases/d_scene.cpp",
+            "source": "dol/common/d_scene.cpp",
             "memoryRanges": {
                 ".text": "0xdb320-0xdb8f0",
                 ".data": "0x1cc38-0x1cc88",
@@ -539,7 +531,7 @@
             }
         },
         {
-            "source": "dol/bases/d_system.cpp",
+            "source": "dol/common/d_system.cpp",
             "memoryRanges": {
                 ".text": "0xddf60-0xded90",
                 ".ctors": "0x150-0x154",
@@ -551,14 +543,14 @@
             }
         },
         {
-            "source": "dol/bases/d_util_frame_counter.cpp",
+            "source": "dol/common/d_util_frame_counter.cpp",
             "memoryRanges": {
                 ".text": "0xe1ac0-0xe1c90",
                 ".sdata2": "0x1cd0-0x1cd8"
             }
         },
         {
-            "source": "dol/bases/d_wm_actor.cpp",
+            "source": "dol/common/d_wm/d_wm_actor.cpp",
             "memoryRanges": {
                 ".text": "0xec0a0-0xec480",
                 ".ctors": "0x168-0x16c",
@@ -570,7 +562,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wm_csvdata.cpp",
+            "source": "dol/common/d_wm/d_wm_csvdata.cpp",
             "memoryRanges": {
                 ".text": "0xecdf0-0xef960",
                 ".ctors": "0x170-0x174",
@@ -583,7 +575,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wm_demo_actor.cpp",
+            "source": "dol/common/d_wm/d_wm_demo_actor.cpp",
             "memoryRanges": {
                 ".text": "0xef960-0xf08d0",
                 ".ctors": "0x174-0x178",
@@ -595,14 +587,14 @@
             }
         },
         {
-            "source": "dol/bases/d_wm_en_path.cpp",
+            "source": "dol/common/d_wm/d_wm_en_path.cpp",
             "memoryRanges": {
                 ".text": "0xf08d0-0xf0d90",
                 ".data": "0x1db40-0x1db50"
             }
         },
         {
-            "source": "dol/bases/d_wm_enemy.cpp",
+            "source": "dol/common/d_wm/d_wm_enemy.cpp",
             "memoryRanges": {
                 ".text": "0xf0d90-0xf2c00",
                 ".ctors": "0x178-0x17c",
@@ -615,7 +607,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wm_obj_actor.cpp",
+            "source": "dol/common/d_wm/d_wm_obj_actor.cpp",
             "memoryRanges": {
                 ".text": "0xf7170-0xf73e0",
                 ".ctors": "0x180-0x184",
@@ -627,14 +619,14 @@
             }
         },
         {
-            "source": "dol/bases/d_wm_path.cpp",
+            "source": "dol/common/d_wm/d_wm_path.cpp",
             "memoryRanges": {
                 ".text": "0xf73e0-0xf74c0",
                 ".data": "0x1de58-0x1de68"
             }
         },
         {
-            "source": "dol/bases/d_s_restart_crsin_static.cpp",
+            "source": "dol/static/d_s_restart_crsin_static.cpp",
             "memoryRanges": {
                 ".text": "0xfb160-0xfb2d0",
                 ".rodata": "0x6cf0-0x6d10",
@@ -642,7 +634,7 @@
             }
         },
         {
-            "source": "dol/bases/d_wm_bgm_sync.cpp",
+            "source": "dol/wm_support/d_wm_bgm_sync.cpp",
             "memoryRanges": {
                 ".text": "0xfc630-0xfc8a0",
                 ".ctors": "0x1a0-0x1a4",
@@ -685,7 +677,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_ice.cpp",
+            "source": "dol/bases/d_actor/d_a_ice.cpp",
             "memoryRanges": {
                 ".text": "0x114ec0-0x11cc70",
                 ".ctors": "0x1e0-0x1e4",
@@ -697,7 +689,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_iceball.cpp",
+            "source": "dol/bases/d_actor/d_a_iceball.cpp",
             "memoryRanges": {
                 ".text": "0x11cc70-0x11e5c0",
                 ".ctors": "0x1e4-0x1e8",
@@ -708,7 +700,7 @@
             }
         },
         {
-            "source": "dol/bases/d_last_actor.cpp",
+            "source": "dol/bases/d_actor/d_a_last_actor.cpp",
             "memoryRanges": {
                 ".text": "0x11e5c0-0x11e730",
                 ".data": "0x26688-0x266d8",
@@ -716,7 +708,7 @@
             }
         },
         {
-            "source": "dol/bases/d_a_player.cpp",
+            "source": "dol/bases/d_actor/d_a_player.cpp",
             "memoryRanges": {
                 ".text": "0x11fed0-0x1440b0",
                 ".ctors": "0x1e8-0x1ec",
@@ -755,33 +747,33 @@
             }
         },
         {
-            "source": "dol/sLib/s_crc.cpp",
+            "source": "dol/SStandard/core/s_crc.cpp",
             "memoryRanges": {
                 ".text": "0x158af0-0x158b00"
             }
         },
         {
-            "source": "dol/sLib/s_lib.cpp",
+            "source": "dol/SStandard/core/s_lib.cpp",
             "memoryRanges": {
                 ".text": "0x158b00-0x158fc0",
                 ".sdata2": "0x2b78-0x2b80"
             }
         },
         {
-            "source": "dol/sLib/s_Phase.cpp",
+            "source": "dol/SStandard/core/s_phase.cpp",
             "memoryRanges": {
                 ".text": "0x158fc0-0x159090"
             }
         },
         {
-            "source": "dol/sLib/s_printf.cpp",
+            "source": "dol/SStandard/core/s_printf.cpp",
             "memoryRanges": {
                 ".text": "0x159090-0x159180",
                 ".sdata": "0x1d80-0x1d88"
             }
         },
         {
-            "source": "dol/sLib/s_StateID.cpp",
+            "source": "dol/SStandard/state/s_StateID.cpp",
             "memoryRanges": {
                 ".text": "0x159180-0x159360",
                 ".ctors": "0x200-0x204",
@@ -791,28 +783,28 @@
             }
         },
         {
-            "source": "dol/sLib/s_StateMethod.cpp",
+            "source": "dol/SStandard/state/s_StateMethod.cpp",
             "memoryRanges": {
                 ".text": "0x159360-0x159650",
                 ".data": "0x2a6e8-0x2a728"
             }
         },
         {
-            "source": "dol/sLib/s_StateMethodUsr_FI.cpp",
+            "source": "dol/SStandard/state/s_StateMethodUsr_FI.cpp",
             "memoryRanges": {
                 ".text": "0x159650-0x159800",
                 ".data": "0x2a728-0x2a768"
             }
         },
         {
-            "source": "dol/cLib/c_counter.cpp",
+            "source": "dol/SComponent/c_counter.cpp",
             "memoryRanges": {
                 ".text": "0x159800-0x159810",
                 ".sbss": "0x7a8-0x7b0"
             }
         },
         {
-            "source": "dol/cLib/c_dylink.cpp",
+            "source": "dol/SComponent/c_dylink.cpp",
             "memoryRanges": {
                 ".text": "0x159810-0x15a490",
                 ".data": "0x2a768-0x2a7f0",
@@ -821,26 +813,26 @@
             }
         },
         {
-            "source": "dol/cLib/c_lib.cpp",
+            "source": "dol/SComponent/c_lib.cpp",
             "memoryRanges": {
                 ".text": "0x15a490-0x15a8d0",
                 ".sdata2": "0x2b80-0x2b88"
             }
         },
         {
-            "source": "dol/cLib/c_line.cpp",
+            "source": "dol/SComponent/c_line.cpp",
             "memoryRanges": {
                 ".text": "0x15a8d0-0x15aa20"
             }
         },
         {
-            "source": "dol/cLib/c_m3d.cpp",
+            "source": "dol/SComponent/c_m3d.cpp",
             "memoryRanges": {
                 ".text": "0x15aa20-0x15aae0"
             }
         },
         {
-            "source": "dol/cLib/c_math.cpp",
+            "source": "dol/SComponent/c_math.cpp",
             "memoryRanges": {
                 ".text": "0x15aae0-0x15ae20",
                 ".ctors": "0x204-0x208",
@@ -850,7 +842,7 @@
             }
         },
         {
-            "source": "dol/cLib/c_random.cpp",
+            "source": "dol/SComponent/c_random.cpp",
             "memoryRanges": {
                 ".text": "0x15ae20-0x15aef0",
                 ".sdata": "0x1dc0-0x1dc8",
@@ -858,25 +850,25 @@
             }
         },
         {
-            "source": "dol/cLib/c_tree.cpp",
+            "source": "dol/SComponent/c_tree.cpp",
             "memoryRanges": {
                 ".text": "0x15aef0-0x15b100"
             }
         },
         {
-            "source": "dol/cLib/c_owner_set.cpp",
+            "source": "dol/SComponent/c_owner_set.cpp",
             "memoryRanges": {
                 ".text": "0x15b100-0x15b2e0"
             }
         },
         {
-            "source": "dol/framework/f_arc_load.cpp",
+            "source": "dol/SFramework/f_arc_load.cpp",
             "memoryRanges": {
                 ".text": "0x15b2e0-0x15b490"
             }
         },
         {
-            "source": "dol/framework/f_base.cpp",
+            "source": "dol/SFramework/f_base.cpp",
             "memoryRanges": {
                 ".text": "0x15b490-0x15c500",
                 ".data": "0x2aff8-0x2b108",
@@ -885,13 +877,13 @@
             }
         },
         {
-            "source": "dol/framework/f_line.cpp",
+            "source": "dol/SFramework/f_line.cpp",
             "memoryRanges": {
                 ".text": "0x15c500-0x15c6b0"
             }
         },
         {
-            "source": "dol/framework/f_manager.cpp",
+            "source": "dol/SFramework/f_manager.cpp",
             "memoryRanges": {
                 ".text": "0x15c6b0-0x15c9c0",
                 ".ctors": "0x208-0x20c",
@@ -902,19 +894,19 @@
             }
         },
         {
-            "source": "dol/framework/f_profile.cpp",
+            "source": "dol/SFramework/f_profile.cpp",
             "memoryRanges": {
                 ".sbss": "0x7f8-0x800"
             }
         },
         {
-            "source": "dol/framework/f_tree.cpp",
+            "source": "dol/SFramework/f_tree.cpp",
             "memoryRanges": {
                 ".text": "0x15c9c0-0x15cb30"
             }
         },
         {
-            "source": "dol/mLib/m_2d.cpp",
+            "source": "dol/SMachine/m_2d.cpp",
             "memoryRanges": {
                 ".text": "0x15cb30-0x15deb0",
                 ".data": "0x2b148-0x2b1c0",
@@ -925,7 +917,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d.cpp",
+            "source": "dol/SMachine/m_3d.cpp",
             "memoryRanges": {
                 ".text": "0x15deb0-0x15ea90",
                 ".sbss": "0x808-0x820",
@@ -933,20 +925,20 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_anmChr.cpp",
+            "source": "dol/SMachine/m_3d_anmChr.cpp",
             "memoryRanges": {
                 ".text": "0x15ea90-0x15eee0",
                 ".sdata2": "0x2bd8-0x2be8"
             }
         },
         {
-            "source": "dol/mLib/m_3d_anmChrBlend.cpp",
+            "source": "dol/SMachine/m_3d_anmChrBlend.cpp",
             "memoryRanges": {
                 ".text": "0x15eee0-0x15f1e0"
             }
         },
         {
-            "source": "dol/mLib/m_3d_anmMatClr.cpp",
+            "source": "dol/SMachine/m_3d_anmMatClr.cpp",
             "memoryRanges": {
                 ".text": "0x15f1e0-0x15fde0",
                 ".data": "0x2b1c0-0x2b1f0",
@@ -954,7 +946,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_anmTexPat.cpp",
+            "source": "dol/SMachine/m_3d_anmTexPat.cpp",
             "memoryRanges": {
                 ".text": "0x15fde0-0x1609c0",
                 ".data": "0x2b1f0-0x2b220",
@@ -962,7 +954,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_anmTexSrt.cpp",
+            "source": "dol/SMachine/m_3d_anmTexSrt.cpp",
             "memoryRanges": {
                 ".text": "0x1609c0-0x161600",
                 ".data": "0x2b220-0x2b250",
@@ -970,14 +962,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_anmVis.cpp",
+            "source": "dol/SMachine/m_3d_anmVis.cpp",
             "memoryRanges": {
                 ".text": "0x161600-0x161880",
                 ".sdata2": "0x2c18-0x2c28"
             }
         },
         {
-            "source": "dol/mLib/m_3d_banm.cpp",
+            "source": "dol/SMachine/m_3d_banm.cpp",
             "memoryRanges": {
                 ".text": "0x161880-0x161ac0",
                 ".data": "0x2b250-0x2b298",
@@ -985,14 +977,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_bmdl.cpp",
+            "source": "dol/SMachine/m_3d_bmdl.cpp",
             "memoryRanges": {
                 ".text": "0x161ac0-0x162500",
                 ".data": "0x2b298-0x2b2b8"
             }
         },
         {
-            "source": "dol/mLib/m_3d_calcRatio.cpp",
+            "source": "dol/SMachine/m_3d_calcRatio.cpp",
             "memoryRanges": {
                 ".text": "0x162500-0x1626d0",
                 ".data": "0x2b2b8-0x2b2c8",
@@ -1000,7 +992,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_fanm.cpp",
+            "source": "dol/SMachine/m_3d_fanm.cpp",
             "memoryRanges": {
                 ".text": "0x1626d0-0x162be0",
                 ".data": "0x2b2c8-0x2b2e0",
@@ -1008,14 +1000,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_capture.cpp",
+            "source": "dol/SMachine/m_3d_filter.cpp",
             "memoryRanges": {
                 ".text": "0x162be0-0x162f20",
                 ".sdata2": "0x2c40-0x2c48"
             }
         },
         {
-            "source": "dol/mLib/m_3d_mdl.cpp",
+            "source": "dol/SMachine/m_3d_mdl.cpp",
             "memoryRanges": {
                 ".text": "0x162f20-0x1639d0",
                 ".data": "0x2b2e0-0x2b318",
@@ -1023,21 +1015,21 @@
             }
         },
         {
-            "source": "dol/mLib/m_3d_scnLeaf.cpp",
+            "source": "dol/SMachine/m_3d_scnLeaf.cpp",
             "memoryRanges": {
                 ".text": "0x1639d0-0x163cb0",
                 ".data": "0x2b318-0x2b330"
             }
         },
         {
-            "source": "dol/mLib/m_3d_smdl.cpp",
+            "source": "dol/SMachine/m_3d_smdl.cpp",
             "memoryRanges": {
                 ".text": "0x163cb0-0x163e20",
                 ".data": "0x2b330-0x2b350"
             }
         },
         {
-            "source": "dol/mLib/m_allocator.cpp",
+            "source": "dol/SMachine/m_allocator.cpp",
             "memoryRanges": {
                 ".text": "0x163e20-0x1643e0",
                 ".data": "0x2b350-0x2b3a8",
@@ -1046,7 +1038,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_angle.cpp",
+            "source": "dol/SMachine/m_angle.cpp",
             "memoryRanges": {
                 ".text": "0x1643e0-0x164430",
                 ".ctors": "0x20c-0x210",
@@ -1054,14 +1046,14 @@
             }
         },
         {
-            "source": "dol/mLib/m_color.cpp",
+            "source": "dol/SMachine/m_color.cpp",
             "memoryRanges": {
                 ".text": "0x164430-0x164550",
                 ".sdata2": "0x2c60-0x2c70"
             }
         },
         {
-            "source": "dol/mLib/m_color_fader.cpp",
+            "source": "dol/SMachine/m_color_fader.cpp",
             "memoryRanges": {
                 ".text": "0x164550-0x164910",
                 ".data": "0x2b3a8-0x2b3d0",
@@ -1069,34 +1061,34 @@
             }
         },
         {
-            "source": "dol/mLib/m_fader.cpp",
+            "source": "dol/SMachine/m_fader.cpp",
             "memoryRanges": {
                 ".text": "0x167460-0x1675c0",
                 ".sbss": "0x880-0x888"
             }
         },
         {
-            "source": "dol/mLib/m_fader_base.cpp",
+            "source": "dol/SMachine/m_fader_base.cpp",
             "memoryRanges": {
                 ".text": "0x1675c0-0x1677c0",
                 ".data": "0x2b780-0x2b7a8"
             }
         },
         {
-            "source": "dol/mLib/m_frustum.cpp",
+            "source": "dol/SMachine/m_frustum.cpp",
             "memoryRanges": {
                 ".text": "0x1677c0-0x167e70",
                 ".sdata2": "0x2c90-0x2ca0"
             }
         },
         {
-            "source": "dol/mLib/m_heap_base.cpp",
+            "source": "dol/SMachine/m_heap_base.cpp",
             "memoryRanges": {
                 ".text": "0x167e70-0x1682b0"
             }
         },
         {
-            "source": "dol/mLib/m_heap_game.cpp",
+            "source": "dol/SMachine/m_heap_game.cpp",
             "memoryRanges": {
                 ".text": "0x1682b0-0x168560",
                 ".rodata": "0x7d60-0x7d70",
@@ -1107,7 +1099,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_mtx.cpp",
+            "source": "dol/SMachine/m_mtx.cpp",
             "memoryRanges": {
                 ".text": "0x168560-0x168bb0",
                 ".ctors": "0x218-0x21c",
@@ -1116,7 +1108,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_vec.cpp",
+            "source": "dol/SMachine/m_vec.cpp",
             "memoryRanges": {
                 ".text": "0x16a340-0x16a610",
                 ".ctors": "0x220-0x224",
@@ -1125,7 +1117,7 @@
             }
         },
         {
-            "source": "dol/mLib/m_wipe_fader.cpp",
+            "source": "dol/SMachine/m_wipe_fader.cpp",
             "memoryRanges": {
                 ".text": "0x16a610-0x16ad80",
                 ".data": "0x2b8d0-0x2b900",

@@ -1,6 +1,6 @@
 #pragma once
-#include <game/bases/d_scene.hpp>
-#include <game/bases/d_info.hpp>
+#include <game/common/d_scene.hpp>
+#include <game/common/d_info.hpp>
 
 /**
  * @brief This scene is used to "restart" levels.

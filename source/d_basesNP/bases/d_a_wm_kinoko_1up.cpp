@@ -1,5 +1,5 @@
-#include <game/bases/d_a_wm_kinoko_1up.hpp>
-#include <game/bases/d_wm_lib.hpp>
+#include <game/bases/d_actor/d_a_wm_kinoko_1up.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
 
 ACTOR_PROFILE(WM_KINOKO_1UP, daWmKinoko1Up_c, 0);
 

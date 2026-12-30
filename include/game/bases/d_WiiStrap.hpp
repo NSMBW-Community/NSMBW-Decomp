@@ -1,7 +1,7 @@
 #pragma once
 
-#include <game/bases/d_base.hpp>
-#include <game/bases/d_lytbase.hpp>
+#include <game/common/d_base.hpp>
+#include <game/common/d_lytbase.hpp>
 
 /// @brief Displays the Wii Strap safety warning screen.
 /// @details Loops between the two images that show the safety warning and how to put on the strap.

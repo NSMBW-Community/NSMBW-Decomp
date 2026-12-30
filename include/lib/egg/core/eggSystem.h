@@ -1,5 +1,5 @@
 #pragma once
-#include <game/mLib/m_heap.hpp>
+#include <game/SMachine/m_heap.hpp>
 #include <lib/egg/core/eggAsyncDisplay.h>
 #include <lib/egg/core/eggController.h>
 #include <lib/egg/core/eggDvdFile.h>

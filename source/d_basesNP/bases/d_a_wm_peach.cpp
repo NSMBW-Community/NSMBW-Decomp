@@ -1,7 +1,7 @@
-#include <game/bases/d_a_wm_peach.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/bases/d_cs_seq_manager.hpp>
-#include <game/bases/d_wm_lib.hpp>
+#include <game/bases/d_actor/d_a_wm_peach.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/wm_support/d_cs_seq_mng.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
 
 const char *daWmPeach_c::smc_resAnmNames[ANIM_COUNT] = {
     "fly_wmap_B1",

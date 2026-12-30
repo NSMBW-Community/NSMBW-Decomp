@@ -1,8 +1,8 @@
-#include <game/bases/d_cs_seq_manager.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/bases/d_w_camera.hpp>
-#include <game/bases/d_wm_lib.hpp>
-#include <game/bases/d_a_wm_cloud.hpp>
+#include <game/wm_support/d_cs_seq_mng.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/wm_support/d_world_camera.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
+#include <game/bases/d_actor/d_a_wm_cloud.hpp>
 
 const char *daWmCloud_c::sGroupNodeNames[] = {
     "group01",

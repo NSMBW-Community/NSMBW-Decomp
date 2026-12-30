@@ -1,9 +1,9 @@
-#include <game/bases/d_a_wm_small_cloud.hpp>
-#include <game/bases/d_a_wm_map.hpp>
-#include <game/bases/d_cs_seq_manager.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/bases/d_s_world_map_static.hpp>
-#include <game/bases/d_wm_lib.hpp>
+#include <game/bases/d_actor/d_a_wm_small_cloud.hpp>
+#include <game/bases/d_actor/d_a_wm_map.hpp>
+#include <game/wm_support/d_cs_seq_mng.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/bases/d_s_world_map.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
 #include <MSL/cstdio>
 
 ACTOR_PROFILE(WM_SMALLCLOUD, daWmSmallCloud_c, 0);
