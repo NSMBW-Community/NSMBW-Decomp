@@ -13,17 +13,21 @@ void fArcLoad_c::arcListDelete() {
     }
 }
 
-int fArcLoad_c::arcListLoad(int loadMany) {
+int fArcLoad_c::arcListLoad(BOOL loadAll) {
     if (mpArcList == nullptr || mStatus == STATUS_LOADED) {
         return STATUS_LOADED;
     }
 
     while (mpArcList[mCount] != nullptr) {
         mStatus = loadArc(mpArcList[mCount]);
-        if (mStatus != STATUS_LOADED) break;
+        if (mStatus != STATUS_LOADED) {
+            break;
+        }
         mCount++;
         mUnknown = 0;
-        if (loadMany == 0) break;
+        if (!loadAll) {
+            break;
+        }
     }
 
     return mStatus;
@@ -31,7 +35,7 @@ int fArcLoad_c::arcListLoad(int loadMany) {
 
 bool fArcLoad_c::checkDelete() {
     if (mStatus == STATUS_LOADING) {
-        mStatus = arcListLoad(0);
+        mStatus = arcListLoad(FALSE);
     }
 
     if (mStatus == STATUS_LOADING) {

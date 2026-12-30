@@ -12,6 +12,11 @@ public:
 
     enum ESnd_GameFx {};
 
+    enum ESnd_Scene {
+        SCENE_0,
+        SCENE_1
+    };
+
     void startMiss();
     void moveMissFin();
     void onGameStateBit(ESnd_GameState bit);

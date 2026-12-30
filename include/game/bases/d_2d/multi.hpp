@@ -6,39 +6,38 @@
 
 namespace d2d {
 
-/// @brief Stores clipping settings for a layout.
-/// @unofficial
-struct ScissorMask {
-    ScissorMask() {}
-    ScissorMask(const mVec2_c &pos, const mVec2_c &size) : mPos(pos), mSize(size) {
-        mEnabled = true;
-    }
-    void setPos(const mVec2_c &pos) { mPos = pos; }
-    void setSize(const mVec2_c &size) { mSize = size; }
-    void set(const mVec2_c &pos, const mVec2_c &size) {
-        mPos = pos;
-        mSize = size;
-    }
-    void enable() { mEnabled = true; }
-
-    ScissorMask &operator=(const ScissorMask &other) {
-        mPos = other.mPos;
-        mSize = other.mSize;
-        mEnabled = other.mEnabled;
-        return *this;
-    }
-
-    mVec2_c mPos;
-    mVec2_c mSize;
-    bool mEnabled;
-};
-
 /// @brief A base 2D layout class.
 class Multi_c : public m2d::Base_c {
 public:
+    /// @brief Stores clipping settings for a layout.
+    struct Scissor_s {
+        Scissor_s() {}
+        Scissor_s(const mVec2_c &pos, const mVec2_c &size) : mPos(pos), mSize(size) {
+            mEnabled = true;
+        }
+        void setPos(const mVec2_c &pos) { mPos = pos; }
+        void setSize(const mVec2_c &size) { mSize = size; }
+        void set(const mVec2_c &pos, const mVec2_c &size) {
+            mPos = pos;
+            mSize = size;
+        }
+        void enable() { mEnabled = true; }
+
+        Scissor_s &operator=(const Scissor_s &other) {
+            mPos = other.mPos;
+            mSize = other.mSize;
+            mEnabled = other.mEnabled;
+            return *this;
+        }
+
+        mVec2_c mPos;
+        mVec2_c mSize;
+        bool mEnabled;
+    };
+
     Multi_c(); ///< Creates a layout.
     virtual ~Multi_c(); ///< Destroys the layout.
-    virtual void draw(); ///< Draws the layout.
+    virtual void draw() override; ///< Draws the layout.
     virtual void calc(); ///< Applies the view matrix.
 
     /// @brief Builds the layout from a binary layout file.
@@ -64,7 +63,7 @@ public:
     ResAccMult_c *mpResAccessor; ///< The resource accessor for the layout.
     mVec2_c mPos; ///< The position of the layout.
 
-    ScissorMask mScissorMask; ///< The scissor mask for the layout.
+    Scissor_s mScissorMask; ///< The scissor mask for the layout.
 
 private:
     u32 mFlags; ///< The flags for the layout.

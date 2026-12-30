@@ -25,34 +25,7 @@ public:
          * @param path The path to the current resource.
          * @return The resource data.
          */
-        virtual void *execute(void *data, ulong folderSig, const char* path) = 0;
-    };
-
-    /// @brief A callback class for EGG::Archive::searchInside.
-    /// @unofficial
-    class searchCallback_c {
-    public:
-        /// @brief Constructs a new searchCallback_c.
-        searchCallback_c(callback_c *callback, u8 **files, int numFiles, int fileIdx, u32 folderSig) :
-            mpCallback(callback),
-            mpFiles(files),
-            mNumFiles(numFiles),
-            mFileIdx(fileIdx),
-            mFolderSig(folderSig) {
-        }
-
-        /// @brief The callback function.
-        static void callback(void *cbInfo, void *file, const ARCDirEntry *dirEntry, const char *path);
-
-    private:
-        /// @brief The internal callback function.
-        void callback(void *file, const ARCDirEntry *dirEntry, const char *path);
-
-        callback_c *mpCallback; ///< The file processing callback.
-        u8 **mpFiles; ///< An array of pointers to the data of each loaded resource.
-        int mNumFiles; ///< The number of files in #mpFiles.
-        unsigned int mFileIdx; ///< The index of the current file in #mpFiles.
-        u32 mFolderSig; ///< The first 4 characters of the current folder.
+        virtual void *execute(void *data, u32 folderSig, const char *path) = 0;
     };
 
     /// @brief An archive holder.
@@ -179,7 +152,7 @@ public:
      * @param size A pointer where the size of the resource will be written to.
      * @return The resource file.
      */
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, unsigned long *size) const;
+    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, u32 *size) const;
 
     /**
      * @brief Gets a resource which may optionally be compressed.
@@ -194,15 +167,15 @@ public:
      * @p nullptr . See CXCompressionType.
      * @return The compressed resource file.
      */
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, unsigned long *size, int *compressionType) const;
+    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, u32 *size, int *compressionType) const;
 
     /// @brief Gets a resource without logging a message if the resource is not found.
     /// @see getRes(const char*, const char*) const
     nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath) const;
 
     /// @brief Gets a resource without logging a message if the resource is not found.
-    /// @see getRes(const char*, const char*, unsigned long*) const
-    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath, unsigned long *size) const;
+    /// @see getRes(const char*, const char*, u32*) const
+    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath, u32 *size) const;
 
     /// @brief Attempts to load the resources of an archive that has finished loading since the last call to this function. The callback is executed on all files and folders.
     /// @return Whether such an archive was found.
@@ -245,4 +218,30 @@ private:
     /// @brief The callback for when an archive is scheduled for loading.
     /// @unused
     static void (*mSetCallback)(const char *arcName, EGG::Heap *heap);
+};
+
+/// @brief A callback class for EGG::Archive::searchInside.
+class SearchInsideCallback_c {
+public:
+    /// @brief Constructs a new SearchInsideCallback_c.
+    SearchInsideCallback_c(dRes_c::callback_c *callback, u8 **files, int numFiles, int fileIdx, u32 folderSig) :
+        mpCallback(callback),
+        mpFiles(files),
+        mNumFiles(numFiles),
+        mFileIdx(fileIdx),
+        mFolderSig(folderSig) {
+    }
+
+    /// @brief The callback function.
+    static void staticCallback(void *cbInfo, void *file, const ARCDirEntry *dirEntry, const char *path);
+
+private:
+    /// @brief The internal callback function.
+    void callback(void *file, const ARCDirEntry *dirEntry, const char *path);
+
+    dRes_c::callback_c *mpCallback; ///< The file processing callback.
+    u8 **mpFiles; ///< An array of pointers to the data of each loaded resource.
+    int mNumFiles; ///< The number of files in #mpFiles.
+    u32 mFileIdx; ///< The index of the current file in #mpFiles.
+    u32 mFolderSig; ///< The first 4 characters of the current folder.
 };

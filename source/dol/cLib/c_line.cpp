@@ -4,8 +4,9 @@
 bool cLineMg_c::insertLineNode(cLineNd_c *node, cLineNd_c *prevNode) {
 
     // If no previous node is given, prepend the new node
-    if (prevNode == nullptr)
+    if (prevNode == nullptr) {
         return addTopLineNode(node);
+    }
 
     if (node != nullptr) {
         node->mpNext = prevNode->mpNext;

@@ -47,32 +47,33 @@ char *dProf_getName(ProfileName profName);
 /// @ingroup profile
 namespace fProf {
 
-    /// @addtogroup profile
-    /// @{
+/// @addtogroup profile
+/// @{
 
-    /// @brief A set of basic information needed to construct a generic base.
-    struct fBaseProfile_c {
-        void *(*mpClassInit)(); ///< The constructor function.
-        u16 mExecuteOrder; ///< The execution priority of the base. Lower values mean higher priority.
-        u16 mDrawOrder; ///< The draw priority of the base. Lower values mean higher priority.
-    };
+/// @brief A set of basic information needed to construct a generic base.
+struct fBaseProfile_c {
+    void *(*mpClassInit)(); ///< The constructor function.
+    u16 mExecuteOrder; ///< The execution priority of the base. Lower values mean higher priority.
+    u16 mDrawOrder; ///< The draw priority of the base. Lower values mean higher priority.
+};
 
-    /// @brief A set of basic information needed to construct an actor base.
-    struct fActorProfile_c {
-        void *(*mpClassInit)(); ///< The constructor function.
-        u16 mExecuteOrder; ///< The execution priority of the base. Lower values mean higher priority.
-        u16 mDrawOrder; ///< The draw priority of the base. Lower values mean higher priority.
+/// @brief A set of basic information needed to construct an actor base.
+struct fActorProfile_c {
+    void *(*mpClassInit)(); ///< The constructor function.
+    u16 mExecuteOrder; ///< The execution priority of the base. Lower values mean higher priority.
+    u16 mDrawOrder; ///< The draw priority of the base. Lower values mean higher priority.
 
         /// @brief Various actor-related properties.
         /// @details These properties will be copied @ref dBaseActor_c::mActorProperties "into the actor"
         /// when it is constructed; this grants easy access to the properties and allows individual actor
         /// configuration.
         /// @todo Document the bitfield.
-        u32 mActorProperties;
-    };
-
-    /// @}
+    u32 mActorProperties;
 };
+
+/// @}
+
+} // namespace fProf
 
 /// @brief A manager for the profile list.
 /// @ingroup framework

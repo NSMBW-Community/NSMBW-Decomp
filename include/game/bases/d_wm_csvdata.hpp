@@ -22,8 +22,7 @@
 /// @ingroup bases
 class dCsvData_c {
 public:
-    /// @unofficial
-    enum PointFlag_e {
+    enum Flag1_e {
         POINT_URA = BIT_FLAG(0),
         POINT_STOP = BIT_FLAG(1),
         POINT_LINK1 = BIT_FLAG(2),
@@ -57,8 +56,7 @@ public:
         POINT_SCROLL_A = BIT_FLAG(31)
     };
 
-    /// @unofficial
-    enum EnemyFlag_e {
+    enum Flag2_e {
         ENEMY_KURIBO1 = BIT_FLAG(1),
         ENEMY_KURIBO2 = BIT_FLAG(2),
         ENEMY_PUKU1 = BIT_FLAG(3),
@@ -113,9 +111,9 @@ public:
         char mFlagDataSecret[MAX_FLAG_DATA_COUNT][MAX_FLAG_DATA_LEN]; ///< The point flag data for the secret exit.
         int mFlagDataNumRegular; ///< The number of entries in mFlagDataRegular.
         int mFlagDataNumSecret; ///< The number of entries in mFlagDataSecret.
-        u32 mFlags; ///< A bitfield of PointFlag_e values.
-        u8 mParam; ///< A parameter value for the point. @decompnote{Seems to only be used for "anchor[0-9]" / "anchor[xy][0-9]" points}.
-        u32 mFlagsEnemy; ///< A bitfield of EnemyFlag_e values.
+        u32 mFlags; ///< A bitfield of Flag1_e values.
+        u8 mParam; ///< A parameter value for the point. @decompnote{Seems to only be used for <tt>anchor[0-9]</tt> / <tt>anchor[xy][0-9]</tt> points.}
+        u32 mFlagsEnemy; ///< A bitfield of Flag2_e values.
         u8 m_1bc;
     };
 
@@ -166,8 +164,8 @@ public:
     int GetOpenPointNum(bool regularExit, int idx) const; ///< Returns the number of points that are opened from a regular or secret exit from this point.
     const char *GetOpenRouteName(bool regularExit, int idx, int openRouteIdx) const; ///< Returns the name of a route that is opened from a regular or secret exit from this point.
     int GetOpenRouteNum(bool regularExit, int idx) const; ///< Returns the number of routes that are opened from a regular or secret exit from this point.
-    u32 GetPointFlags(int idx, PointFlag_e flags) const; ///< Returns the flags ANDed with @p flags. @unofficial
-    u32 GetEnemyPointFlags(int idx, EnemyFlag_e flags) const; ///< Returns the enemy flags ANDed with @p flags. @unofficial
+    u32 CheckPointFlag(int idx, Flag1_e flags); ///< Returns the flags ANDed with @p flags.
+    u32 CheckPointFlag2(int idx, Flag2_e flags); ///< Returns the enemy flags ANDed with @p flags.
     u32 GetPointParam(int idx); ///< Returns the parameter value for this point.
 
     const char *GetRouteName(int idx); ///< Returns the name of a route at the specified index.
@@ -187,11 +185,10 @@ public:
     /// @param maxLevel The maximum depth of the search.
     /// @param resetLevel Whether to reset the search depth counter. Should be true for the initial call and false for recursive calls.
     /// @return True if a path was found, false otherwise.
-    /// @unofficial
-    bool findSubRoutesForRoute(const char *startPointName, const char *endPointName, Route_s *route, int maxLevel, bool resetLevel = true);
+    bool countMinRouteNodeNum(const char *startPointName, const char *endPointName, Route_s *route, int maxLevel, bool resetLevel = true);
 
     /// @brief Searches the subroute graph for a path between two points and appends the child points to @p route.
-    /// @details This function assumes the length of the path has already been determined with findSubRoutesForRoute.
+    /// @details This function assumes the length of the path has already been determined with countMinRouteNodeNum.
     /// @param startPointName The name of the starting point.
     /// @param endPointName The name of the ending point.
     /// @param route The route to write the points to.

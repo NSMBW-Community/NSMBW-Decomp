@@ -2,16 +2,21 @@
 
 #include <game/bases/d_actor_state.hpp>
 #include <game/bases/d_enemy_boss.hpp>
-#include <game/sLib/s_GlobalData.hpp>
+#include <game/mLib/m_adj_value.hpp>
 
-/// @brief Base class for boss battle cutscene managers.
+/// @brief The configuration for daBossDemo_c.
+/// @ingroup bases
+class daBossDemoAdjMembers_c {
+public:
+    bool mForceOtehonClear;
+};
+
+/// @brief The base class for boss battle cutscene managers.
 /// @statetable
 /// @ingroup bases
 class daBossDemo_c : public dActorState_c {
 public:
-    struct GlobalData_t {
-        bool mForceOtehonClear;
-    };
+    SET_GLOBAL_DATA(daBossDemoAdjMembers_c);
 
     daBossDemo_c() : dActorState_c() {} ///< @copydoc dActorState_c::dActorState_c
     ~daBossDemo_c() {} ///< @copydoc dActorState_c::~dActorState_c
@@ -49,7 +54,7 @@ public:
     void setMultiCourseClear(); ///< Marks the course as cleared.
     bool checkStartRetry(bool b); ///< Returns whether to show the "Want to try without Super Guide?" prompt.
 
-    bool isOtehonClear(); ///< Returns whether this course was only cleared by the Super Guide. @unofficial
+    bool isRechallengeSequenceStart() const; ///< Returns whether the popup to retry the level after the boss battle should appear.
 
     u32 m_3d0;
     BOOL mBattleEnd; ///< Whether the boss battle has ended.

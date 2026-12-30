@@ -38,7 +38,7 @@ u8 dActor_c::m_tmpCtLayerNo;
 const u8 l_Ami_Line[] = { 1, 2 };
 const float l_Ami_Zpos[] = { 1500.0f, -2500.0f };
 
-u8* dActor_c::m_read_p_keep;
+u8 *dActor_c::m_read_p_keep;
 u8 dActor_c::m_flag_keep[2];
 u64 dActor_c::m_flagbit_keep;
 u8 dActor_c::m_mbgchoice_keep;
@@ -46,7 +46,7 @@ u8 dActor_c::m_mbgchoice_keep;
 dActor_c::dActor_c() :
     m_00(0), mCarryFukidashiPlayerNo(-1), m_17(0), m_1b(1.0f),
     mVisibleAreaSize(0.0f, 0.0f), mVisibleAreaOffset(0.0f, 0.0f),
-    mMaxBound(0.0f, 0.0f, 0.0f, 0.0f),
+    mCullLimit(0.0f, 0.0f), mCullAreaLimit(0.0f, 0.0f),
     mpSpawnFlags(nullptr), mpDeleteVal(nullptr),
     mEatenByID(BASE_ID_NULL), mEatBehavior(EAT_TYPE_DRINK),
     mAttentionMode(0), mPlayerNo(-1),
@@ -55,8 +55,8 @@ dActor_c::dActor_c() :
     setKind(STAGE_ACTOR_GENERIC);
     mExecStopMask = BIT_FLAG(STAGE_ACTOR_GENERIC);
 
-    setDefaultMaxBound();
-    mDestroyBound = sRangeDataF(256.0f, 256.0f, 80.0f, 80.0f);
+    setDefaultCullLimits();
+    mDestroyBound = dLib_CullLimit(256.0f, 256.0f, 80.0f, 80.0f);
 
     dCdFile_c *file = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
     mAreaNo = file->getAreaNo(&mPos);
@@ -163,12 +163,12 @@ void dActor_c::setTmpCtData(u8 layer) {
     return;
 }
 
-dActor_c *dActor_c::construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
+dActor_c *dActor_c::construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
     setTmpCtData(layer);
     return (dActor_c *) dBaseActor_c::construct(profName, param, position, rotation);
 }
 
-dActor_c *dActor_c::construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
+dActor_c *dActor_c::construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer) {
     setTmpCtData(layer);
     return (dActor_c *) dBaseActor_c::construct(profName, parent, param, position, rotation);
 }
@@ -199,7 +199,7 @@ dAcPy_c *dActor_c::searchNearPlayer_Main(mVec2_c &delta, const mVec2_c &pos) {
 dAcPy_c *dActor_c::searchNearPlayerNormal(mVec2_c &delta, const mVec2_c &pos) {
     dAcPy_c *closestPlayer = nullptr;
     float closestDist = 1e9;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *player = daPyMng_c::getPlayer(i);
         if (player == nullptr || !daPyMng_c::checkPlayer(i)) {
             continue;
@@ -229,7 +229,7 @@ dAcPy_c *dActor_c::searchNearPlayerLoop(mVec2_c &delta, const mVec2_c &pos) {
     float closestDist = 1e9;
 
     dAcPy_c *player;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         if ((player = daPyMng_c::getPlayer(i)) == nullptr || !daPyMng_c::checkPlayer(i)) {
             continue;
         }
@@ -309,7 +309,7 @@ void dActor_c::setLoopFunc(int loopType) {
 }
 
 bool dActor_c::checkAreaNo() {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dActor_c *player = daPyMng_c::getPlayer(i);
         if (player != nullptr && player->mAreaNo == mAreaNo) {
             return true;
@@ -375,35 +375,32 @@ void dActor_c::deleteActor(u8 deleteForever) {
     }
 }
 
-bool dActor_c::areaCullCheck(const mVec3_c &pos, const sRangeDataF &bound, u8 areaID) const {
+bool dActor_c::ActorScrOutAreaCheck(const mVec3_c &pos, const dLib_CullInfo_c &bound, u8 areaID) {
     dCdFile_c *course = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile);
     sAreaData *area = course->getAreaDataP(areaID, nullptr);
     if (area == nullptr) {
         return true;
     }
 
-    // [Probably some more inlining going on here]
-    mVec2_c b;
-    mVec2_c bt;
-    bt.x = pos.x + bound.mOffset.x - bound.mSize.x;
-    bt.y = pos.y + bound.mOffset.y + bound.mSize.y;
-    b.set(bt.x, bt.y);
+    mVec2_c areaPos;
+    mVec2_c leftTop;
+    leftTop.x = pos.x + bound.mOffsetX - bound.mSizeX;
+    leftTop.y = pos.y + bound.mOffsetY + bound.mSizeY;
+    areaPos.x = leftTop.x - area->mRangeData.mX;
+    areaPos.y = leftTop.y + area->mRangeData.mY;
 
-    b.x -= area->mRangeData.mX;
-    b.y += area->mRangeData.mY;
+    mVec2_c boundSize;
+    boundSize.x = 2.0f * bound.mSizeX;
+    boundSize.y = 2.0f * bound.mSizeY;
 
-    mVec2_c doubleBoundSize = bound.getSize();
-    doubleBoundSize.x = 2.0f * doubleBoundSize.x;
-    doubleBoundSize.y = 2.0f * doubleBoundSize.y;
-
-    mVec2_c maxBoundSize = mMaxBound.getSize();
+    mVec2_c limit(mCullAreaLimit.x, mCullAreaLimit.y);
 
     if (!(course->mpOptions->mFlags & sOptionData::WRAP_AROUND_EDGES)) {
-        if (b.x + doubleBoundSize.x < -maxBoundSize.x || b.x > area->mRangeData.mWidth + maxBoundSize.x) {
+        if (areaPos.x + boundSize.x < -limit.x || areaPos.x > area->mRangeData.mWidth + limit.x) {
             return true;
         }
     }
-    if (b.y - doubleBoundSize.y > maxBoundSize.y || b.y < -(area->mRangeData.mHeight + maxBoundSize.y)) {
+    if (areaPos.y - boundSize.y > limit.y || areaPos.y < -(area->mRangeData.mHeight + limit.y)) {
         return true;
     }
 
@@ -419,17 +416,18 @@ bool dActor_c::ActorScrOutCheck(u16 flags) {
         return false;
     }
 
-    sRangeDataF visibleBound;
-    visibleBound.mOffset.x = mVisibleAreaOffset.x;
-    visibleBound.mOffset.y = mVisibleAreaOffset.y;
-    visibleBound.mSize.x = mVisibleAreaSize.x * 0.5f;
-    visibleBound.mSize.y = mVisibleAreaSize.y * 0.5f;
+    dLib_CullInfo_c visibleBound = {
+        mVisibleAreaOffset.x,
+        mVisibleAreaOffset.y,
+        mVisibleAreaSize.x * 0.5f,
+        mVisibleAreaSize.y * 0.5f
+    };
 
     bool outOfScreen = false;
-    if (areaCullCheck(mPos, visibleBound, mAreaNo)) {
+    if (ActorScrOutAreaCheck(mPos, visibleBound, mAreaNo)) {
         outOfScreen = true;
     } else if (!(flags & SKIP_SCREEN_CHECK)) {
-        if (screenCullCheck(mPos, visibleBound, getDestroyBound(), mAreaNo)) {
+        if (dCull_c::CheckEx(mPos, visibleBound, getDestroyBound(), mAreaNo)) {
             outOfScreen = true;
         }
     }
@@ -442,16 +440,17 @@ bool dActor_c::ActorScrOutCheck(u16 flags) {
 }
 
 bool dActor_c::ActorDrawCullCheck() {
-    sRangeDataF bound;
-    bound.mOffset.x = mVisibleAreaOffset.x;
-    bound.mOffset.y = mVisibleAreaOffset.y;
-    bound.mSize.x = mVisibleAreaSize.x * 0.5f;
-    bound.mSize.y = mVisibleAreaSize.y * 0.5f + 16.0f;
+    dLib_CullInfo_c bound = {
+        mVisibleAreaOffset.x,
+        mVisibleAreaOffset.y,
+        mVisibleAreaSize.x * 0.5f,
+        mVisibleAreaSize.y * 0.5f + 16.0f
+    };
 
     mVec3_c pos = mPos;
     changePosAngle(&pos, nullptr, 1);
 
-    return dGameCom::someCheck(&pos, &bound);
+    return dCull_c::CheckDr(pos, bound);
 }
 
 bool dActor_c::HasamareBgCheck() {
@@ -478,7 +477,11 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
     mVec3_c minTriggerPos(centerPos.x - fukidashiTriggerSize.x, centerPos.y - fukidashiTriggerSize.y, mPos.z);
     mVec3_c maxTriggerPos(centerPos.x + fukidashiTriggerSize.x, centerPos.y + fukidashiTriggerSize.y, mPos.z);
 
-    if (mCarryFukidashiPlayerNo >= 0 && mCarryFukidashiPlayerNo < PLAYER_COUNT && dInfo_c::m_instance->mFukidashiActionPerformed[mCarryFukidashiPlayerNo][fukidashiAction]) {
+    if (
+        mCarryFukidashiPlayerNo >= 0 &&
+        mCarryFukidashiPlayerNo < PLAYER_COUNT &&
+        dInfo_c::m_instance->mFukidashiActionPerformed[mCarryFukidashiPlayerNo][fukidashiAction]
+    ) {
         mCarryFukidashiPlayerNo = -1;
     }
 
@@ -488,8 +491,8 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
         if (player != nullptr) {
             bool canDrawFukidashi = player->isDrawingCarryFukidashi();
 
-            sRangeDataF playerBoundBox;
-            player->getCcBounds(&playerBoundBox);
+            sCcSizeF playerBoundBox;
+            player->getSpinLiftUpCcDat(&playerBoundBox);
             mVec3_c playerPos(
                 dScStage_c::getLoopPosX(playerBoundBox.mOffset.x + player->mPos.x),
                 playerBoundBox.mOffset.y + player->mPos.y,
@@ -500,12 +503,12 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
             mVec3_c maxPlayerPos(playerPos.x + playerBoundBox.mSize.x + 2.0f, playerPos.y + playerBoundBox.mSize.y, playerPos.z);
 
             if (!dfukidashiManager_c::m_instance->mInfos[mCarryFukidashiPlayerNo].mVisible) {
-                dGameCom::showFukidashi(mCarryFukidashiPlayerNo, fukidashiAction);
+                dGameCom::CreateFuKiDaShi(mCarryFukidashiPlayerNo, fukidashiAction);
             }
 
-            bool overlap = dGameCom::checkRectangleOverlap(&minTriggerPos, &maxTriggerPos, &minPlayerPos, &maxPlayerPos, 0.0f);
+            bool overlap = dGameCom::isCrossSquare(minTriggerPos, maxTriggerPos, minPlayerPos, maxPlayerPos, 0.0f);
             if ((!canDrawFukidashi) || (!overlap)) {
-                dGameCom::hideFukidashiTemporarily(mCarryFukidashiPlayerNo, fukidashiAction, 0);
+                dGameCom::OnlyExitFuKiDaShi(mCarryFukidashiPlayerNo, fukidashiAction, 0);
                 mCarryFukidashiPlayerNo = -1;
             }
         }
@@ -515,8 +518,8 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
         if (player != nullptr) {
             bool canDrawFukidashi = player->isDrawingCarryFukidashi();
 
-            sRangeDataF playerBoundBox;
-            player->getCcBounds(&playerBoundBox);
+            sCcSizeF playerBoundBox;
+            player->getSpinLiftUpCcDat(&playerBoundBox);
             mVec3_c playerPos(
                 dScStage_c::getLoopPosX(playerBoundBox.mOffset.x + player->mPos.x),
                 playerBoundBox.mOffset.y + player->mPos.y,
@@ -526,7 +529,7 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
             mVec3_c minPlayerPos(playerPos.x - playerBoundBox.mSize.x, playerPos.y - playerBoundBox.mSize.y, playerPos.z);
             mVec3_c maxPlayerPos(playerPos.x + playerBoundBox.mSize.x, playerPos.y + playerBoundBox.mSize.y, playerPos.z);
 
-            bool overlap = dGameCom::checkRectangleOverlap(&minTriggerPos, &maxTriggerPos, &minPlayerPos, &maxPlayerPos, 0.0f);
+            bool overlap = dGameCom::isCrossSquare(minTriggerPos, maxTriggerPos, minPlayerPos, maxPlayerPos, 0.0f);
             if (canDrawFukidashi && overlap) {
                 mCarryFukidashiPlayerNo = player->getPlrNo();
             }
@@ -537,12 +540,12 @@ bool dActor_c::carryFukidashiCheck(int fukidashiAction, mVec2_c fukidashiTrigger
 }
 
 void dActor_c::carryFukidashiCancel(int fukidashiAction, int playerId) {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         if (i == playerId) {
-            dGameCom::hideFukidashiForLevel(i, fukidashiAction, 0);
-            dGameCom::hideFukidashiForSession(i, fukidashiAction);
+            dGameCom::ExitFuKiDaShi(i, fukidashiAction, 0);
+            dGameCom::onFuKiDaShiFlag(i, fukidashiAction);
         } else {
-            dGameCom::hideFukidashiTemporarily(i, fukidashiAction, 0);
+            dGameCom::OnlyExitFuKiDaShi(i, fukidashiAction, 0);
         }
     }
     mCarryFukidashiPlayerNo = -1;
@@ -553,7 +556,7 @@ dAcPy_c *dActor_c::searchCarryFukidashiPlayer(int fukidashiAction) {
 
     dAcPy_c *closestPlayer = nullptr;
     float closestDist = 1e9;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         if (daPyMng_c::checkPlayer(i) && !dInfo_c::m_instance->mFukidashiActionPerformed[i][fukidashiAction]) {
             dAcPy_c *player = daPyMng_c::getPlayer(i);
             if (player == nullptr) {
@@ -584,27 +587,27 @@ void dActor_c::allEnemyDeathEffSet() {
     mEf::createEffect("Wm_en_burst_s", 0, &effPos, nullptr, nullptr);
 }
 
-void dActor_c::killActor(s8 playerId, int noScore) {
-    mVec3_c effPos = mPos;
-    mVec3_c centerOffs = mCenterOffs;
+void dActor_c::actor_kill(dActor_c *actor, s8 playerId, int noScore) {
+    mVec3_c effPos = actor->mPos;
+    mVec3_c centerOffs = actor->mCenterOffs;
 
-    mNoRespawn = true;
+    actor->mNoRespawn = true;
     for (int i = 0; i < daPyMng_c::getNum(); i++) {
         dAcPy_c *player = daPyMng_c::getPlayer(i);
-        if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == this) {
-            player->cancelCarry(this);
+        if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == actor) {
+            player->cancelCarry(actor);
         }
     }
 
     effPos += centerOffs;
     mEf::createEffect("Wm_en_burst_s", 0, &effPos, nullptr, nullptr);
-    deleteActor(1);
+    actor->deleteActor(1);
 
     if (!noScore) {
         if (playerId < 0) {
-            dScoreMng_c::m_instance->UnKnownScoreSet(this, 1);
+            dScoreMng_c::m_instance->UnKnownScoreSet(actor, 1);
         } else {
-            dScoreMng_c::m_instance->ScoreSet(this, 1, playerId);
+            dScoreMng_c::m_instance->ScoreSet(actor, 1, playerId);
         }
     }
 }
@@ -689,7 +692,7 @@ void dActor_c::eatMove(dActor_c *eatingActor) {
     mPos.y = tongueTipMtx.transY() - mCenterOffs.y;
 }
 
-void dActor_c::vfb4() {}
+void dActor_c::setFunsuiAct(FunsuiStat_e status) {}
 
 void dActor_c::cancelFunsuiActUpper() {}
 
@@ -710,7 +713,7 @@ void dActor_c::slideComboSE(int multiplier, bool shortCombo) {
         SE_EMY_KAME_HIT_7
     };
 
-    if ((u8) mPlayerNo <= 3) {
+    if (mPlayerNo >= 0 && mPlayerNo < PLAYER_COUNT) {
         int combo = multiplier;
         if (combo >= ARRAY_SIZE(cs_combo_se)) {
             combo = ARRAY_SIZE(cs_combo_se) - 1;
@@ -782,7 +785,7 @@ void dActor_c::poisonSplashEffect(const mVec3_c &pos, float size) {
 }
 
 bool dActor_c::checkCarried(int *playerNum) {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < PLAYER_COUNT; i++) {
         dAcPy_c *player = daPyMng_c::getPlayer(i);
         if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == this) {
             if (playerNum != nullptr) {

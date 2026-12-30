@@ -5,44 +5,54 @@
 #include <game/bases/d_audio.hpp>
 #include <game/bases/d_heap_allocator.hpp>
 #include <constants/sound_list.h>
+#include <game/mLib/m_adj_value.hpp>
+
+/// @brief The configuration for dEnBoss_c.
+/// @ingroup bases
+class dEnBossAdjMembers_c {
+public:
+    bool mInstantKill;
+};
 
 /// @brief The base class for boss enemies.
+/// @ingroup bases
 class dEnBoss_c : public dEn_c {
 public:
-    struct GlobalData_t {
-        bool mInstantKill;
-    };
+    SET_GLOBAL_DATA(dEnBossAdjMembers_c);
 
     dEnBoss_c();
     virtual ~dEnBoss_c();
 
     // fBase_c overrides
 
-    virtual int create();
-    virtual int preExecute();
-    virtual void postExecute(MAIN_STATE_e state);
+    virtual int create() override;
+    virtual int preExecute() override;
+    virtual void postExecute(MAIN_STATE_e state) override;
 
     // dEn_c overrides
 
-    virtual void FumiScoreSet(dActor_c *actor) {}
-    virtual void Normal_VsPlHitCheck(dCc_c *self, dCc_c *other);
-    virtual void Normal_VsYoshiHitCheck(dCc_c *self, dCc_c *other);
-    virtual bool hitCallback_Fire(dCc_c *self, dCc_c *other);
-    virtual bool hitCallback_Shell(dCc_c *self, dCc_c *other);
-    virtual bool hitCallback_HipAttk(dCc_c *self, dCc_c *other);
-    virtual bool hitCallback_Spin(dCc_c *self, dCc_c *other);
-    virtual bool hitCallback_Star(dCc_c *self, dCc_c *other);
-    virtual bool hitCallback_Ice(dCc_c *self, dCc_c *other) { iceballInvalid(self, other); return false; }
-    virtual bool hitCallback_Slip(dCc_c *self, dCc_c *other) { return false; }
-    virtual bool hitCallback_WireNet(dCc_c *self, dCc_c *other) { return false; }
-    virtual bool hitCallback_PenguinSlide(dCc_c *self, dCc_c *other);
-    virtual void setDeathInfo_Quake(int);
-    virtual bool isQuakeDamage();
+    virtual void FumiScoreSet(dActor_c *actor) override {}
+    virtual void Normal_VsPlHitCheck(dCc_c *self, dCc_c *other) override;
+    virtual void Normal_VsYoshiHitCheck(dCc_c *self, dCc_c *other) override;
+    virtual bool hitCallback_Fire(dCc_c *self, dCc_c *other) override;
+    virtual bool hitCallback_Shell(dCc_c *self, dCc_c *other) override;
+    virtual bool hitCallback_HipAttk(dCc_c *self, dCc_c *other) override;
+    virtual bool hitCallback_Spin(dCc_c *self, dCc_c *other) override;
+    virtual bool hitCallback_Star(dCc_c *self, dCc_c *other) override;
+    virtual bool hitCallback_Ice(dCc_c *self, dCc_c *other) override {
+        iceballInvalid(self, other);
+        return false;
+    }
+    virtual bool hitCallback_Slip(dCc_c *self, dCc_c *other) override { return false; }
+    virtual bool hitCallback_WireNet(dCc_c *self, dCc_c *other) override { return false; }
+    virtual bool hitCallback_PenguinSlide(dCc_c *self, dCc_c *other) override;
+    virtual void setDeathInfo_Quake(int) override;
+    virtual bool isQuakeDamage() override;
 
-    // New virtual functions
+    // New virtual functions (DieFumi seems like an accidental override, see d_enemy_boss.cpp)
 
     STATE_VIRTUAL_FUNC_DECLARE(dEnBoss_c, DemoWait);
-    STATE_VIRTUAL_FUNC_DECLARE(dEnBoss_c, DieFumi);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dEnBoss_c, DieFumi);
     STATE_VIRTUAL_FUNC_DECLARE(dEnBoss_c, DieFire);
     STATE_VIRTUAL_FUNC_DECLARE(dEnBoss_c, DieSlide);
     STATE_VIRTUAL_FUNC_DECLARE(dEnBoss_c, DieShell);
@@ -103,12 +113,12 @@ public:
     virtual void fumideadSE() { playSE(SE_BOSS_CMN_STOMPED_LAST1); }
     virtual void stardmgSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_DEF); }
     virtual void stardeadSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_LAST); }
-    virtual void shelldmgSE() { playSE(SE_BOSS_CMN_DAMAGE_DEF);}
-    virtual void shelldeadSE() { playSE(SE_BOSS_CMN_DAMAGE_LAST);}
+    virtual void shelldmgSE() { playSE(SE_BOSS_CMN_DAMAGE_DEF); }
+    virtual void shelldeadSE() { playSE(SE_BOSS_CMN_DAMAGE_LAST); }
     virtual void firedmgSE() { mpBossLife->isDmgSection() ? playSE(SE_BOSS_CMN_DAMAGE_FIRE_DEF) : playSE(SE_BOSS_CMN_DAMAGE_FIRE); }
     virtual void firedeadSE() { playSE(SE_BOSS_CMN_DAMAGE_FIRE_LAST); }
     virtual void quakedmgSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_DEF); }
-    virtual void quakedeadSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_LAST);}
+    virtual void quakedeadSE() { playSE(SE_BOSS_CMN_DAMAGE_STAR_LAST); }
 
     virtual void fumiDeadVo() {}
     virtual void damageSVo() {}
@@ -123,7 +133,7 @@ public:
         tenmetsuReady();
     }
 
-    void playSE(ulong soundID) { mSndObject.startSound(soundID, m_d0, 0); }
+    void playSE(u32 soundID) { mSndObject.startSound(soundID, m_d0, 0); }
     int getLife() const { return mpBossLife->mLife; }
     bool isDead() const { return mpBossLife->mLife <= 0; }
 

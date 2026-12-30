@@ -2,7 +2,6 @@
 #include <game/bases/d_actor.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/bases/d_bg.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <nw4r/math.h>
 #include <game/cLib/c_math.hpp>
 
@@ -10,18 +9,22 @@ dCc_c *dCc_c::mEntryN;
 dCc_c *dCc_c::mEntryB;
 
 template <>
-const dCc_c::GlobalData_t sGlobalData_c<dCc_c>::mData = {
-    0,
-    0xa000a0, 0xa00000a0,
-    true, true
+const dCc_ADJ_c mADJValue_c<dCc_ADJ_c>::m_member = {
+    .a = 0,
+    .b = 0xa000a0,
+    .c = 0xa00000a0,
+    .d = true,
+    .e = true
 };
 
 // Note that for trapezoid checking, the second collider is always treated as a rectangular collider.
 dCc_c::hitCheck dCc_c::_hitCheck[4][4] = {
+    // clang-format off
     {&dCc_c::_hitCheckNormal,     &dCc_c::_hitCheckBoxCircle,  &dCc_c::_hitCheckDaikeiUD,   &dCc_c::_hitCheckDaikeiLR},
     {&dCc_c::_hitCheckBoxCircle,  &dCc_c::_hitCheckCircle,     &dCc_c::_hitCheckDaikeiUD,   &dCc_c::_hitCheckDaikeiLR},
     {&dCc_c::_hitCheckDaikeiUD_R, &dCc_c::_hitCheckDaikeiUD_R, &dCc_c::_hitCheckDaikeiUD_R, &dCc_c::_hitCheckDaikeiUD_R},
     {&dCc_c::_hitCheckDaikeiLR_R, &dCc_c::_hitCheckDaikeiLR_R, &dCc_c::_hitCheckDaikeiLR_R, &dCc_c::_hitCheckDaikeiLR_R}
+    // clang-format on
 };
 
 dCc_c::dCc_c() {
@@ -43,7 +46,7 @@ void dCc_c::clear() {
     mAttSent = 0;
     mAttReceived = 0;
     mInfo &= ~CC_NO_HIT; // Enable the collider
-    for (unsigned int i = 0; i < ARRAY_SIZE(mCollOffsetX); i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(mCollOffsetX); i++) {
         mCollOffsetX[i] = 0.0f;
         mCollOffsetY[i] = 0.0f;
     }
@@ -209,17 +212,20 @@ bool dCc_c::checkCollision(dCc_c *c1, dCc_c *c2, int active) {
         u32 attInteract2 = collInfo2.mVsDamage;
         u32 attCatMask2 = 1 << collInfo2.mAttack;
 
-        if ((
-            // Collider 1 can collide with an attacker and collider 2 is of type attacker,
-            (catInteract1 & catMask2 & BIT_FLAG(CC_KIND_PLAYER_ATTACK))
-            // but the attack masks don't match
-            && (attCatMask2 & attInteract1) == 0
-        ) || ( // or
-            // Collider 2 can collide with an attacker and collider 1 is of type attacker,
-            (catInteract2 & catMask1 & BIT_FLAG(CC_KIND_PLAYER_ATTACK))
-            // but the attack masks don't match
-            && (attCatMask1 & attInteract2) == 0
-        )) {
+        if (
+            (
+                // Collider 1 can collide with an attacker and collider 2 is of type attacker,
+                (catInteract1 & catMask2 & BIT_FLAG(CC_KIND_PLAYER_ATTACK)) &&
+                // but the attack masks don't match
+                (attCatMask2 & attInteract1) == 0
+            ) ||
+            (
+                // Collider 2 can collide with an attacker and collider 1 is of type attacker,
+                (catInteract2 & catMask1 & BIT_FLAG(CC_KIND_PLAYER_ATTACK)) &&
+                // but the attack masks don't match
+                (attCatMask1 & attInteract2) == 0
+            )
+        ) {
             return false;
         }
 
@@ -284,8 +290,11 @@ bool dCc_c::_hitCheckSquare(dCc_c *c1, dCc_c *c2, mVec2_c pos1, mVec2_c pos2) {
         c2->mCollPos = pos2;
 
         // [Need to research what this check is for]
-        if ((ci1.mStatus & CC_STATUS_NO_REVISION || ci2.mStatus & CC_STATUS_NO_REVISION)
-        && ci1.mKind != CC_KIND_GOAL_POLE && ci2.mKind != CC_KIND_GOAL_POLE) {
+        if (
+            (ci1.mStatus & CC_STATUS_NO_REVISION || ci2.mStatus & CC_STATUS_NO_REVISION) &&
+            ci1.mKind != CC_KIND_GOAL_POLE &&
+            ci2.mKind != CC_KIND_GOAL_POLE
+        ) {
             return true;
         }
 
@@ -509,7 +518,7 @@ bool dCc_c::_hitCheckDaikeiUD_R(dCc_c *ccBox, dCc_c *ccTrp) {
     return _hitCheckDaikeiUD(ccTrp, ccBox);
 }
 
-bool dCc_c::_hitCheckDaikeiUD(dCc_c *ccTrp, dCc_c * ccBox) {
+bool dCc_c::_hitCheckDaikeiUD(dCc_c *ccTrp, dCc_c *ccBox) {
     mVec2_c trpCenter = ccTrp->getCenterVec();
     mVec2_c boxCenter = ccBox->getCenterVec();
 
@@ -540,13 +549,17 @@ bool dCc_c::_hitCheckDaikeiUD(dCc_c *ccTrp, dCc_c * ccBox) {
     }
 
     if (!(boxLeft <= trpCorner1.x) || !(trpCorner3.x <= boxRight)) {
-        if (_lineCheckUD(trpCorner1, trpCorner3, boxLeft, boxBottom) != THREE
-         && _lineCheckUD(trpCorner1, trpCorner3, boxRight, boxBottom) != THREE) {
+        if (
+            _lineCheckUD(trpCorner1, trpCorner3, boxLeft, boxBottom) != THREE &&
+            _lineCheckUD(trpCorner1, trpCorner3, boxRight, boxBottom) != THREE
+        ) {
             return false;
         }
 
-        if (_lineCheckUD(trpCorner2, trpCorner4, boxLeft, boxTop) != TWO
-         && _lineCheckUD(trpCorner2, trpCorner4, boxRight, boxTop) != TWO) {
+        if (
+            _lineCheckUD(trpCorner2, trpCorner4, boxLeft, boxTop) != TWO &&
+            _lineCheckUD(trpCorner2, trpCorner4, boxRight, boxTop) != TWO
+        ) {
             return false;
         }
     }
@@ -612,13 +625,17 @@ bool dCc_c::_hitCheckDaikeiLR(dCc_c *ccTrp, dCc_c *ccBox) {
     }
 
     if (!(boxBottom <= trpCorner3.y) || !(trpCorner1.y <= boxTop)) {
-        if (_lineCheckLR(trpCorner1, trpCorner3, boxRight, boxTop) != ZERO
-         && _lineCheckLR(trpCorner1, trpCorner3, boxRight, boxBottom) != ZERO) {
+        if (
+            _lineCheckLR(trpCorner1, trpCorner3, boxRight, boxTop) != ZERO &&
+            _lineCheckLR(trpCorner1, trpCorner3, boxRight, boxBottom) != ZERO
+        ) {
             return false;
         }
 
-        if (_lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxTop) != ONE
-         && _lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxBottom) != ONE) {
+        if (
+            _lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxTop) != ONE &&
+            _lineCheckLR(trpCorner2, trpCorner4, boxLeft, boxBottom) != ONE
+        ) {
             return false;
         }
     }

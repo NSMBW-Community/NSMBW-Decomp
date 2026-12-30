@@ -18,7 +18,7 @@ EGG::Heap::EHeapKind mAllocatorDummyHeap_c::getHeapKind() const {
     return HEAP_KIND_NONE;
 }
 
-void mAllocatorDummyHeap_c::initAllocator(EGG::Allocator *allocator, long alignment) {
+void mAllocatorDummyHeap_c::initAllocator(EGG::Allocator *allocator, s32 alignment) {
     const static MEMAllocatorFuncs sAllocatorFunc = {
         AllocatorAllocForDummyHeap,
         AllocatorFreeForDummyHeap
@@ -29,7 +29,7 @@ void mAllocatorDummyHeap_c::initAllocator(EGG::Allocator *allocator, long alignm
     allocator->heapParam2 = 0;
 }
 
-void *mAllocatorDummyHeap_c::alloc(size_t bytes, long alignment) {
+void *mAllocatorDummyHeap_c::alloc(size_t bytes, s32 alignment) {
     return nullptr;
 }
 
@@ -45,7 +45,7 @@ u32 mAllocatorDummyHeap_c::getTotalFreeSize() {
     return 0;
 }
 
-size_t mAllocatorDummyHeap_c::getAllocatableSize(long alignment) {
+size_t mAllocatorDummyHeap_c::getAllocatableSize(s32 alignment) {
     return 0;
 }
 
@@ -90,7 +90,7 @@ mHeapAllocator_c::~mHeapAllocator_c() {
     destroyHeap();
 }
 
-bool mHeapAllocator_c::createFrmHeap(size_t size, EGG::Heap *parent, const char *name, ulong align, mHeap::AllocOptBit_t opt) {
+bool mHeapAllocator_c::createFrmHeap(size_t size, EGG::Heap *parent, const char *name, u32 align, mHeap::AllocOptBit_t opt) {
     destroyHeap();
     EGG::FrmHeap *heap = mHeap::createFrmHeap(size, parent, name, align, opt);
     if (heap == nullptr) {
@@ -119,7 +119,7 @@ size_t mHeapAllocator_c::adjustFrmHeap() {
     return mHeap::adjustFrmHeap(heap);
 }
 
-bool mHeapAllocator_c::createFrmHeapToCurrent(size_t size, EGG::Heap *parent, const char *name, ulong align, mHeap::AllocOptBit_t opt) {
+bool mHeapAllocator_c::createFrmHeapToCurrent(size_t size, EGG::Heap *parent, const char *name, u32 align, mHeap::AllocOptBit_t opt) {
     if (!createFrmHeap(size, parent, name, align, opt)) {
         return false;
     }

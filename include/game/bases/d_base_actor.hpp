@@ -11,14 +11,14 @@ class dBaseActor_c : public dBase_c {
 public:
 
     /// @brief An identifier that represents the actor's kind.
-    /// @details [This is only used in worldmaps].
+    /// @decompnote{This is only used in worldmaps.}
     enum ACTOR_KIND_e {
         ACTOR_MAP_GENERIC, ///< A generic map actor (dWmActor_c).
         ACTOR_MAP_DEMO, ///< A map actor affected by cutscenes (dWmDemoActor_c).
         ACTOR_MAP_OBJECT, ///< A map object (dWmObjActor_c).
         ACTOR_MAP_ENEMY, ///< A map enemy (dWmEnemy_c).
         ACTOR_MAP_PLAYER, ///< The worldmap player actor (dWmPlayer_c).
-        ACTOR_MAP_STOP, ///< The unused map stop actor (daWmStop_c). @unused
+        ACTOR_MAP_STOP, ///< @unused{The unused map stop actor (daWmStop_c).}
         ACTOR_UNK_6, ///< @unused
         ACTOR_MENU_PLAYER, ///< The menu player actor (da2DPlayer_c).
         ACTOR_GENERIC, ///< A generic non-map actor.
@@ -27,17 +27,17 @@ public:
     dBaseActor_c(); ///< Constructs a new actor.
 
 protected:
-    virtual int preCreate();
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
+    virtual int preCreate() override;
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDelete();
-    virtual void postDelete(fBase_c::MAIN_STATE_e status);
+    virtual int preDelete() override;
+    virtual void postDelete(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDraw();
-    virtual void postDraw(fBase_c::MAIN_STATE_e status);
+    virtual int preDraw() override;
+    virtual void postDraw(fBase_c::MAIN_STATE_e status) override;
 
     virtual ~dBaseActor_c(); ///< Destroys the actor.
 
@@ -94,7 +94,7 @@ public:
      * @param rotation The actor's rotation.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dBaseActor_c *construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation);
+    static dBaseActor_c *construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation);
 
     /**
      * @brief Creates a child actor with the given parent.
@@ -106,7 +106,7 @@ public:
      * @param rotation The actor's rotation.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dBaseActor_c *construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation);
+    static dBaseActor_c *construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation);
 
     float getCenterX() const { return mPos.x + mCenterOffs.x; }
     float getCenterY() const { return mPos.y + mCenterOffs.y; }
@@ -131,7 +131,7 @@ private:
     fLiNdBaLink_c mLinkActor; ///< The node in #m_actorManage.
 
 public:
-    mMtx_c mMatrix; ///< The actor's partial transformation matrix. See makeMtx() for details.
+    mMtx_c mMatrix; ///< The actor's partial transformation matrix. See #makeMtx for details.
 
     mVec3_c mPos; ///< The actor's position.
     mVec3_c mLastPos; ///< The actor's position in the previous frame.

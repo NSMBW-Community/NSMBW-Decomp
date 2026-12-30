@@ -31,7 +31,7 @@ bool mFader_c::setFader(mFaderBase_c *fader) {
 
     // Set the fader and its status
     mFader = fader;
-    switch(status) {
+    switch (status) {
         case mFaderBase_c::OPAQUE: mFader->setStatus(mFaderBase_c::OPAQUE); break;
         case mFaderBase_c::HIDDEN: mFader->setStatus(mFaderBase_c::HIDDEN); break;
     }

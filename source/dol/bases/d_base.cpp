@@ -16,17 +16,17 @@ dBase_c::dBase_c() :
 
 dBase_c::~dBase_c() {}
 
-dBase_c* dBase_c::searchBaseByProfName(ProfileName profile, const dBase_c *parent) {
+dBase_c *dBase_c::searchBaseByProfName(ProfileName profile, const dBase_c *parent) {
 
     // [Possibly a stripped assert? No way someone is this dumb]
-    const dBase_c* searchParent;
+    const dBase_c *searchParent;
     if (parent != nullptr) {
         searchParent = parent;
     } else {
         searchParent = nullptr;
     }
 
-    dBase_c* foundBase = (dBase_c*) fManager_c::searchBaseByProfName(profile, searchParent);
+    dBase_c *foundBase = (dBase_c *) fManager_c::searchBaseByProfName(profile, searchParent);
 
     // [Same here]
     if (foundBase != nullptr) {
@@ -73,21 +73,30 @@ const char *dBase_c::getKindString() const {
     return D_BASE_KIND_STRING;
 }
 
-int dBase_c::loadAsyncCallback() {
-    return FAILED;
+namespace {
+
+/// @brief Module loading callback for the scrapped relocatable profile system.
+/// @unused
+/// @return Always returns @ref fBase_c::PACK_RESULT_e::FAILED "FAILED".
+int loadAsyncCb(fBase_c *) {
+    return fBase_c::FAILED;
 }
 
-void dBase_c::unloadCallback() {}
+/// @brief Module unloading callback for the scrapped relocatable profile system.
+/// @unused
+void unloadCb(fBase_c *) {}
+
+} // namespace
 
 void dBase_c::initLoader() {
-    fBase_c::sLoadAsyncCallback = &loadAsyncCallback;
-    fBase_c::sUnloadCallback = &unloadCallback;
+    fBase_c::sLoadAsyncCallback = &loadAsyncCb;
+    fBase_c::sUnloadCallback = &unloadCb;
 }
 
-dBase_c *dBase_c::createBase(ProfileName profName, dBase_c *parent, unsigned long param, u8 groupType) {
-    return (dBase_c*)fBase_c::createChild(profName, parent, param, groupType);
+dBase_c *dBase_c::createBase(ProfileName profName, dBase_c *parent, u32 param, u8 groupType) {
+    return (dBase_c *) fBase_c::createChild(profName, parent, param, groupType);
 }
 
-dBase_c *dBase_c::createRoot(ProfileName profName, unsigned long param, u8 groupType) {
-    return (dBase_c*)fBase_c::createRoot(profName, param, groupType);
+dBase_c *dBase_c::createRoot(ProfileName profName, u32 param, u8 groupType) {
+    return (dBase_c *) fBase_c::createRoot(profName, param, groupType);
 }

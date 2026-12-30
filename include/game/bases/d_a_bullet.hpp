@@ -20,16 +20,16 @@ public:
     daBullet_c(); ///< @copydoc dActor_c::dActor_c
     virtual ~daBullet_c() {} ///< @copydoc dActor_c::~dActor_c
 
-    virtual int create();
-    virtual int preExecute();
-    virtual int execute();
-    virtual int draw();
-    virtual void deleteReady();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int preExecute() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual void deleteReady() override;
+    virtual int doDelete() override;
 
-    virtual void setEatTongue(dActor_c *eatingActor);
-    virtual bool setEatSpitOut(dActor_c *eatingActor);
-    virtual void waterSplashEffect(const mVec3_c &pos, float size);
+    virtual void setEatTongue(dActor_c *eatingActor) override;
+    virtual bool setEatSpitOut(dActor_c *eatingActor) override;
+    virtual void waterSplashEffect(const mVec3_c &pos, float size) override;
 
     STATE_VIRTUAL_FUNC_DECLARE(daBullet_c, EatIn);
     STATE_VIRTUAL_FUNC_DECLARE(daBullet_c, EatNow);

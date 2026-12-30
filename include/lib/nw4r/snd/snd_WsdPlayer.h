@@ -23,8 +23,8 @@ namespace nw4r { namespace snd {
 struct WsdDataInfo {
 	/* 0x00 */ bool loopFlag;
 	/* 0x04 */ int sampleRate;
-	/* 0x08 */ ulong loopStart;
-	/* 0x0C */ ulong loopEnd;
+	/* 0x08 */ u32 loopStart;
+	/* 0x0C */ u32 loopEnd;
 };
 
 namespace detail
@@ -60,7 +60,7 @@ namespace detail
 			                              WaveInfo *waveData,
 			                              void const *waveSoundData, int index,
 			                              int noteIndex,
-			                              ulong userData) const = 0;
+			                              u32 userData) const = 0;
 
 		// members
 		private:
@@ -93,7 +93,7 @@ namespace detail
 		bool Prepare(void const *waveSoundBase, int index,
 		             StartOffsetType startOffsetType, int startOffset,
 		             int voiceOutCount, WsdCallback const *callback,
-		             ulong callbackData);
+		             u32 callbackData);
 
 		f32 GetPanRange() const { return mPanRange; }
 		int GetVoiceOutCount() const { return mVoiceOutCount; }
@@ -108,19 +108,19 @@ namespace detail
 			return mChannel != nullptr && mChannel->IsActive();
 		}
 		bool ReadWsdDataInfo(WsdDataInfo*) const;
-		ulong GetPlaySamplePosition() const;
+		u32 GetPlaySamplePosition() const;
 
 	private:
 		static void ChannelCallbackFunc(Channel *dropChannel,
 		                                Channel::ChannelCallbackStatus status,
-		                                ulong userData);
+		                                u32 userData);
 
 		void InitParam(int voiceOutCount, WsdCallback const *callback,
-		               ulong callbackData);
+		               u32 callbackData);
 
 		void Update();
 
-		bool StartChannel(WsdCallback const *callback, ulong callbackData);
+		bool StartChannel(WsdCallback const *callback, u32 callbackData);
 		void UpdateChannel();
 		void CloseChannel();
 
@@ -148,7 +148,7 @@ namespace detail
 		u8				mPriority;					// size 0x001, offset 0x0cc
 		/* 3 bytes padding */
 		WsdCallback		const *mCallback;			// size 0x004, offset 0x0d0
-		ulong		mCallbackData;				// size 0x004, offset 0x0d4
+		u32		mCallbackData;				// size 0x004, offset 0x0d4
 		void			const *mWsdData;			// size 0x004, offset 0x0d8
 		int				mWsdIndex;					// size 0x004, offset 0x0dc
 		StartOffsetType	mStartOffsetType;			// size 0x004, offset 0x0e0

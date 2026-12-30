@@ -70,7 +70,7 @@ void dMdActor_c::postDraw(fBase_c::MAIN_STATE_e status) {
     dBaseActor_c::postDraw(status);
 }
 
-dMdActor_c *dMdActor_c::construct(ProfileName profName, dBase_c *base, unsigned long param, const mVec3_c *position, const mAng3_c *rotation) {
+dMdActor_c *dMdActor_c::construct(ProfileName profName, dBase_c *base, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     return (dMdActor_c *) dBaseActor_c::construct(profName, base, param, position, rotation);
 }
 

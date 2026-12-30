@@ -1,5 +1,5 @@
 #include <game/bases/d_CourseSelectGuide.hpp>
-#include <game/bases/d_a_player_com.hpp>
+#include <game/bases/d_a_player_label.hpp>
 #include <game/bases/d_a_player_manager.hpp>
 #include <game/bases/d_game_display.hpp>
 #include <game/bases/d_game_com.hpp>
@@ -11,9 +11,9 @@
 dCourseSelectGuide_c *dCourseSelectGuide_c::m_instance;
 
 template <>
-const dCourseSelectGuide_c::GlobalData_t sGlobalData_c<dCourseSelectGuide_c>::mData = {
-    (short) dCourseSelectGuide_c::c_DISP_WAIT_TIMER,
-    (short) (dCourseSelectGuide_c::c_DISP_WAIT_TIMER + 50)
+const dCSGAdjMembers_c mADJValue_c<dCSGAdjMembers_c>::m_member = {
+    .mDispWaitTimer = (short) dCourseSelectGuide_c::c_DISP_WAIT_TIMER,
+    .mUnk = (short) (dCourseSelectGuide_c::c_DISP_WAIT_TIMER + 50)
 };
 
 const int dCourseSelectGuide_c::c_DISP_WAIT_TIMER = 20;
@@ -26,8 +26,7 @@ dCourseSelectGuide_c::dCourseSelectGuide_c() :
     mStateMgrLeft(*this, StateID_LeftOnStageWait),
     mStateMgrRight(*this, StateID_RightOnStageWait),
     mStateMgrShadow(*this, StateID_ShadowOnStageWait),
-    mStateMgrScrollGuide(*this, StateID_ScrollGuideOnStageWait)
-{
+    mStateMgrScrollGuide(*this, StateID_ScrollGuideOnStageWait) {
     mVec3_c dummy; // [Unused - generate a constructor for mVec3_c in this TU].
     mInitialized = false;
     m_instance = this;
@@ -244,7 +243,7 @@ bool dCourseSelectGuide_c::createLayout() {
 }
 
 void dCourseSelectGuide_c::ScissorMaskSet() {
-    d2d::ScissorMask scissorMask;
+    d2d::Multi_c::Scissor_s scissorMask;
     scissorMask.mPos.x = 0.0f;
     scissorMask.mPos.y = 0.0f;
     scissorMask.mSize.x = 0.0f;
@@ -269,8 +268,8 @@ void dCourseSelectGuide_c::WaKuPosSet() {
     int currPane = N_IconPos1P_00;
     int playerCount = -1;
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        PLAYER_TYPE_e playerType = daPyCom_c::sc_PLAYER_ORDER[i];
-        int playerIndex = daPyMng_c::getPlayerIndex(playerType);
+        daPyLabel::Type_e playerType = daPyLabel::scTypeBaseTable[i];
+        int playerIndex = daPyMng_c::getPlayerNo(playerType);
         if (dGameCom::PlayerEnterCheck(playerIndex)) {
             mVec3_c translate;
             translate = mpNullPanes[currPane]->GetTranslate();
@@ -291,8 +290,8 @@ void dCourseSelectGuide_c::RestNumberDisp() {
     static const int TPANE_IDX_TBL[PLAYER_COUNT] = { T_lifeNumber_00, T_lifeNumber_01, T_lifeNumber_03, T_lifeNumber_02 };
 
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        PLAYER_TYPE_e playerType = daPyCom_c::sc_PLAYER_ORDER[i];
-        int playerIndex = daPyMng_c::getPlayerIndex(playerType);
+        daPyLabel::Type_e playerType = daPyLabel::scTypeBaseTable[i];
+        int playerIndex = daPyMng_c::getPlayerNo(playerType);
         int rest = daPyMng_c::getRest(playerType);
         if (mRest[i] != rest) {
             mRest[i] = rest;
@@ -466,7 +465,7 @@ void dCourseSelectGuide_c::CourseNumberSet(dWmLib::TypePoint_e type) {
 void dCourseSelectGuide_c::CollectionCoinSet() {
     dMj2dGame_c *saveGame = dSaveMng_c::m_instance->getSaveGame(-1);
     dCyuukan_c *checkpoint = dInfo_c::m_instance->getCyuukan();
-    for (unsigned int i = 0; i < STAR_COIN_COUNT; i++) {
+    for (u32 i = 0; i < STAR_COIN_COUNT; i++) {
         mpPicturePanes[P_cC_1s_00 + i]->SetVisible(true);
         mpPicturePanes[P_cC_1s_00 + i]->SetAlpha(255);
         mpPicturePanes[P_cC_1_00 + i]->SetAlpha(255);
@@ -477,9 +476,9 @@ void dCourseSelectGuide_c::CollectionCoinSet() {
             if (collectCoin != 0) {
                 mpPicturePanes[P_cC_1_00 + i]->SetVisible(true);
             } else if (
-                mWorldNo == checkpoint->mWorldNo
-                && mCourseNo == checkpoint->mCourseNo
-                && checkpoint->mCoinCollection[i] != PLAYER_COUNT
+                mWorldNo == checkpoint->mWorldNo &&
+                mCourseNo == checkpoint->mCourseNo &&
+                checkpoint->mCoinCollection[i] != PLAYER_COUNT
             ) {
                 mpPicturePanes[P_cC_1s_00 + i]->SetAlpha(0);
                 mpPicturePanes[P_cC_1_00 + i]->SetVisible(true);
@@ -897,8 +896,8 @@ void dCourseSelectGuide_c::executeState_ScrollGuideOnStageWait() {
         mGuideRelated = false;
         mInMapView = false;
 #if (defined(VERSION_K) || defined(VERSION_W))
-    // Don't transition to the next state until the animation is finished.
-    // Otherwise, the "View Map" text would change to "Back to Mario" too early.
+        // Don't transition to the next state until the animation is finished.
+        // Otherwise, the "View Map" text would change to "Back to Mario" too early.
     } else if (mShowScrollGuide && !mLayout.isAnime(ANIM_OUT_UNDER)) {
 #else
     } else if (mShowScrollGuide) {

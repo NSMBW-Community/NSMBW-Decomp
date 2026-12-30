@@ -28,65 +28,65 @@ public:
     };
 
 public:
-    static ResNodeData::Billboard GetBillboard(ulong attr) {
+    static ResNodeData::Billboard GetBillboard(u32 attr) {
         return static_cast<ResNodeData::Billboard>(attr & ATTR_BILLBOARD_MASK);
     }
-    static ulong SetBillboard(ulong attr, ResNodeData::Billboard billboard) {
+    static u32 SetBillboard(u32 attr, ResNodeData::Billboard billboard) {
         return (attr & ~ATTR_BILLBOARD_MASK) | billboard;
     }
 
-    static bool IsIgnoreTrans(ulong attr) {
+    static bool IsIgnoreTrans(u32 attr) {
         return (attr & ATTR_T_IGNORE) ? true : false;
     }
-    static ulong AnmIgnoreTrans(ulong attr) {
+    static u32 AnmIgnoreTrans(u32 attr) {
         return attr | ATTR_T_IGNORE;
     }
-    static ulong AnmNotIgnoreTrans(ulong attr) {
+    static u32 AnmNotIgnoreTrans(u32 attr) {
         return attr & ~ATTR_T_IGNORE;
     }
 
-    static bool IsScaleUniform(ulong attr) {
+    static bool IsScaleUniform(u32 attr) {
         return (attr & ATTR_S_UNIFORM) ? true : false;
     }
-    static ulong AnmScaleUniform(ulong attr) {
+    static u32 AnmScaleUniform(u32 attr) {
         return attr | ATTR_S_UNIFORM;
     }
-    static ulong AnmNotScaleUniform(ulong attr) {
+    static u32 AnmNotScaleUniform(u32 attr) {
         return attr & ~(ATTR_S_UNIFORM | ATTR_ALL_S_UNIFORM | ATTR_S_ONE |
                         ATTR_ALL_S_ONE);
     }
 
-    static bool IsAllScaleUniform(ulong attr) {
+    static bool IsAllScaleUniform(u32 attr) {
         return (attr & ATTR_ALL_S_UNIFORM) ? true : false;
     }
-    static ulong AnmAllScaleUniform(ulong attr) {
+    static u32 AnmAllScaleUniform(u32 attr) {
         return attr | ATTR_ALL_S_UNIFORM;
     }
-    static ulong AnmNotAllScaleUniform(ulong attr) {
+    static u32 AnmNotAllScaleUniform(u32 attr) {
         return attr & ~(ATTR_ALL_S_UNIFORM | ATTR_ALL_S_ONE);
     }
 
-    static bool IsScaleOne(ulong attr) {
+    static bool IsScaleOne(u32 attr) {
         return (attr & ATTR_S_ONE) ? true : false;
     }
-    static ulong AnmScaleOne(ulong attr) {
+    static u32 AnmScaleOne(u32 attr) {
         return attr | ATTR_S_ONE;
     }
-    static ulong AnmNotScaleOne(ulong attr) {
+    static u32 AnmNotScaleOne(u32 attr) {
         return attr & ~(ATTR_S_ONE | ATTR_ALL_S_ONE);
     }
 
-    static bool IsAllScaleOne(ulong attr) {
+    static bool IsAllScaleOne(u32 attr) {
         return (attr & ATTR_ALL_S_ONE) ? true : false;
     }
-    static ulong AnmAllScaleOne(ulong attr) {
+    static u32 AnmAllScaleOne(u32 attr) {
         return attr | ATTR_ALL_S_ONE;
     }
-    static ulong AnmNotAllScaleOne(ulong attr) {
+    static u32 AnmNotAllScaleOne(u32 attr) {
         return attr & ~ATTR_ALL_S_ONE;
     }
 
-    static ulong GetRootMtxAttr() {
+    static u32 GetRootMtxAttr() {
         return ATTR_S_UNIFORM | ATTR_ALL_S_UNIFORM | ATTR_S_ONE |
                ATTR_ALL_S_ONE;
     }

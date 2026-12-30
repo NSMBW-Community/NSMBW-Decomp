@@ -46,15 +46,15 @@ NW4R_UT_LINKLIST_TYPEDEF_DECL(FontRefLink);
  ******************************************************************************/
 class ArcResourceAccessor : public ResourceAccessor {
 public:
-    static const ulong RES_TYPE_ANIMATION = 'anim';
-    static const ulong RES_TYPE_LAYOUT = 'blyt';
-    static const ulong RES_TYPE_FONT = 'font';
-    static const ulong RES_TYPE_TEXTURE = 'timg';
+    static const u32 RES_TYPE_ANIMATION = 'anim';
+    static const u32 RES_TYPE_LAYOUT = 'blyt';
+    static const u32 RES_TYPE_FONT = 'font';
+    static const u32 RES_TYPE_TEXTURE = 'timg';
 
 public:
     ArcResourceAccessor();
 
-    virtual void* GetResource(ulong type, const char* pName,
+    virtual void* GetResource(u32 type, const char* pName,
                               size_t* pSize); // at 0xC
 
     virtual ut::Font* GetFont(const char* pName); // at 0x10

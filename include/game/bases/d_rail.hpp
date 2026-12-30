@@ -1,9 +1,8 @@
 #pragma once
 #include <game/bases/d_cd.hpp>
 
-/**
- * @brief Manages movement along rails.
- */
+/// @brief Manages movement along rails.
+/// @ingroup bases
 class dRail_c {
 public:
     virtual ~dRail_c() {} ///< Destroys the rail handler.

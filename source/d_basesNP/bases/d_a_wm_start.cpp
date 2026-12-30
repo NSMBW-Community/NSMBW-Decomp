@@ -7,12 +7,11 @@
 #include <game/bases/d_w_camera.hpp>
 #include <game/bases/d_wm_effect_manager.hpp>
 #include <game/bases/d_wm_lib.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 ACTOR_PROFILE(WM_START, daWmStart_c, 0);
 
 template <>
-const daWmStart_c::GlobalData_t sGlobalData_c<daWmStart_c>::mData = {
+const daWmStartAdjMembers_c mADJValue_c<daWmStartAdjMembers_c>::m_member = {
     .mCameraParams = { 0.1f, 12.0f, 1.0f, 0.0f },
 };
 
@@ -178,7 +177,7 @@ void daWmStart_c::setupKinokoHouseKind() {
 
 int daWmStart_c::execute() {
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
-    processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+    demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
 
     daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
     calcModel();
@@ -197,7 +196,7 @@ int daWmStart_c::doDelete() {
 }
 
 void daWmStart_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mResFile = dResMng_c::m_instance->getRes("cobStart", "g3d/model.brres");
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobStart");
@@ -229,8 +228,8 @@ void daWmStart_c::calcModel() {
     mModel.calc(false);
 }
 
-void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void daWmStart_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
 
@@ -238,7 +237,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
     if (isFirstFrame) {
         switch (cutsceneCommandId) {
-            case dCsSeqMng_c::CUTSCENE_CMD_96:
+            case dWmDemo::CUTSCENE_CMD_96:
                 if (mpCourseObj != nullptr && mNewKinokoHouse) {
                     mCameraPos = daWmPlayer_c::ms_instance->m_29c->vf30();
                     camera->m_604 = 2;
@@ -254,7 +253,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
                 break;
 
-            case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
+            case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
                 if (mpCourseObj != nullptr && mNewKinokoHouse) {
                     mVisible = false;
                     mpCourseObj->mVisible = true;
@@ -265,7 +264,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
                 break;
 
-            case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
+            case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
                 if (mpCourseObj != nullptr && !mNewKinokoHouse && IsCourseFirstClear()) {
                     mVisible = true;
                     mpCourseObj->mVisible = false;
@@ -274,7 +273,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
                 break;
 
-            case dCsSeqMng_c::CUTSCENE_CMD_98:
+            case dWmDemo::CUTSCENE_CMD_98:
                 if (mpCourseObj != nullptr && mNewKinokoHouse) {
                     camera->m_604 = 7;
                     mVec3_c empty;
@@ -296,7 +295,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
     }
 
     switch (cutsceneCommandId) {
-        case dCsSeqMng_c::CUTSCENE_CMD_96:
+        case dWmDemo::CUTSCENE_CMD_96:
             if (camera->m_5F4 == nullptr) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;
@@ -307,7 +306,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
+        case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_APPEAR:
             if (mpCourseObj != nullptr && mNewKinokoHouse) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;
@@ -321,7 +320,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
+        case dWmDemo::CUTSCENE_CMD_KINOKO_HOUSE_DISAPPEAR:
             if (mpCourseObj != nullptr && IsCourseFirstClear()) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;
@@ -335,7 +334,7 @@ void daWmStart_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFram
 
             break;
 
-        case dCsSeqMng_c::CUTSCENE_CMD_98:
+        case dWmDemo::CUTSCENE_CMD_98:
             if (camera->m_5F4 == nullptr && camera->m_4ec == camera->m_4e0) {
                 if (mCutsceneTimer > 0) {
                     mCutsceneTimer--;

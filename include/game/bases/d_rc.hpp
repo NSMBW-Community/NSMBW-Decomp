@@ -47,8 +47,8 @@ public:
     void clrLink();
     void chkLink();
 
-    bool check(unsigned long, unsigned long, unsigned long);
-    bool check2(unsigned long, unsigned long, unsigned long);
+    bool check(u32, u32, u32);
+    bool check2(u32, u32, u32);
     bool isRideFlag(unsigned short);
 
     const dRide_ctr_c *getRide() const;

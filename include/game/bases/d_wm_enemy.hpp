@@ -1,30 +1,23 @@
 #pragma once
 
+#include <game/bases/d_wm_bgm_sync.hpp>
 #include <game/bases/d_wm_demo_actor.hpp>
 #include <game/bases/d_wm_en_path.hpp>
-#include <game/bases/d_wm_bgm_sync.hpp>
+#include <game/bases/d_wm_lib.hpp>
+#include <game/bases/d_wm_se_manager.hpp>
 
 /// @ingroup bases
 /// @paramtable
 class dWmEnemy_c : public dWmDemoActor_c {
 public:
-    /// @unofficial
-    struct JumpData_s {
-        int m_00;
-        float mJumpSpeed;
-        short mFrames;
-        float mStartScale;
-        float mEndScale;
-    };
-
     dWmEnemy_c() {}
     ~dWmEnemy_c();
 
-    virtual int create() { return SUCCEEDED; }
-    virtual int execute();
-    virtual int draw() { return SUCCEEDED; }
-    virtual int doDelete() { return SUCCEEDED; }
-    virtual int GetActorType() { return ACTOR_MAP_ENEMY; }
+    virtual int create() override { return SUCCEEDED; }
+    virtual int execute() override;
+    virtual int draw() override { return SUCCEEDED; }
+    virtual int doDelete() override { return SUCCEEDED; }
+    virtual int GetActorType() override { return ACTOR_MAP_ENEMY; }
 
     virtual int GetIndex() { return isDead() ? -1 : mPath.mpCurrentPoint->mPointIndex; }
     virtual int GetNextIndex() { return mPath.GetNextPointIdx(); }
@@ -50,7 +43,7 @@ public:
     virtual int vfc4(int pointNo) { return pointNo; } ///< @unofficial
     virtual void calc();
     virtual void calculateEffect();
-    virtual int getEnemyWalkSeID();
+    virtual dWmSeManager_c::CourseSelectSeID_e getEnemyWalkSeID();
     virtual bool IsPlayerComing() { return IsPlayerComingCore(); }
     virtual bool IsRandomWalk();
     virtual bool IsRandomMove() { return true; }
@@ -73,9 +66,9 @@ public:
     void updatePathInfo(bool);
     void deleteSound();
     void deleteEffect();
-    bool csCommand(int id, bool b); ///< @unofficial
+    bool demoExecuteBase(dWmDemo::Cut_e id, bool b);
     bool isMainCast();
-    void demoJump(const mVec3_c &pos, JumpData_s &jumpData, float scale); ///< @unofficial
+    void initDemoLoseBase(const mVec3_c &pos, const dWmLib::JumpDemo_Param_t *jumpData, float scale);
     bool isThroughPoint(int);
     bool isDead();
     void ModelCalc(m3d::mdl_c *mdl, float yOffset, float shadowYOffset, float shadowScale);

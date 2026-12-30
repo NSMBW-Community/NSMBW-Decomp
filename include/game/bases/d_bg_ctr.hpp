@@ -18,7 +18,7 @@ public:
 
     void entry();
     void release();
-    void set(dActor_c*, float, float, float, float, CallbackF *, CallbackH *, CallbackW *, u8, u8, mVec3_c *);
+    void set(dActor_c *, float, float, float, float, CallbackF *, CallbackH *, CallbackW *, u8, u8, mVec3_c *);
     void setOfs(float, float, float, float, mVec3_c *);
     void setOfsX1(float x);
     void setOfsX2(float x);

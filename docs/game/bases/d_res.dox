@@ -49,7 +49,7 @@ Use getResSilently() if this behaviour is undesired (such as with an optional fi
 @note No overload for getResSilently() with compression support is available.
 
 ### Compressed Resources
-While the @ref getRes(const char*, const char*, unsigned long*, int*) const "getRes" function can detect
+While the @ref getRes(const char*, const char*, u32*, int*) const "getRes" function can detect
 compression and return the decompressed data size, it does not actually perform the decompression itself.
 This can be achieved by calling the @ref copyRes(const void*, void*, int, int) "copyRes" function with
 the compressed data and the compression type returned by the previous function, plus a buffer to store

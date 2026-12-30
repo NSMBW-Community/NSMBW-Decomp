@@ -2,8 +2,18 @@
 #include <revolution/OS/OSError.h>
 #include <MSL/cstdio>
 
-vprintfFunc sPrintf::GetVPrintfFunc() {
-    return sLib::p_VPrintfFuncPtr;
+namespace sPrintf {
+
+namespace {
+
+vprintfFunc l_VPrintfFunc = std::vprintf;
+
+}
+
+} // namespace sPrintf
+
+sPrintf::vprintfFunc sPrintf::GetVPrintfFunc() {
+    return l_VPrintfFunc;
 }
 
 int sPrintf::vprintf(const char *format, va_list *args) {

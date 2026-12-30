@@ -12,7 +12,7 @@ STATE_DEFINE(daRemoDoor_c, Open);
 STATE_DEFINE(daRemoDoor_c, Close);
 
 void daRemoDoor_c::init() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mRes = dResMng_c::m_instance->getRes("obj_door", "g3d/obj_door.brres");
     nw4r::g3d::ResMdl mdl = mRes.GetResMdl("obj_doorA");
     mDoorModel.create(mdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1, nullptr);
@@ -30,7 +30,7 @@ int daRemoDoor_c::create() {
     mVisibleAreaOffset.y = 40.0f;
     mVisibleAreaSize.x = 96.0f;
     mVisibleAreaSize.y = 80.0f;
-    mStateMgr.changeState(StateID_OpenReady);
+    changeState(StateID_OpenReady);
     return SUCCEEDED;
 }
 
@@ -58,8 +58,11 @@ void daRemoDoor_c::initializeState_OpenReady() {}
 void daRemoDoor_c::finalizeState_OpenReady() {}
 void daRemoDoor_c::executeState_OpenReady() {
     // [Oversight: the player number check never fails]
-    if (daPyMng_c::getCtrlPlrNo() < 4 && dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) >= 0x2000) {
-        mStateMgr.changeState(StateID_Open);
+    if (
+        daPyMng_c::getCtrlPlrNo() < PLAYER_COUNT &&
+        dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) >= 0x2000
+    ) {
+        changeState(StateID_Open);
     }
 }
 
@@ -78,9 +81,12 @@ void daRemoDoor_c::executeState_Open() {
     mAngle.y = newAngle;
 
     // [Oversight: the player number check never fails]
-    if (mAngle.y == mAng(0x8000) && daPyMng_c::getCtrlPlrNo() < 4 &&
-        dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) <= 0x1000) {
-            mStateMgr.changeState(StateID_Close);
+    if (
+        mAngle.y == mAng(0x8000) &&
+        daPyMng_c::getCtrlPlrNo() < PLAYER_COUNT &&
+        dGameKey_c::m_instance->getAccVerticalAngleX(daPyMng_c::getCtrlPlrNo()) <= 0x1000
+    ) {
+        changeState(StateID_Close);
     }
 }
 
@@ -98,7 +104,7 @@ void daRemoDoor_c::executeState_Close() {
     }
     mAngle.y = newAngle;
     if (mAngle.y == mAng(0)) {
-        mStateMgr.changeState(StateID_OpenReady);
+        changeState(StateID_OpenReady);
     }
 }
 

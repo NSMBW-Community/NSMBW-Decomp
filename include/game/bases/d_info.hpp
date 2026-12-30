@@ -1,6 +1,7 @@
 #pragma once
 #include <types.h>
 #include <game/bases/d_cyuukan.hpp>
+#include <game/bases/d_wm_en_path.hpp>
 #include <game/mLib/m_vec.hpp>
 #include <constants/game_constants.h>
 
@@ -41,7 +42,7 @@ public:
     struct enemy_s {
         int mSubworld;
         int mPathIndex;
-        PATH_DIRECTION_e mWalkDirection;
+        dWmEnPath_c::PathDir_e mWalkDirection;
         bool m_0c;
     };
 
@@ -49,7 +50,7 @@ public:
 
     void GetMapEnemyInfo(int, int, enemy_s &);
     void SetMapEnemyInfo(int, int, int, int);
-    void FUN_800bbc40(int, int, int);
+    void SetMapEnemyWalkDir(int, int, dWmEnPath_c::PathDir_e);
 
     void startGame(const dInfo_c::StartGameInfo_s &);
 
@@ -74,10 +75,10 @@ public:
     u8 pad5[0x2c];
     int m_9c;
     u8 pad6[0x2e4];
-    int mCharIDs[4];
+    int mCharIDs[PLAYER_COUNT];
     bool mIsWorldSelect; ///< Whether the World Select Menu is being displayed.
     u8 pad7[0x1e];
-    bool mClearCyuukan; ///< Clear the checkpoint data if this is @p true. [Used for the backdoor entrance of 7-C]
+    bool mClearCyuukan; ///< Clear the checkpoint data if this is @p true. @decompnote{Used for the backdoor entrance of 7-Castle.}
     int mDisplayCourseWorld;
     int mDisplayCourseNum;
     u8 pad8[0x14];
@@ -94,10 +95,10 @@ public:
     u8 pad12[0x4];
     u8 m_afc;
     u8 pad13[0x1];
-    bool mFukidashiActionPerformed[4][0x16];
+    bool mFukidashiActionPerformed[PLAYER_COUNT][0x16];
     u32 pad14;
 
     static dInfo_c *m_instance;
-    static unsigned int mGameFlag; ///< See GAME_FLAG_e
+    static u32 mGameFlag; ///< See GAME_FLAG_e
     static StartGameInfo_s m_startGameInfo;
 };

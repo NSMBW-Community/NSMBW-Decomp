@@ -55,8 +55,8 @@ namespace nw4r { namespace snd
 	public:
 		// virtual function ordering
 		// vtable SoundArchivePlayer_FileManager
-		virtual void const *GetFileAddress(ulong) = 0;
-		virtual void const *GetFileWaveDataAddress(ulong) = 0;
+		virtual void const *GetFileAddress(u32) = 0;
+		virtual void const *GetFileWaveDataAddress(u32) = 0;
 
 	// members
 	private:
@@ -131,7 +131,7 @@ namespace nw4r { namespace snd
 			                              detail::WaveInfo *waveData,
 			                              void const *waveSoundData, int index,
 			                              int noteIndex,
-			                              ulong userData) const;
+			                              u32 userData) const;
 
 		// members
 		private:
@@ -152,52 +152,52 @@ namespace nw4r { namespace snd
 
 		// vtable SoundStartable
 		// WARNING: DO NOT REORDER these declarations
-		virtual ulong detail_ConvertLabelStringToSoundId(char const *label)
+		virtual u32 detail_ConvertLabelStringToSoundId(char const *label)
 		{
 			// specifically not the header variant
 			NW4RAssertPointerNonnull_Line(194, mSoundArchive);
 
 			return mSoundArchive->ConvertLabelStringToSoundId(label);
 		}
-		virtual StartResult detail_SetupSound(SoundHandle *handle, ulong soundId,
+		virtual StartResult detail_SetupSound(SoundHandle *handle, u32 soundId,
 		                                      bool holdFlag,
 		                                      StartInfo const *startInfo);
 
 		// methods
-		bool Setup(SoundArchive const *arc, void *buffer, ulong size,
-		           void *strmBuffer, ulong strmBufferSize);
+		bool Setup(SoundArchive const *arc, void *buffer, u32 size,
+		           void *strmBuffer, u32 strmBufferSize);
 		void Shutdown();
 
-		bool LoadGroup(ulong id, SoundMemoryAllocatable *pAllocatable, ulong blockSize);
-		bool LoadGroup(const char *pLabel, SoundMemoryAllocatable *pAllocatable, ulong blockSize);
+		bool LoadGroup(u32 id, SoundMemoryAllocatable *pAllocatable, u32 blockSize);
+		bool LoadGroup(const char *pLabel, SoundMemoryAllocatable *pAllocatable, u32 blockSize);
 
-		bool LoadGroup(int id, SoundMemoryAllocatable *pAllocatable, ulong blockSize) {
-			return LoadGroup(static_cast<ulong>(id), pAllocatable, blockSize);
+		bool LoadGroup(int id, SoundMemoryAllocatable *pAllocatable, u32 blockSize) {
+			return LoadGroup(static_cast<u32>(id), pAllocatable, blockSize);
 		}
-		bool LoadGroup(unsigned int id, SoundMemoryAllocatable *pAllocatable, ulong blockSize) {
-			return LoadGroup(static_cast<ulong>(id), pAllocatable, blockSize);
+		bool LoadGroup(unsigned int id, SoundMemoryAllocatable *pAllocatable, u32 blockSize) {
+			return LoadGroup(static_cast<u32>(id), pAllocatable, blockSize);
 		}
 
-		bool IsLoadedGroup(ulong groupId) const;
+		bool IsLoadedGroup(u32 groupId) const;
 
 		SoundArchive const &GetSoundArchive() const;
-		ulong GetSoundPlayerCount() const { return mSoundPlayerCount; }
-		SoundPlayer &GetSoundPlayer(ulong playerId);
+		u32 GetSoundPlayerCount() const { return mSoundPlayerCount; }
+		SoundPlayer &GetSoundPlayer(u32 playerId);
 
 		bool IsAvailable() const;
-		ulong GetRequiredMemSize(SoundArchive const *arc);
-		ulong GetRequiredStrmBufferSize(SoundArchive const *arc);
-		void const *GetGroupAddress(ulong groupId) const;
-		void SetGroupAddress(ulong id, const void* pAddr);
-		void const *GetGroupWaveDataAddress(ulong groupId) const;
-		void SetGroupWaveDataAddress(ulong id, const void* pAddr);
-		void const *GetFileAddress(ulong fileId) const;
-		void const *GetFileWaveDataAddress(ulong fileId) const;
-		void const *detail_GetFileAddress(ulong fileId) const;
-		void const *detail_GetFileWaveDataAddress(ulong fileId) const;
+		u32 GetRequiredMemSize(SoundArchive const *arc);
+		u32 GetRequiredStrmBufferSize(SoundArchive const *arc);
+		void const *GetGroupAddress(u32 groupId) const;
+		void SetGroupAddress(u32 id, const void* pAddr);
+		void const *GetGroupWaveDataAddress(u32 groupId) const;
+		void SetGroupWaveDataAddress(u32 id, const void* pAddr);
+		void const *GetFileAddress(u32 fileId) const;
+		void const *GetFileWaveDataAddress(u32 fileId) const;
+		void const *detail_GetFileAddress(u32 fileId) const;
+		void const *detail_GetFileWaveDataAddress(u32 fileId) const;
 
-		bool SetupMram(SoundArchive const *arc, void *buffer, ulong size);
-		bool SetupStrmBuffer(SoundArchive const *arc, void *buffer, ulong size);
+		bool SetupMram(SoundArchive const *arc, void *buffer, u32 size);
+		bool SetupStrmBuffer(SoundArchive const *arc, void *buffer, u32 size);
 		bool SetupSoundPlayer(SoundArchive const *arc, void **buffer,
 		                      void *endp);
 
@@ -216,21 +216,21 @@ namespace nw4r { namespace snd
 		                            void *endp);
 
 		detail::PlayerHeap *CreatePlayerHeap(void **buffer, void *endp,
-		                                     ulong heapSize);
+		                                     u32 heapSize);
 
 		void Update();
 		void UpdateCommonSoundParam(detail::BasicSound *sound,
 		                            SoundArchive::SoundInfo const *commonInfo);
 
 		SoundStartable::StartResult detail_SetupSoundImpl(
-			SoundHandle *handle, ulong soundId,
+			SoundHandle *handle, u32 soundId,
 			detail::BasicSound::AmbientInfo *ambientArgInfo, SoundActor *actor,
 			bool holdFlag, SoundStartable::StartInfo const *startInfo);
 
 	private:
 		template <typename Sound>
 		Sound *AllocSound(
-			detail::SoundInstanceManager<Sound> *manager, ulong soundId,
+			detail::SoundInstanceManager<Sound> *manager, u32 soundId,
 			int priority, int ambientPriority,
 			detail::BasicSound::AmbientInfo *ambientArgInfo);
 
@@ -268,7 +268,7 @@ namespace nw4r { namespace snd
 		detail::SeqTrackAllocator						*mSeqTrackAllocator;		// size 0x04, offset 0x30
 		detail::SeqPlayer::SeqUserprocCallback			*mSeqUserprocCallback;		// size 0x04, offset 0x34
 		void											*mSeqUserprocCallbackArg;	// size 0x04, offset 0x38
-		ulong												mSoundPlayerCount;			// size 0x04, offset 0x3c
+		u32												mSoundPlayerCount;			// size 0x04, offset 0x3c
 		SoundPlayer										*mSoundPlayers;				// size 0x04, offset 0x40
 		detail::SoundInstanceManager<detail::SeqSound>	mSeqSoundInstanceManager;	// size 0x28, offset 0x44
 		detail::SoundInstanceManager<detail::StrmSound>	mStrmSoundInstanceManager;	// size 0x28, offset 0x6c
@@ -277,7 +277,7 @@ namespace nw4r { namespace snd
 		detail::StrmBufferPool							mStrmBufferPool;			// size 0x18, offset 0xc8
 		detail::MmlParser								mMmlParser;					// size 0x04, offset 0xe0
 		void											*mSetupBufferAddress;		// size 0x04, offset 0xe4
-		ulong												mSetupBufferSize;			// size 0x04, offset 0xe8
+		u32												mSetupBufferSize;			// size 0x04, offset 0xe8
 	}; // size 0xec
 }} // namespace nw4r::snd
 

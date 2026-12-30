@@ -1,5 +1,7 @@
 #pragma once
 
+#include <types.h>
+
 /// @addtogroup state
 /// @{
 
@@ -19,7 +21,7 @@ public:
 
     virtual bool isSameName(const char *name) const = 0; ///<  Returns whether this state ID is called @p name.
     virtual const char *name() const = 0; ///<  Returns the name of this state ID.
-    virtual unsigned int number() const = 0; ///<  Returns the number of this state ID.
+    virtual u32 number() const = 0; ///<  Returns the number of this state ID.
 };
 
 /// @brief The interface for a state holder.
@@ -42,7 +44,8 @@ public:
 };
 
 /// @brief The interface for state ID checkers.
-/// @details [This class is not really used, but it seems to be intended for testing if a state is "normal", most likely a debug leftover].
+/// @decompnote{This class is not really used, but it seems to be intended for testing if a state is "normal", most likely a debug leftover.}
+/// @ingroup state
 class sStateIDChkIf_c {
 public:
     virtual ~sStateIDChkIf_c() {}

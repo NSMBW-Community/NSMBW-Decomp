@@ -40,14 +40,14 @@ namespace nw4r { namespace snd { namespace detail
 
 		// virtual function ordering
 		// vtable SoundMemoryAllocatable
-		virtual void *Alloc(ulong size);
+		virtual void *Alloc(u32 size);
 
 		// methods
-		bool Create(void *startAddress, ulong size);
+		bool Create(void *startAddress, u32 size);
 		void Clear();
 		void Destroy();
 
-		ulong GetFreeSize() const;
+		u32 GetFreeSize() const;
 
 		void AttachSound(BasicSound *sound);
 		void DetachSound(BasicSound *sound);

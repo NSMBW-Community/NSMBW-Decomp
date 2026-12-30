@@ -36,7 +36,11 @@ int read(char *buffer, const char *csv, int bufferSize) {
     }
 
     while (true) {
-        if (*csv == ',' || *csv == '"' || *csv == '\r' && *(csv + 1) == '\n') {
+        if (
+            *csv == ',' ||
+            *csv == '"' ||
+            *csv == '\r' && *(csv + 1) == '\n'
+        ) {
             buffer[len] = '\0';
             break;
         }
@@ -142,41 +146,69 @@ void dCsvData_c::ReadCsvData() {
         pos++;
 
         ReadPointName(csv, pos);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadPointType(csv, pos);
-        if (isLineEnd(csv, pos)) goto end;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         // Regular exit data
 
         ReadOpenPointName(csv, pos, true);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadOpenRouteName(csv, pos, true);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadFlagData(csv, pos, true);
-        if (isLineEnd(csv, pos)) goto end;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         // Secret exit data
 
         ReadOpenPointName(csv, pos, false);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadOpenRouteName(csv, pos, false);
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
         pos++;
-        if (isLineEnd(csv, pos)) goto end;
+        if (isLineEnd(csv, pos)) {
+            goto end;
+        }
 
         ReadFlagData(csv, pos, false);
 
@@ -479,7 +511,11 @@ void dCsvData_c::ReadFlagData(char *csv, int &pos, bool regularExit) {
     while (true) {
         i = 0;
         while (true) {
-            if (csv[pos] == ',' || csv[pos] == '"' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+            if (
+                csv[pos] == ',' ||
+                csv[pos] == '"' ||
+                csv[pos] == '\r' && csv[pos + 1] == '\n'
+            ) {
                 if (regularExit) {
                     mPoints[mPointCount].mFlagDataRegular[flagIndex][i] = '\0';
                 } else {
@@ -506,7 +542,10 @@ void dCsvData_c::ReadFlagData(char *csv, int &pos, bool regularExit) {
             pos++;
             break;
         }
-        if (!isStr && csv[pos] == ',' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+        if (
+            !isStr && csv[pos] == ',' ||
+            csv[pos] == '\r' && csv[pos + 1] == '\n'
+        ) {
             if (i == 0 && csv[pos] == ',') {
                 pos++;
             }
@@ -615,7 +654,11 @@ void dCsvData_c::ReadRouteFlag(char *csv, int &pos) {
         int i = 0;
         char buf[40];
         while (true) {
-            if (csv[pos] == ',' || csv[pos] == '"' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+            if (
+                csv[pos] == ',' ||
+                csv[pos] == '"' ||
+                csv[pos] == '\r' && csv[pos + 1] == '\n'
+            ) {
                 buf[i] = '\0';
                 break;
             }
@@ -636,7 +679,10 @@ void dCsvData_c::ReadRouteFlag(char *csv, int &pos) {
             pos++;
             break;
         }
-        if (!isStr && csv[pos] == ',' || csv[pos] == '\r' && csv[pos + 1] == '\n') {
+        if (
+            !isStr && csv[pos] == ',' ||
+            csv[pos] == '\r' && csv[pos + 1] == '\n'
+        ) {
             break;
         }
         pos++;
@@ -681,7 +727,11 @@ void dCsvData_c::SetRouteInfo(const m3d::mdl_c &model) {
         if (strlen(name) != 9) {
             continue;
         }
-        if (name[0] == 'R' && name[4] >= '0' && name[4] <= '9' && name[8] >= '0' && name[8] <= '9') {
+        if (
+            name[0] == 'R' &&
+            name[4] >= '0' && name[4] <= '9' &&
+            name[8] >= '0' && name[8] <= '9'
+        ) {
             strncpy(mRoutes[mRouteCount].mName, name, sizeof(mRoutes[mRouteCount].mName));
 
             char startPoint[MAX_POINT_NAME_LEN];
@@ -690,7 +740,7 @@ void dCsvData_c::SetRouteInfo(const m3d::mdl_c &model) {
             dWmLib::GetEndPointNameFromRouteName(mRoutes[mRouteCount].mName, endPoint);
 
             initRouteStruct(&mRoutes[mRouteCount], 20);
-            findSubRoutesForRoute(startPoint, endPoint, &mRoutes[mRouteCount], 20);
+            countMinRouteNodeNum(startPoint, endPoint, &mRoutes[mRouteCount], 20);
             appendChildFromSubRoute(startPoint, endPoint, &mRoutes[mRouteCount], 20);
 
             mRouteCount++;
@@ -737,11 +787,11 @@ int dCsvData_c::GetOpenRouteNum(bool regularExit, int idx) const {
     }
 }
 
-u32 dCsvData_c::GetPointFlags(int idx, PointFlag_e flags) const {
+u32 dCsvData_c::CheckPointFlag(int idx, Flag1_e flags) {
     return mPoints[idx].mFlags & flags;
 }
 
-u32 dCsvData_c::GetEnemyPointFlags(int idx, EnemyFlag_e flags) const {
+u32 dCsvData_c::CheckPointFlag2(int idx, Flag2_e flags) {
     return mPoints[idx].mFlagsEnemy & flags;
 }
 
@@ -856,7 +906,7 @@ bool dCsvData_c::appendChildFromSubRoute(const char *startPointName, const char 
     return success;
 }
 
-bool dCsvData_c::findSubRoutesForRoute(const char *startPointName, const char *endPointName, Route_s *route, int maxLevel, bool resetLevel) {
+bool dCsvData_c::countMinRouteNodeNum(const char *startPointName, const char *endPointName, Route_s *route, int maxLevel, bool resetLevel) {
     static int s_Level = 0;
 
     if (resetLevel) {
@@ -885,7 +935,7 @@ bool dCsvData_c::findSubRoutesForRoute(const char *startPointName, const char *e
                 break;
             }
 
-            findSubRoutesForRoute(routeEndPoint, endPointName, route, maxLevel, false);
+            countMinRouteNodeNum(routeEndPoint, endPointName, route, maxLevel, false);
         }
     }
 

@@ -1,0 +1,60 @@
+# Requires clang-format 22 or newer.
+
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++11
+
+# Don't strongly enforce 130 limit from docs/CONTRIBUTING.md
+ColumnLimit: 0
+MaxEmptyLinesToKeep: 2
+EmptyLineBeforeAccessModifier: Leave
+EmptyLineAfterAccessModifier: Leave
+InsertNewlineAtEOF: true
+LineEnding: DeriveLF
+
+# Indentation
+IndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+IndentPPDirectives: Leave
+
+# Pointers, casts and spacing
+PointerAlignment: Right
+SpaceAfterCStyleCast: true
+Cpp11BracedListStyle: false
+SpaceBeforeParens: Custom
+SpaceBeforeParensOptions:
+    AfterControlStatements: true
+    AfterForeachMacros: true
+    AfterIfMacros: true
+    AfterPlacementOperator: false
+
+# Alignment
+AlignAfterOpenBracket: DontAlign
+AlignArrayOfStructures: None
+AlignEscapedNewlines: DontAlign
+AlignOperands: Align
+
+# Wrapping
+BreakAfterOpenBracketIf: true
+BreakBeforeCloseBracketIf: true
+BreakBeforeCloseBracketFunction: true
+BreakBeforeCloseBracketLoop: true
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: false
+BreakConstructorInitializers: AfterColon
+BreakTemplateDeclarations: Leave
+
+# Braces and short constructs
+InsertBraces: true
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+
+# Comments
+AlignTrailingComments:
+    Kind: Leave
+ReflowComments: Never
+
+SortIncludes: Never
+SkipMacroDefinitionBody: true

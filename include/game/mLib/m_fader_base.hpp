@@ -18,7 +18,7 @@ public:
     /// @todo Figure out what these do.
     /// @unofficial
     enum FLAG_e {
-        FADE_IN_COMPLETE  = BIT_FLAG(0),
+        FADE_IN_COMPLETE = BIT_FLAG(0),
         FADE_OUT_COMPLETE = BIT_FLAG(1)
     };
 

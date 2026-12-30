@@ -58,7 +58,7 @@ void m3d::anmTexPat_c::child_c::setFrmCtrlDefault(nw4r::g3d::ResAnmTexPat &anmTe
     fanm_c::set(anmTexPat.GetNumFrame(), playMode, 1.0f, -1.0f);
 }
 
-size_t m3d::anmTexPat_c::heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexPat anmTexPat, long count, bool calcAligned) {
+size_t m3d::anmTexPat_c::heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexPat anmTexPat, s32 count, bool calcAligned) {
     size_t size = 0;
     nw4r::g3d::AnmObjTexPatOverride::Construct(nullptr, &size, mdl, count);
     size += nw4r::ut::RoundUp(count * sizeof(child_c), 0x20);
@@ -69,7 +69,7 @@ size_t m3d::anmTexPat_c::heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexPat
     return size;
 }
 
-bool m3d::anmTexPat_c::create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexPat anmTexPat, mAllocator_c *allocator, size_t *objSize, long count) {
+bool m3d::anmTexPat_c::create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmTexPat anmTexPat, mAllocator_c *allocator, size_t *objSize, s32 count) {
     if (allocator == nullptr) {
         allocator = m3d::internal::l_allocator_p;
     }
@@ -123,7 +123,7 @@ void m3d::anmTexPat_c::remove() {
     banm_c::remove();
 }
 
-void m3d::anmTexPat_c::setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmTexPat anmTexPat, long idx, m3d::playMode_e playMode) {
+void m3d::anmTexPat_c::setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmTexPat anmTexPat, s32 idx, m3d::playMode_e playMode) {
     nw4r::g3d::AnmObjTexPatOverride *texPat = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::AnmObjTexPatOverride>(mpObj);
     texPat->Detach(idx);
     mpChildren[idx].setAnm(mdl, anmTexPat, playMode);
@@ -131,7 +131,7 @@ void m3d::anmTexPat_c::setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmTexPat anmTexPa
     texPat->Attach(idx, texPatRes);
 }
 
-void m3d::anmTexPat_c::releaseAnm(long idx) {
+void m3d::anmTexPat_c::releaseAnm(s32 idx) {
     nw4r::g3d::AnmObjTexPatOverride *texPat = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::AnmObjTexPatOverride>(mpObj);
     texPat->Detach(idx);
     mpChildren[idx].releaseAnm();
@@ -145,40 +145,40 @@ void m3d::anmTexPat_c::play() {
     }
 }
 
-void m3d::anmTexPat_c::play(long idx) {
+void m3d::anmTexPat_c::play(s32 idx) {
     if (mpChildren[idx].IsBound()) {
         mpChildren[idx].play();
     }
 }
 
-float m3d::anmTexPat_c::getFrame(long idx) const {
+float m3d::anmTexPat_c::getFrame(s32 idx) const {
     return mpChildren[idx].getFrame();
 }
 
-void m3d::anmTexPat_c::setFrame(float frame, long idx) {
+void m3d::anmTexPat_c::setFrame(float frame, s32 idx) {
     mpChildren[idx].setFrame(frame);
 }
 
-float m3d::anmTexPat_c::getRate(long idx) const {
+float m3d::anmTexPat_c::getRate(s32 idx) const {
     return mpChildren[idx].getRate();
 }
 
-void m3d::anmTexPat_c::setRate(float rate, long idx) {
+void m3d::anmTexPat_c::setRate(float rate, s32 idx) {
     mpChildren[idx].setRate(rate);
 }
 
-bool m3d::anmTexPat_c::isStop(long idx) const {
+bool m3d::anmTexPat_c::isStop(s32 idx) const {
     return mpChildren[idx].isStop();
 }
 
-bool m3d::anmTexPat_c::checkFrame(float frame, long idx) const {
+bool m3d::anmTexPat_c::checkFrame(float frame, s32 idx) const {
     return mpChildren[idx].checkFrame(frame);
 }
 
-void m3d::anmTexPat_c::setPlayMode(m3d::playMode_e mode, long idx) {
+void m3d::anmTexPat_c::setPlayMode(m3d::playMode_e mode, s32 idx) {
     mpChildren[idx].mPlayMode = mode;
 }
 
-float m3d::anmTexPat_c::getFrameMax(long idx) const {
+float m3d::anmTexPat_c::getFrameMax(s32 idx) const {
     return mpChildren[idx].mFrameMax;
 }

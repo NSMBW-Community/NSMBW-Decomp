@@ -4,7 +4,7 @@
 
 class dActorGroupIdMng_c {
 public:
-    void process(sMapActorData *data, int groupID, u8 file, int idx);
+    void groupId_entry(ActorInitDat_s *data, int groupID, u8 file, u32 idx);
 
     static dActorGroupIdMng_c *m_instance;
 };

@@ -6,7 +6,6 @@
 #include <game/bases/d_enemy_manager.hpp>
 #include <game/bases/d_score_manager.hpp>
 #include <game/bases/d_res_mng.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <constants/sound_list.h>
 
 STATE_VIRTUAL_DEFINE(daEnShell_c, Sleep);
@@ -17,14 +16,15 @@ STATE_VIRTUAL_DEFINE(daEnShell_c, WakeupReverse);
 STATE_VIRTUAL_DEFINE(daEnShell_c, WakeupTurn);
 STATE_VIRTUAL_DEFINE(daEnShell_c, DieFall);
 
-static const float l_slide_throw_speed[] = { 2.5f, -2.5f };
-static const float l_slide_max_speed[] = { 3.0f, -3.0f };
+static const float l_base_slid_spdX[] = { 2.5f, -2.5f };
+static const float l_base_slid2_spdX[] = { 3.0f, -3.0f };
 
-template<>
-const daEnShell_c::GlobalData_t sGlobalData_c<daEnShell_c>::mData = {
-    0xc00,
-    0x1d00,
-    1.5f,1.0f
+template <>
+const daEnShellAdjM_c mADJValue_c<daEnShellAdjM_c>::m_member = {
+    .mSpinSpeed = 0xc00,
+    .mUnkSpeed = 0x1d00,
+    .mSlideSpeedPowerup = 1.5f,
+    .mSlideSpeedNoPowerup = 1.0f
 };
 
 daEnShell_c::daEnShell_c() : mYoshiKickable(false), mJumpPlayerCarryActorID(BASE_ID_NULL), mIsMugenCombo(false), mMugenComboSpeed(0.0f) {
@@ -47,7 +47,7 @@ daEnShell_c::~daEnShell_c() {
 }
 
 void daEnShell_c::createShell(const char *arcName, const char *resPath, const char *modelName, const char *anmTexName, float animFrame) {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
 
     mResFile = dResMng_c::m_instance->getRes(arcName, resPath);
     nw4r::g3d::ResMdl mdl = mResFile.GetResMdl(modelName);
@@ -87,7 +87,12 @@ void daEnShell_c::calcShellMdl() {
     changePosAngle(&pos, &angle, 1);
 
     float wakeupShakeYOffset = 0.0f;
-    if (mSleepTimer < smc_SLEEP_TIMER_SHAKE && mSleepTimer != 0 && mSpeed.y == 0.0f && mIsFlipped != 0) {
+    if (
+        mSleepTimer < smc_SLEEP_TIMER_SHAKE &&
+        mSleepTimer != 0 &&
+        mSpeed.y == 0.0f &&
+        mIsFlipped != 0
+    ) {
         wakeupShakeYOffset = 16.0f;
     }
 
@@ -131,7 +136,7 @@ void daEnShell_c::postExecute(fBase_c::MAIN_STATE_e status) {
             if (mShellMode == SHELL_MODE_BASE) {
                 pos = getCenterPos();
             }
-            WaterCheck(pos, 1.0f);
+            BgCheck_1Point(pos, 1.0f);
             if (mIsCarryFall && mBc.isFoot()) {
                 mIsCarryFall = 0;
             }
@@ -284,7 +289,7 @@ void daEnShell_c::Normal_VsPlHitCheck(dCc_c *self, dCc_c *other) {
         setKickSlide(self, player);
         changeState(StateID_Slide);
     } else if (!isState(daEnCarry_c::StateID_Carry) && !player->isNoDamage()) {
-        if (isState(StateID_Slide) && isSlideTowards(player)) {
+        if (isState(StateID_Slide) && nidogeriCheck(player)) {
             if (!mIsMugenCombo) {
                 setKickSlide(self, player);
                 if (mInLiquid) {
@@ -328,7 +333,7 @@ void daEnShell_c::Normal_VsYoshiHitCheck(dCc_c *self, dCc_c *other) {
         setKickSlide(self, yoshi);
         changeState(StateID_Slide);
     } else if (!isState(daEnCarry_c::StateID_Carry) && !yoshi->isNoDamage()) {
-        if (isState(StateID_Slide) && isSlideTowards(yoshi)) {
+        if (isState(StateID_Slide) && nidogeriCheck(yoshi)) {
             if (!mIsMugenCombo) {
                 setKickSlide(self, yoshi);
             }
@@ -354,7 +359,7 @@ void daEnShell_c::FumiJumpSet(dActor_c *actor) {
     if (mIsMugenCombo && std::fabs(speedF) < 1.0f) {
         speedF = 0.0f;
     }
-    ((daPlBase_c *) actor)->setJump(jumpSpeed, speedF, 1, 0, 2);
+    ((daPlBase_c *) actor)->setNormalJump(jumpSpeed, speedF, 1, daPlBase_c::JUMP_BUTTON_NONE, daPlBase_c::JUMP_SE_2);
     dEnemyMng_c::m_instance->m_138 = 1;
 }
 
@@ -430,7 +435,7 @@ void daEnShell_c::setKickSlide(dCc_c *self, dActor_c *other) {
     kickEffect(mVec3_c(collX, collY, 5500.0f));
 }
 
-bool daEnShell_c::isSlideTowards(dActor_c *actor) {
+bool daEnShell_c::nidogeriCheck(dActor_c *actor) {
     if (mPlayerNo == -1) {
         return false;
     }
@@ -439,10 +444,10 @@ bool daEnShell_c::isSlideTowards(dActor_c *actor) {
         return false;
     }
 
-    static const float dir[] = { 1.0f, -1.0f };
+    static const float cs_dir_prm[] = { 1.0f, -1.0f };
 
     u8 idx = !(actor->mPos.x < mPos.x);
-    if (mSpeed.x * dir[idx] >= 0.0f) {
+    if (mSpeed.x * cs_dir_prm[idx] >= 0.0f) {
         return true;
     }
 
@@ -551,7 +556,7 @@ bool daEnShell_c::hitCallback_YoshiHipAttk(dCc_c *self, dCc_c *other) {
     if (isFumiInvalid()) {
         float speedF = 0.0f;
         float jumpSpeed = 4.5f;
-        yoshi->setJump(jumpSpeed, speedF, 1, 0, 2);
+        yoshi->setNormalJump(jumpSpeed, speedF, 1, daPlBase_c::JUMP_BUTTON_NONE, daPlBase_c::JUMP_SE_2);
         yoshifumistepSE(yoshi);
         mNoHitPlayer.mTimer[yoshi->getPlrNo()] = 5;
     } else {
@@ -635,7 +640,7 @@ void daEnShell_c::block_hit_init() {
 
 void daEnShell_c::setSlideThrowSpeed(dActor_c *actor) {
     float baseSpeed = actor->mSpeed.x;
-    float speed = l_slide_throw_speed[mDirection];
+    float speed = l_base_slid_spdX[mDirection];
     if (mDirection == baseSpeed < 0.0f) {
         speed += baseSpeed * 0.35f;
     }
@@ -674,7 +679,7 @@ void daEnShell_c::setSlideThrowSpeed(dActor_c *actor) {
 
 void daEnShell_c::setSlideKickSpeed(dActor_c *actor) {
     float baseSpeed = actor->mSpeed.x;
-    float speed = l_slide_throw_speed[mDirection];
+    float speed = l_base_slid_spdX[mDirection];
     if (mDirection == baseSpeed < 0.0f) {
         speed += baseSpeed * 0.5f;
     }
@@ -956,7 +961,7 @@ void daEnShell_c::initializeState_Carry() {
     float w = mCc.mCcData.mBase.mSize.x;
     float h = mCc.mCcData.mBase.mSize.y;
     mCcSize.set(w, h);
-    if (player->mPowerup != POWERUP_MINI_MUSHROOM && player->mPowerup != POWERUP_NONE) {
+    if (player->mPowerup != daPyLabel::MINI_MUSHROOM && player->mPowerup != daPyLabel::NORMAL) {
         mCc.mCcData.mBase.mOffset.set(0.0f, 5.0f);
         mCc.mCcData.mBase.mSize.set(7.0f, 9.0f);
     }
@@ -997,7 +1002,7 @@ void daEnShell_c::executeState_Carry() {
     if (mCarryingFlags & CARRY_RELEASE) {
         mDirection = mThrowDirection;
         mAngle.y = l_base_angleY[mDirection];
-        if (checkWallAndBg()) {
+        if (PutThrow_InWallAction()) {
             setDeathInfo_CarryBgIn(player);
         } else {
             if (!(mBc.mFlags & (0x15 << mDirection))) {
@@ -1012,7 +1017,7 @@ void daEnShell_c::executeState_Carry() {
         }
     } else if (checkSleep()) {
         mDirection = player->mDirection;
-        if (checkWallAndBg()) {
+        if (PutThrow_InWallAction()) {
             setDeathInfo_CarryBgIn(player);
         } else if (mIsFlipped) {
             changeState(StateID_WakeupReverse);
@@ -1040,7 +1045,7 @@ void daEnShell_c::initializeState_Slide() {
         mIsMugenCombo = checkMugenCombo(player);
         if (mIsMugenCombo) {
             mMugenComboSpeed = 0.0f;
-            if (player->mPowerup == POWERUP_NONE) {
+            if (player->mPowerup == daPyLabel::NORMAL) {
                 mSpeed.x = l_EnMuki[mDirection] * GLOBAL_DATA.mSlideSpeedNoPowerup;
             } else {
                 mSpeed.x = l_EnMuki[mDirection] * GLOBAL_DATA.mSlideSpeedPowerup;
@@ -1094,8 +1099,8 @@ void daEnShell_c::initializeState_Slide() {
 
 void daEnShell_c::finalizeState_Slide() {
     if (mIsMugenCombo) {
-        static const float speeds[] = { 0.375f, -0.375f };
-        mSpeed.x = speeds[mDirection];
+        static const float scSpeeds[] = { 0.375f, -0.375f }; ///< @unofficial
+        mSpeed.x = scSpeeds[mDirection];
         mFumiProc.refresh(new NonUniqueFumiCheck_c());
     } else {
         clrComboCnt();
@@ -1134,13 +1139,13 @@ void daEnShell_c::executeState_Slide() {
         if (std::fabs(mMugenComboSpeed) > max) {
             mAccelF = 0.15f;
             mNoHitPlayer.mTimer[mPlayerNo] = 16;
-            mSpeedMax.x = l_slide_max_speed[mDirection];
+            mSpeedMax.x = l_base_slid2_spdX[mDirection];
             mIsMugenCombo = 0;
         } else {
             dAcPy_c *player = daPyMng_c::getPlayer(mPlayerNo);
             if (player->isNowBgCross(daPlBase_c::BGC_FOOT)) {
                 mAccelF = 0.15f;
-                mSpeedMax.x = l_slide_max_speed[mDirection];
+                mSpeedMax.x = l_base_slid2_spdX[mDirection];
                 mIsMugenCombo = 0;
                 mNoHitPlayer.mTimer[mPlayerNo] = 16;
             }

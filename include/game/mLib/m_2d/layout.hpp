@@ -8,7 +8,7 @@ class Layout_c : public nw4r::lyt::Layout {
 public:
     virtual ~Layout_c() {}
 
-    virtual nw4r::lyt::AnimTransform *CreateAnimTransform(const void *, nw4r::lyt::ResourceAccessor *);
+    virtual nw4r::lyt::AnimTransform *CreateAnimTransform(const void *, nw4r::lyt::ResourceAccessor *) override;
 
     bool bindAnimationAuto(const nw4r::lyt::AnimResource &, nw4r::lyt::ResourceAccessor *);
 };

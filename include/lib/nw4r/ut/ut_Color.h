@@ -12,7 +12,7 @@ public:
     Color() {
         *this = WHITE;
     }
-    Color(ulong color) {
+    Color(u32 color) {
         *this = color;
     }
     Color(int red, int green, int blue, int alpha) {
@@ -31,49 +31,49 @@ public:
         a = alpha;
     }
 
-    Color& operator=(ulong color) {
+    Color& operator=(u32 color) {
         ToU32ref() = color;
         return *this;
     }
     Color& operator=(const GXColor& rColor) {
-        *this = *reinterpret_cast<const ulong*>(&rColor);
+        *this = *reinterpret_cast<const u32*>(&rColor);
         return *this;
     }
 
-    Color operator|(ulong color) const {
+    Color operator|(u32 color) const {
         return Color(ToU32() | color);
     }
-    Color operator&(ulong color) const {
+    Color operator&(u32 color) const {
         return Color(ToU32() & color);
     }
 
-    ulong& ToU32ref() {
-        return *reinterpret_cast<ulong*>(this);
+    u32& ToU32ref() {
+        return *reinterpret_cast<u32*>(this);
     }
-    const ulong& ToU32ref() const {
-        return *reinterpret_cast<const ulong*>(this);
+    const u32& ToU32ref() const {
+        return *reinterpret_cast<const u32*>(this);
     }
 
-    ulong ToU32() const {
+    u32 ToU32() const {
         return ToU32ref();
     }
 
-    operator ulong() const {
+    operator u32() const {
         return ToU32ref();
     }
 
     // clang-format off
-    static const ulong RED   = 0xFF0000FF;
-    static const ulong GREEN = 0x00FF00FF;
-    static const ulong BLUE  = 0x0000FFFF;
+    static const u32 RED   = 0xFF0000FF;
+    static const u32 GREEN = 0x00FF00FF;
+    static const u32 BLUE  = 0x0000FFFF;
 
-    static const ulong CYAN    = 0x00FFFFFF;
-    static const ulong MAGENTA = 0xFF00FFFF;
-    static const ulong YELLOW  = 0xFFFF00FF;
+    static const u32 CYAN    = 0x00FFFFFF;
+    static const u32 MAGENTA = 0xFF00FFFF;
+    static const u32 YELLOW  = 0xFFFF00FF;
 
-    static const ulong BLACK = 0x000000FF;
-    static const ulong GRAY  = 0x808080FF;
-    static const ulong WHITE = 0xFFFFFFFF;
+    static const u32 BLACK = 0x000000FF;
+    static const u32 GRAY  = 0x808080FF;
+    static const u32 WHITE = 0xFFFFFFFF;
     // clang-format on
 } ALIGN(4);
 

@@ -71,7 +71,7 @@ public:
     // but the float argument is read from AnimSoundImpl so something seems to have
     // changed.
     void SetVolumePitch(const AnimEvent *event, bool b);
-    void SetVariable(const AnimEvent *event, ulong varNo, f32 f);
+    void SetVariable(const AnimEvent *event, u32 varNo, f32 f);
 
 private:
     SoundHandle mHandle;      // at 0x00

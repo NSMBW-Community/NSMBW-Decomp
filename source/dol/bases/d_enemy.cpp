@@ -29,8 +29,7 @@ dEn_c::dEn_c() :
     m_24(0), mFootPush(mVec3_c(0.0f, 0.0f, 0.0f)),
     mKilled(false), mFootAttr3(false), mFootAttr1(false), mDeathInfo(),
     mBoyoMng(this), mIceMng(this),
-    mTimer1(0), mTimer2(0), mCombo(dEnCombo_c::COMBO_REGULAR), mFumiProc(this)
-{
+    mTimer1(0), mTimer2(0), mCombo(dEnCombo_c::COMBO_REGULAR), mFumiProc(this) {
     mFumiProc.refresh(new NonUniqueFumiCheck_c());
 
     mAccelY = -0.1875f;
@@ -75,7 +74,7 @@ int dEn_c::preExecute() {
                 setDeathInfo_Quake(1);
             }
         } else if (dQuake_c::m_instance->mFlags & dQuake_c::FLAG_0) {
-            quakeAction();
+            EnHane_init();
         }
     }
 
@@ -141,7 +140,7 @@ void dEn_c::fumidamageSE(const mVec3_c &, int) {
     dAudio::SoundEffectID_t(SE_EMY_DOWN).playEmySound(mPos, 0);
 }
 
-void dEn_c::quakeAction() {
+void dEn_c::EnHane_init() {
     mSpeed.y += 2.0f;
 }
 
@@ -278,14 +277,14 @@ void dEn_c::Normal_VsEnHitCheck(dCc_c *self, dCc_c *other) {}
 
 void dEn_c::Normal_VsPlHitCheck(dCc_c *self, dCc_c *other) {
     dActor_c *owner = (dActor_c *) other->getOwner();
-    if (!LineBoundaryCheck(owner)){
+    if (!LineBoundaryCheck(owner)) {
         setDamage(owner);
     }
 }
 
 void dEn_c::Normal_VsYoshiHitCheck(dCc_c *self, dCc_c *other) {
     dActor_c *owner = (dActor_c *) other->getOwner();
-    if (!LineBoundaryCheck(owner)){
+    if (!LineBoundaryCheck(owner)) {
         setDamage(owner);
     }
 }
@@ -379,8 +378,10 @@ bool dEn_c::EtcDamageCheck(dCc_c *self, dCc_c *other) {
     if (other->mCcData.mAttack == CC_ATTACK_FIRE_2 && owner->hitCallback_Fire(self, other)) {
         return true;
     }
-    if (other->mCcData.mAttack == CC_ATTACK_ICEBALL && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICEBALL) ||
-        other->mCcData.mAttack == CC_ATTACK_ICE_2 && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICE_2)) {
+    if (
+        other->mCcData.mAttack == CC_ATTACK_ICEBALL && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICEBALL) ||
+        other->mCcData.mAttack == CC_ATTACK_ICE_2 && self->mCcData.mVsDamage & (1 << CC_ATTACK_ICE_2)
+    ) {
         if (owner->hitCallback_Ice(self, other)) {
             return true;
         }
@@ -419,14 +420,14 @@ bool dEn_c::CeilCheck(float y, dCc_c *cc) {
 
 bool dEn_c::carry_check(dActor_c *actor) {
     dAcPy_c *pl = (dAcPy_c *) actor;
-    if (pl->spinLiftUp(this, true)) {
+    if (pl->checkCarry(this, dAcPy_c::LIFT_UP_OPT_1)) {
         mPlayerNo = actor->getPlrNo();
         return true;
     }
     return false;
 }
 
-u32 dEn_c::checkWallAndBg() {
+u32 dEn_c::PutThrow_InWallAction() {
     float dir = l_EnMuki[mDirection];
     mBc.checkWall(&dir);
     mVec3_c truePos = mPos;
@@ -514,7 +515,7 @@ void dEn_c::SpinFumiScoreSet(dActor_c *actor) {
 }
 
 void dEn_c::PlayerFumiJump(dActor_c *actor, float jumpSpeed) {
-    ((daPlBase_c *) actor)->setJump(jumpSpeed, actor->mSpeedF, true, 0, 2);
+    ((daPlBase_c *) actor)->setNormalJump(jumpSpeed, actor->mSpeedF, true, daPlBase_c::JUMP_BUTTON_NONE, daPlBase_c::JUMP_SE_2);
     dEnemyMng_c::m_instance->m_138 = 1;
 }
 
@@ -542,9 +543,8 @@ void dEn_c::setFumiComboScore(dActor_c *actor) {
 }
 
 bool dEn_c::checkComboClap(int num) {
-    /// @unofficial
-    static const int claps[] = { 7, 7, 4 };
-    return num >= claps[mCombo.mType];
+    static const int cs_comb_clap_count[] = { 7, 7, 4 };
+    return num >= cs_comb_clap_count[mCombo.mType];
 }
 
 void dEn_c::fumiSE(dActor_c *actor) {
@@ -726,7 +726,7 @@ u32 dEn_c::EnBgCheckWall() {
     return flags;
 }
 
-void dEn_c::WaterCheck(mVec3_c &pos, float h) {
+void dEn_c::BgCheck_1Point(mVec3_c &pos, float h) {
     if (mKilled) {
         return;
     }
@@ -741,7 +741,10 @@ void dEn_c::WaterCheck(mVec3_c &pos, float h) {
 
 bool dEn_c::LineBoundaryCheck(dActor_c *actor) {
     daPlBase_c *pl = (daPlBase_c *) actor;
-    if ((pl->mPos.z > 0.0f && mAmiLayer == 1) || (pl->mPos.z < 0.0f && mAmiLayer == 0)) {
+    if (
+        (pl->mPos.z > 0.0f && mAmiLayer == 1) ||
+        (pl->mPos.z < 0.0f && mAmiLayer == 0)
+    ) {
         if (pl->isNowBgCross(daPlBase_c::BGC_VINE_TOUCH_L) || pl->isNowBgCross(daPlBase_c::BGC_VINE_TOUCH_R)) {
             return true;
         }
@@ -936,7 +939,7 @@ void dEn_c::slipBound(dActor_c *actor) {
     daPlBase_c *pl = (daPlBase_c *) actor;
 
     u8 idx = !(pl->mPos.x >= mPos.x);
-    pl->setJump(3.0f, cs_jump_xspeed[idx], true, 0, 0);
+    pl->setNormalJump(3.0f, cs_jump_xspeed[idx], true, daPlBase_c::JUMP_BUTTON_NONE, daPlBase_c::JUMP_SE_0);
 
     int plrNo = pl->getPlrNo();
     mNoHitPlayer.mTimer[plrNo] = 3;

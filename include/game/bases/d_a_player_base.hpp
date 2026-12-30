@@ -1,10 +1,10 @@
 #pragma once
 
 #include <game/bases/d_actor.hpp>
-#include <game/bases/d_a_player_data.hpp>
 #include <game/bases/d_a_player_hio.hpp>
 #include <game/bases/d_ac_py_key.hpp>
 #include <game/bases/d_cc.hpp>
+#include <game/bases/d_player_anim_label.hpp>
 #include <game/bases/d_player_model_manager.hpp>
 #include <game/bases/d_quake.hpp>
 #include <game/mLib/m_3d.hpp>
@@ -13,10 +13,10 @@
 #include <game/bases/d_audio.hpp>
 #include <constants/game_constants.h>
 
-/**
- * @brief The base class for the player and Yoshi.
- * @statetable
- */
+/// @brief The base class for the player and Yoshi.
+/// @ingroup bases
+/// @statetable
+/// @paramtable
 class daPlBase_c : public dActor_c {
 public:
     enum DamageType_e {
@@ -75,6 +75,30 @@ public:
         BG_PRESS_COUNT
     };
 
+    enum FadeType_e {
+        FADE_TYPE_0,
+        FADE_TYPE_1,
+        FADE_TYPE_2,
+        FADE_TYPE_3
+    };
+
+    enum setJumpButton_e {
+        JUMP_BUTTON_NONE,
+        JUMP_BUTTON_FORCE_PRESSED,
+        JUMP_BUTTON_FORCE_NOT_PRESSED
+    };
+
+    enum setJumpSE_e {
+        JUMP_SE_0,
+        JUMP_SE_1,
+        JUMP_SE_2
+    };
+
+    enum SoundOffCheck_e {
+        SOUND_OFF_CHECK_YES,
+        SOUND_OFF_CHECK_NO
+    };
+
     /// @unofficial
     enum GroundType_e {
         GROUND_TYPE_DEFAULT,
@@ -129,7 +153,6 @@ public:
         ANIME_PLAY_ACTION_2
     };
 
-    /// @unofficial
     enum DemoType_e {
         DEMO_0,
         DEMO_1,
@@ -181,17 +204,6 @@ public:
         KANI_ARG_WALK_FORCE, ///< Standing on the cliff, disallow immediately hanging from it by holding down.
         KANI_ARG_HANG_UP_VINE, ///< Climbing onto the cliff from a vine.
         KANI_ARG_HANG_HAND ///< Catching the cliff from below, hang from it.
-    };
-
-    /// @brief Arguments for transitioning to the @ref StateID_AnimePlay "animation" state.
-    /// @unofficial
-    enum AnimePlayArg_e {
-        DEMO_ANIME_NORMAL,
-        DEMO_ANIME_BOSS_SET_UP,
-        DEMO_ANIME_BOSS_GLAD,
-        DEMO_ANIME_BOSS_ATTENTION,
-        DEMO_ANIME_BOSS_KEY_GET,
-        DEMO_ANIME_BOSS_GLAD_2
     };
 
     /// @brief Arguments for transitioning to the @ref StateID_DemoWait "demo wait" state.
@@ -318,7 +330,7 @@ public:
     /// @unofficial
     enum BgCross2_e {
         BGC_SEMISOLID = BIT_FLAG(0),
-        BGC_LIFT = BIT_FLAG(1), ///< [Figure out a better name for this].
+        BGC_LIFT = BIT_FLAG(1), ///< @todo Figure out a better name for this.
         BGC_HANG_ROPE = BIT_FLAG(2),
         BGC_AUTOSLIP = BIT_FLAG(3),
         BGC_36 = BIT_FLAG(4),
@@ -360,7 +372,7 @@ public:
         STATUS_OUT_OF_PLAY, ///< The player is in a bubble or has died.
         STATUS_ALL_DOWN_FADE, ///< All players have died and the screen is transitioning.
         STATUS_STUNNED, ///< Stunned by electric shock or ice.
-        STATUS_07, ///< [Ice related]
+        STATUS_07, ///< @todo Ice related
         STATUS_QUAKE, ///< The player was stunned by an earthquake.
         STATUS_JUMP = 0x0a, ///< The player is jumping.
         STATUS_CAN_PENGUIN_SLIDE, ///< If the player can start sliding as a penguin.
@@ -375,7 +387,7 @@ public:
         STATUS_BIG_JUMP, ///< The player is doing a jump on a spring or another player.
         STATUS_SPRING_JUMP, ///< The player is doing a jump on a springboard.
         STATUS_PLAYER_JUMP, ///< The player is doing a jump on another player.
-        STATUS_17, ///< [Dokan related]
+        STATUS_17, ///< @todo Dokan related
         STATUS_THROW, ///< The player is throwing something.
         STATUS_KANI_WALK, ///< The player is doing a crab walk on a cliff.
         STATUS_SLOPE_HEAD_PUSH_L, ///< The player cannot move further left on a slope because of a ceiling.
@@ -386,7 +398,7 @@ public:
         STATUS_SPIN_HIP_ATTACK_FALL, ///< The player is falling while doing a down spin.
         STATUS_SPIN_HIP_ATTACK_LANDED,
         STATUS_SPIN_HIP_ATTACK_LANDING,
-        STATUS_PRESS_ATTACH, ///< The player is is attached to a enemy while ground pounding or doing a down spin. [Used for the big goombas].
+        STATUS_PRESS_ATTACH, ///< The player is is attached to a enemy while ground pounding or doing a down spin. @decompnote{Used for the big goombas.}
         STATUS_HIP_ATTACK_DAMAGE_PLAYER, ///< The player was ground pounded by another player.
         STATUS_24,
         STATUS_PROPEL = 0x26, ///< The player is flying with the propeller suit.
@@ -394,7 +406,7 @@ public:
         STATUS_PROPEL_SLOW_FALL = 0x29, ///< The player will fall slowly while spinning down with the propeller suit.
         STATUS_PROPEL_NO_ROLL, ///< Don't rotate the player because of the propeller suit.
         STATUS_SPIN, ///< The player is spinning, either from a spin jump, a propeller spin (upwards or downwards) or screw spinning.
-        STATUS_IS_SPIN_HOLD_REQ, ///< If the player spins, stay in place. [Used for the twisting screws].
+        STATUS_IS_SPIN_HOLD_REQ, ///< If the player spins, stay in place. @decompnote{Used for the twisting screws.}
         STATUS_TWIRL, ///< The player is twirling in midair.
         STATUS_WAS_TWIRL, ///< The player was twirling in midair the previous frame.
         STATUS_SLIP_ACTIVE = 0x30, ///< The player is sliding.
@@ -406,14 +418,14 @@ public:
         STATUS_TARZAN_ROPE,
         STATUS_KANI_HANG, ///< The player is hanging from a cliff.
         STATUS_KANI_HANG_ANIMATION, ///< The player is animating into the hanging pose on a cliff.
-        STATUS_39, ///< [Swim related]
+        STATUS_39, ///< @todo Swim related
         STATUS_SWIM, ///< The player is swimming.
         STATUS_PENGUIN_SWIM, ///< The player is swimming with the penguin suit.
         STATUS_PENGUIN_SLIDE, ///< The player is sliding with the penguin suit.
         STATUS_PENGUIN_SLIDE_JUMP, ///< The player is doing a penguin slide jump.
-        STATUS_INITIAL_SLIDE, ///< The player is in an initial slide action. [Used in 6-6 to slide all the way down automatically].
+        STATUS_INITIAL_SLIDE, ///< The player is in an initial slide action. @decompnote{Used in 6-6 to slide all the way down automatically.}
         STATUS_PENGUIN_RECOIL, ///< The player is bouncing back after hitting an enemy that cannot be killed by a penguin slide.
-        STATUS_40, ///< [Water jump?]
+        STATUS_40, ///< @todo Water jump?
         STATUS_SWIM_AGAINST_JET_H, ///< The player is swimming against a horizontal water jet stream.
         STATUS_SWIM_AGAINST_JET_V, ///< The player is swimming against a vertical water jet stream.
         STATUS_WIND_AIRBORNE, ///< The player is airborne while in a wind zone.
@@ -444,7 +456,7 @@ public:
         STATUS_5E,
         STATUS_5F,
         STATUS_ENEMY_STAGE_CLEAR, ///< The player has cleared an enemy ambush.
-        STATUS_JUMP_COUNT_INCREASED, ///< The @ref mJumpComboTimer "jump combo counter" was incremented this frame.
+        STATUS_JUMP_COUNT_INCREASED, ///< The @ref dAcPy_c::mJumpComboTimer "jump combo counter" was incremented this frame.
         STATUS_62,
         STATUS_63,
         STATUS_64,
@@ -480,14 +492,14 @@ public:
         STATUS_84,
         STATUS_85,
         STATUS_86,
-        STATUS_AUTO_BOUNCE,
+        STATUS_WHITE_BLOCK_REQ,
         STATUS_88,
         STATUS_89,
         STATUS_8A,
         STATUS_QUAKE_BIG, ///< A big quake that stuns the player was triggered.
         STATUS_QUAKE_SMALL, ///< A small quake that makes the player do a hop was triggered.
-        STATUS_8D, ///< [Cannon shot related]
-        STATUS_8E, ///< [Cannon shot related]
+        STATUS_8D, ///< @todo Cannon shot related
+        STATUS_8E, ///< @todo Cannon shot related
         STATUS_CAN_LAND, ///< The player can land on Yoshi or another player.
         STATUS_91 = 0x91,
         STATUS_92,
@@ -508,7 +520,7 @@ public:
         STATUS_A2,
         STATUS_A3,
         STATUS_A4,
-        STATUS_A5, ///< [Jump moving up?]
+        STATUS_A5, ///< @todo Jump moving up?
         STATUS_FIREBALL_PREPARE_SHOOT, ///< The player is about to shoot a fireball.
         STATUS_A7,
         STATUS_A8,
@@ -518,7 +530,7 @@ public:
         STATUS_FOLLOW_MAME_KURIBO, ///< Mini Goombas are attached to the player.
         STATUS_IS_PENGUIN, ///< The player is in the penguin suit.
         STATUS_HIP_ATTACK, ///< The player is in the ground pound action and is not yet about to stand back up.
-        STATUS_B3 = 0xb3, /// [Yoshi only?]
+        STATUS_B3 = 0xb3, ///< @todo Yoshi only?
         STATUS_ABOUT_TO_BE_DELETED = 0xb5,
         STATUS_ITEM_KINOPIO_DISPLAY_OUT,
         STATUS_B7,
@@ -543,11 +555,11 @@ public:
 
     class jmpInf_c {
     public:
-        jmpInf_c(float speed, int jumpMode, AnmBlend_e blendMode) : mSpeed(speed), mJumpMode(jumpMode), mBlendMode(blendMode) {}
+        jmpInf_c(float speed, setJumpSE_e jumpMode, AnmBlend_e blendMode) : mSpeed(speed), mJumpMode(jumpMode), mBlendMode(blendMode) {}
         virtual ~jmpInf_c() {};
 
         float mSpeed;
-        int mJumpMode;
+        setJumpSE_e mJumpMode;
         AnmBlend_e mBlendMode;
     };
 
@@ -556,19 +568,19 @@ public:
     daPlBase_c();
     virtual ~daPlBase_c();
 
-    virtual int create();
-    virtual int preExecute();
-    virtual int execute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
-    virtual int doDelete();
-    virtual int preDraw();
-    virtual int draw();
+    virtual int create() override;
+    virtual int preExecute() override;
+    virtual int execute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
+    virtual int doDelete() override;
+    virtual int preDraw() override;
+    virtual int draw() override;
 
     virtual void executeMain() {}
     virtual void executeLastPlayer() {}
     virtual void executeLastAll() {}
     virtual bool isItemKinopio() { return false; }
-    virtual void setPowerup(PLAYER_POWERUP_e, int); ///< @unofficial
+    virtual void setMode(daPyLabel::Mode_e, int);
     virtual u8 getTallType(s8);
     virtual const sBcMany *getHeadBgPointData() { return nullptr; };
     virtual const sBcMany *getWallBgPointData() { return nullptr; };
@@ -602,8 +614,8 @@ public:
     STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoOutDokanR); ///< Leaving an area via a pipe to the right of the player. Argument: None.
     STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoOutDokanL); ///< Leaving an area via a pipe to the left of the player. Argument: None.
     STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoOutDokanRoll); ///< Leaving an area via a rolling hill pipe. Argument: None.
-    STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoInWaterTank); ///< Entering an area via a water tank pipe. @unused Argument: Pipe type (DokanType_e).
-    STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoOutWaterTank); ///< Leaving an area via a water tank pipe. @unused Argument: None.
+    STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoInWaterTank); ///< Entering an area via a water tank pipe. Argument: Pipe type (DokanType_e). @unused
+    STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoOutWaterTank); ///< Leaving an area via a water tank pipe. Argument: None. @unused
     STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoRailDokan); ///< Transitioning between two rail pipes without leaving the area. Argument: None.
     STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoDown); ///< Death animation. Argument: See DemoDownArg_e.
     STATE_VIRTUAL_FUNC_DECLARE(daPlBase_c, DemoNextGotoBlock); ///< Transition to a new area. Argument: Lower 8 bits: next goto ID, upper 8 bits: fader type (dFader_c::fader_type_e)
@@ -709,18 +721,16 @@ public:
 
     /**
      * @brief Starts a jump action with the given parameters.
-     * @unofficial
      * @details Does not start a jump if the player is in a climbing state.
      * @param jumpSpeed The vertical speed of the jump.
      * @param speedF The @ref mSpeedF "forward speed".
      * @param allowSteer Whether the player can steer in midair.
-     * @param keyMode The input settings for the jump. (0: none, 1: force jump pressed, 2: force jump not pressed)
-     * @param jumpMode The type of jump to perform. [TODO: document the jump modes]
+     * @param keyMode The input settings for the jump.
+     * @param jumpSE The jump sound effect.
      */
-    virtual bool setJump(float jumpSpeed, float speedF, bool allowSteer, int keyMode, int jumpMode);
+    virtual bool setNormalJump(float jumpSpeed, float speedF, bool allowSteer, setJumpButton_e keyMode, setJumpSE_e jumpSE);
     /// @brief Starts a jump action unconditionally. See setJump().
-    /// @unofficial
-    virtual bool _setJump(float jumpSpeed, float speedF, bool allowSteer, int keyMode, int jumpMode);
+    virtual bool setForcedJump(float jumpSpeed, float speedF, bool allowSteer, setJumpButton_e keyMode, setJumpSE_e jumpSE);
     virtual bool setWaitJump(float jumpSpeed);
 
     virtual bool setHipAttackOnEnemy(mVec3_c *);
@@ -738,8 +748,8 @@ public:
     virtual void setZPositionDirect(float);
     virtual void offZPosSetNone();
 
-    virtual void startPlayerVoice(int, int); ///< @unofficial
-    virtual void holdPlayerVoice(int, int); ///< @unofficial
+    virtual void startVoicePlayer(SndObjctPly::ESnd_C_Voice voice, SoundOffCheck_e soundOffCheck);
+    virtual void holdVoicePlayer(SndObjctPly::ESnd_C_Voice voice, SoundOffCheck_e soundOffCheck);
 
     virtual void startQuakeShock(dQuake_c::TYPE_SHOCK_e);
     virtual void startPatternRumble(const char *pattern);
@@ -787,8 +797,8 @@ public:
     void grandPowerSet(); // [misspelling of "ground"]
     void slipPowerSet(int);
     void icePowerChange(int);
-    void getPowerChangeSpeedData(sPowerChangeSpeedData &data); ///< @unofficial
-    void getTurnPower(sTurnPowerData &); ///< @unofficial
+    void getPlayerAccData(PlayerAccData_s &data);
+    void getPlayerTurnAccData(PlayerTurnAcc_s &data);
     PowerChangeType_e getPowerChangeType(bool affectPenguin);
     const sSpeedData *getSpeedData();
 
@@ -806,7 +816,7 @@ public:
     bool setDelayHelpJump();
     bool setCrouchJump();
     bool checkJumpTrigger();
-    bool startJump(AnmBlend_e blendMode, int jumpType); ///< @unofficial
+    bool checkJump(int blendMode, setJumpSE_e jumpType);
 
     void setStampReduction();
     void setStampPlayerJump(bool b, float yOffset);
@@ -883,7 +893,7 @@ public:
     bool isControlDemoAnm(int);
     void setControlDemoAnm(int);
     bool isControlDemoWalk();
-    void setControlDemoCutscene(AnimePlayArg_e animID); ///< @unofficial
+    void setControlDemoBossAnm(dPyAnmLabel::DemoAnm_e animID);
     void setControlDemoKinopioWalk();
     void setControlDemoKinopioSwim();
     void setControlDemoEndingDance();
@@ -906,7 +916,7 @@ public:
     BOOL demo_dokan_move_y(float, float);
     void setObjDokanIn(dBg_ctr_c *, mVec3_c &, int);
     void setExitRailDokan();
-    void setDemoOutNextGotoBlock(int nextGotoID, int delay, int fadeType); ///< @unofficial
+    void changeSceneNextGotoBlock(int nextGotoID, int delay, FadeType_e fadeType);
 
     void stopGoalOther();
     void playGoalOther();
@@ -948,14 +958,14 @@ public:
     void startKimePoseVoice(ClearType_e clearType);
     void setSoundPlyMode();
     void setItemCompleteVoice();
-    void startFootSoundPlayer(unsigned long);
+    void startFootSoundPlayer(u32);
     void setFootSound();
     void setSlipSE();
-    bool suppressSound(int suppressionMode); ///< @unofficial
-    void startSound(ulong soundID, bool); ///< @unofficial
-    void startSound(ulong soundID, short, bool); ///< @unofficial
-    void holdSound(ulong soundID, bool); ///< @unofficial
-    void holdSound(ulong soundID, short, bool); ///< @unofficial
+    bool isSoundOff(SoundOffCheck_e soundOffCheck);
+    void startSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck);
+    void startSoundPlayer(u32 soundID, short, SoundOffCheck_e soundOffCheck);
+    void holdSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck);
+    void holdSoundPlayer(u32 soundID, short, SoundOffCheck_e soundOffCheck);
 
     void initCollision(sCcDatNewF *dat1, sCcDatNewF *dat2);
     void entryCollision();
@@ -987,7 +997,7 @@ public:
     float getWaterCheckPosY();
     void checkWater();
     bool isHitWallKinopioWalk(int);
-    bool isHitGroundKinopioWalk(int, float, int); ///< @unofficial
+    bool isHitGroundKinopioWalk(int, float, int);
     bool checkKinopioWaitBG(int);
     void underOverCheck();
     void checkDispOver();
@@ -996,7 +1006,7 @@ public:
     bool isEnablePressUD();
     bool isEnablePressLR();
     void checkDisplayOutDead();
-    void calcDispSideLimit(); ///< @unofficial
+    void setInitSideeLemitMode();
     void setBgPressReq(dActor_c *, BgPress_e);
 
     bool isDispOutCheckOn();
@@ -1010,8 +1020,8 @@ public:
     void changeNormalAction();
     void stopOther();
     void playOther();
-    void setAutoBounce(); ///< @unofficial
-    void setExtraPushForce(float f); ///< @unofficial
+    void onStatWhiteBlockReq();
+    void setIceBlockAddJumpX(float f);
 
     daPlBase_c *getHipAttackDamagePlayer();
     void setHipAttackDamagePlayer(daPlBase_c *player);
@@ -1077,9 +1087,9 @@ public:
 
     float getDirSpeed() const { return sc_DirSpeed[mDirection]; }
 
-    PLAYER_TYPE_e getPlayerType() const { return mPlayerType; }
+    daPyLabel::Type_e getPlayerType() const { return mPlayerType; }
     u8 getDirection() const { return mDirection; }
-    PLAYER_POWERUP_e getPowerup() const { return mPowerup; }
+    daPyLabel::Mode_e getPowerup() const { return mPowerup; }
 
     void changeState(const sStateIDIf_c &stateID) {
         changeState(stateID, 0);
@@ -1167,7 +1177,7 @@ public:
     /// due to colliding with a ceiling.
     int mJumpDaiFallTimer;
 
-    AnimePlayArg_e mDemoAnime;
+    dPyAnmLabel::DemoAnm_e mDemoAnime;
 
     int mIsBeingDeleted;
 
@@ -1216,7 +1226,7 @@ public:
     u32 mNewFollowMameKuribo;
     u32 mFollowMameKuribo;
     fBaseID_e mIceActorID;
-    PLAYER_POWERUP_e mPowerup;
+    daPyLabel::Mode_e mPowerup;
     sBcMany mHeadBcData;
     sBcMany mFootBcData;
     sBcMany mWallBcData;
@@ -1295,7 +1305,7 @@ public:
     float m_1138;
     float m_113c;
 
-    PLAYER_TYPE_e mPlayerType;
+    daPyLabel::Type_e mPlayerType;
 
     ACTOR_PARAM_CONFIG(Direction, 24, 1);
 
@@ -1316,7 +1326,7 @@ public:
     static const float scDokanInMoveSpeed;
     static const float scDokanWaitAnmFixFrame;
 
-    // [Inofficial constants]
+    // [Unofficial constants]
 
     /// Number of walking frames before being able to enter a pipe.
     /// @see mDokanCounterL, mDokanCounterR

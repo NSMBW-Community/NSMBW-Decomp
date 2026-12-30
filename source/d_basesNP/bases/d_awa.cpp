@@ -8,7 +8,7 @@ ACTOR_PROFILE(AWA, dAwa_c, 2);
 int dAwa_c::create() {
 
     // [There are a few float constants that must appear here.]
-    static const float DUMMY_ORDERING[] = { 0.1f, 2.0f };
+    static const float scDummyOrdering[] = { 0.1f, 2.0f };
     static const dAwa_c::CalcSpeed Proc_tbl[] = {
         &dAwa_c::calcSpeedUp,
         &dAwa_c::calcSpeedDown,

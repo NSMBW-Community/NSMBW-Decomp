@@ -1,7 +1,8 @@
 #include <types.h>
 #include <string.h>
 #include <game/bases/d_mj2d_data.hpp>
-#include <game/bases/d_a_player_com.hpp>
+#include <game/bases/d_wm_en_path.hpp>
+#include <game/bases/d_a_player_label.hpp>
 
 dMj2dGame_c::dMj2dGame_c() {}
 
@@ -20,8 +21,8 @@ void dMj2dGame_c::initialize() {
 
     // Initialize the player data
     for (int player = 0; player < PLAYER_COUNT; player++) {
-        setPlrID(player, daPyCom_c::sc_PLAYER_ORDER[player]);
-        setPlrMode(player, POWERUP_NONE);
+        setPlrID(player, daPyLabel::scTypeBaseTable[player]);
+        setPlrMode(player, daPyLabel::NORMAL);
         setRest(player, STARTING_LIVES_COUNT);
         setCreateItem(player, CREATE_ITEM_NONE);
     }
@@ -32,7 +33,7 @@ void dMj2dGame_c::initialize() {
 
         for (int enemy = 0; enemy < AMBUSH_ENEMY_COUNT; enemy++) {
             setCSEnemyPosIndex(world, enemy, -1);
-            setCSEnemyWalkDir(world, enemy, PATH_DIR_INITIAL);
+            setCSEnemyWalkDir(world, enemy, dWmEnPath_c::PATH_DIR_INITIAL);
         }
     }
 
@@ -87,7 +88,7 @@ s8 dMj2dGame_c::getCoin(int player) const {
     return mPlayerCoin[player];
 }
 
-void dMj2dGame_c::setScore(ulong score) {
+void dMj2dGame_c::setScore(u32 score) {
     mScore = score;
 }
 
@@ -143,13 +144,17 @@ int dMj2dGame_c::getStartKinokoKind(int world) const {
 }
 
 void dMj2dGame_c::setDeathCount(int world, int level, bool isSwitchPressed, u8 count) {
-    if (count >= SUPER_GUIDE_DEATH_COUNT && world < NORMAL_WORLD_COUNT && (level <= STAGE_CASTLE || level == STAGE_AIRSHIP)) {
+    if (
+        count >= SUPER_GUIDE_DEATH_COUNT &&
+        world < NORMAL_WORLD_COUNT &&
+        (level <= STAGE_CASTLE || level == STAGE_AIRSHIP)
+    ) {
         mGameCompletion |= SUPER_GUIDE_TRIGGERED;
     }
 
     // [Hardcoded check for World 3-4]
     if (isSwitchPressed && world == WORLD_3 && level == STAGE_4) {
-        setSwitchDeathCount(count);
+        setDeathCountW3_4Ura(count);
     } else {
         mDeathCount[world][level] = count;
     }
@@ -158,17 +163,17 @@ void dMj2dGame_c::setDeathCount(int world, int level, bool isSwitchPressed, u8 c
 int dMj2dGame_c::getDeathCount(int world, int level, bool isSwitchPressed) const {
     // [Hardcoded check for World 3-4]
     if (isSwitchPressed && world == WORLD_3 && level == STAGE_4) {
-        return getSwitchDeathCount();
+        return getDeathCountW3_4Ura();
     }
 
     return mDeathCount[world][level];
 }
 
-void dMj2dGame_c::setSwitchDeathCount(u8 count) {
+void dMj2dGame_c::setDeathCountW3_4Ura(u8 count) {
     mDeathCountSwitch = count;
 }
 
-int dMj2dGame_c::getSwitchDeathCount() const {
+int dMj2dGame_c::getDeathCountW3_4Ura() const {
     return mDeathCountSwitch;
 }
 
@@ -203,15 +208,15 @@ int dMj2dGame_c::getCourseDataFlag(int world, int level) const {
     return mStageCompletion[world][level];
 }
 
-bool dMj2dGame_c::isCourseDataFlag(int world, int level, ulong flag) const {
+bool dMj2dGame_c::isCourseDataFlag(int world, int level, u32 flag) const {
     return (mStageCompletion[world][level] & flag) != 0;
 }
 
-void dMj2dGame_c::onCourseDataFlag(int world, int level, ulong flag) {
+void dMj2dGame_c::onCourseDataFlag(int world, int level, u32 flag) {
     mStageCompletion[world][level] |= flag;
 }
 
-void dMj2dGame_c::offCourseDataFlag(int world, int level, ulong flag) {
+void dMj2dGame_c::offCourseDataFlag(int world, int level, u32 flag) {
     mStageCompletion[world][level] &= ~flag;
 }
 

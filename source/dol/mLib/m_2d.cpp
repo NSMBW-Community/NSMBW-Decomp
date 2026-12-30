@@ -140,7 +140,7 @@ void m2d::ResAccIf_c::detach() {
     mpResAccessor->Detach();
 }
 
-void *m2d::ResAccIf_c::getResource(ulong type, const char *name) {
+void *m2d::ResAccIf_c::getResource(u32 type, const char *name) {
     return mpResAccessor->GetResource(type, name, nullptr);
 }
 

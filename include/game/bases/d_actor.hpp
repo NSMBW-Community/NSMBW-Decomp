@@ -5,7 +5,9 @@
 #include <game/mLib/m_3d.hpp>
 #include <game/bases/d_cc.hpp>
 #include <game/bases/d_bc.hpp>
+#include <game/bases/d_cull.hpp>
 #include <game/bases/d_rc.hpp>
+/// @file
 
 class dAcPy_c;
 class dPropelParts_c;
@@ -17,6 +19,7 @@ extern const float l_Ami_Zpos[]; ///< The additional Z offset for each side of c
 /// @ingroup bases
 class dActor_c : public dBaseActor_c {
 public:
+    enum FunsuiStat_e {};
 
     /// @brief The score awarded when the actor is eaten by Yoshi.
     enum EAT_POINTS_e {
@@ -84,19 +87,19 @@ public:
     dActor_c(); ///< @copydoc dBaseActor_c::dBaseActor_c
     ~dActor_c(); ///< @copydoc dBaseActor_c::~dBaseActor_c
 
-    virtual int preCreate();
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
+    virtual int preCreate() override;
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDelete();
-    virtual void postDelete(fBase_c::MAIN_STATE_e status);
+    virtual int preDelete() override;
+    virtual void postDelete(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDraw();
-    virtual void postDraw(fBase_c::MAIN_STATE_e status);
+    virtual int preDraw() override;
+    virtual void postDraw(fBase_c::MAIN_STATE_e status) override;
 
-    virtual const char *getKindString() const;
+    virtual const char *getKindString() const override;
 
     /// @brief Checks if the actor is out of view.
     /// @return @p true if the actor is out of view, else @p false.
@@ -104,7 +107,7 @@ public:
 
     virtual void block_hit_init(); ///< Callback for when a block directly beneath the actor is hit.
 
-    virtual bool vf68(dBg_ctr_c *collider) { return true; } ///< Unknown, related to collision. @unofficial
+    virtual bool useObjBgRevDirCheck(dBg_ctr_c *collider) { return true; } ///< Unknown, related to collision.
     virtual s8 &getPlrNo() { return mPlayerNo; } ///< Gets the player number associated with the actor. See #mPlayerNo.
     virtual mVec2_c getLookatPos() const; ///< Gets the position players look to when focused on the actor.
 
@@ -157,7 +160,7 @@ public:
     /// @brief Spawns the visual effects for when all players reach the flagpole and all enemies are cleared.
     virtual void allEnemyDeathEffSet();
 
-    virtual void vfb4(); ///< @unofficial
+    virtual void setFunsuiAct(FunsuiStat_e status);
     virtual void funsuiMoveX() {} ///< @unused
     virtual void cancelFunsuiActUpper(); ///< @unused
     virtual void cancelFunsuiActSide(int); ///< @unused
@@ -192,27 +195,16 @@ public:
     void deleteActor(u8 deleteForever);
 
     /// @brief Checks if the actor should be culled due to zone limits.
-    /// @unofficial
     /// @param pos The actor position.
     /// @param bound The actor's bounding box.
     /// @param areaID The actor's zone ID.
     /// @return Whether the actor should be culled.
-    bool areaCullCheck(const mVec3_c &pos, const sRangeDataF &bound, u8 areaID) const;
+    bool ActorScrOutAreaCheck(const mVec3_c &pos, const dLib_CullInfo_c &bound, u8 areaID);
 
     /// @brief Checks if the actor is out of gameplay and optionally deletes it.
     /// @param flags The flags to control which actions to perform. Value is a SCREEN_OUT_e.
     /// @return Whether the actor is out of gameplay.
     bool ActorScrOutCheck(u16 flags);
-
-    /// @brief Checks if the actor should be culled due to being outside the screen.
-    /// @decompnote{Likely belongs to the dGameCom namespace.}
-    /// @unofficial
-    /// @param pos The actor position.
-    /// @param visibleBound The actor's visible bounding box.
-    /// @param destroyBound The actor's deletion bounding box.
-    /// @param areaID The actor's zone ID (unused).
-    /// @return Whether the actor should be culled.
-    static int screenCullCheck(const mVec3_c &pos, const sRangeDataF &visibleBound, sRangeDataF destroyBound, u8 areaID);
 
     /// @brief Returns whether the actor is colliding with any enabled collision sides.
     bool HasamareBgCheck();
@@ -233,12 +225,6 @@ public:
     /// @param playerId The player for whom the action prompt should never be shown again, or @p -1 if none.
     void carryFukidashiCancel(int fukidashiAction, int playerId);
 
-    /// @brief Kills the actor and optionally awards points to one or all players.
-    /// @unofficial
-    /// @param playerId The player to assign the score resulting from the kill, or @p -1 to award it to all players.
-    /// @param noScore Whether points should not be awarded from the kill.
-    void killActor(s8 playerId, int noScore);
-
     /// @brief Plays the combo kill sound effect.
     /// @param multiplier The combo multiplier.
     /// @param shortCombo Whether the combo starts at 1000 points instead of 200 points.
@@ -256,6 +242,12 @@ public:
     /// @param delta The vector where the distance between the actor and the player will be written to.
     /// @return The closest player, or @p nullptr .
     dAcPy_c *searchNearPlayer(mVec2_c &delta);
+
+    /// @brief Kills the given actor and optionally awards points to one or all players.
+    /// @param actor The actor to be killed.
+    /// @param playerId The player to assign the score resulting from the kill, or @p -1 to award it to all players.
+    /// @param noScore Whether points should not be awarded from the kill.
+    static void actor_kill(dActor_c *actor, s8 playerId, int noScore);
 
     /// @brief Gets the closest @ref dAcPy_c "player" to the given position and its distance.
     /// @details Centered positions are used to calculate the distance.
@@ -316,7 +308,7 @@ public:
      * @param layer The actor's layer.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dActor_c *construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
+    static dActor_c *construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
 
     /**
      * @brief Creates a child stage actor with the given parent.
@@ -329,7 +321,7 @@ public:
      * @param layer The actor's layer.
      * @return A pointer to the instantiated actor, or @p nullptr .
      */
-    static dActor_c *construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
+    static dActor_c *construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation, u8 layer);
 
     u8 m_00; ///< Seems to be a player bit flag. @unused
     int mCarryFukidashiPlayerNo; ///< The player for whom an action prompt related to the actor is being displayed. @p -1 if no players meet this criteria.
@@ -349,8 +341,9 @@ public:
 
     mVec2_c mVisibleAreaSize; ///< The size of the area inside which the actor is visible.
     mVec2_c mVisibleAreaOffset; ///< The offset applied to the area size.
-    sRangeDataF mMaxBound; ///< @todo Figure out the exact purpose of this field.
-    sRangeDataF mDestroyBound; ///< @todo Figure out the exact purpose of this field.
+    mVec2_c mCullLimit; ///< @todo Figure out the exact purpose of this field.
+    mVec2_c mCullAreaLimit; ///< How far outside the zone the actor can go before it is culled.
+    dLib_CullLimit mDestroyBound; ///< How far off-screen the actor can go before it is culled.
     u8 mDirection; ///< The actor's facing direction.
     u8 mAreaNo; ///< The actor's zone ID.
     u8 mBgCollFlags; ///< The collision directions that the actor collided with in the previous frame. Value is a BG_COLL_FLAG_e.
@@ -381,10 +374,11 @@ public:
     bool mNoRespawn; ///< Whether the actor should not respawn after being deleted.
     u8 mAmiLayer; ///< The actor's layer for chainlink fences.
 
-    sRangeDataF getDestroyBound() { return mDestroyBound; }
+    dLib_CullLimit getDestroyBound() { return mDestroyBound; }
 
-    void setDefaultMaxBound() {
-        mMaxBound.set(smc_CULL_XLIMIT, smc_CULL_YLIMIT, smc_CULL_AREA_XLIMIT, smc_CULL_AREA_YLIMIT);
+    void setDefaultCullLimits() {
+        mCullLimit.set(smc_CULL_XLIMIT, smc_CULL_YLIMIT);
+        mCullAreaLimit.set(smc_CULL_AREA_XLIMIT, smc_CULL_AREA_YLIMIT);
     }
 
     void setVisibleArea(const mVec2_POD_c &offset, const mVec2_POD_c &size) {
@@ -404,10 +398,10 @@ public:
     u8 getLayer() const { return mLayer; }
     u8 getAmiLine() const { return l_Ami_Line[mAmiLayer]; }
 
-    static const float smc_CULL_XLIMIT; ///< The default @ref mMaxBound "max bound" X offset.
-    static const float smc_CULL_YLIMIT; ///< The default @ref mMaxBound "max bound" Y offset.
-    static const float smc_CULL_AREA_XLIMIT; ///< The default @ref mMaxBound "max bound" X size.
-    static const float smc_CULL_AREA_YLIMIT; ///< The default @ref mMaxBound "max bound" Y size.
+    static const float smc_CULL_XLIMIT; ///< The default @ref mCullLimit "cull limit" X offset.
+    static const float smc_CULL_YLIMIT; ///< The default @ref mCullLimit "cull limit" Y offset.
+    static const float smc_CULL_AREA_XLIMIT; ///< The default @ref mCullAreaLimit "cull area" X offset.
+    static const float smc_CULL_AREA_YLIMIT; ///< The default @ref mCullAreaLimit "cull area" Y offset.
     static const mVec2_c smc_FUKIDASHI_RANGE; ///< The default trigger area size for displaying action prompts.
 
     static u8 mExecStopReq; ///< The actors for which the @p execute operation is requested to be disabled.
@@ -419,7 +413,7 @@ public:
     static u8 m_tmpCtLayerNo; ///< Temporary storage for the next constructed actor's layer. See #mLayer.
 
     /// @brief Temporary storage for the next created sprite actor's spawn flags. See #mpSpawnFlags.
-    static u8* m_read_p_keep;
+    static u8 *m_read_p_keep;
 
     /// @brief Temporary storage for the next created sprite actor's tracked event IDs. See #mEventNums.
     static u8 m_flag_keep[2];

@@ -157,7 +157,7 @@ dScene_c *dScene_c::createNextScene() {
     return nullptr;
 }
 
-void dScene_c::setNextScene(ProfileName nextScene, unsigned long param, bool forceChange) {
+void dScene_c::setNextScene(ProfileName nextScene, u32 param, bool forceChange) {
     if (m_nextScene != fProf::INVALID) {
         return;
     }
@@ -165,9 +165,9 @@ void dScene_c::setNextScene(ProfileName nextScene, unsigned long param, bool for
     dReset::Manage_c *resetMng = dReset::Manage_c::GetInstance();
     bool isChangeDisallowed =
         ((resetMng->mModeInit == dReset::Manage_c::SOFT_RESET) ||
-        (resetMng->mModeProc == dReset::Manage_c::SOFT_RESET)) ||
+            (resetMng->mModeProc == dReset::Manage_c::SOFT_RESET)) ||
         ((resetMng->mModeInit == dReset::Manage_c::SAFETY_WAIT) ||
-        (resetMng->mModeProc == dReset::Manage_c::SAFETY_WAIT));
+            (resetMng->mModeProc == dReset::Manage_c::SAFETY_WAIT));
 
     if (!isChangeDisallowed || forceChange) {
         if (m_nowScene == fProf::STAGE && nextScene != fProf::STAGE) {

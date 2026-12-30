@@ -10,16 +10,16 @@ namespace d2d {
 class ResAccMult_c : public m2d::ResAccIf_c {
     class InternalAccessor : public nw4r::lyt::ArcResourceAccessor {
     public:
-        virtual void* GetResource(ulong type, const char *name, size_t *size);
-        virtual nw4r::ut::Font *GetFont(const char *name);
+        virtual void *GetResource(u32 type, const char *name, size_t *size) override;
+        virtual nw4r::ut::Font *GetFont(const char *name) override;
     };
 
 public:
     ResAccMult_c();
     virtual ~ResAccMult_c();
-    virtual void creater();
+    virtual void creater() override;
 
-    void *getResource(unsigned long, const char *);
+    void *getResource(u32, const char *);
 
     InternalAccessor mInternalAccessor;
 };
@@ -33,7 +33,7 @@ public:
     bool request(const char *name);
     bool remove();
 
-    static bool create(EGG::Heap *heap, ulong size);
+    static bool create(EGG::Heap *heap, u32 size);
 
 private:
     void *mpResource;

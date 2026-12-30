@@ -5,6 +5,9 @@
 #include <game/sLib/s_FStateVirtualID.hpp>
 /// @file
 
+/// @addtogroup state
+/// @{
+
 /// @brief Declares a state.
 /// @param class The class name.
 /// @param name The state name.
@@ -23,6 +26,20 @@
     virtual void initializeState_##name(); \
     virtual void executeState_##name(); \
     virtual void finalizeState_##name(); \
+    static sFStateVirtualID_c<class> StateID_##name; \
+    template <typename T> static typename T::StateIDSelf_##name StateBaseGetter##name(int) {} \
+    template <typename T> static sStateID_c StateBaseGetter##name(...) {} \
+    typedef decltype(StateBaseGetter##name<class>(0)) StateIDBase_##name; \
+    typedef class StateIDSelf_##name
+
+/// @brief Declares a virtual state that overrides a base state.
+/// @param class The class name.
+/// @param name The state name.
+/// @hideinitializer
+#define STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(class, name) \
+    virtual void initializeState_##name() override; \
+    virtual void executeState_##name() override; \
+    virtual void finalizeState_##name() override; \
     static sFStateVirtualID_c<class> StateID_##name; \
     template <typename T> static typename T::StateIDSelf_##name StateBaseGetter##name(int) {} \
     template <typename T> static sStateID_c StateBaseGetter##name(...) {} \
@@ -80,3 +97,5 @@
         &class::executeState_##name, \
         &class::finalizeState_##name \
     );
+
+/// @}

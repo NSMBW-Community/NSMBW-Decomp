@@ -36,41 +36,42 @@ const float daPlBase_c::sc_MaxFallDownSpeed = -8.5f;
 const float daPlBase_c::scTurnPowerUpRate = 3.0f;
 
 namespace {
-    const float l_sakaMaxSpeedRatio[][3] = {
-        { 1.0f, 1.0f, 1.0f },
-        { 1.25f, 0.6875f, 1.0f },
-        { 1.25f, 0.6875f, 1.0f },
-        { 1.44f, 0.5f, 1.0f },
-        { 1.62f, 0.3f, 1.0f },
-    };
-    const float l_sakaStopAccele[][3] = {
-        {  0.035f, 0.035f, 0.035f },
-        {  0.0315f, 0.046f, 0.035f },
-        {  0.028f, 0.06f, 0.035f },
-        {  0.021f, 0.123f, 0.035f },
-        {  0.014f, 0.175f, 0.035f },
-    };
-    const float l_sakaMoveAccele[][3] = {
-        { 0.1f, 0.03f, 0.03f },
-        { 0.04f, 0.03f, 0.03f },
-        { 0.05f, 0.045f, 0.03f },
-        { 0.07f, 0.12f, 0.03f },
-        { 0.17f, 0.17, 0.03f },
-    };
-    const float l_sakaSlipOffSpeed[][3] = {
-        { 0.0f, 0.0f, 0.0f },
-        { 0.0f, 0.0f, 0.0f },
-        { 0.2f, -0.2f, 0.0f },
-        { 0.4f, -0.4f, 0.0f },
-        { 0.4f, -0.4f, 0.0f },
-    };
-}
+
+const float l_sakaMaxSpeedRatio[][3] = {
+    { 1.0f, 1.0f, 1.0f },
+    { 1.25f, 0.6875f, 1.0f },
+    { 1.25f, 0.6875f, 1.0f },
+    { 1.44f, 0.5f, 1.0f },
+    { 1.62f, 0.3f, 1.0f },
+};
+const float l_sakaStopAccele[][3] = {
+    { 0.035f, 0.035f, 0.035f },
+    { 0.0315f, 0.046f, 0.035f },
+    { 0.028f, 0.06f, 0.035f },
+    { 0.021f, 0.123f, 0.035f },
+    { 0.014f, 0.175f, 0.035f },
+};
+const float l_sakaMoveAccele[][3] = {
+    { 0.1f, 0.03f, 0.03f },
+    { 0.04f, 0.03f, 0.03f },
+    { 0.05f, 0.045f, 0.03f },
+    { 0.07f, 0.12f, 0.03f },
+    { 0.17f, 0.17, 0.03f },
+};
+const float l_sakaSlipOffSpeed[][3] = {
+    { 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f },
+    { 0.2f, -0.2f, 0.0f },
+    { 0.4f, -0.4f, 0.0f },
+    { 0.4f, -0.4f, 0.0f },
+};
+
+} // namespace
 
 daPlBase_c::daPlBase_c() :
     mpMdlMng(nullptr),
     mDemoStateMgr(*this, sStateID::null),
-    mStateMgr(*this, sStateID::null)
-{
+    mStateMgr(*this, sStateID::null) {
     mAreaNo = dScStage_c::m_instance->mCurrAreaNo;
     mLayer = dScStage_c::m_instance->mCurrLayer;
     mAmiLayer = 1;
@@ -285,7 +286,7 @@ void daPlBase_c::walkAction_Move() {
             }
         } else {
             if (isNowBgCross(BGC_WALL)) {
-                if (mPowerup == POWERUP_MINI_MUSHROOM && mBc.getSakaUpDown(mDirection) == 1) {
+                if (mPowerup == daPyLabel::MINI_MUSHROOM && mBc.getSakaUpDown(mDirection) == 1) {
                     blendMode = BLEND_NONE;
                 } else {
                     walkActionInit_Wait(BLEND_DEFAULT);
@@ -317,12 +318,10 @@ void daPlBase_c::executeState_Walk() {
 }
 
 void daPlBase_c::calcSpeedOnIceLift() {
-    /// @unofficial
-    static const float csSpeedMult[] = { 0.5f, 0.8f };
-    /// @unofficial
-    static const float csSpeedMultNoMove[] = { 0.3f, 1.0f };
+    static const float scIceLiftSpeedDec[] = { 0.5f, 0.8f };
+    static const float scIceLiftSpeedDec2[] = { 0.3f, 1.0f };
     if (
-        mPowerup != POWERUP_PENGUIN_SUIT &&
+        mPowerup != daPyLabel::PENGUIN_SUIT &&
         isNowBgCross(BGC_LIFT) &&
         isNowBgCross(BGC_ON_ICE) &&
         std::fabs(mBc.mIceSpeed) > 1.0f
@@ -332,9 +331,9 @@ void daPlBase_c::calcSpeedOnIceLift() {
             idx = 1;
         }
         if (mKey.buttonWalk(nullptr)) {
-            mSpeedF *= csSpeedMult[idx];
+            mSpeedF *= scIceLiftSpeedDec[idx];
         } else {
-            mSpeedF *= csSpeedMultNoMove[idx];
+            mSpeedF *= scIceLiftSpeedDec2[idx];
         }
 
         float newSpeedF = std::fabs(mSpeedF);
@@ -604,7 +603,11 @@ void daPlBase_c::setSlipActionViewLimitEnd() {
     offStatus(STATUS_SLIP_ACTIVE);
     if (!mKey.buttonCrouch()) {
         setSlipAction_ToEnd();
-    } else if (dScStage_c::m_instance->mCurrWorld == WORLD_1 && dScStage_c::m_instance->mCurrCourse == STAGE_6 && dScStage_c::m_instance->mCurrFile == 1) {
+    } else if (
+        dScStage_c::m_instance->mCurrWorld == WORLD_1 &&
+        dScStage_c::m_instance->mCurrCourse == STAGE_6 &&
+        dScStage_c::m_instance->mCurrFile == 1
+    ) {
         if (isNowBgCross(BGC_LIFT)) {
             setSlipAction_ToEnd();
         }
@@ -614,7 +617,7 @@ void daPlBase_c::setSlipActionViewLimitEnd() {
 void daPlBase_c::slipActionMove(int param) {
     onStatus(STATUS_SLIP_ACTIVE);
     if (mSpeedF) {
-        if (mPowerup != POWERUP_PENGUIN_SUIT) {
+        if (mPowerup != daPyLabel::PENGUIN_SUIT) {
             setCcAtSlip();
         } else {
             setCcAtPenguinSlip();
@@ -641,10 +644,11 @@ void daPlBase_c::slipActionMove(int param) {
                 if (param == 0) {
                     mAccelF = 0.5f * mAccelF;
                 }
-                if (std::fabs(mSpeedF) < 1.0f &&
+                if (
+                    std::fabs(mSpeedF) < 1.0f &&
                     ((mCc.getXOffset(0) < 0.0f && mSpeedF >= 0.0f) ||
-                    (mCc.getXOffset(0) > 0.0f && mSpeedF <= 0.0f)))
-                {
+                        (mCc.getXOffset(0) > 0.0f && mSpeedF <= 0.0f))
+                ) {
                     setSlipActionEnd();
                 }
                 if (!mSpeedF && checkBGCrossWall(mDirection)) {
@@ -675,7 +679,7 @@ void daPlBase_c::slipActionMove(int param) {
 void daPlBase_c::changeActionSlipEnd(AnmBlend_e param) {
     if (
         (mKey.buttonLeft() && mDirection == 0 && mSpeedF > 0.0f) ||
-        (mKey.buttonRight() &&mDirection == 1 && mSpeedF < 0.0f)
+        (mKey.buttonRight() && mDirection == 1 && mSpeedF < 0.0f)
     ) {
         mAngle.y = getMukiAngle(mDirection);
         mDirection ^= 1;
@@ -735,10 +739,10 @@ void daPlBase_c::setHipAttackEffect() {
         setLandSmokeEffect(getTallType(-1));
     }
     if (mGroundType == GROUND_TYPE_WATER) {
-        startSound(SE_PLY_HPDP_SPLASH, false);
+        startSoundPlayer(SE_PLY_HPDP_SPLASH, SOUND_OFF_CHECK_YES);
     }
-    if (mPowerup == POWERUP_MINI_MUSHROOM) {
-        startSound(SE_PLY_HIP_ATTACK_M, false);
+    if (mPowerup == daPyLabel::MINI_MUSHROOM) {
+        startSoundPlayer(SE_PLY_HIP_ATTACK_M, SOUND_OFF_CHECK_YES);
         return;
     }
 
@@ -749,14 +753,14 @@ void daPlBase_c::setHipAttackEffect() {
         switch (mGroundType) {
             case GROUND_TYPE_FUNSUI:
             case GROUND_TYPE_LEAF:
-                startSound(SE_PLY_HIP_ATTACK_SOFT, false);
+                startSoundPlayer(SE_PLY_HIP_ATTACK_SOFT, SOUND_OFF_CHECK_YES);
             default:
                 return;
             case GROUND_TYPE_WOOD:
                 break;
         }
     }
-    startSound(SE_PLY_HIP_ATTACK, false);
+    startSoundPlayer(SE_PLY_HIP_ATTACK, SOUND_OFF_CHECK_YES);
 }
 
 void daPlBase_c::setHipAttackDropEffect() {
@@ -769,7 +773,7 @@ void daPlBase_c::setHipAttackDropEffect() {
 }
 
 void daPlBase_c::setHipBlockBreak() {
-    if (mPowerup == POWERUP_MINI_MUSHROOM || mPowerup == POWERUP_NONE) {
+    if (mPowerup == daPyLabel::MINI_MUSHROOM || mPowerup == daPyLabel::NORMAL) {
         offStatus(STATUS_C4);
     } else {
         onStatus(STATUS_C4);
@@ -787,7 +791,7 @@ void daPlBase_c::setHipAttack_KinopioStart() {
     onStatus(STATUS_7F);
     onStatus(STATUS_7A);
     if (isItemKinopio()) {
-        startSound(SE_VOC_ITEM_KO_FOUND, false);
+        startSoundPlayer(SE_VOC_ITEM_KO_FOUND, SOUND_OFF_CHECK_YES);
     }
 }
 
@@ -879,7 +883,7 @@ void daPlBase_c::HipAction_AttackFall() {
         }
         setHipAttackEffect();
         int quakeType = 0;
-        if (mPowerup == POWERUP_MINI_MUSHROOM) {
+        if (mPowerup == daPyLabel::MINI_MUSHROOM) {
             quakeType = 2;
         }
         daPyMng_c::setHipAttackQuake(quakeType, mPlayerNo);
@@ -1161,13 +1165,13 @@ void daPlBase_c::executeState_PlayerJumpDai() {
                         mSubstate = JUMP_DAI_HIGH_JUMP;
                     }
                 } else if (isMameAction()) {
-                    setJump(daPlBase_c::sc_JumpSpeed - 0.35f, mJumpDaiSpeedF, true, 0, 0);
+                    setNormalJump(daPlBase_c::sc_JumpSpeed - 0.35f, mJumpDaiSpeedF, true, JUMP_BUTTON_NONE, JUMP_SE_0);
                     return;
                 } else if (mKey.buttonJump()) {
-                    setJump(daPlBase_c::sc_JumpSpeed + 0.2f, mJumpDaiSpeedF, true, 0, 2);
+                    setNormalJump(daPlBase_c::sc_JumpSpeed + 0.2f, mJumpDaiSpeedF, true, JUMP_BUTTON_NONE, JUMP_SE_2);
                     return;
                 } else {
-                    setJump(daPlBase_c::sc_JumpSpeed + 1.0f, mJumpDaiSpeedF, true, 2, 0);
+                    setNormalJump(daPlBase_c::sc_JumpSpeed + 1.0f, mJumpDaiSpeedF, true, JUMP_BUTTON_FORCE_NOT_PRESSED, JUMP_SE_0);
                     return;
                 }
                 break;
@@ -1177,7 +1181,7 @@ void daPlBase_c::executeState_PlayerJumpDai() {
                     if (isMameAction()) {
                         jumpSpeed = daPlBase_c::sc_JumpSpeed + 0.2f;
                     }
-                    setJump(jumpSpeed, 0.0f, true, 1, 2);
+                    setNormalJump(jumpSpeed, 0.0f, true, JUMP_BUTTON_FORCE_PRESSED, JUMP_SE_2);
                     return;
                 }
                 break;
@@ -1228,7 +1232,7 @@ void daPlBase_c::initializeState_Funsui() {
     mSubstate = FUNSUI_ACTION_NONE;
     mpMdlMng->setAnm(PLAYER_ANIM_BLOW_UP);
     if (mPlayerNo >= 0) {
-        startPlayerVoice(VOICE_INTO_SANDPILLAR, 0);
+        startVoicePlayer(SndObjctPly::VOICE_INTO_SANDPILLAR, SOUND_OFF_CHECK_YES);
         dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_7, 0, false);
         mSubstateTimer = 8;
     }
@@ -1302,7 +1306,7 @@ mVec3_c daPlBase_c::getCloudPos() {
 }
 
 void daPlBase_c::initializeState_Cloud() {
-    startSound(SE_PLY_RIDE_CLOUD, 0);
+    startSoundPlayer(SE_PLY_RIDE_CLOUD, SOUND_OFF_CHECK_YES);
     onStatus(STATUS_4E);
     mAccelY = 0.0f;
     mSpeed.y = 0.1f;
@@ -1344,8 +1348,8 @@ bool daPlBase_c::updateCloudMove() {
 void daPlBase_c::executeState_Cloud() {}
 
 void daPlBase_c::initializeState_AnimePlay() {
-    mDemoAnime = stateArg<AnimePlayArg_e>();
-    if (mDemoAnime != DEMO_ANIME_NORMAL) {
+    mDemoAnime = stateArg<dPyAnmLabel::DemoAnm_e>();
+    if (mDemoAnime != dPyAnmLabel::DEMO_ANIME_NORMAL) {
         onStatus(STATUS_DISABLE_STATE_CHANGE);
     }
 }
@@ -1408,7 +1412,7 @@ void daPlBase_c::DemoAnmBossGlad() {
             break;
         case 2: {
             ClearType_e clearType = CLEAR_TYPE_BOSS;
-            if (mDemoAnime == DEMO_ANIME_BOSS_GLAD_2) {
+            if (mDemoAnime == dPyAnmLabel::DEMO_ANIME_BOSS_GLAD_2) {
                 clearType = CLEAR_TYPE_FINAL_BOSS;
             }
             if (!updateDemoKimePose(clearType)) {
@@ -1642,7 +1646,7 @@ void daPlBase_c::moveSpeedSet() {
                 } else {
                     speed = sc_DirSpeed[dir] * getSpeedData()->mLowSpeed;
                 }
-                mMaxSpeedF = speed  * getSakaMaxSpeedRatio(dir);
+                mMaxSpeedF = speed * getSakaMaxSpeedRatio(dir);
             }
         } else {
             mMaxSpeedF = 0.0f;
@@ -1688,8 +1692,7 @@ void daPlBase_c::grandPowerSet() {
 }
 
 void daPlBase_c::slipPowerSet(int mode) {
-    /// @unofficial
-    static const float sc_data[] = { 1.1f, 0.9f, 1.0f };
+    static const float scSakaAcceleKeyRate[] = { 1.1f, 0.9f, 1.0f };
     if (isSaka()) {
         int dir = 0;
         if (mSpeedF < 0.0f) {
@@ -1698,7 +1701,7 @@ void daPlBase_c::slipPowerSet(int mode) {
         mAccelF = getSakaMoveAccele(dir);
         int dir2;
         if (mKey.buttonWalk(&dir2)) {
-            mAccelF *= sc_data[mBc.getSakaUpDown(dir2)];
+            mAccelF *= scSakaAcceleKeyRate[mBc.getSakaUpDown(dir2)];
         }
         if (mode == 0) {
             if (!mKey.buttonWalk(&dir)) {
@@ -1735,8 +1738,8 @@ void daPlBase_c::normalPowerSet() {
         return;
     }
     PowerChangeType_e powerChangeType = getPowerChangeType(false);
-    sPowerChangeSpeedData data;
-    getPowerChangeSpeedData(data);
+    PlayerAccData_s data;
+    getPlayerAccData(data);
     if (!mKey.buttonWalk(nullptr)) {
         if (mSpeedF * sc_DirSpeed[mDirection] < 0.0f) {
             mAccelF = data.mTurnNoInputAccel;
@@ -1803,7 +1806,7 @@ daPlBase_c::PowerChangeType_e daPlBase_c::getPowerChangeType(bool affectPenguin)
     return POWER_CHANGE_NORMAL;
 }
 
-void daPlBase_c::getPowerChangeSpeedData(sPowerChangeSpeedData &data) {
+void daPlBase_c::getPlayerAccData(PlayerAccData_s &data) {
     switch (getPowerChangeType(false)) {
         case POWER_CHANGE_NORMAL:
             data = getSpeedData()->mPowerChangeNormal;
@@ -1817,8 +1820,8 @@ void daPlBase_c::getPowerChangeSpeedData(sPowerChangeSpeedData &data) {
     }
 }
 
-void daPlBase_c::getTurnPower(sTurnPowerData &bb) {
-    const sPowerChangeData &data = daPlayerData_c::smc_POWER_CHANGE_DATA;
+void daPlBase_c::getPlayerTurnAccData(PlayerTurnAcc_s &bb) {
+    const dAcPy_HIO_Base_c &data = ADJ(dAcPy_HIO_Base_c);
     int idx = isStar() ? 1 : 0;
     switch (getPowerChangeType(false)) {
         case POWER_CHANGE_NORMAL:
@@ -1855,9 +1858,9 @@ void daPlBase_c::icePowerChange(int mode) {
 }
 
 void daPlBase_c::airPowerSet() {
-    const sPowerChangeData *data = &daPlayerData_c::smc_POWER_CHANGE_DATA;
+    const dAcPy_HIO_Base_c &data = ADJ(dAcPy_HIO_Base_c);
     u8 idx = isStar() ? 1 : 0;
-    const sAirTurnPowerData &airPowerData = data->mAirPower[idx];
+    const PlayerAirTurnAcc_s &airPowerData = data.mAirPower[idx];
     int dir;
     if (mKey.buttonWalk(&dir)) {
         if (mSpeedF * sc_DirSpeed[dir] < 0.0f) {
@@ -1942,6 +1945,7 @@ void daPlBase_c::setNormalJumpGravity() {
     }
 }
 
+/// @unofficial
 float fn_8004c700(float v) {
     bool isNeg = false;
     if (v < 0.0f) {
@@ -2027,7 +2031,7 @@ void daPlBase_c::calcWindSpeed() {
 }
 
 void daPlBase_c::setLandSE() {
-    if (mPowerup == POWERUP_PENGUIN_SUIT) {
+    if (mPowerup == daPyLabel::PENGUIN_SUIT) {
         startFootSoundPlayer(SE_PLY_LAND_PNGN);
         return;
     }
@@ -2051,7 +2055,7 @@ void daPlBase_c::setLandSE() {
 
 void daPlBase_c::setSlipSE() {
     if (mGroundType == GROUND_TYPE_WATER) {
-        holdSound(SE_PLY_PNGN_SLIP_SEA, std::fabs(mSpeedF), false);
+        holdSoundPlayer(SE_PLY_PNGN_SLIP_SEA, std::fabs(mSpeedF), SOUND_OFF_CHECK_YES);
         return;
     }
     static const dAudio::SoundEffectID_t scSlipSeID[] = {
@@ -2069,33 +2073,33 @@ void daPlBase_c::setSlipSE() {
         SE_PLY_SLIP,
         SE_PLY_SLIP
     };
-    holdSound(scSlipSeID[mGroundType], false);
+    holdSoundPlayer(scSlipSeID[mGroundType], SOUND_OFF_CHECK_YES);
 }
 
 void daPlBase_c::setLandSmokeEffect(int param1) {
     static const char *sc_landSmokeEffectID[][3] = {
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_watersplash", "Wm_mr_watersplash", "Wm_mr_watersplash" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_beachlandsmk_ss", "Wm_mr_beachlandsmk_s", "Wm_mr_beachlandsmk" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
-        {"Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" }
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_watersplash", "Wm_mr_watersplash", "Wm_mr_watersplash" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_sndlandsmk_ss", "Wm_mr_sndlandsmk_s", "Wm_mr_sndlandsmk" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_beachlandsmk_ss", "Wm_mr_beachlandsmk_s", "Wm_mr_beachlandsmk" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" },
+        { "Wm_mr_landsmoke_ss", "Wm_mr_landsmoke_s", "Wm_mr_landsmoke" }
     };
     if (mGroundType == GROUND_TYPE_FUNSUI) {
         setSandFunsuiLandEffect();
     } else if (mGroundType == GROUND_TYPE_WATER) {
-        PLAYER_POWERUP_e powerup = mPowerup;
+        daPyLabel::Mode_e powerup = mPowerup;
         float sz = 1.0f;
-        if (powerup == POWERUP_MINI_MUSHROOM) {
+        if (powerup == daPyLabel::MINI_MUSHROOM) {
             sz = 0.6f;
-        } else if (powerup == POWERUP_NONE) {
+        } else if (powerup == daPyLabel::NORMAL) {
             sz = 0.8f;
         }
         mVec3_c size(sz, sz, sz);
@@ -2187,7 +2191,7 @@ void daPlBase_c::setSlipSmokeEffect() {
     mVec3_c pos;
     mpMdlMng->mpMdl->getJointPos(&pos, 1);
     int idx = 0;
-    if (mPowerup != POWERUP_MINI_MUSHROOM) {
+    if (mPowerup != daPyLabel::MINI_MUSHROOM) {
         idx = 1;
     }
     dEf::createPlayerEffect_change(mPlayerNo, &mSlipSmokeEffect, sc_slipSmokeEffectID[mGroundType][idx], 0, &pos, nullptr, nullptr);
@@ -2215,7 +2219,7 @@ void daPlBase_c::setBrakeSmokeEffect(mVec3_c &offset) {
         return;
     }
     int idx = 0;
-    if (mPowerup != POWERUP_MINI_MUSHROOM) {
+    if (mPowerup != daPyLabel::MINI_MUSHROOM) {
         idx = 1;
     }
     dEf::createPlayerEffect_change(mPlayerNo, &mBrakeSmokeEffect, sc_brakeSmokeEffectID[mGroundType][idx], 0, &offset, nullptr, nullptr);
@@ -2238,7 +2242,7 @@ void daPlBase_c::setTurnSmokeEffect() {
             SE_PLY_BRAKE,
             SE_PLY_BRAKE
         };
-        holdSound(scTurnSeID[mGroundType], 0);
+        holdSoundPlayer(scTurnSeID[mGroundType], SOUND_OFF_CHECK_YES);
     }
     static const char *sc_turnSmokeEffectID[][2] = {
         { "Wm_mr_turn_usual_r", "Wm_mr_turn_usual_l" },
@@ -2333,9 +2337,9 @@ void daPlBase_c::setSandEffect() {
     if (isOnSinkSand() && !wasOnSinkSand()) {
         if (mPos.y > mSinkSandHeight - 8.0f && mPrevSpeedY < 0.0f) {
             int idx = 2;
-            if ((mPrevSpeedY < -4.0f || mAirTopHeight > mSinkSandHeight + 58.0f) && mPowerup != POWERUP_MINI_MUSHROOM) {
+            if ((mPrevSpeedY < -4.0f || mAirTopHeight > mSinkSandHeight + 58.0f) && mPowerup != daPyLabel::MINI_MUSHROOM) {
                 mSpeedF = 0.0f;
-                idx = (mPowerup == POWERUP_NONE) ? 1 : 0;
+                idx = (mPowerup == daPyLabel::NORMAL) ? 1 : 0;
             }
             mVec3_c pos(
                 mPos.x,
@@ -2375,7 +2379,7 @@ void daPlBase_c::setFootSound() {
         dScStage_c::m_gameMode != dInfo_c::GAME_MODE_TITLE &&
         mpMdlMng->mpMdl->isFootStepTiming()
     ) {
-        if (mPowerup == POWERUP_PENGUIN_SUIT) {
+        if (mPowerup == daPyLabel::PENGUIN_SUIT) {
             startFootSoundPlayer(SE_PLY_FOOTNOTE_PNGN);
             return;
         }
@@ -2540,12 +2544,22 @@ bool daPlBase_c::isDemoType(DemoType_e type) {
             }
             break;
         case DEMO_PLAYER:
-            if (!isItemKinopio() && (isStatus(STATUS_72) || isStatus(STATUS_71)) && mDemoState >= CONTROL_DEMO_WAIT && mDemoState <= CONTROL_DEMO_4) {
+            if (
+                !isItemKinopio() &&
+                (isStatus(STATUS_72) || isStatus(STATUS_71)) &&
+                mDemoState >= CONTROL_DEMO_WAIT &&
+                mDemoState <= CONTROL_DEMO_4
+            ) {
                 return true;
             }
             break;
         case DEMO_KINOPIO:
-            if (isItemKinopio() && (isStatus(STATUS_72) || isStatus(STATUS_71)) && mDemoState >= CONTROL_DEMO_WAIT && mDemoState <= CONTROL_DEMO_KINOPIO_SINK_SAND) {
+            if (
+                isItemKinopio() &&
+                (isStatus(STATUS_72) || isStatus(STATUS_71)) &&
+                mDemoState >= CONTROL_DEMO_WAIT &&
+                mDemoState <= CONTROL_DEMO_KINOPIO_SINK_SAND
+            ) {
                 return true;
             }
             break;
@@ -2843,15 +2857,14 @@ const float daPlBase_c::scDokanInMoveSpeed = 0.75f;
 const float daPlBase_c::scDokanWaitAnmFixFrame = 85.0f;
 
 namespace {
-    const float scDokanOutTurnSpeed[] = { 2048.0f };
+const float scDokanOutTurnSpeed[] = { 2048.0f };
 }
 
 float daPlBase_c::getWaterDokanCenterOffset(float param1) {
-    /// @unofficial
-    static const float l_maxOffsets[] = { 12.0f, 15.0f, 13.0f, 13.0f };
+    static const float scWaterDokanCenterOfsY[] = { 12.0f, 15.0f, 13.0f, 13.0f };
     float max = 16.0f;
     if (mKind == 1) {
-        max = l_maxOffsets[mPlayerType];
+        max = scWaterDokanCenterOfsY[mPlayerType];
     }
     float pos = getCenterY() - mPos.y;
     if (pos > max) {
@@ -2911,9 +2924,9 @@ void daPlBase_c::executeDemoInDokan(u8 dir) {
                         mWarpPos.y = mPos.y;
                     }
                 }
-                startSound(SE_PLY_WATER_DOKAN_IN_OUT, false);
+                startSoundPlayer(SE_PLY_WATER_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
             } else {
-                startSound(SE_PLY_DOKAN_IN_OUT, false);
+                startSoundPlayer(SE_PLY_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
             }
             break;
         case 1:
@@ -2923,7 +2936,11 @@ void daPlBase_c::executeDemoInDokan(u8 dir) {
             }
         case 2:
             onStatus(STATUS_79);
-            if (isStatus(STATUS_PROPEL_NO_ROLL) && (dir == 2 || dir == 3) && std::fabs(mPos.x - mWarpPos.x) <= 20.0f) {
+            if (
+                isStatus(STATUS_PROPEL_NO_ROLL) &&
+                (dir == 2 || dir == 3) &&
+                std::fabs(mPos.x - mWarpPos.x) <= 20.0f
+            ) {
                 offStatus(STATUS_PROPEL_NO_ROLL);
             }
             if (isStatus(STATUS_5E) && std::fabs(mPos.x - mWarpPos.x) <= 20.0f) {
@@ -2955,10 +2972,8 @@ void daPlBase_c::executeDemoInDokan(u8 dir) {
 }
 
 void daPlBase_c::initDemoInDokanUD(u8 dir) {
-    /// @unofficial
-    static const float tmps[] = { 34.0f, 36.0f, 38.0f, 38.0f };
-    /// @unofficial
-    static const float tmps_big[] = { 40.0f, 42.0f, 44.0f, 44.0f };
+    static const float scDokanInNormalOfsY[] = { 34.0f, 36.0f, 38.0f, 38.0f };
+    static const float scDokanInSuperOfsY[] = { 40.0f, 42.0f, 44.0f, 44.0f };
     mpMdlMng->setAnm(PLAYER_ANIM_WAIT);
     mWarpPos = mPos;
     if (dir == 1) {
@@ -2981,26 +2996,26 @@ void daPlBase_c::initDemoInDokanUD(u8 dir) {
             if (pl != nullptr) {
                 int t = pl->mPlayerType;
                 switch (pl->mPowerup) {
-                    case POWERUP_NONE:
-                        tmp = tmps[t];
+                    case daPyLabel::NORMAL:
+                        tmp = scDokanInNormalOfsY[t];
                         break;
-                    case POWERUP_MINI_MUSHROOM:
+                    case daPyLabel::MINI_MUSHROOM:
                         tmp = 30.0f;
                         break;
                     default:
-                        tmp = tmps_big[t];
+                        tmp = scDokanInSuperOfsY[t];
                         break;
                 }
             }
         } else {
             switch (mPowerup) {
-                case POWERUP_NONE:
+                case daPyLabel::NORMAL:
                     tmp = 20.0f;
                     break;
-                case POWERUP_MINI_MUSHROOM:
+                case daPyLabel::MINI_MUSHROOM:
                     tmp = 12.0f;
                     break;
-                case POWERUP_PROPELLER_SHROOM:
+                case daPyLabel::PROPELLER_SHROOM:
                     tmp = getModelHeight() + 8.0f;
                     break;
                 default:
@@ -3148,7 +3163,7 @@ bool daPlBase_c::setDemoOutDokanAction(int entranceNextGotoID, DokanDir_e dir) {
     };
     switch (mDokanMode) {
         case DEMO_DOKAN_NORMAL:
-            if (dNext_c::m_instance->isNextDifferent(dScStage_c::m_instance->mCurrFile, mDokanEnterNextGotoID)) {
+            if (dNext_c::m_instance->isDifferNextDataSet(dScStage_c::m_instance->mCurrFile, mDokanEnterNextGotoID)) {
                 return false;
             }
             if (daPyDemoMng_c::mspInstance->m_5c) {
@@ -3172,6 +3187,8 @@ bool daPlBase_c::setDemoOutDokanAction(int entranceNextGotoID, DokanDir_e dir) {
                 changeDemoState(*l_dokanInAction[dir]);
             }
             return true;
+        default:
+            break;
     }
     return false;
 }
@@ -3183,9 +3200,9 @@ void daPlBase_c::initDemoOutDokan() {
     mAngle.x = 0.0f;
     setZPosition(-1800.0f);
     if (isNowBgCross(BGC_WATER_SHALLOW)) {
-        startSound(SE_PLY_WATER_DOKAN_IN_OUT, false);
+        startSoundPlayer(SE_PLY_WATER_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
     } else {
-        startSound(SE_PLY_DOKAN_IN_OUT, false);
+        startSoundPlayer(SE_PLY_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
     }
 }
 
@@ -3475,9 +3492,9 @@ void daPlBase_c::executeState_DemoInWaterTank() {
             if (isNowBgCross(BGC_WATER_SHALLOW)) {
                 mpMdlMng->setAnm(PLAYER_ANIM_SWIM_PIPE);
                 mPos.y = getWaterDokanCenterOffset(mPos.y);
-                startSound(SE_PLY_WATER_DOKAN_IN_OUT, false);
+                startSoundPlayer(SE_PLY_WATER_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
             } else {
-                startSound(SE_PLY_DOKAN_IN_OUT, false);
+                startSoundPlayer(SE_PLY_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
             }
             break;
         case 1:
@@ -3509,7 +3526,7 @@ void daPlBase_c::executeState_DemoOutWaterTank() {
         case 0:
             if (sLib::chase(&mPos.x, mWarpPos.x, 1.0f)) {
                 mpMdlMng->setAnm(PLAYER_ANIM_LOW_WALK_START);
-                startSound(SE_PLY_DOKAN_IN_OUT, false);
+                startSoundPlayer(SE_PLY_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
                 mDemoSubstateTimer = 60;
                 mDemoSubstate = 1;
             }
@@ -3576,16 +3593,12 @@ void daPlBase_c::executeState_DemoOutWaterTank() {
 
 void daPlBase_c::initializeState_DemoRailDokan() {
     onStatus(STATUS_INVISIBLE);
-    sNextGotoData *nextGoto = dCd_c::m_instance->
-        getFileP(dScStage_c::m_instance->mCurrFile)->
-        getNextGotoP(mDokanEnterNextGotoID);
+    sNextGotoData *nextGoto = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->getNextGotoP(mDokanEnterNextGotoID);
 
     sRailInfoData *rail = dRail_c::getRailInfoP(nextGoto->mRailID);
 
     // @bug This line should appear after setting mRailDokanRailIndex, not before.
-    sRailNodeData *node = &dCd_c::m_instance->
-        getFileP(dScStage_c::m_instance->mCurrFile)->
-        mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
+    sRailNodeData *node = &dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
 
     if (nextGoto->mFlags & NEXT_GOTO_FLAG_RAIL_REVERSE) {
         mRailDokanRailIndex = rail->mCount - 2;
@@ -3635,14 +3648,10 @@ void daPlBase_c::setExitRailDokan() {
 
 void daPlBase_c::executeState_DemoRailDokan() {
     if (--mRailDokanNextNodeTimer < 0) {
-        sNextGotoData *ngt = dCd_c::m_instance->
-            getFileP(dScStage_c::m_instance->mCurrFile)->
-            getNextGotoP(mDokanEnterNextGotoID);
+        sNextGotoData *ngt = dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->getNextGotoP(mDokanEnterNextGotoID);
         sRailInfoData *rail = dRail_c::getRailInfoP(ngt->mRailID);
 
-        sRailNodeData *currNode = &dCd_c::m_instance->
-            getFileP(dScStage_c::m_instance->mCurrFile)->
-            mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
+        sRailNodeData *currNode = &dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
         mPos.x = currNode->mX;
         mPos.y = -currNode->mY;
 
@@ -3664,9 +3673,7 @@ void daPlBase_c::executeState_DemoRailDokan() {
             return;
         }
 
-        sRailNodeData *nextNode = &dCd_c::m_instance->
-            getFileP(dScStage_c::m_instance->mCurrFile)->
-            mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
+        sRailNodeData *nextNode = &dCd_c::m_instance->getFileP(dScStage_c::m_instance->mCurrFile)->mpRailNodes[rail->mNodeIdx + mRailDokanRailIndex];
 
         mVec2_c distToNext(nextNode->mX - mPos.x, -nextNode->mY - mPos.y);
 
@@ -3687,7 +3694,8 @@ void daPlBase_c::setObjDokanIn(dBg_ctr_c *bgCtr, mVec3_c &pos, int nextGotoID) {
 }
 
 bool daPlBase_c::isDispOutCheckOn() {
-    if (isStatus(STATUS_OUT_OF_PLAY) ||
+    if (
+        isStatus(STATUS_OUT_OF_PLAY) ||
         isStatus(STATUS_STUNNED) ||
         isStatus(STATUS_53) ||
         isStatus(STATUS_GOAL_POLE_NOT_GOAL_NO_MOVE) ||
@@ -3738,7 +3746,7 @@ int daPlBase_c::setDemoGoal(mVec3_c &landPos, float goalCastleX, u8 goalType) {
         }
     } else {
         daPyDemoMng_c::mspInstance->m_42 = 1;
-        dGameCom::hideFukidashiForSession(mPlayerNo, 8);
+        dGameCom::onFuKiDaShiFlag(mPlayerNo, 8);
     }
 
     int totalPlayers = daPyMng_c::getNumInGame() + daPyMng_c::getItemKinopioNum();
@@ -3804,7 +3812,7 @@ void daPlBase_c::playGoalOther() {
 void daPlBase_c::initDemoGoalBase() {
     onStatus(STATUS_GOAL_POLE_TOUCHED);
     if (!mDemoStateArg) {
-        startPlayerVoice(VOICE_GOAL_POLE_CATCH, 0);
+        startVoicePlayer(SndObjctPly::VOICE_GOAL_POLE_CATCH, SOUND_OFF_CHECK_YES);
         onStatus(STATUS_7E);
     }
     clearJumpActionInfo(0);
@@ -3955,18 +3963,21 @@ void daPlBase_c::executeDemoGoal_KimePose() {
         if (pl != nullptr) {
             if (pl->isItemKinopio()) {
                 if (mKimePoseMode == KIME_POSE_PENGUIN || mKimePoseMode == KIME_POSE_NO_HAT) {
-                    if (pl->mPowerup == POWERUP_NONE) {
+                    if (pl->mPowerup == daPyLabel::NORMAL) {
                         dScoreMng_c::m_instance->Pl_Score_Set(8, mPlayerNo, 1);
                     } else {
                         dScoreMng_c::m_instance->Pl_Score_Set(9, mPlayerNo, 1);
                     }
                 }
             } else {
-                if (dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_MULTIPLAYER_MODE && dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE) {
+                if (
+                    dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_MULTIPLAYER_MODE &&
+                    dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE
+                ) {
                     if (mGoalDemoIndex == 0) {
                         SndAudioMgr::sInstance->startSystemSe(SE_OBJ_GOAL_GET_COIN_BONUS, 1);
                     }
-                    static const int scGoalCoin[] = {20, 15, 10, 5 };
+                    static const int scGoalCoin[] = { 20, 15, 10, 5 };
                     dMultiMng_c::mspInstance->setBattleCoin(mPlayerNo, scGoalCoin[mGoalTouchOrder]);
                 }
             }
@@ -4059,22 +4070,22 @@ void daPlBase_c::startKimePoseVoice(ClearType_e clearType) {
     }
     if (dInfo_c::m_startGameInfo.mGameMode == dInfo_c::GAME_MODE_SUPER_GUIDE) {
         if (playerCount >= 2) {
-            startPlayerVoice(VOICE_CLEAR_MULTI, 0);
+            startVoicePlayer(SndObjctPly::VOICE_CLEAR_MULTI, SOUND_OFF_CHECK_YES);
         } else {
-            startPlayerVoice(VOICE_CLEAR_HELPED, 0);
+            startVoicePlayer(SndObjctPly::VOICE_CLEAR_HELPED, SOUND_OFF_CHECK_YES);
         }
     } else if (clearType == CLEAR_TYPE_FINAL_BOSS) {
-        startPlayerVoice(VOICE_CLEAR_LAST_BOSS, 0);
+        startVoicePlayer(SndObjctPly::VOICE_CLEAR_LAST_BOSS, SOUND_OFF_CHECK_YES);
     } else if (playerCount >= 2) {
-        startPlayerVoice(VOICE_CLEAR_MULTI, 0);
+        startVoicePlayer(SndObjctPly::VOICE_CLEAR_MULTI, SOUND_OFF_CHECK_YES);
     } else if (clearType == CLEAR_TYPE_GOAL) {
         if (daPyDemoMng_c::mspInstance->mGoalType == 0) {
-            startPlayerVoice(VOICE_CLEAR_NORMAL, 0);
+            startVoicePlayer(SndObjctPly::VOICE_CLEAR_NORMAL, SOUND_OFF_CHECK_YES);
         } else {
-            startPlayerVoice(VOICE_CLEAR_ANOTHER, 0);
+            startVoicePlayer(SndObjctPly::VOICE_CLEAR_ANOTHER, SOUND_OFF_CHECK_YES);
         }
     } else {
-        startPlayerVoice(VOICE_CLEAR_BOSS, 0);
+        startVoicePlayer(SndObjctPly::VOICE_CLEAR_BOSS, SOUND_OFF_CHECK_YES);
     }
 }
 
@@ -4144,7 +4155,7 @@ bool daPlBase_c::isControlDemoWalk() {
 void daPlBase_c::setControlDemoAnm(int anmNo) {
     if (isStatus(STATUS_72)) {
         mDemoState = CONTROL_DEMO_REGULAR_ANIM;
-        changeState(StateID_AnimePlay, DEMO_ANIME_NORMAL);
+        changeState(StateID_AnimePlay, dPyAnmLabel::DEMO_ANIME_NORMAL);
         mpMdlMng->setAnm(anmNo);
     }
 }
@@ -4155,7 +4166,7 @@ bool daPlBase_c::isControlDemoAnm(int anmNo) {
     return false;
 }
 
-void daPlBase_c::setControlDemoCutscene(AnimePlayArg_e animID) {
+void daPlBase_c::setControlDemoBossAnm(dPyAnmLabel::DemoAnm_e animID) {
     if (isStatus(STATUS_72)) {
         mDemoState = CONTROL_DEMO_CUTSCENE_ANIM;
         changeState(StateID_AnimePlay, animID);
@@ -4184,7 +4195,12 @@ bool daPlBase_c::isBossDemoLand() {
     if (!isNowBgCross(BGC_FOOT)) {
         return false;
     }
-    if (isStatus(STATUS_BIG_JUMP) || isStatus(STATUS_4E) || isOnSinkSand() || mBossDemoLandTimer != 0) {
+    if (
+        isStatus(STATUS_BIG_JUMP) ||
+        isStatus(STATUS_4E) ||
+        isOnSinkSand() ||
+        mBossDemoLandTimer != 0
+    ) {
         return false;
     }
     return true;
@@ -4206,7 +4222,8 @@ bool daPlBase_c::isHitGroundKinopioWalk(int dir, float f, int i2) {
         if (i2 == 1) {
             tmp.y = mPos.y - 4.0f;
             float y2;
-            if (dBc_c::checkWater(tmp.x, tmp.y, mLayer, &y2) &&
+            if (
+                dBc_c::checkWater(tmp.x, tmp.y, mLayer, &y2) &&
                 mLastPosDelta.y >= 0.0f &&
                 y <= y2 &&
                 mPos.y <= y2 - 4.0f
@@ -4316,7 +4333,7 @@ void daPlBase_c::executeState_DemoControl() {
             }
             mKey.onDemoTrigger(dAcPyKey_c::BUTTON_LEFT);
             mSpeedF = -mControlDemoSpeedF;
-                break;
+            break;
         }
         case CONTROL_DEMO_4: {
             if (mDemoSubstateTimer == 0) {
@@ -4344,7 +4361,10 @@ void daPlBase_c::executeState_DemoControl() {
             if (isHitWallKinopioWalk(mItemKinopioDirection) || mItemKinopioTurnTimer == 0) {
                 mItemKinopioDirection ^= 1;
                 mControlDemoTargetPos.x = mPos.x + sc_DirSpeed[mItemKinopioDirection] * 24.0f;
-            } else if (!isHitGroundKinopioWalk(mItemKinopioDirection, 4.0f, 1) && !isHitGroundKinopioWalk(mItemKinopioDirection, 8.0f, 1)) {
+            } else if (
+                !isHitGroundKinopioWalk(mItemKinopioDirection, 4.0f, 1) &&
+                !isHitGroundKinopioWalk(mItemKinopioDirection, 8.0f, 1)
+            ) {
                 mItemKinopioDirection ^= 1;
                 mControlDemoTargetPos.x = mPos.x + sc_DirSpeed[mItemKinopioDirection] * 24.0f;
             }
@@ -4401,17 +4421,17 @@ void daPlBase_c::executeState_DemoControl() {
     }
 }
 
-void daPlBase_c::setDemoOutNextGotoBlock(int nextGotoID, int delay, int fadeType) {
+void daPlBase_c::changeSceneNextGotoBlock(int nextGotoID, int delay, FadeType_e fadeType) {
     if (mDemoStateMgr.getStateID()->isEqual(StateID_DemoNextGotoBlock)) {
         return;
     }
     changeDemoState(StateID_DemoNextGotoBlock, nextGotoID | ((fadeType & 0xFF) << 8));
     mDemoSubstateTimer = delay;
     switch (fadeType) {
-        case 3:
-            startSound(SE_PLY_DOKAN_IN_OUT, false);
+        case FADE_TYPE_3:
+            startSoundPlayer(SE_PLY_DOKAN_IN_OUT, SOUND_OFF_CHECK_YES);
             break;
-        case 1:
+        case FADE_TYPE_1:
             mIsDemoMode = false;
             if (!isStatus(STATUS_PENGUIN_SLIDE)) {
                 changeState(StateID_Fall, false);
@@ -4629,11 +4649,12 @@ void daPlBase_c::setCcAtBody(int attackCategory) {
     mAttCc1.mCcData.mBase.mOffset.set(mCc.mCcData.mBase.mOffset);
     mAttCc1.mCcData.mBase.mSize.set(mCc.mCcData.mBase.mSize);
     mAttCc1.mCcData.mAttack = attackCategory;
-    mAttCc1.mCcData.mVsKind = mCc.mCcData.mVsKind & ~(
-        BIT_FLAG(CC_KIND_PLAYER) |
-        BIT_FLAG(CC_KIND_PLAYER_ATTACK) |
-        BIT_FLAG(CC_KIND_YOSHI)
-    );
+    mAttCc1.mCcData.mVsKind = mCc.mCcData.mVsKind &
+                              ~(
+                                  BIT_FLAG(CC_KIND_PLAYER) |
+                                  BIT_FLAG(CC_KIND_PLAYER_ATTACK) |
+                                  BIT_FLAG(CC_KIND_YOSHI)
+                              );
 }
 
 void daPlBase_c::setCcAtSlip() {
@@ -4656,14 +4677,13 @@ void daPlBase_c::setCcAtHipAttack() {
 
 void daPlBase_c::setCcAtStar() {
     mCc.mCcData.mAttack = CC_ATTACK_STAR;
-    if ((mAttCc2.mCcData.mVsKind & (
-        BIT_FLAG(CC_KIND_PLAYER) |
-        BIT_FLAG(CC_KIND_PLAYER_ATTACK) |
-        BIT_FLAG(CC_KIND_YOSHI)
-    )) == 0) {
+    if (
+        (mAttCc2.mCcData.mVsKind & (BIT_FLAG(CC_KIND_PLAYER) | BIT_FLAG(CC_KIND_PLAYER_ATTACK) | BIT_FLAG(CC_KIND_YOSHI))) == 0
+    ) {
         mCc1.mCcData.mAttack = CC_ATTACK_STAR;
     }
-    if (mAttCc1.mCcData.mAttack != CC_ATTACK_NONE &&
+    if (
+        mAttCc1.mCcData.mAttack != CC_ATTACK_NONE &&
         mAttCc1.mCcData.mAttack != CC_ATTACK_YOSHI_EAT
     ) {
         mAttCc3.mCcData.mBase.mOffset.set(mAttCc1.mCcData.mBase.mOffset);
@@ -4855,9 +4875,9 @@ void daPlBase_c::setStampPlayerJump(bool b, float yOffset) {
             if (mKey.buttonJump()) {
                 jumpSpeed = daPlBase_c::sc_JumpSpeed + 0.5f;
             }
-            setJump(jumpSpeed, mSpeedF, true, 1, 0);
+            setNormalJump(jumpSpeed, mSpeedF, true, JUMP_BUTTON_FORCE_PRESSED, JUMP_SE_0);
         } else {
-            setJump(jumpSpeed, mSpeedF, true, 0, 0);
+            setNormalJump(jumpSpeed, mSpeedF, true, JUMP_BUTTON_NONE, JUMP_SE_0);
         }
         mPos.y += yOffset;
     } else {
@@ -4875,7 +4895,7 @@ void daPlBase_c::initStampReduction() {
         mSquishNoMoveTimer = 4;
     }
     mSquishCooldownTimer = 10;
-    startPlayerVoice(VOICE_STOMPED, 0);
+    startVoicePlayer(SndObjctPly::VOICE_STOMPED, SOUND_OFF_CHECK_YES);
     dQuake_c::m_instance->shockMotor(mPlayerNo, dQuake_c::TYPE_7, 0, false);
 }
 
@@ -4991,7 +5011,7 @@ void daPlBase_c::clearBgCheckInfo() {
 }
 
 void daPlBase_c::bgCheck(int i) {
-    offStatus(STATUS_AUTO_BOUNCE);
+    offStatus(STATUS_WHITE_BLOCK_REQ);
     offStatus(STATUS_86);
     offStatus(STATUS_IS_SPIN_HOLD_REQ);
     offStatus(STATUS_EXTRA_PUSH_FORCE);
@@ -5015,7 +5035,7 @@ void daPlBase_c::bgCheck(int i) {
 }
 
 void daPlBase_c::checkBgCross() {
-    if (mPowerup == POWERUP_MINI_MUSHROOM && (isOldBgCross(BGC_WALL_TOUCH_L_2) | isOldBgCross(BGC_WALL_TOUCH_R_2)) == 0) {
+    if (mPowerup == daPyLabel::MINI_MUSHROOM && (isOldBgCross(BGC_WALL_TOUCH_L_2) | isOldBgCross(BGC_WALL_TOUCH_R_2)) == 0) {
         float dir = 1.0f;
         if (mLastPos.x > mPos.x) {
             dir = -1.0f;
@@ -5076,7 +5096,8 @@ void daPlBase_c::checkBgCross() {
                     onNowBgCross(BGC_57);
                     break;
             }
-            if (mBc.mpCtrFoot != nullptr &&
+            if (
+                mBc.mpCtrFoot != nullptr &&
                 mBc.mpCtrFoot->mpActor != nullptr &&
                 !(
                     mBc.mpCtrFoot->mpActor->mProfName != fProf::EN_HATENA_BLOCK_LINE &&
@@ -5257,8 +5278,9 @@ void daPlBase_c::checkBgCross() {
                 onNowBgCross(BGC_WALL);
             }
         } else {
-            static const int flags[] = { 0x1, 0x2 };
-            if (bgFlags & flags[mDirection]) {
+            static const int deadstrippedLocal = 0;
+            static const int l_bg_wall_flag[] = { 0x1, 0x2 };
+            if (bgFlags & l_bg_wall_flag[mDirection]) {
                 onNowBgCross(BGC_WALL);
             }
         }
@@ -5334,7 +5356,7 @@ bool daPlBase_c::isCarryObjBgCarried(u8 side) {
         mVec2_c diff = ctrWall->m_a0 - ctrWall->m_ac;
         set_m_d80(side, diff.x);
         if (ctrWall->mFlags & 0x800) {
-            dActor_c* carriedActor = ctrWall->mpActor;
+            dActor_c *carriedActor = ctrWall->mpActor;
             if (carriedActor != nullptr && carriedActor->checkCarried(nullptr)) {
                 return true;
             }
@@ -5354,19 +5376,19 @@ void daPlBase_c::postBgCross() {
                 !isNowBgCross(BGC_HANG_ROPE)
             ) {
                 bool m = false;
-                if (mPowerup == POWERUP_MINI_MUSHROOM) {
+                if (mPowerup == daPyLabel::MINI_MUSHROOM) {
                     m = true;
                 }
                 if (isNowBgCross(BGC_NON_BREAK_BLOCK_HIT)) {
-                    startSound(SE_PLY_HIT_BLOCK_BOUND, m, false);
+                    startSoundPlayer(SE_PLY_HIT_BLOCK_BOUND, m, SOUND_OFF_CHECK_YES);
                 } else if (isNowBgCross(BGC_BLOCK_HIT)) {
                     if (isNowBgCross(BGC_58)) {
-                        startSound(SE_PLY_HIT_BLOCK, m, false);
+                        startSoundPlayer(SE_PLY_HIT_BLOCK, m, SOUND_OFF_CHECK_YES);
                     } else {
-                        startSound(SE_PLY_HIT_GENERAL_OBJ, m, false);
+                        startSoundPlayer(SE_PLY_HIT_GENERAL_OBJ, m, SOUND_OFF_CHECK_YES);
                     }
                 } else {
-                    startSound(SE_PLY_HIT_BLOCK, m, false);
+                    startSoundPlayer(SE_PLY_HIT_BLOCK, m, SOUND_OFF_CHECK_YES);
                 }
             }
         }
@@ -5484,7 +5506,8 @@ void daPlBase_c::checkWater() {
 }
 
 void daPlBase_c::checkDamageBg() {
-    if (isStatus(STATUS_OUT_OF_PLAY) ||
+    if (
+        isStatus(STATUS_OUT_OF_PLAY) ||
         isStatus(STATUS_STUNNED) ||
         isStatus(STATUS_53) ||
         isStatus(STATUS_GOAL_POLE_NOT_GOAL_NO_MOVE)
@@ -5550,8 +5573,8 @@ bool daPlBase_c::checkSinkSand() {
 
 
 bool daPlBase_c::checkBGCrossWall(u8 direction) {
-    static const BgCross1_e flags[] = { BGC_WALL_TOUCH_R_2, BGC_WALL_TOUCH_L_2 };
-    return isNowBgCross(flags[direction]);
+    static const BgCross1_e scWallBgCross[] = { BGC_WALL_TOUCH_R_2, BGC_WALL_TOUCH_L_2 };
+    return isNowBgCross(scWallBgCross[direction]);
 }
 
 void daPlBase_c::checkSideViewLemit() {
@@ -5684,7 +5707,7 @@ bool daPlBase_c::checkDispSideLemit() {
     return false;
 }
 
-void daPlBase_c::calcDispSideLimit() {
+void daPlBase_c::setInitSideeLemitMode() {
     if (dBg_c::m_bg_p->mAutoscrolls[0].mActive) {
         return;
     }
@@ -5732,7 +5755,8 @@ void daPlBase_c::checkDispOver() {
     }
     if (!isStatus(STATUS_7E)) {
         float adj = dBgParameter_c::ms_Instance_p->yStart() + 96.0f;
-        if (dScStage_c::m_instance->mCurrWorld == WORLD_1 &&
+        if (
+            dScStage_c::m_instance->mCurrWorld == WORLD_1 &&
             dScStage_c::m_instance->mCurrCourse == STAGE_CASTLE &&
             dScStage_c::m_instance->mCurrFile == 0
         ) {
@@ -5890,7 +5914,8 @@ bool daPlBase_c::checkPressBg() {
     ) {
         return true;
     }
-    if (dScStage_c::m_instance->mCurrWorld == WORLD_6 &&
+    if (
+        dScStage_c::m_instance->mCurrWorld == WORLD_6 &&
         dScStage_c::m_instance->mCurrCourse == STAGE_CASTLE &&
         dScStage_c::m_instance->mCurrFile == 1 &&
         mPos.y >= -1420.0f
@@ -5946,8 +5971,8 @@ bool daPlBase_c::checkPressBg() {
     return false;
 }
 
-void daPlBase_c::setAutoBounce() {
-    onStatus(STATUS_AUTO_BOUNCE);
+void daPlBase_c::onStatWhiteBlockReq() {
+    onStatus(STATUS_WHITE_BLOCK_REQ);
 }
 
 bool daPlBase_c::isRideCheckEnable() {
@@ -5963,7 +5988,7 @@ bool daPlBase_c::isRideCheckEnable() {
     return true;
 }
 
-void daPlBase_c::setExtraPushForce(float f) {
+void daPlBase_c::setIceBlockAddJumpX(float f) {
     onStatus(STATUS_EXTRA_PUSH_FORCE);
     mExtraPushForceX = f;
 }
@@ -6012,12 +6037,12 @@ bool daPlBase_c::checkInsideCrossBg(float f) {
     return false;
 }
 
-void daPlBase_c::setPowerup(PLAYER_POWERUP_e powerup, int) {
+void daPlBase_c::setMode(daPyLabel::Mode_e powerup, int) {
     mPowerup = powerup;
 }
 
 bool daPlBase_c::isMameAction() {
-    if (mPowerup == POWERUP_MINI_MUSHROOM && !isLiftUpExceptMame()) {
+    if (mPowerup == daPyLabel::MINI_MUSHROOM && !isLiftUpExceptMame()) {
         return true;
     }
     return false;
@@ -6070,12 +6095,12 @@ void daPlBase_c::calcTimerProc() {
     calcNoHitObjBgTimer();
 }
 
-dPyMdlBase_c * daPlBase_c::getModel() {
+dPyMdlBase_c *daPlBase_c::getModel() {
     return mpMdlMng->mpMdl;
 }
 
 void daPlBase_c::calcPlayerSpeedXY() {
-    static const float ratios[] = { 0.6f, 0.55f, 0.5f, 0.45f, 0.4f };
+    static const float scMameKuriSpeedRate[] = { 0.6f, 0.55f, 0.5f, 0.45f, 0.4f };
     float extraXAccel = 0.0f;
     float ccRevShiftX = 0.0f;
     bool x = calcCcPlayerRev(&ccRevShiftX);
@@ -6093,7 +6118,7 @@ void daPlBase_c::calcPlayerSpeedXY() {
             v = 4;
         }
 
-        b = mMaxSpeedF * ratios[v];
+        b = mMaxSpeedF * scMameKuriSpeedRate[v];
     }
 
     if (x) {
@@ -6341,15 +6366,15 @@ bool daPlBase_c::setDelayHelpJump() {
             x = true;
         }
 
-        if (x && startJump(BLEND_DEFAULT, 1)) {
+        if (x && checkJump(BLEND_DEFAULT, JUMP_SE_1)) {
             return true;
         }
     }
     return false;
 }
 
-bool daPlBase_c::startJump(AnmBlend_e blendMode, int jumpType) {
-    if (isNowBgCross(BGC_WATER_SHALLOW) || isStatus(STATUS_AUTO_BOUNCE)) {
+bool daPlBase_c::checkJump(int blendMode, setJumpSE_e jumpType) {
+    if (isNowBgCross(BGC_WATER_SHALLOW) || isStatus(STATUS_WHITE_BLOCK_REQ)) {
         return false;
     }
 
@@ -6362,7 +6387,7 @@ bool daPlBase_c::startJump(AnmBlend_e blendMode, int jumpType) {
     }
 
     if (mKey.triggerJump()) {
-        daPlBase_c::jmpInf_c info(0.0f, jumpType, blendMode);
+        daPlBase_c::jmpInf_c info(0.0f, jumpType, (AnmBlend_e) blendMode);
         changeState(StateID_Jump, &info);
         return true;
     }
@@ -6372,7 +6397,7 @@ bool daPlBase_c::startJump(AnmBlend_e blendMode, int jumpType) {
 
 bool daPlBase_c::checkJumpTrigger() {
     if (isNowBgCross(BGC_FOOT) && !isNowBgCross(BGC_CLIFF)) {
-        if (startJump(BLEND_DEFAULT, 1)) {
+        if (checkJump(BLEND_DEFAULT, JUMP_SE_1)) {
             return true;
         }
     }
@@ -6395,11 +6420,11 @@ bool daPlBase_c::setDamage2(dActor_c *, daPlBase_c::DamageType_e) {
     return false;
 }
 
-bool daPlBase_c::setJump(float jumpSpeed, float speedF, bool allowSteer, int keyMode, int jumpMode) {
+bool daPlBase_c::setNormalJump(float jumpSpeed, float speedF, bool allowSteer, setJumpButton_e keyMode, setJumpSE_e jumpSE) {
     return false;
 }
 
-bool daPlBase_c::_setJump(float jumpSpeed, float speedF, bool allowSteer, int keyMode, int jumpMode) {
+bool daPlBase_c::setForcedJump(float jumpSpeed, float speedF, bool allowSteer, setJumpButton_e keyMode, setJumpSE_e jumpSE) {
     return false;
 }
 
@@ -6455,8 +6480,8 @@ void daPlBase_c::updateRideNat() {
     }
 }
 
-bool daPlBase_c::suppressSound(int suppressionMode) {
-    if (suppressionMode == 1 && isStatus(STATUS_ENDING_DANCE_AUTO)) {
+bool daPlBase_c::isSoundOff(SoundOffCheck_e soundOffCheck) {
+    if (soundOffCheck == SOUND_OFF_CHECK_NO && isStatus(STATUS_ENDING_DANCE_AUTO)) {
         return true;
     }
 
@@ -6467,50 +6492,50 @@ bool daPlBase_c::suppressSound(int suppressionMode) {
     return false;
 }
 
-void daPlBase_c::startSound(ulong soundID, bool b) {
-    if (!suppressSound(b)) {
+void daPlBase_c::startSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck) {
+    if (!isSoundOff(soundOffCheck)) {
         mSndObj.startSound(soundID, 0);
     }
 }
 
-void daPlBase_c::startSound(ulong soundID, short s, bool b) {
-    if (!suppressSound(b)) {
+void daPlBase_c::startSoundPlayer(u32 soundID, short s, SoundOffCheck_e soundOffCheck) {
+    if (!isSoundOff(soundOffCheck)) {
         mSndObj.startSound(soundID, s, 0);
     }
 }
 
-void daPlBase_c::holdSound(ulong soundID, bool b) {
-    if (!suppressSound(b)) {
+void daPlBase_c::holdSoundPlayer(u32 soundID, SoundOffCheck_e soundOffCheck) {
+    if (!isSoundOff(soundOffCheck)) {
         mSndObj.holdSound(soundID, 0);
     }
 }
 
-void daPlBase_c::holdSound(ulong soundID, short s, bool b) {
-    if (!suppressSound(b)) {
+void daPlBase_c::holdSoundPlayer(u32 soundID, short s, SoundOffCheck_e soundOffCheck) {
+    if (!isSoundOff(soundOffCheck)) {
         mSndObj.holdSound(soundID, s, 0);
     }
 }
 
-void daPlBase_c::startPlayerVoice(int a, int b) {
-    if (!suppressSound(b)) {
-        mSndObj.fn_8019AAB0(a, 0);
+void daPlBase_c::startVoicePlayer(SndObjctPly::ESnd_C_Voice voice, SoundOffCheck_e soundOffCheck) {
+    if (!isSoundOff(soundOffCheck)) {
+        mSndObj.startVoice(voice, 0);
     }
 }
 
-void daPlBase_c::holdPlayerVoice(int a, int b) {
-    if (!suppressSound(b)) {
-        mSndObj.fn_8019ABB0(a, 0);
+void daPlBase_c::holdVoicePlayer(SndObjctPly::ESnd_C_Voice voice, SoundOffCheck_e soundOffCheck) {
+    if (!isSoundOff(soundOffCheck)) {
+        mSndObj.holdVoice(voice, 0);
     }
 }
 
-void daPlBase_c::startFootSoundPlayer(unsigned long a) {
-  if (!suppressSound(1)) {
-    mSndObj.startFootSound(a, std::fabs(mSpeedF), 0);
-  }
+void daPlBase_c::startFootSoundPlayer(u32 a) {
+    if (!isSoundOff(SOUND_OFF_CHECK_NO)) {
+        mSndObj.startFootSound(a, std::fabs(mSpeedF), 0);
+    }
 }
 
 void daPlBase_c::setItemCompleteVoice() {
-    startPlayerVoice(VOICE_ITEM_COMPLETE, 0);
+    startVoicePlayer(SndObjctPly::VOICE_ITEM_COMPLETE, SOUND_OFF_CHECK_YES);
 }
 
 void daPlBase_c::setStar(daPlBase_c::StarSet_e, int) {}

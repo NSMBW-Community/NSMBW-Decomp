@@ -2,7 +2,7 @@
 #include <game/sLib/s_StateInterfaces.hpp>
 
 /// @brief A class that handles state execution and transition.
-/// @details [Presumably, sStateMethod_c actually means "methods for state interaction", or something like that].
+/// @decompnote{Presumably, sStateMethod_c actually means "methods for state interaction", or similar.}
 /// @ingroup state
 class sStateMethod_c : public sStateMethodIf_c {
 public:

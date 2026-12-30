@@ -23,8 +23,7 @@ Pausewindow_c *Pausewindow_c::m_instance = nullptr;
 
 Pausewindow_c::Pausewindow_c() :
     mStateMgr(*this, StateID_InitWait),
-    mHasLoadedLayout(false)
-{
+    mHasLoadedLayout(false) {
     Pausewindow_c::m_instance = this;
 }
 
@@ -85,6 +84,7 @@ int Pausewindow_c::create() {
         "W_N_pauseMenu_00"
     };
 
+    /// @unofficial
     static const char *T_PANE_NAME_TBL[T_COUNT] = {
         "T_tuzukeru_00", "T_tuzukeru_01",
         "T_modoru_00", "T_modoru_01",

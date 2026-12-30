@@ -170,9 +170,9 @@ namespace nw4r { namespace snd { namespace detail
 			// methods
 			public:
 				virtual ~AmbientParamUpdateCallback() {}
-				virtual void detail_UpdateAmbientParam(const void*, ulong, int, SoundAmbientParam*);
-				virtual int detail_GetAmbientPriority(const void*, ulong);
-				virtual int detail_GetRequiredVoiceOutCount(const void*, ulong);
+				virtual void detail_UpdateAmbientParam(const void*, u32, int, SoundAmbientParam*);
+				virtual int detail_GetAmbientPriority(const void*, u32);
+				virtual int detail_GetRequiredVoiceOutCount(const void*, u32);
 
 			// members
 			private:
@@ -203,7 +203,7 @@ namespace nw4r { namespace snd { namespace detail
 				// virtual function ordering
 				// vtable AmbientArgAllocaterCallback
 				virtual ~AmbientArgAllocaterCallback() {}
-				virtual void *detail_AllocAmbientArg(ulong size); // at 0x8
+				virtual void *detail_AllocAmbientArg(u32 size); // at 0x8
 
     			virtual void detail_FreeAmbientArg(void *pArg,
                                        const detail::BasicSound *pSound); // at 0xC
@@ -219,7 +219,7 @@ namespace nw4r { namespace snd { namespace detail
 			AmbientArgUpdateCallback	*argUpdateCallback;		// size 0x04, offset 0x04
 			AmbientArgAllocaterCallback	*argAllocaterCallback;	// size 0x04, offset 0x08
 			void						*arg;					// size 0x04, offset 0x0c
-			ulong							argSize;				// size 0x04, offset 0x10
+			u32							argSize;				// size 0x04, offset 0x10
 		}; // size 0x14
 
 	// methods
@@ -256,7 +256,7 @@ namespace nw4r { namespace snd { namespace detail
 		void FadeIn(int fadeFrames);
 
 		bool GetStartedFlag() const { return mStartedFlag; }
-		ulong GetId() const { return mId; }
+		u32 GetId() const { return mId; }
 		PlayerHeap *GetPlayerHeap() { return mPlayerHeap; }
 		SoundPlayer *GetSoundPlayer() { return mSoundPlayer; }
 		int GetVoiceOutCount() const;
@@ -274,7 +274,7 @@ namespace nw4r { namespace snd { namespace detail
 		void SetPanMode(PanMode mode);
 		void SetPanCurve(PanCurve curve);
 		void SetAmbientInfo(AmbientInfo const &ambientArgInfo);
-		void SetId(ulong id);
+		void SetId(u32 id);
 		void SetOutputLineFlag(int flag);
 
 		void AttachPlayerHeap(PlayerHeap *heap);
@@ -305,12 +305,12 @@ namespace nw4r { namespace snd { namespace detail
 		}
 
 		static int GetAmbientPriority(AmbientInfo const &ambientInfo,
-		                              ulong soundId);
+		                              u32 soundId);
 
 	// static members
 	public:
 		// NOTE: PRIORITY_MAX is a dependent name (see SoundInstanceManager)
-		static ulong const INVALID_ID = -1;
+		static u32 const INVALID_ID = -1;
 		static int const PRIORITY_MAX = 127;
 		static int const PRIORITY_MIN = 0;
 
@@ -338,12 +338,12 @@ namespace nw4r { namespace snd { namespace detail
 		bool				mUnPauseFlag;				// size 0x01, offset 0x8c
 		/* 3 bytes padding */
 		s32					mAutoStopCounter;			// size 0x04, offset 0x90
-		ulong					mUpdateCounter;				// size 0x04, offset 0x94
+		u32					mUpdateCounter;				// size 0x04, offset 0x94
 		u8					mPriority;					// size 0x01, offset 0x98
 		u8					mVoiceOutCount;				// size 0x01, offset 0x99
 		u8					mBiquadFilterType;			// size 0x01, offset 0x9a
 		/* 1 byte padding */
-		ulong					mId;						// size 0x04, offset 0x9c
+		u32					mId;						// size 0x04, offset 0x9c
 		MoveValue<f32, int>	mExtMoveVolume;				// size 0x10, offset 0xa0
 		f32					mInitVolume;				// size 0x04, offset 0xb0
 		f32					mExtPan;					// size 0x04, offset 0xb4

@@ -24,8 +24,8 @@ namespace nw4r { namespace snd { namespace detail
 		PoolImpl() : mNext(nullptr) {}
 
 		// methods
-		ulong CreateImpl(void *buffer, ulong size, ulong objSize);
-		void DestroyImpl(void *buffer, ulong size);
+		u32 CreateImpl(void *buffer, u32 size, u32 objSize);
+		void DestroyImpl(void *buffer, u32 size);
 
 		int CountImpl() const;
 
@@ -44,13 +44,13 @@ namespace nw4r { namespace snd { namespace detail
 	// methods
 	public:
 		// methods
-		ulong Create(void *buffer, ulong size)
+		u32 Create(void *buffer, u32 size)
 		{
-			ulong objSize = sizeof(T);
+			u32 objSize = sizeof(T);
 
 			return CreateImpl(buffer, size, objSize);
 		}
-		void Destroy(void *buffer, ulong size) { DestroyImpl(buffer, size); }
+		void Destroy(void *buffer, u32 size) { DestroyImpl(buffer, size); }
 
 		int Count() const { return CountImpl(); }
 
@@ -83,13 +83,13 @@ namespace nw4r { namespace snd { namespace detail
 	// methods
 	public:
 		// methods
-		ulong Create(void *buffer, ulong size)
+		u32 Create(void *buffer, u32 size)
 		{
-			ulong objSize = sizeof(T);
+			u32 objSize = sizeof(T);
 
 			return CreateImpl(buffer, size, objSize);
 		}
-		void Destroy(void *buffer, ulong size) { DestroyImpl(buffer, size); }
+		void Destroy(void *buffer, u32 size) { DestroyImpl(buffer, size); }
 
 		int Count() const { return CountImpl(); } // Presumably
 

@@ -6,7 +6,7 @@
 /// @details It adds the ability to call the three state methods on a state owner class.
 /// @tparam T The class that this state belongs to.
 /// @ingroup state
-template<class T>
+template <class T>
 class sFStateID_c : public sStateID_c {
 public:
     typedef void (T::*stateFunc)();
@@ -26,7 +26,7 @@ public:
         mpFinalize(finalize) {}
 
     /// @brief Returns true if the given name matches this state ID's name.
-    virtual bool isSameName(const char *otherName) const {
+    virtual bool isSameName(const char *otherName) const override {
         char *part = strrchr(otherName, ':');
         if (part != nullptr) {
             otherName = part + 1;

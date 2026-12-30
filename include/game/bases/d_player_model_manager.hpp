@@ -14,8 +14,7 @@ public:
     dPyAnm_HIO_c mAnm[177];
 };
 
-/// @unofficial
-struct dPyModelData_s {
+struct MdlOffset_s {
     float a, b, c, d;
 };
 
@@ -23,11 +22,11 @@ class dPyModel_HIO_c {
 public:
     float mData[5];
 
-    dPyModelData_s getModelData(u8 index) {
+    MdlOffset_s GetMdlOffsets(u8 index) {
         return modelData[index];
     }
 
-    dPyModelData_s modelData[3];
+    MdlOffset_s modelData[3];
 };
 
 class dYoshiModel_HIO_c {
@@ -38,11 +37,11 @@ public:
 class dPyMdlBase_HIO_c {
 public:
     u8 changeHioType(u8 hioType);
-    float getValue(dPyModelData_s model, u8 powerup); ///< @unofficial
+    float getMdlOffset(MdlOffset_s model, u8 powerup);
 
-    float getValue(int playerType, int idx, int powerup) {
-        dPyModelData_s modelData = mPyModel[changeHioType(playerType)].getModelData(idx);
-        return getValue(modelData, powerup);
+    float getMdlOffset(int playerType, int idx, int powerup) {
+        MdlOffset_s modelData = mPyModel[changeHioType(playerType)].GetMdlOffsets(idx);
+        return getMdlOffset(modelData, powerup);
     }
 
     enum ScaleIndex_e {};

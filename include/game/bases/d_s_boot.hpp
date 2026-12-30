@@ -20,23 +20,25 @@ class dScBoot_c : public dScene_c {
 public:
     dScBoot_c(); ///< @copydoc dScene_c::dScene_c
     virtual ~dScBoot_c(); ///< @copydoc dScene_c::~dScene_c
-    virtual int create();
-    virtual int execute();
-    virtual int preExecute();
-    virtual int draw();
-    virtual int doDelete();
-    virtual void deleteReady();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int preExecute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
+    virtual void deleteReady() override;
 
     bool isState(const sStateIDIf_c &state) const {
         return *mStateMgr.getStateID() == state;
     }
 
-    /// @brief Deadstripped dummy function to force weak function order
+    /// @cond
+    // [Deadstripped dummy function to force weak function order]
     void DUMMY_FUNCTION_ORDER() {
         mStateMgr.initializeState();
         mStateMgr.finalizeState();
         mStateMgr.getOldStateID();
     }
+    /// @endcond
 
 private:
     STATE_FUNC_DECLARE(dScBoot_c, ResetWait); ///< Waiting for a reset event.

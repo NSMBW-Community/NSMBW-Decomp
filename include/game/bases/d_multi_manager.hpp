@@ -4,6 +4,7 @@
 #include <constants/game_constants.h>
 
 /// @brief Multiplayer manager.
+/// @ingroup bases
 /// Keeps track of statistics for each player,
 /// used for Coin Battle and Free Mode.
 class dMultiMng_c {
@@ -28,10 +29,9 @@ public:
     int mCoin[PLAYER_COUNT]; ///< The coin count for each player.
     int mEnemyDown[PLAYER_COUNT]; ///< The enemy kill count for each player.
     int mBattleCoin[PLAYER_COUNT]; ///< The battle coin count for each player.
+
     /// @brief The star coin collection status for each player.
-    /// Each byte is a bitfield representing whether each star coin has been collected
-    /// by the corresponding player.
-    /// 0x1 is the first star coin, 0x2 is the second, and 0x4 is the third.
+    /// @details Value is a combination of dMj2dGame_c::COURSE_COMPLETION_e (Star Coin values only).
     u8 mCollectionCoin[PLAYER_COUNT];
 
     static dMultiMng_c *mspInstance; ///< The instance of this class.

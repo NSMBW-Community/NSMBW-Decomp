@@ -9,21 +9,20 @@
 #include <game/bases/d_bg.hpp>
 #include <game/framework/f_profile.hpp>
 #include <game/framework/f_profile_name.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <constants/sound_list.h>
 
 
 ACTOR_PROFILE(ICEBALL, daIceBall_c, 2);
 
-int daIceBall_c::sm_IceBallCount[4];
-int daIceBall_c::sm_IceBallAliveCount[4];
+int daIceBall_c::sm_IceBallCount[PLAYER_COUNT];
+int daIceBall_c::sm_IceBallAliveCount[PLAYER_COUNT];
 
 template <>
-const daIceBall_c::GlobalData_t sGlobalData_c<daIceBall_c>::mData = {
-    0.75f,
-    1.05f,
-    0.6f,
-    120.0f
+const daIceBallAdjMembers_c mADJValue_c<daIceBallAdjMembers_c>::m_member = {
+    .mMoveBoostThreshold = 0.75f,
+    .mMoveBoostScale = 1.05f,
+    .mBoostExtraScale = 0.6f,
+    .mLightRadius = 120.0f
 };
 
 const sBcOne l_iceball_foot = { SENSOR_IS_ONE, 0, -0x3000 };
@@ -36,13 +35,13 @@ const sCcDatNewF l_fball_cc_data = {
     CC_KIND_TAMA,
     CC_ATTACK_ICEBALL,
     BIT_FLAG(CC_KIND_PLAYER_ATTACK) | BIT_FLAG(CC_KIND_ENEMY) |
-      BIT_FLAG(CC_KIND_BALLOON) | BIT_FLAG(CC_KIND_ITEM) | BIT_FLAG(CC_KIND_TAMA) | BIT_FLAG(CC_KIND_KILLER),
+        BIT_FLAG(CC_KIND_BALLOON) | BIT_FLAG(CC_KIND_ITEM) | BIT_FLAG(CC_KIND_TAMA) | BIT_FLAG(CC_KIND_KILLER),
     BIT_FLAG(CC_ATTACK_ICE_BREAK) | BIT_FLAG(CC_ATTACK_KOOPA_FIRE) | BIT_FLAG(CC_ATTACK_YOSHI_EAT),
     CC_STATUS_NONE,
     daIceBall_c::ccCallback_Iceball
 };
 
-const float l_cull_data[4] = { 0.0f, 0.0f, 8.0f, 8.0f };
+const dLib_CullInfo_c l_cull_data = { 0.0f, 0.0f, 8.0f, 8.0f };
 
 STATE_DEFINE(daIceBall_c, FireMove);
 STATE_DEFINE(daIceBall_c, Move);
@@ -100,7 +99,7 @@ int daIceBall_c::create() {
     mCc.mLayer = mLayer;
     mCc.entry();
 
-    mLightMask.init(&mAllocator, 3);
+    mLightMask.create(&mAllocator, dMask::TEX_NAME_3);
 
     float ceilingHeight;
     mVec3_c ceilCheckPos(mPos.x, mPos.y + 4.0f, mPos.z);
@@ -115,14 +114,14 @@ int daIceBall_c::create() {
 
     mHitEntity = false;
     mStartPos = mPos;
-    mStateMgr.changeState(StateID_FireMove);
+    changeState(StateID_FireMove);
 
     return SUCCEEDED;
 }
 
 int daIceBall_c::execute() {
     if (mHitEntity && !isState(StateID_Kill)) {
-        mStateMgr.changeState(StateID_Kill);
+        changeState(StateID_Kill);
     }
     mStateMgr.executeState();
     lightProc();
@@ -177,14 +176,14 @@ bool daIceBall_c::checkInitLine(float &groundHeight) {
 }
 
 void daIceBall_c::lightProc() {
-    mLightMask.set(mPos.x, mPos.y, mPos.z, sGlobalData_c<daIceBall_c>::mData.mLightRadius);
+    mLightMask.set(mPos.x, mPos.y, mPos.z, GLOBAL_DATA.mLightRadius);
     mLightMask.execute();
 }
 
 void daIceBall_c::setEatTongue(dActor_c *actor) {
     this->removeCc();
 
-    mStateMgr.changeState(StateID_EatIn);
+    changeState(StateID_EatIn);
 }
 
 bool daIceBall_c::bgCheck() {
@@ -223,14 +222,14 @@ void daIceBall_c::ccCallback_Iceball(dCc_c *self, dCc_c *other) {
             }
 
             if (thisIceball->isState(StateID_FireMove)) {
-                thisIceball->mStateMgr.changeState(StateID_Move);
+                thisIceball->changeState(StateID_Move);
                 return;
             }
         }
 
         thisIceball->mHitEntity = true;
     } else if (other->mCcData.mAttack == CC_ATTACK_KOOPA_FIRE) {
-        if ((otherActor->mProfName == fProf::KOOPA_FIRE) && ((int)(otherActor->mParam & 0xF) == 1)) {
+        if ((otherActor->mProfName == fProf::KOOPA_FIRE) && ((int) (otherActor->mParam & 0xF) == 1)) {
             dAudio::SndObjctCmnMap_c *map = dAudio::g_pSndObjMap;
             dAudio::SoundEffectID_t(SE_OBJ_PNGN_ICEBALL_DISAPP).playMapSound(thisIceball->mPos, 0);
         }
@@ -260,7 +259,7 @@ void daIceBall_c::chgZpos() {
 }
 
 bool daIceBall_c::cullCheck() {
-    return dActor_c::screenCullCheck(mPos, (const sRangeDataF &) l_cull_data, sRangeDataF(64.0f, 64.0f, 32.0f, 32.0f), mAreaNo);
+    return dCull_c::CheckEx(mPos, l_cull_data, dLib_CullLimit(64.0f, 64.0f, 32.0f, 32.0f), mAreaNo);
 }
 
 void daIceBall_c::eatMove(dActor_c *actor) {
@@ -360,11 +359,11 @@ void daIceBall_c::poisonSplash(float height) {
 }
 
 void daIceBall_c::initializeState_FireMove() {
-    static const float x_speeds[] = {3.6f, -3.6f};
+    static const float csFireSpeedDt[] = { 3.6f, -3.6f };
 
     mAccelY = -0.4375f;
     mMaxFallSpeed = -4.0f;
-    mSpeed.set(x_speeds[mDirection], -3.0f, 0.0f);
+    mSpeed.set(csFireSpeedDt[mDirection], -3.0f, 0.0f);
 }
 
 void daIceBall_c::finalizeState_FireMove() {}
@@ -383,7 +382,7 @@ void daIceBall_c::executeState_FireMove() {
 
     // Jump back up if we hit the ground
     if (mBc.mFlags & dBc_c::FLAG_FOOT) {
-        mStateMgr.changeState(StateID_Move);
+        changeState(StateID_Move);
         return;
     }
 
@@ -404,20 +403,20 @@ void daIceBall_c::executeState_FireMove() {
 }
 
 void daIceBall_c::initializeState_Move() {
-    static const float cs_speed_x[] = {3.0f, -3.0f};
-    static const float cs_max_speed_x[] = {1.5f, -1.5f};
+    static const float cs_speed_x[] = { 3.0f, -3.0f };
+    static const float cs_max_speed_x[] = { 1.5f, -1.5f };
 
     float playerXSpeed = daPyMng_c::getPlayer(mPlayerNo)->mSpeed.x;
-    float moveBoostThreshold = sGlobalData_c<daIceBall_c>::mData.moveBoostThreshold;
-    float moveBoostScale = sGlobalData_c<daIceBall_c>::mData.mMoveBoostScale;
+    float moveBoostThreshold = GLOBAL_DATA.mMoveBoostThreshold;
+    float moveBoostScale = GLOBAL_DATA.mMoveBoostScale;
 
     float speedBoost;
     if (playerXSpeed > moveBoostThreshold) {
         float baseBoost = moveBoostScale * moveBoostThreshold;
-        speedBoost = baseBoost + sGlobalData_c<daIceBall_c>::mData.calcExtraBoost(playerXSpeed - moveBoostThreshold);
+        speedBoost = baseBoost + GLOBAL_DATA.calcExtraBoost(playerXSpeed - moveBoostThreshold);
     } else if (playerXSpeed < -moveBoostThreshold) {
         float baseBoost = -moveBoostScale * moveBoostThreshold;
-        speedBoost = baseBoost + sGlobalData_c<daIceBall_c>::mData.calcExtraBoost(playerXSpeed + moveBoostThreshold);
+        speedBoost = baseBoost + GLOBAL_DATA.calcExtraBoost(playerXSpeed + moveBoostThreshold);
     } else {
         speedBoost = moveBoostScale * playerXSpeed;
     }
@@ -475,7 +474,7 @@ void daIceBall_c::finalizeState_EatIn() {}
 void daIceBall_c::executeState_EatIn() {
     EffectManager_c::SetIceBallEffect(&mPos);
     if (mEatState == EAT_STATE_EATEN) {
-        mStateMgr.changeState(StateID_EatNow);
+        changeState(StateID_EatNow);
     }
 }
 

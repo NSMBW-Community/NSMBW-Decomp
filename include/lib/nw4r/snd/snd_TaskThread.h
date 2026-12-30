@@ -25,7 +25,7 @@ namespace nw4r { namespace snd { namespace detail
 		~TaskThread();
 
 		// methods
-		bool Create(s32 priority, void *stack, ulong stackSize);
+		bool Create(s32 priority, void *stack, u32 stackSize);
 		void Destroy();
 
 	private:
@@ -36,7 +36,7 @@ namespace nw4r { namespace snd { namespace detail
 	// members
 	private:
 		OSThread	mThread;		// size 0x318, offset 0x000
-		ulong		*mStackEnd;		// size 0x004, offset 0x318
+		u32		*mStackEnd;		// size 0x004, offset 0x318
 		bool		mFinishFlag;	// size 0x001, offset 0x31c // TODO: volatile? (see ThreadProc)
 		bool		mCreateFlag;	// size 0x001, offset 0x31d
 		/* 2 bytes padding */

@@ -4,13 +4,15 @@
 #include <game/mLib/m_3d/fanm.hpp>
 
 namespace m3d {
-    class anmChrBlend_c : public banm_c {
-    public:
-        virtual banm_c::anmType_e getType() const { return banm_c::TYPE_ANM_CHR; };
 
-        bool create(nw4r::g3d::ResMdl mdl, int count, mAllocator_c *allocator, size_t *objSize);
-        void attach(int idx, nw4r::g3d::AnmObjChrRes *chrRes, float weight);
-        void attach(int idx, m3d::anmChr_c *anmChrRes, float weight);
-        void detach(int idx);
-    };
-}
+class anmChrBlend_c : public banm_c {
+public:
+    virtual banm_c::anmType_e getType() const override { return banm_c::TYPE_ANM_CHR; };
+
+    bool create(nw4r::g3d::ResMdl mdl, int count, mAllocator_c *allocator, size_t *objSize);
+    void attach(int idx, nw4r::g3d::AnmObjChrRes *chrRes, float weight);
+    void attach(int idx, m3d::anmChr_c *anmChrRes, float weight);
+    void detach(int idx);
+};
+
+} // namespace m3d

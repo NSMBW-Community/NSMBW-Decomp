@@ -1,9 +1,8 @@
 #pragma once
-
+#include <game/mLib/m_adj_value.hpp>
 #include <game/mLib/m_vec.hpp>
 
-/// @unofficial
-struct sPowerChangeSpeedData {
+struct PlayerAccData_s {
     float mDefaultAccel;
     float mNoInputAccel;
     float mTurnNoInputAccel;
@@ -15,12 +14,30 @@ struct sPowerChangeSpeedData {
     float mFastAccel;
 };
 
+struct PlayerTurnAcc_s {
+    float mNormal;
+    float mSakaUp;
+    float mSakaDown;
+    float mAir;
+};
+
+/// @unofficial
+struct PlayerAirTurnAcc_s {
+    float mNoButton;
+    float mStand;
+    float mSlowNoDash;
+    float mSlowDash;
+    float mMedium;
+    float mFast;
+    float mTurnAround;
+};
+
 /// @unofficial
 struct sSpeedData {
     float mLowSpeed, mMediumSpeed, mHighSpeed;
-    sPowerChangeSpeedData mPowerChangeNormal;
-    sPowerChangeSpeedData mPowerChangeIce;
-    sPowerChangeSpeedData mPowerChangeLowSlip;
+    PlayerAccData_s mPowerChangeNormal;
+    PlayerAccData_s mPowerChangeIce;
+    PlayerAccData_s mPowerChangeLowSlip;
 };
 
 class dAcPy_HIO_Speed_c {
@@ -30,4 +47,26 @@ public:
 
     sSpeedData mDataNormal;
     sSpeedData mDataStar;
+};
+
+struct dAcPy_HIO_Base_c {
+    PlayerAirTurnAcc_s mAirPower[2];
+    PlayerTurnAcc_s mTurnPowerNormal[2];
+    PlayerTurnAcc_s mTurnPowerIce[2];
+    PlayerTurnAcc_s mTurnPowerLowSlip[2];
+    float mGravityData[2][18];
+    float mGravityData2[18];
+    float mJumpSpeedValues1[3];
+    float mJumpSpeedValues2[4];
+};
+
+struct dAcPy_HIO_Pro_c {
+    float mFloats[14];
+    u16 mValue;
+};
+
+struct dAcPy_HIO_Pen_c {
+    float mFloats[4];
+    u8 mValue;
+    float mFloats2[17];
 };

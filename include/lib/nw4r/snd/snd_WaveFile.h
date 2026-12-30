@@ -28,10 +28,10 @@ namespace nw4r { namespace snd { namespace detail
 		struct FileHeader
 		{
 			ut::BinaryFileHeader	fileHeader;			// size 0x10, offset 0x00
-			ulong						infoChunkOffset;	// size 0x04, offset 0x10
-			ulong						infoChunkSize;		// size 0x04, offset 0x14
-			ulong						dataChunkOffset;	// size 0x04, offset 0x18
-			ulong						dataChunkSize;		// size 0x04, offset 0x1c
+			u32						infoChunkOffset;	// size 0x04, offset 0x10
+			u32						infoChunkSize;		// size 0x04, offset 0x14
+			u32						dataChunkOffset;	// size 0x04, offset 0x18
+			u32						dataChunkSize;		// size 0x04, offset 0x1c
 		}; // size 0x20
 
 		/* InfoBlock */
@@ -46,26 +46,26 @@ namespace nw4r { namespace snd { namespace detail
 			u16		sampleRate;				// size 0x02, offset 0x04
 			u8		dataLocationType;		// size 0x01, offset 0x06
 			u8	padding;
-			ulong		loopStart;				// size 0x04, offset 0x08
-			ulong		loopEnd;				// size 0x04, offset 0x0c
-			ulong		channelInfoTableOffset;	// size 0x04, offset 0x10
-			ulong		dataLocation;			// size 0x04, offset 0x14
-			ulong	reserved;
+			u32		loopStart;				// size 0x04, offset 0x08
+			u32		loopEnd;				// size 0x04, offset 0x0c
+			u32		channelInfoTableOffset;	// size 0x04, offset 0x10
+			u32		dataLocation;			// size 0x04, offset 0x14
+			u32	reserved;
 		}; // size 0x1c
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2b2c9d
 		struct WaveChannelInfo
 		{
-			ulong	channelDataOffset;	// size 0x04, offset 0x00
-			ulong	adpcmOffset;		// size 0x04, offset 0x04
-			ulong	volumeFrontLeft;	// size 0x04, offset 0x08
-			ulong	volumeFrontRight;	// size 0x04, offset 0x0c
-			ulong	volumeRearLeft;		// size 0x04, offset 0x10
-			ulong	volumeRearRight;	// size 0x04, offset 0x14
-			ulong	reserved;
+			u32	channelDataOffset;	// size 0x04, offset 0x00
+			u32	adpcmOffset;		// size 0x04, offset 0x04
+			u32	volumeFrontLeft;	// size 0x04, offset 0x08
+			u32	volumeFrontRight;	// size 0x04, offset 0x0c
+			u32	volumeRearLeft;		// size 0x04, offset 0x10
+			u32	volumeRearRight;	// size 0x04, offset 0x14
+			u32	reserved;
 		}; // size 0x1c
 
-		static ulong const SIGNATURE_INFO_BLOCK =
+		static u32 const SIGNATURE_INFO_BLOCK =
 			NW4R_FOUR_BYTE('I', 'N', 'F', 'O');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x3087c5
@@ -86,7 +86,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		/* WaveFile */
 
-		static ulong const SIGNATURE_FILE =
+		static u32 const SIGNATURE_FILE =
 			NW4R_FOUR_BYTE('R', 'W', 'A', 'V');
 		static int const FILE_VERSION; // does it even have one?
 	}; // "namespace" WaveFile
@@ -108,8 +108,8 @@ namespace nw4r { namespace snd { namespace detail
 		/* 3 bytes padding */
 		int				numChannels;						// size 0x04, offset 0x08
 		int				sampleRate;							// size 0x04, offset 0x0c
-		ulong				loopStart;							// size 0x04, offset 0x10
-		ulong				loopEnd;							// size 0x04, offset 0x14
+		u32				loopStart;							// size 0x04, offset 0x10
+		u32				loopEnd;							// size 0x04, offset 0x14
 		ChannelParam	channelParam[Channel::CHANNEL_MAX];	// size 0x68, offset 0x18
 	}; // size 0x80
 

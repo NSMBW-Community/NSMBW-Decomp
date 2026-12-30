@@ -17,7 +17,7 @@ public:
     bool isBlack() { return mFlag & 1; }
 
     static u32 getTickPerVRetrace();
-    static u32 getTickPerVRetrace(ulong);
+    static u32 getTickPerVRetrace(u32);
 
     const GXRenderModeObj *pRenderMode;
     u8 mFlag;

@@ -28,7 +28,7 @@ The fields are as follows:
   </tr>
   <tr>
     <td>Point types</td>
-    <td>A comma-separated list of the point's properties. See PointFlag_e.</td>
+    <td>A comma-separated list of the point's properties. See Flag1_e.</td>
   </tr>
   <tr>
     <td>Open point names (Regular exit)</td>

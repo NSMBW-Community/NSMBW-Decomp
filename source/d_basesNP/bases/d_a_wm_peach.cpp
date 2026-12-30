@@ -31,7 +31,7 @@ int daWmPeach_c::execute() {
 
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
     if (csSeqMng->FUN_80915600()) {
-        processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+        demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
     } else {
         (this->*Proc_tbl[mCurrProc])();
     }
@@ -51,13 +51,13 @@ int daWmPeach_c::doDelete() {
 }
 
 void daWmPeach_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mResFile = dResMng_c::m_instance->getRes("peach", "g3d/peach.brres");
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("peach");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_ONCE,
         m3d::FORWARD_ONCE
     };
@@ -65,7 +65,7 @@ void daWmPeach_c::createModel() {
     for (int i = 0; i < ANIM_COUNT; i++) {
         nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(smc_resAnmNames[i]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
     }
@@ -97,8 +97,8 @@ void daWmPeach_c::init_exec() {
 
 void daWmPeach_c::mode_exec() {}
 
-void daWmPeach_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId != dCsSeqMng_c::CUTSCENE_CMD_NONE && !isStaff()) {
+void daWmPeach_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId != dWmDemo::CUTSCENE_CMD_NONE && !isStaff()) {
         mIsCutEnd = true;
     }
 }

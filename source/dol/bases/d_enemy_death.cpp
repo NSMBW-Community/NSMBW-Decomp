@@ -377,7 +377,7 @@ bool dEn_c::hitCallback_Fire(dCc_c *self, dCc_c *other) {
 }
 
 bool dEn_c::hitCallback_Ice(dCc_c *self, dCc_c *other) {
-    if (!mIceMng.mActive){
+    if (!mIceMng.mActive) {
         daPlBase_c *player = (daPlBase_c *) other->getOwner();
 
         if (player->mSpeed.x >= 0.0f) {
@@ -432,10 +432,10 @@ void dEn_c::setDeathInfo_Quake(int i) {
 
     float ySpeed = 2.0f;
     if (i == 0) {
-        EffectManager_c::SetVsHitEffect(&center);
+        EffectManager_c::SetSyncroHipDieEffect(&center);
         ySpeed = 2.0f;
     } else if (i == 1) {
-        EffectManager_c::SetVsHitEffect(&center);
+        EffectManager_c::SetSyncroHipDieEffect(&center);
         ySpeed = 3.5f;
     }
 
@@ -640,7 +640,7 @@ void dEn_c::executeState_DieFumi() {
     mAngle.x += angDelta;
     calcSpeedY();
     posMove();
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
 }
 
 void dEn_c::initializeState_DieFall() {
@@ -707,7 +707,7 @@ void dEn_c::executeState_DieFall() {
 
     calcSpeedY();
     posMove();
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
 }
 
 void dEn_c::initializeState_DieBigFall() {
@@ -722,7 +722,7 @@ void dEn_c::executeState_DieBigFall() {
     mAngle.x += smc_DEADFALL_SPINSPEED;
     calcSpeedY();
     posMove();
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
 }
 
 void dEn_c::initializeState_DieSmoke() {

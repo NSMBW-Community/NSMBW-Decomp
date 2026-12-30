@@ -30,10 +30,10 @@ namespace nw4r { namespace snd { namespace detail
 		struct Header
 		{
 			ut::BinaryFileHeader	fileHeader;			// size 0x10, offset 0x00
-			ulong						dataBlockOffset;	// size 0x04, offset 0x10
-			ulong						dataBlockSize;		// size 0x04, offset 0x14
-			ulong						waveBlockOffset;	// size 0x04, offset 0x18
-			ulong						waveBlockSize;		// size 0x04, offset 0x1c
+			u32						dataBlockOffset;	// size 0x04, offset 0x10
+			u32						dataBlockSize;		// size 0x04, offset 0x14
+			u32						waveBlockOffset;	// size 0x04, offset 0x18
+			u32						waveBlockSize;		// size 0x04, offset 0x1c
 		}; // size 0x20
 
 		/* DataBlock */
@@ -52,7 +52,7 @@ namespace nw4r { namespace snd { namespace detail
 			// TODO: template parameters
 			Util::DataRef<void>	graphEnvTablevRef;	// size 0x08, offset 0x0c
 			Util::DataRef<void>	randomizerTableRef;	// size 0x08, offset 0x14
-			ulong				reserved;
+			u32				reserved;
 		}; // size 0x20
 
 		struct TrackInfo;
@@ -78,7 +78,7 @@ namespace nw4r { namespace snd { namespace detail
 			Util::DataRef<void>	lfoTableRef;		// size 0x08, offset 0x14
 			Util::DataRef<void>	graphEnvTablevRef;	// size 0x08, offset 0x1c
 			Util::DataRef<void>	randomizerTableRef;	// size 0x08, offset 0x24
-			ulong				reserved;
+			u32				reserved;
 		}; // size 0x30
 
 		typedef Util::Table<Util::DataRef<NoteInfo> > NoteInfoTable;
@@ -91,28 +91,28 @@ namespace nw4r { namespace snd { namespace detail
 			Util::DataRef<NoteInfoTable>	refNoteTable;	// size 0x08, offset 0x10
 		}; // size 0x18
 
-		static ulong const SIGNATURE_DATA_BLOCK =
+		static u32 const SIGNATURE_DATA_BLOCK =
 			NW4R_FOUR_BYTE('D', 'A', 'T', 'A');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2e4ec8
 		struct DataBlock
 		{
 			ut::BinaryBlockHeader	blockHeader;	// size 0x08, offset 0x00
-			ulong						wsdCount;		// size 0x04, offset 0x08
+			u32						wsdCount;		// size 0x04, offset 0x08
 			Util::DataRef<Wsd>		refWsd[];		// flexible,  offset 0x0c (unit size 0x08)
 		}; // size 0x0c
 
 		/* WaveBlock */
 
-		static ulong const SIGNATURE_WAVE_BLOCK =
+		static u32 const SIGNATURE_WAVE_BLOCK =
 			NW4R_FOUR_BYTE('W', 'A', 'V', 'E');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2e4f87
 		struct WaveBlock
 		{
 			ut::BinaryBlockHeader	blockHeader;	// size 0x04, offset 0x00
-			ulong						waveCount;		// size 0x04, offset 0x08
-			ulong						offsetTable[];	// flexible,  offset 0x0c (unit size 0x04)
+			u32						waveCount;		// size 0x04, offset 0x08
+			u32						offsetTable[];	// flexible,  offset 0x0c (unit size 0x04)
 		}; // size 0x0c
 
 		/* WaveBlockOld */
@@ -122,12 +122,12 @@ namespace nw4r { namespace snd { namespace detail
 		struct WaveBlockOld
 		{
 			ut::BinaryBlockHeader	blockHeader;	// size 0x08, offset 0x00
-			ulong						offsetTable[];	// flexible,  offset 0x08 (unit size 0x04)
+			u32						offsetTable[];	// flexible,  offset 0x08 (unit size 0x04)
 		}; // size 0x08
 
 		/* WsdFile */
 
-		static ulong const SIGNATURE_FILE =
+		static u32 const SIGNATURE_FILE =
 			NW4R_FOUR_BYTE('R', 'W', 'S', 'D');
 		static int const FILE_VERSION = NW4R_FILE_VERSION(1, 3);
 	}; // "namespace" WsdFile

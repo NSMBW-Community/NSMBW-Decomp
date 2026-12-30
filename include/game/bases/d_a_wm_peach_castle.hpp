@@ -5,11 +5,9 @@
 #include <game/mLib/m_3d/mdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 
-/**
-* @brief The actor for Peach's Castle found on the World Map.
-* @ingroup bases
-* @paramtable
-*/
+/// @brief The actor for Peach's Castle found on the World Map.
+/// @ingroup bases
+/// @paramtable
 class daWmPeachCastle_c : public dWmObjActor_c {
 public:
     /// @brief The available animations for this actor.
@@ -23,12 +21,12 @@ public:
     daWmPeachCastle_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmPeachCastle_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     void initState(); ///< Sets up the actor's initial state.
     void initUnk(); ///< Initializes #mUnk2B8.

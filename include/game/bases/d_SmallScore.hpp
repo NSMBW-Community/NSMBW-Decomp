@@ -46,12 +46,12 @@ public:
         POPUP_TYPE_3UP, ///< The text "3-UP".
         POPUP_TYPE_4UP, ///< The text "4-UP".
         POPUP_TYPE_1UP_COLOR_CHANGE, ///< The text "1-UP", but changes color (see chgColor). Used when a 1-UP is awarded to multiple players.
-        POPUP_TYPE_COIN_2, ///< [Coin icon]x2. Used in Coin Battle.
-        POPUP_TYPE_COIN_3, ///< [Coin icon]x3. Used in Coin Battle.
-        POPUP_TYPE_COIN_5, ///< [Coin icon]x5. Used in Coin Battle.
-        POPUP_TYPE_COIN_10, ///< [Coin icon]x10. Used in Coin Battle.
-        POPUP_TYPE_COIN_15, ///< [Coin icon]x15. Used in Coin Battle.
-        POPUP_TYPE_COIN_20, ///< [Coin icon]x20. Used in Coin Battle.
+        POPUP_TYPE_COIN_2, ///< (Coin icon)x2. Used in Coin Battle.
+        POPUP_TYPE_COIN_3, ///< (Coin icon)x3. Used in Coin Battle.
+        POPUP_TYPE_COIN_5, ///< (Coin icon)x5. Used in Coin Battle.
+        POPUP_TYPE_COIN_10, ///< (Coin icon)x10. Used in Coin Battle.
+        POPUP_TYPE_COIN_15, ///< (Coin icon)x15. Used in Coin Battle.
+        POPUP_TYPE_COIN_20, ///< (Coin icon)x20. Used in Coin Battle.
         POPUP_TYPE_INVALID = -1 ///< Invalid popup type.
     };
 

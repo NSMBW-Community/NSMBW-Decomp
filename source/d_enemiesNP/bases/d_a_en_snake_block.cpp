@@ -17,9 +17,11 @@ void daEnSnakeBlock_c::dBlock_c::createMdl(mAllocator_c *allocator) {
     mResFile = dResMng_c::m_instance->getRes("block_snake_ice", "g3d/block_snake_ice.brres");
 
     nw4r::g3d::ResMdl mdl = mResFile.GetResMdl("block_snake_ice");
-    mModel.create(mdl, allocator,
-                  nw4r::g3d::ScnMdl::ANM_TEXSRT | nw4r::g3d::ScnMdl::ANM_MATCLR | nw4r::g3d::ScnMdl::BUFFER_RESMATMISC,
-                  1, nullptr);
+    mModel.create(
+        mdl, allocator,
+        nw4r::g3d::ScnMdl::ANM_TEXSRT | nw4r::g3d::ScnMdl::ANM_MATCLR | nw4r::g3d::ScnMdl::BUFFER_RESMATMISC,
+        1, nullptr
+    );
     dActor_c::setSoftLight_MapObj(mModel);
 
     mResTexSrt = mResFile.GetResAnmTexSrt("block_snake_ice");
@@ -75,8 +77,10 @@ void daEnSnakeBlock_c::dBlock_c::initCollision(daEnSnakeBlock_c *owner, mVec3_c 
     float dx = mPos.x - mpOwner->mPos.x;
     float dy = mPos.y - mpOwner->mPos.y;
 
-    mBgCtr.set(mpOwner, dx - 8.0f, dy + 8.0f, dx + 8.0f, dy - 8.0f,
-               callBackF, callBackH, callBackW, 1, 0, nullptr);
+    mBgCtr.set(
+        mpOwner, dx - 8.0f, dy + 8.0f, dx + 8.0f, dy - 8.0f,
+        callBackF, callBackH, callBackW, 1, 0, nullptr
+    );
     mBgCtr.mFlags = 0;
 
     // [The unused parameter was probably used to set the collision to icy before it was
@@ -104,7 +108,7 @@ void daEnSnakeBlock_c::dBlock_c::calcFallSpeed() {
 }
 
 void daEnSnakeBlock_c::dBlock_c::calcCollapse1(s8 *moveSequence) {
-    static mVec2_c offsets[MOVE_DIR_COUNT] = {
+    static mVec2_c sOffsets[MOVE_DIR_COUNT] = {
         mVec2_c(0.0f, 0.0f),
         mVec2_c(0.0f, 2.0f),
         mVec2_c(0.0f, -2.0f),
@@ -119,8 +123,8 @@ void daEnSnakeBlock_c::dBlock_c::calcCollapse1(s8 *moveSequence) {
         calcFallSpeed();
         mPos += mSpeed;
     } else {
-        mPos.x += offsets[dir].x;
-        mPos.y += offsets[dir].y;
+        mPos.x += sOffsets[dir].x;
+        mPos.y += sOffsets[dir].y;
         mVec2_c delta(mPos.x - mLastPos.x, mPos.y - mLastPos.y);
         if (delta.length() >= 16.0f) {
             mLastPos = mPos;
@@ -254,7 +258,7 @@ int daEnSnakeBlock_c::draw() {
     return SUCCEEDED;
 }
 
-void daEnSnakeBlock_c::deleteReady() { }
+void daEnSnakeBlock_c::deleteReady() {}
 
 int daEnSnakeBlock_c::doDelete() {
     if (mAllocator.mpHeap != mAllocatorDummyHeap_c::getInstance()) {
@@ -342,14 +346,14 @@ void daEnSnakeBlock_c::deleteBlocks() {
 }
 
 void daEnSnakeBlock_c::setStopState() {
-    static sStateID_c *l_StopStates[4] = {
+    static sStateID_c *sStopStates[4] = {
         &StateID_Stop,
         &StateID_Collapse1,
         &StateID_Collapse2,
         &StateID_Collapse3
     };
 
-    mpStopState = l_StopStates[ACTOR_PARAM(StopMode)];
+    mpStopState = sStopStates[ACTOR_PARAM(StopMode)];
 }
 
 void daEnSnakeBlock_c::calcCollision() {
@@ -372,7 +376,7 @@ void daEnSnakeBlock_c::initMoveSequence() {
     s16 dx_abs;
     s16 dy_abs;
 
-    ulong dist = 0;
+    u32 dist = 0;
     int startIdx = ACTOR_PARAM(RailStartIdx);
     u16 railNodeCount = rail->mCount;
 
@@ -388,7 +392,7 @@ void daEnSnakeBlock_c::initMoveSequence() {
     mMoveSequenceIdx = dist;
     mpMoveSequence = new s8[dist + 2]; // Add 2 for the dummy MOVE_DIR_NONE values at the start/end
 
-    ulong currIdx = 1;
+    u32 currIdx = 1;
     for (int i = startIdx; i < rail->mCount - 1; i++) {
         sRailNodeData *currNode = node + i;
         sRailNodeData *nextNode = node + i + 1;
@@ -413,8 +417,8 @@ void daEnSnakeBlock_c::initMoveSequence() {
             yDir = MOVE_DIR_DOWN;
         }
 
-        ulong moveCount = 0;
-        ulong idx;
+        u32 moveCount = 0;
+        u32 idx;
         if (dx_abs <= dy_abs) {
             for (int j = 0; j < dx_abs; j++) {
                 idx = currIdx + moveCount;
@@ -594,7 +598,7 @@ void daEnSnakeBlock_c::finalizeState_Stop() {}
 void daEnSnakeBlock_c::executeState_Stop() {}
 
 void daEnSnakeBlock_c::initializeState_Collapse1() {
-    static mVec2_c sc_collapseSpeeds[MOVE_DIR_COUNT] = {
+    static mVec2_c sCollapseSpeeds[MOVE_DIR_COUNT] = {
         mVec2_c(0.0f, 0.0f),
         mVec2_c(1.0f, 3.0f),
         mVec2_c(0.0f, -1.0f),
@@ -619,7 +623,7 @@ void daEnSnakeBlock_c::initializeState_Collapse1() {
     getTailBlock().mMoveSequenceIdx = idx;
 
     int dir = mpMoveSequence[mMoveSequenceIdx];
-    mVec2_c collapseSpeed = sc_collapseSpeeds[dir];
+    mVec2_c collapseSpeed = sCollapseSpeeds[dir];
     getHeadBlock().mSpeed.set(collapseSpeed.x, collapseSpeed.y, 0.0f);
     getTailBlock().mSpeed.set(collapseSpeed.x, collapseSpeed.y, 0.0f);
     for (u32 i = 0; (int) i < mBlockCount; i++) { // [fake match]

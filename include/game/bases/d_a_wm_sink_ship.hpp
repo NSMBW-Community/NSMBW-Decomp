@@ -12,10 +12,10 @@ public:
     daWmSinkShip_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmSinkShip_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void calcModel(); ///< Updates the model's transformation matrix.

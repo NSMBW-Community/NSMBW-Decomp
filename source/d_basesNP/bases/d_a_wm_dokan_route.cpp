@@ -5,7 +5,6 @@
 #include <game/bases/d_wm_lib.hpp>
 #include <game/bases/d_info.hpp>
 #include <game/bases/d_wm_se_manager.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 const char *daWmDokanRoute_c::sPointNames[] = {
     "W601",
@@ -19,15 +18,57 @@ const char *daWmDokanRoute_c::sPointNames[] = {
 ACTOR_PROFILE(WM_DOKANROUTE, daWmDokanRoute_c, 0);
 
 template <>
-const daWmDokanRoute_c::GlobalData_t sGlobalData_c<daWmDokanRoute_c>::mData = {
-    1.0f,
-    {
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 60, 98, 30, daWmDokanRoute_c::EAST},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 30, 75, 15, daWmDokanRoute_c::SOUTH},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 90, 160, 15, daWmDokanRoute_c::WEST},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 120, 155, 15, daWmDokanRoute_c::SOUTH},
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 110, 150, 15, daWmDokanRoute_c::SOUTH}, // [unused]
-        {mVec3_c(0.0f, 0.0f, 0.0f), 1.0f, 155, 175, 15, daWmDokanRoute_c::SOUTH}
+const daWmDokanRouteAdjMembers_c mADJValue_c<daWmDokanRouteAdjMembers_c>::m_member = {
+    .mScaleMultiplier = 1.0f,
+    .mNodeConfigs = {
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 60,
+            .mAnimDuration = 98,
+            .mDecelDuration = 30,
+            .mDirection = daWmDokanRoute_c::EAST
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 30,
+            .mAnimDuration = 75,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 90,
+            .mAnimDuration = 160,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::WEST
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 120,
+            .mAnimDuration = 155,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
+        {   // [unused entry]
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 110,
+            .mAnimDuration = 150,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
+        {
+            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mAnmRate = 1.0f,
+            .mInitialDelay = 155,
+            .mAnimDuration = 175,
+            .mDecelDuration = 15,
+            .mDirection = daWmDokanRoute_c::SOUTH
+        },
     }
 };
 
@@ -54,7 +95,7 @@ int daWmDokanRoute_c::create() {
 }
 
 int daWmDokanRoute_c::execute() {
-    processCutsceneCommand(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
+    demoExecute(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
 
     static const ProcFunc Proc_tbl[PROC_COUNT] = {
         &daWmDokanRoute_c::mode_exec
@@ -77,30 +118,30 @@ int daWmDokanRoute_c::doDelete() {
 }
 
 void daWmDokanRoute_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mResFile = dResMng_c::m_instance->getRes("cobDokanRoute", "g3d/model.brres");
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobDokanRoute");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::ANM_TEXSRT | nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const char *resAnmNames[ANIM_COUNT] = {
+    static const char *scResAnmNames[ANIM_COUNT] = {
         "cobDokanRoute"
     };
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_ONCE
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(resAnmNames[i]);
+        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(scResAnmNames[i]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
 
-        nw4r::g3d::ResAnmTexSrt resAnmTexSrt = mResFile.GetResAnmTexSrt(resAnmNames[i]);
+        nw4r::g3d::ResAnmTexSrt resAnmTexSrt = mResFile.GetResAnmTexSrt(scResAnmNames[i]);
         mSrtAnim[i].create(resMdl, resAnmTexSrt, &mAllocator, nullptr, 1);
-        mSrtAnim[i].setPlayMode(playModes[i], 0);
+        mSrtAnim[i].setPlayMode(scPlayModes[i], 0);
         mSrtAnim[i].setRate(0.0f, 0);
         mSrtAnim[i].setFrame(0.0f, 0);
 
@@ -140,18 +181,18 @@ void daWmDokanRoute_c::init_exec() {
 
 void daWmDokanRoute_c::mode_exec() {}
 
-void daWmDokanRoute_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void daWmDokanRoute_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
 
     if (isFirstFrame) {
-        if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_COURSE_UNLOCK) {
+        if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_COURSE_UNLOCK) {
             onCourseUnlockInit();
         }
     }
 
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_COURSE_UNLOCK) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_COURSE_UNLOCK) {
         onCourseUnlock();
     } else {
         setCutEnd();
@@ -206,15 +247,17 @@ void daWmDokanRoute_c::initAnim() {
     float frame = 0.0f;
     switch (sExitTypes[nodeNum]) {
         case EXIT_TYPE_NORMAL:
-            if (dWmLib::IsCourseOmoteClear(dScWMap_c::m_WorldNo, courseNo) &&
+            if (
+                dWmLib::IsCourseOmoteClear(dScWMap_c::m_WorldNo, courseNo) &&
                 !dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
             ) {
                 frame = getEndFrame();
             }
-        break;
+            break;
 
         case EXIT_TYPE_SECRET:
-            if (dWmLib::IsCourseUraClear(dScWMap_c::m_WorldNo, courseNo) &&
+            if (
+                dWmLib::IsCourseUraClear(dScWMap_c::m_WorldNo, courseNo) &&
                 !dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
             ) {
                 frame = getEndFrame();
@@ -235,8 +278,12 @@ void daWmDokanRoute_c::onCourseUnlockInit() {
     dInfo_c *info = dInfo_c::getInstance();
 
     mState = STATE_IDLE;
-    if (sExitTypes[nodeNum] != EXIT_TYPE_SECRET && dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode) ||
-        sExitTypes[nodeNum] == EXIT_TYPE_SECRET && dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)) {
+    if (
+        sExitTypes[nodeNum] != EXIT_TYPE_SECRET &&
+            dWmLib::IsCourseFirstOmoteClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode) ||
+        sExitTypes[nodeNum] == EXIT_TYPE_SECRET &&
+            dWmLib::IsCourseFirstUraClear(dScWMap_c::m_WorldNo, courseNo, info->mCurrentCourseNode)
+    ) {
         mStateTimer = GLOBAL_DATA.mNodeConfigs[nodeNum].mInitialDelay;
         mState = STATE_WAIT_DELAY;
     }

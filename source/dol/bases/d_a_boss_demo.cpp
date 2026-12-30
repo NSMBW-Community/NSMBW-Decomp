@@ -6,16 +6,16 @@
 #include <game/bases/d_multi_manager.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/bases/d_wm_lib.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 STATE_VIRTUAL_DEFINE(daBossDemo_c, Ready);
 STATE_VIRTUAL_DEFINE(daBossDemo_c, BattleStDemo);
 STATE_VIRTUAL_DEFINE(daBossDemo_c, BattleIn);
 STATE_VIRTUAL_DEFINE(daBossDemo_c, BattleEdDemo);
 
-GLOBAL_DATA_DEF(daBossDemo_c, {
-    false
-});
+template <>
+const daBossDemoAdjMembers_c mADJValue_c<daBossDemoAdjMembers_c>::m_member = {
+    .mForceOtehonClear = false
+};
 
 int daBossDemo_c::create() {
     if (dActorMng_c::m_instance->mpCurrBossDemo != nullptr) {
@@ -25,7 +25,7 @@ int daBossDemo_c::create() {
 
     dActorMng_c::m_instance->mpCurrBossDemo = this;
     initialize();
-    mStateMgr.changeState(StateID_Ready);
+    changeState(StateID_Ready);
     mStateMgr.refreshState();
     return SUCCEEDED;
 }
@@ -84,7 +84,7 @@ bool daBossDemo_c::checkStartRetry(bool b) {
         return true;
     }
 
-    if (isOtehonClear()) {
+    if (isRechallengeSequenceStart()) {
         dOtehonClear_c *otehon = dScStage_c::m_OtehonClear_p;
         otehon->m_b9 = b;
         otehon->m_b8 = true;
@@ -95,7 +95,7 @@ bool daBossDemo_c::checkStartRetry(bool b) {
     return false;
 }
 
-bool daBossDemo_c::isOtehonClear() {
+bool daBossDemo_c::isRechallengeSequenceStart() const {
     if (GLOBAL_DATA.mForceOtehonClear) {
         return true;
     }
@@ -123,7 +123,7 @@ void daBossDemo_c::executeState_Ready() {
     }
 
     if (mBossID != BASE_ID_NULL && checkBattleStDemo() && demoScroll()) {
-        mStateMgr.changeState(StateID_BattleStDemo);
+        changeState(StateID_BattleStDemo);
     }
 }
 
@@ -144,7 +144,7 @@ void daBossDemo_c::initializeState_BattleIn() {
 void daBossDemo_c::finalizeState_BattleIn() {}
 void daBossDemo_c::executeState_BattleIn() {
     if (checkBattleEdDemo()) {
-        mStateMgr.changeState(StateID_BattleEdDemo);
+        changeState(StateID_BattleEdDemo);
     }
 }
 

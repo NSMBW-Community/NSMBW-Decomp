@@ -55,15 +55,15 @@ public:
     /// @brief Prepares the fade-in transition.
     void CloseSetup();
 
-    virtual int calc();
-    virtual void draw();
+    virtual int calc() override;
+    virtual void draw() override;
 
     /// @brief Sets the fader's status.
     /// @details The only allowed values are #OPAQUE and #HIDDEN.
-    virtual void setStatus(mFaderBase_c::EStatus status);
+    virtual void setStatus(mFaderBase_c::EStatus status) override;
 
-    virtual bool fadeIn();
-    virtual bool fadeOut();
+    virtual bool fadeIn() override;
+    virtual bool fadeOut() override;
 
     static dWipeMario_c *m_instance; ///< The instance of the fader.
 

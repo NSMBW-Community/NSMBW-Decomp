@@ -11,30 +11,29 @@ public:
     dWmActor_c(); ///< @copydoc dBaseActor_c::dBaseActor_c
 
 protected:
+    virtual int preCreate() override;
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preCreate();
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
+    virtual int preDelete() override;
+    virtual void postDelete(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDelete();
-    virtual void postDelete(fBase_c::MAIN_STATE_e status);
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
-
-    virtual int preDraw();
-    virtual void postDraw(fBase_c::MAIN_STATE_e status);
+    virtual int preDraw() override;
+    virtual void postDraw(fBase_c::MAIN_STATE_e status) override;
 
     virtual ~dWmActor_c(); ///< @copydoc dBaseActor_c::~dBaseActor_c
 
-    virtual int GetActorType();
+    virtual int GetActorType() override;
 
     /// @brief Creates a world map actor without a parent. See dBaseActor_c::construct.
-    static dWmActor_c *construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation);
+    static dWmActor_c *construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation);
 
     /// @brief Creates a child world map actor with the given parent. See
-    /// @ref dBaseActor_c::construct(ProfileName, dBase_c*, unsigned long, const mVec3_c*, const mAng3_c*)
+    /// @ref dBaseActor_c::construct(ProfileName, dBase_c*, u32, const mVec3_c*, const mAng3_c*)
     /// "dBaseActor_c::construct".
-    static dWmActor_c *construct(ProfileName profName, dBase_c *base, unsigned long param, const mVec3_c *position, const mAng3_c *rotation);
+    static dWmActor_c *construct(ProfileName profName, dBase_c *base, u32 param, const mVec3_c *position, const mAng3_c *rotation);
 
     static void setSoftLight_Map(m3d::bmdl_c &mdl); ///< @copydoc dGameCom::SetSoftLight_Map
     static void setSoftLight_MapObj(m3d::bmdl_c &mdl); ///< @copydoc dGameCom::SetSoftLight_MapObj

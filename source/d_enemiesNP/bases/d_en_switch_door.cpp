@@ -19,7 +19,7 @@ void dEnSwitchDoor_c::waitProc() {
         if (mIsEventActivated) {
             return;
         }
-        
+
         mIsEventActivated = TRUE;
         mCc.entry();
     } else if (mIsEventActivated) {

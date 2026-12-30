@@ -52,9 +52,9 @@ public:
     /// @brief Controls if the @p execute and @p draw operations should be skipped.
     enum PROC_DISABLE_e {
         ROOT_DISABLE_EXECUTE = BIT_FLAG(0), ///< Execution is disabled, and this is a root base.
-        DISABLE_EXECUTE      = BIT_FLAG(1), ///< Execution is disabled.
-        ROOT_DISABLE_DRAW    = BIT_FLAG(2), ///< Drawing is disabled, and this is a root base.
-        DISABLE_DRAW         = BIT_FLAG(3) ///< Drawing is disabled.
+        DISABLE_EXECUTE = BIT_FLAG(1), ///< Execution is disabled.
+        ROOT_DISABLE_DRAW = BIT_FLAG(2), ///< Drawing is disabled, and this is a root base.
+        DISABLE_DRAW = BIT_FLAG(3) ///< Drawing is disabled.
     };
 
     template <int Offset, int Size>
@@ -109,8 +109,7 @@ protected:
     fArcLoad_c *mpArcList; ///< See [Unused Content](#unused-content). @unused
     fLiMgBa_c mBaseLinks; ///< See [Unused Content](#unused-content). @unused
 
-    // [No p because of the string "fBase_c::mHeap"]
-    EGG::FrmHeap *mHeap; ///< The base's dedicated heap. @unused
+    EGG::FrmHeap *mpHeap; ///< The base's dedicated heap. @unused
 
 public:
     fBase_c(); ///< Constructs a new base.
@@ -179,7 +178,7 @@ protected:
      * @param parentHeap The parent heap, or @p nullptr to use the current heap.
      * @return If the heap creation was successful.
      */
-    virtual bool entryFrmHeap(unsigned long size, EGG::Heap *parentHeap);
+    virtual bool entryFrmHeap(u32 size, EGG::Heap *parentHeap);
 
     /**
      * @brief Creates a heap of the given size for the base.
@@ -190,8 +189,8 @@ protected:
      * @param parentHeap The parent heap, or @p nullptr to use the current heap.
      * @return If the heap creation was successful.
      */
-    virtual bool entryFrmHeapNonAdjust(unsigned long size, EGG::Heap *parentHeap);
-    virtual bool createHeap(); ///< [Does nothing]. @unused
+    virtual bool entryFrmHeapNonAdjust(u32 size, EGG::Heap *parentHeap);
+    virtual bool createHeap(); ///< Creates the heap for the base. @decompnote{Does nothing in the final game.} @unused
 
     virtual ~fBase_c(); ///< Destroys the base.
 
@@ -255,7 +254,7 @@ public:
      * @param groupType The base's group type.
      * @return A pointer to the instantiated base, or @p nullptr .
      */
-    static fBase_c *createChild(ProfileName profName, fBase_c *parent, unsigned long param, u8 groupType);
+    static fBase_c *createChild(ProfileName profName, fBase_c *parent, u32 param, u8 groupType);
 
     /**
      * @brief Creates a root base.
@@ -265,7 +264,7 @@ public:
      * @param groupType The base's group type.
      * @return A pointer to the instantiated base, or @p nullptr .
      */
-    static fBase_c *createRoot(ProfileName profName, unsigned long param, u8 groupType);
+    static fBase_c *createRoot(ProfileName profName, u32 param, u8 groupType);
 
 private:
     /**
@@ -276,7 +275,7 @@ private:
      * @param param The base's parameters.
      * @param groupType The base's group type.
      */
-    static void setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType);
+    static void setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType);
 
     /**
      * @brief Internal function for base construction.
@@ -287,11 +286,11 @@ private:
      * @param groupType The base's group type.
      * @return A pointer to the instantiated base, or @p nullptr .
      */
-    static fBase_c *fBase_make(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType);
+    static fBase_c *fBase_make(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType);
 
 protected:
-    static int (*sLoadAsyncCallback)(); ///< See [Unused Content](#unused-content). @unused
-    static void (*sUnloadCallback)(); ///< See [Unused Content](#unused-content). @unused
+    static int (*sLoadAsyncCallback)(fBase_c *); ///< See [Unused Content](#unused-content). @unused
+    static void (*sUnloadCallback)(fBase_c *); ///< See [Unused Content](#unused-content). @unused
 
 private:
     static fBaseID_e m_rootUniqueID; ///< Unique ID counter for base construction. See #mUniqueID.

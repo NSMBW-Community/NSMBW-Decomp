@@ -4,6 +4,8 @@
 
 /// @brief A blue door used in towers.
 /// @ingroup bases
+/// @paramtable
+/// @statetable
 /// @unofficial
 class dEnTorideDoor_c : public daEnDoor_c {
 public:

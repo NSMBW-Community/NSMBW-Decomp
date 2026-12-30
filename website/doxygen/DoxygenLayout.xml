@@ -11,13 +11,13 @@
     </tab>
     <tab type="usergroup" title="Contributing" url="#">
       <tab type="user" title="Build System Overview" url="https://github.com/NSMBW-Community/NSMBW-Decomp/blob/master/README.md"/>
-    	<tab type="user" title="Contribution Guidelines" url="@ref md_docs_2CONTRIBUTING"/>
+      <tab type="user" title="Contribution Guidelines" url="@ref ./docs/CONTRIBUTING.md"/>
       <tab type="user" title="Decompilation Progress" url="https://nsmbw-community.github.io/NSMBW-Decomp/#progress"/>
-      <tab type="user" title="Todo List" url="@ref todo"/>
+      <tab type="user" title="Todo List" url="@ref Doxygen_List_todo"/>
     </tab>
     <tab type="usergroup" title="Other Pages" url="#">
-      <tab type="user" title="Game Bugs" url="@ref bug"/>
-      <tab type="user" title="Unused Elements" url="@ref unused"/>
+      <tab type="user" title="Game Bugs" url="@ref Doxygen_List_bug"/>
+      <tab type="user" title="Unused Elements" url="@ref Doxygen_List_unused"/>
     </tab>
   </navindex>
 

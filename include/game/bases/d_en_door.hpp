@@ -4,6 +4,8 @@
 
 /// @brief A regular d-pad door actor.
 /// @ingroup bases
+/// @paramtable
+/// @statetable
 /// @unofficial
 class dEnDoor_c : public daEnDoor_c {
 public:

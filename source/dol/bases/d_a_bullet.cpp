@@ -32,7 +32,7 @@ int daBullet_c::create() {
 void daBullet_c::initialize() {}
 
 void daBullet_c::allocate() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     createMdl();
     mAllocator.adjustFrmHeap();
 }
@@ -49,16 +49,16 @@ int daBullet_c::preExecute() {
 
         switch (mHitType) {
             case HIT_REFLECT:
-                mStateMgr.changeState(StateID_HitReflect);
+                changeState(StateID_HitReflect);
                 break;
             case HIT_STAR:
-                mStateMgr.changeState(StateID_HitStar);
+                changeState(StateID_HitStar);
                 break;
             case HIT_SHELL:
-                mStateMgr.changeState(StateID_HitShell);
+                changeState(StateID_HitShell);
                 break;
             case HIT_YOSHI_BULLET:
-                mStateMgr.changeState(StateID_HitYoshiBullet);
+                changeState(StateID_HitYoshiBullet);
                 break;
             default:
                 break;
@@ -141,7 +141,7 @@ void daBullet_c::revengeCallback(dCc_c *self, dCc_c *other) {
     }
 
     dActor_c *actor = other->getOwner();
-    daBullet_c* bullet = (daBullet_c *) self->getOwner();
+    daBullet_c *bullet = (daBullet_c *) self->getOwner();
 
     bool canHit = true;
 
@@ -285,7 +285,7 @@ bool daBullet_c::hitProc_Reflect(dCc_c *other) {
 
 void daBullet_c::setEatTongue(dActor_c *eatingActor) {
     removeCc();
-    mStateMgr.changeState(StateID_EatIn);
+    changeState(StateID_EatIn);
 }
 
 bool daBullet_c::setEatSpitOut(dActor_c *eatingActor) {
@@ -306,7 +306,7 @@ bool daBullet_c::setEatSpitOut(dActor_c *eatingActor) {
     reviveCc();
 
     mPos.z = 5750.0f;
-    mStateMgr.changeState(StateID_SpiteMove);
+    changeState(StateID_SpiteMove);
 
     return true;
 }
@@ -353,7 +353,7 @@ void daBullet_c::finalizeState_EatIn() {}
 
 void daBullet_c::executeState_EatIn() {
     if (mEatState == EAT_STATE_EATEN) {
-        mStateMgr.changeState(StateID_EatNow);
+        changeState(StateID_EatNow);
     }
 }
 

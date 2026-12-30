@@ -13,8 +13,8 @@ struct ChrAnmResult;
 namespace detail {
 namespace dcc {
 
-ulong CalcWorldMtx_Basic(math::MTX34* pW, math::VEC3* pS, const math::MTX34* pW1,
-                       const math::VEC3* pS1, ulong attr,
+u32 CalcWorldMtx_Basic(math::MTX34* pW, math::VEC3* pS, const math::MTX34* pW1,
+                       const math::VEC3* pS1, u32 attr,
                        const ChrAnmResult* pResult);
 
 } // namespace dcc

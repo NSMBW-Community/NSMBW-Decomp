@@ -72,7 +72,7 @@ namespace nw4r { namespace snd { namespace detail
 		virtual void InvalidateWaveData(void const *start, void const *end);
 
 		// methods
-		void Setup(WaveInfo const &waveParam, ulong startOffset);
+		void Setup(WaveInfo const &waveParam, u32 startOffset);
 
 		int GetPriority() const { return mPriority; }
 
@@ -109,7 +109,7 @@ namespace nw4r { namespace snd { namespace detail
 			return IsActive() && mAxVoice[0][0]->IsRun();
 		}
 		SampleFormat GetFormat() const;
-		ulong GetCurrentPlayingSample() const;
+		u32 GetCurrentPlayingSample() const;
 		int GetPhysicalVoiceCount() const
 		{
 			return mChannelCount * mVoiceOutCount;
@@ -118,8 +118,8 @@ namespace nw4r { namespace snd { namespace detail
 		void SetVoiceType(AxVoice::VoiceType type);
 		void SetLoopFlag(bool loopFlag);
 		void SetLoopStart(int channelIndex, void const *baseAddress,
-		                  ulong samples);
-		void SetLoopEnd(int channelIndex, void const *baseAddress, ulong samples);
+		                  u32 samples);
+		void SetLoopEnd(int channelIndex, void const *baseAddress, u32 samples);
 		void SetAdpcmLoop(int channelIndex, AdpcmLoopParam const *param);
 
 		bool Acquire(int channelCount, int voiceOutCount, int priority,
@@ -133,7 +133,7 @@ namespace nw4r { namespace snd { namespace detail
 		void Pause(bool flag);
 		void Stop();
 		void StopAtPoint(int channelIndex, void const *baseAddress,
-		                 ulong samples);
+		                 u32 samples);
 
 	private:
 		void RunAllAxVoice();
@@ -168,12 +168,12 @@ namespace nw4r { namespace snd { namespace detail
 	// static members
 	public:
 		static f32 const SURROUND_ATTENUATED_DB;
-		static ulong const VOICE_PRIORITY_RELEASE;
-		static ulong const VOICE_PRIORITY_ALLOC;
-		static ulong const VOICE_PRIORITY_USE;
+		static u32 const VOICE_PRIORITY_RELEASE;
+		static u32 const VOICE_PRIORITY_ALLOC;
+		static u32 const VOICE_PRIORITY_USE;
 		static int const VOICE_PRIORITY_FREE;
-		static ulong const VOICE_PRIORITY_NODROP;
-		static ulong const VOICE_PRIORITY_MAX = 31; // just going to put it here
+		static u32 const VOICE_PRIORITY_NODROP;
+		static u32 const VOICE_PRIORITY_MAX = 31; // just going to put it here
 		static int const PRIORITY_RELEASE;
 		static int const PRIORITY_NODROP;
 		static int const PRIORITY_MIN = 0;

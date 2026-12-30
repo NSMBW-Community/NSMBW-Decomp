@@ -6,6 +6,7 @@
 #include <lib/egg/core/eggHeap.h>
 
 /// @brief Course data file holder.
+/// @ingroup bases
 /// A course data file contains the actual course elements -
 /// areas, map actor information, background data, etc.
 class dCdFile_c {
@@ -51,7 +52,7 @@ public:
             sBgData *mpBg2Data;
             sBgData *mpBg3Data;
             sNextGotoData *mpNextGotos;
-            sMapActorData *mpMapActors;
+            ActorInitDat_s *mpMapActors;
             sBlock8Data *mBlock8;
             sAreaData *mpAreas;
             sRangeData *mpRangeData;
@@ -80,13 +81,15 @@ public:
             int mRailNodeCount;
         };
     };
-    sMapActorData *mMapActorsByArea[MAX_AREAS]; ///< Pointers to the first map actor for an area.
+    ActorInitDat_s *mMapActorsByArea[MAX_AREAS]; ///< Pointers to the first map actor for an area.
     u32 mMapActorCountByArea[MAX_AREAS]; ///< Number of map actors per area.
     u32 mMapActorIdxForArea[MAX_AREAS]; ///< Index of the first map actor for an area.
 };
 
 /// @brief Current course data holder.
-/// A course is made up of multiple files [Reggie terminology: "areas"] - see dCdFile_c.
+/// @ingroup bases
+/// @details The course data is made up of multiple course data files (see dCdFile_c).
+/// @decompnote{Course data files are known as areas in Reggie.}
 class dCd_c {
 public:
     dCd_c() { m_instance = this; }

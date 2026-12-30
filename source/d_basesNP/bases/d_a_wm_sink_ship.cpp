@@ -20,7 +20,7 @@ int daWmSinkShip_c::create() {
 
 int daWmSinkShip_c::execute() {
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
-    processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+    demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
 
     daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
     calcModel();
@@ -38,7 +38,7 @@ int daWmSinkShip_c::doDelete() {
 }
 
 void daWmSinkShip_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     nw4r::g3d::ResFile resFile = dResMng_c::m_instance->getRes("cobSunkenShip", "g3d/model.brres");
 
     nw4r::g3d::ResMdl resMdl = resFile.GetResMdl("cobSunkenShip");

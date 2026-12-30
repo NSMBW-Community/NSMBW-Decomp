@@ -25,10 +25,10 @@ public:
     daNiceCoin_c() {} ///< @copydoc dActorState_c::dActorState_c
     virtual ~daNiceCoin_c() {} ///< @copydoc dActorState_c::~dActorState_c
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
 
     STATE_FUNC_DECLARE(daNiceCoin_c, Search); ///< Checking if coins are collected.
     STATE_FUNC_DECLARE(daNiceCoin_c, EndWait); ///< Empty state after the coins were collected.

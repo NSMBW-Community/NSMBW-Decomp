@@ -34,7 +34,7 @@ namespace nw4r { namespace snd { namespace detail
 		SoundInstanceManager() { OSInitMutex(&mMutex); }
 
 		// methods
-		ulong Create(void *buffer, ulong size)
+		u32 Create(void *buffer, u32 size)
 		{
 			NW4RAssertPointerNonnull_Line(67, buffer);
 
@@ -43,7 +43,7 @@ namespace nw4r { namespace snd { namespace detail
 			return mPool.Create(buffer, size);
 		}
 
-		void Destroy(void *buffer, ulong size)
+		void Destroy(void *buffer, u32 size)
 		{
 			NW4RAssertPointerNonnull_Line(86, buffer);
 
@@ -110,7 +110,7 @@ namespace nw4r { namespace snd { namespace detail
 			mPool.Free(sound);
 		}
 
-		ulong GetActiveCount() const { return mPriorityList.GetSize(); }
+		u32 GetActiveCount() const { return mPriorityList.GetSize(); }
 
 		Sound *GetLowestPrioritySound()
 		{

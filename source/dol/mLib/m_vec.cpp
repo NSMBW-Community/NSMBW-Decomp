@@ -17,7 +17,7 @@ inline bool isZero(float val) {
 float mVec3_c::normalize() {
     float mag = PSVECMag(*this);
     if (!isZero(mag)) {
-        operator*=(1.0f/mag);
+        operator*=(1.0f / mag);
     }
 
     return mag;
@@ -29,7 +29,7 @@ bool mVec3_c::normalizeRS() {
         return false;
     }
 
-    operator*=(1.0f/mag);
+    operator*=(1.0f / mag);
     return true;
 }
 

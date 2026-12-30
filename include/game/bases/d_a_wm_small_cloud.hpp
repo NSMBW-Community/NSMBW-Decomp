@@ -3,22 +3,28 @@
 #include <game/mLib/m_3d/smdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 #include <game/bases/d_wm_bgm_sync.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+/// @brief The configuration for daWmSmallCloud_c.
+/// @ingroup bases
+class daWmSmallCloudAdjMembers_c {
+public:
+    dWmBgmSync_c::SyncParam_s mBgmParamW6; ///< The BGM sync parameters for World 6.
+    dWmBgmSync_c::SyncParam_s mBgmParam; ///< The BGM sync parameters for all other worlds.
+};
 
 /**
 * @brief The actor for small moving clouds on the World 6 and World 7 maps.
 * @details Loads a cloud model and animation based on the chosen cloud variant.
-* For the World 6 cloud, visibility depends on whether World 6's castle has been cleared.
+* For the World 6 cloud, visibility depends on whether World 6-Castle has been cleared.
 * Animation playback is synchronized with background music using #mpBgmSync, which adjusts animation rate dynamically.
 * @ingroup bases
 * @paramtable
+* @paramtablenoinherit
 */
 class daWmSmallCloud_c : public dWmObjActor_c {
 public:
-    /// @brief The global configuration for the actor.
-    struct GlobalData_t {
-        dWmBgmSync_c::SyncParam_s mBgmParamW6; ///< The BGM sync parameters for World 6.
-        dWmBgmSync_c::SyncParam_s mBgmParam; ///< The BGM sync parameters for all other worlds.
-    };
+    SET_GLOBAL_DATA(daWmSmallCloudAdjMembers_c);
 
     /// @brief The possible cloud models.
     enum MODEL_TYPE_e {
@@ -40,12 +46,12 @@ public:
     daWmSmallCloud_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmSmallCloud_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void initState(); ///< Sets up the actor's initial state.

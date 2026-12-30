@@ -18,10 +18,10 @@ public:
     mMtx_c(float _00, float _01, float _02, float _03, float _10, float _11, float _12, float _13, float _20, float _21, float _22, float _23);
 
     /// @brief Mtx cast operator.
-    operator Mtx*() { return &mtx; }
+    operator Mtx *() { return &mtx; }
 
     /// @brief Const Mtx cast operator.
-    operator const Mtx*() const { return &mtx; }
+    operator const Mtx *() const { return &mtx; }
 
     mMtx_c &operator=(const mMtx_c &other) {
         for (int i = 0; i < 3; i++) {
@@ -53,15 +53,43 @@ public:
         return mVec3_c(x, y, z);
     }
 
-    static mMtx_c createTrans(const mVec3_c &v) { mMtx_c mtx; PSMTXTrans(mtx, v.x, v.y, v.z); return mtx; }
-    static mMtx_c createTrans(float x, float y, float z) { mMtx_c mtx; PSMTXTrans(mtx, x, y, z); return mtx; }
-    static mMtx_c createScale(const mVec3_c &v) { mMtx_c mtx; PSMTXScale(mtx, v.x, v.y, v.z); return mtx; }
-    static mMtx_c createScale(float x, float y, float z) { mMtx_c mtx; PSMTXScale(mtx, x, y, z); return mtx; }
+    static mMtx_c createTrans(const mVec3_c &v) {
+        mMtx_c mtx;
+        PSMTXTrans(mtx, v.x, v.y, v.z);
+        return mtx;
+    }
+    static mMtx_c createTrans(float x, float y, float z) {
+        mMtx_c mtx;
+        PSMTXTrans(mtx, x, y, z);
+        return mtx;
+    }
+    static mMtx_c createScale(const mVec3_c &v) {
+        mMtx_c mtx;
+        PSMTXScale(mtx, v.x, v.y, v.z);
+        return mtx;
+    }
+    static mMtx_c createScale(float x, float y, float z) {
+        mMtx_c mtx;
+        PSMTXScale(mtx, x, y, z);
+        return mtx;
+    }
 
-    mMtx_c &concat(const mMtx_c &other) { PSMTXConcat(*this, other, *this); return *this; }
-    mMtx_c &trans(const mVec3_c &v) { PSMTXTrans(*this, v.x, v.y, v.z); return *this; }
-    mMtx_c &trans(float x, float y, float z) { PSMTXTrans(*this, x, y, z); return *this; }
-    mMtx_c &ZXYrotM(const mAng3_c &ang) { ZXYrotM(ang.x, ang.y, ang.z); return *this; }
+    mMtx_c &concat(const mMtx_c &other) {
+        PSMTXConcat(*this, other, *this);
+        return *this;
+    }
+    mMtx_c &trans(const mVec3_c &v) {
+        PSMTXTrans(*this, v.x, v.y, v.z);
+        return *this;
+    }
+    mMtx_c &trans(float x, float y, float z) {
+        PSMTXTrans(*this, x, y, z);
+        return *this;
+    }
+    mMtx_c &ZXYrotM(const mAng3_c &ang) {
+        ZXYrotM(ang.x, ang.y, ang.z);
+        return *this;
+    }
 
     float transX() const { return getTranslation().x; }
     float transY() const { return getTranslation().y; }

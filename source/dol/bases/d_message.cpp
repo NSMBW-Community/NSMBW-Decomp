@@ -31,10 +31,10 @@ bool dMessage_c::create(EGG::Heap *heap) {
 }
 
 void dMessage_c::buildMsgRes(EGG::Heap *heap) {
-    mpMsgRes = new (heap, 4) MsgRes_c(mpFileData, nullptr);
+    mpMsgRes = new(heap, 4) MsgRes_c(mpFileData, nullptr);
 }
 
-wchar_t *dMessage_c::getMsg(ulong messageGroup, ulong messageID) {
+wchar_t *dMessage_c::getMsg(u32 messageGroup, u32 messageID) {
     return l_dMessage_obj.mpMsgRes->getMsg(messageGroup, messageID);
 }
 
@@ -42,10 +42,10 @@ MsgRes_c *dMessage_c::getMesRes() {
     return l_dMessage_obj.mpMsgRes;
 }
 
-void dMessage_c::numToString(int num, wchar_t *dst, size_t writeLimit, int digitCount, int suppressLeadingZero) {
+void dMessage_c::getStringHalfSizeNumberDigit(s32 num, wchar_t *dst, size_t writeLimit, s32 digitCount, FillType fillType) {
     size_t count = 0;
     int digitPos = digitCount - 1;
-    bool skipOverZeros = suppressLeadingZero == 1;
+    bool skipOverZeros = fillType == FILL_TYPE_NONE;
 
     while (digitPos >= 0) {
         int pow10 = 1;
@@ -72,8 +72,8 @@ void dMessage_c::numToString(int num, wchar_t *dst, size_t writeLimit, int digit
     dst[count] = L'\0';
 }
 
-void dMessage_c::numToFullWidth(int num, wchar_t *dst, size_t writeLimit, int digitCount, int suppressLeadingZero) {
-    numToString(num, dst, writeLimit, digitCount, suppressLeadingZero);
+void dMessage_c::getStringFullSizeNumberDigit(s32 num, wchar_t *dst, size_t writeLimit, s32 digitCount, FillType fillType) {
+    getStringHalfSizeNumberDigit(num, dst, writeLimit, digitCount, fillType);
     dMessage_c::changetoFullSize(dst);
 }
 

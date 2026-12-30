@@ -4,16 +4,22 @@
 #include <game/mLib/m_3d/anm_tex_pat.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
 #include <game/bases/d_a_wm_kinoko_base.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+/// @brief The global configuration for daWmStart_c.
+/// @ingroup bases
+class daWmStartAdjMembers_c {
+public:
+    float mCameraParams[4]; ///< @todo Document this.
+};
 
 /// @brief The start node world map actor.
 /// @ingroup bases
 /// @paramtable
+/// @paramtablenoinherit
 class daWmStart_c : public dWmObjActor_c {
 public:
-    /// @brief The global configuration for the actor.
-    struct GlobalData_t {
-        float mCameraParams[4]; ///< @todo Document this.
-    };
+    SET_GLOBAL_DATA(daWmStartAdjMembers_c);
 
     /// @brief The possible arrow directions.
     enum ARROW_DIR_e {
@@ -24,12 +30,12 @@ public:
     daWmStart_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmStart_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void calcModel(); ///< Updates the model's transformation matrix.

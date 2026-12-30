@@ -16,10 +16,10 @@ public:
 private:
     u32 mSize;
     u32 mCommand;
-    EGG::Heap* mpHeap;
-    void* mpBuffer;
+    EGG::Heap *mpHeap;
+    void *mpBuffer;
 };
 
-void create(long, EGG::Heap *, EGG::Heap *);
+void create(s32, EGG::Heap *, EGG::Heap *);
 
 } // namespace dDvd

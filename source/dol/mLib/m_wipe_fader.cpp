@@ -2,8 +2,8 @@
 #include <revolution/SC.h>
 #include <revolution/VI.h>
 
-mWipeFader_c::mWipeFader_c(mColor col, mFaderBase_c::EStatus status) :
-    mFaderBase_c(col, status),
+mWipeFader_c::mWipeFader_c(mColor color, mFaderBase_c::EStatus status) :
+    mFaderBase_c(color, status),
     mpTextureData(nullptr) {
 
     PSMTXIdentity(mTexMtx);

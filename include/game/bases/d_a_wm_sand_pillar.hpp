@@ -6,13 +6,36 @@
 #include <game/mLib/m_3d/anm_tex_srt.hpp>
 #include <game/mLib/m_3d/mdl.hpp>
 #include <game/bases/d_wm_obj_actor.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+#define WM_SAND_PILLAR_NODE_COUNT 3
+
+/// @brief The configuration for daWmSandPillar_c.
+/// @ingroup bases
+class daWmSandPillarAdjMembers_c {
+public:
+    float mStepInitialScale[WM_SAND_PILLAR_NODE_COUNT]; ///< The initial scale step when moving.
+    float mStepAccel[WM_SAND_PILLAR_NODE_COUNT]; ///< The rate at which the scale step approaches mStepMaxScale.
+    float mStepMaxScale[WM_SAND_PILLAR_NODE_COUNT]; ///< The maximum scale step.
+    float mPosY[WM_SAND_PILLAR_NODE_COUNT]; ///< The base Y coordinate for the actor.
+    float mBottomHeight[WM_SAND_PILLAR_NODE_COUNT]; ///< The height of the pillar when resting at the bottom.
+    float mTopHeight[WM_SAND_PILLAR_NODE_COUNT]; ///< The height of the pillar when extended at the top.
+    float mPulseBottomHeight[WM_SAND_PILLAR_NODE_COUNT]; ///< The height of the pillar when resting during a pulse.
+    float mPulseTopHeight[WM_SAND_PILLAR_NODE_COUNT]; ///< The height of the pillar when extended during a pulse.
+    int mPulseCount[WM_SAND_PILLAR_NODE_COUNT]; ///< The number of pulses before rising all the way to mTopScaleY.
+    int mBottomWaitTime[WM_SAND_PILLAR_NODE_COUNT]; ///< The wait time at the bottom, in frames.
+    int mTopWaitTime[WM_SAND_PILLAR_NODE_COUNT]; ///< The wait time at the top, in frames.
+};
 
 /// @brief The sand pillar world map actor.
 /// @ingroup bases
 /// @paramtable
+/// @paramtablenoinherit
 /// @statetable
 class daWmSandPillar_c : public dWmObjActor_c {
 public:
+    SET_GLOBAL_DATA(daWmSandPillarAdjMembers_c);
+
     enum NodeType_e {
         NODE_0,
         NODE_1,
@@ -20,31 +43,16 @@ public:
         NODE_COUNT
     };
 
-    /// @brief The global configuration for the actor.
-    struct GlobalData_t {
-        float mStepInitialScale[NODE_COUNT]; ///< The initial scale step when moving.
-        float mStepAccel[NODE_COUNT]; ///< The rate at which the scale step approaches mStepMaxScale.
-        float mStepMaxScale[NODE_COUNT]; ///< The maximum scale step.
-        float mPosY[NODE_COUNT]; ///< The base Y coordinate for the actor.
-        float mBottomHeight[NODE_COUNT]; ///< The height of the pillar when resting at the bottom.
-        float mTopHeight[NODE_COUNT]; ///< The height of the pillar when extended at the top.
-        float mPulseBottomHeight[NODE_COUNT]; ///< The height of the pillar when resting during a pulse.
-        float mPulseTopHeight[NODE_COUNT]; ///< The height of the pillar when extended during a pulse.
-        int mPulseCount[NODE_COUNT]; ///< The number of pulses before rising all the way to mTopScaleY.
-        int mBottomWaitTime[NODE_COUNT]; ///< The wait time at the bottom, in frames.
-        int mTopWaitTime[NODE_COUNT]; ///< The wait time at the top, in frames.
-    };
-
     daWmSandPillar_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmSandPillar_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
 
-    virtual void finalUpdate();
+    virtual void finalUpdate() override;
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void createEffect(); ///< Creates the sand effects.
@@ -86,5 +94,5 @@ public:
     STATE_FUNC_DECLARE(daWmSandPillar_c, TopWaitForever); ///< Waiting indefinitely at the top.
     STATE_FUNC_DECLARE(daWmSandPillar_c, TopWaitFromTheStart); ///< Initializing directly at the top before waiting indefinitely.
 
-    ACTOR_PARAM_CONFIG(Node, 0, 8); ///< The index into the @ref GlobalData_t "hardcoded node configuration".
+    ACTOR_PARAM_CONFIG(Node, 0, 8); ///< The index into the @ref daWmSandPillarAdjMembers_c "hardcoded node configuration".
 };

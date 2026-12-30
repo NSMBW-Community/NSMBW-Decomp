@@ -16,11 +16,11 @@ public:
     dAwa_c() : mCalcSpeedFn(), mLifeTimer(LIFE_TIME) {} ///< @copydoc dActor_c::dActor_c
     virtual ~dAwa_c() {} ///< @copydoc dActor_c::~dActor_c
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
-    virtual void deleteReady();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual void deleteReady() override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void setAnim(); ///< Initializes the model animation.

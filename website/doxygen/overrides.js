@@ -5,11 +5,6 @@
 
 function createCustomBubble(div, labelContent, shortText, extendedText) {
 
-    // Get inner text
-    if (div.innerHTML) {
-        extendedText += ' ' + div.innerHTML;
-    }
-
     // For functions and members
     if (div.parentElement.className === 'memdoc') {
         const memproto = div.parentElement.closest('.memitem').querySelector('.memproto');
@@ -44,13 +39,19 @@ function createCustomBubble(div, labelContent, shortText, extendedText) {
                 span.insertBefore(label, span.firstChild);
             }
         }
+
+        if (div.innerHTML) {
+            note = document.createElement('dl');
+            note.innerHTML = `<dl class="decompnote"><dt>Decompilation Note</dt><dd>${div.innerHTML}</dd></dl>`;
+            div.parentElement.appendChild(note, div.parentElement.firstChild);
+        }
     }
 
     // For class/namespace/struct descriptions
     else if (div.parentElement.className === 'textblock') {
         note = document.createElement('dl');
-        note.innerHTML = `<dl class="decompnote"><dt>Decompilation Note</dt><dd>${extendedText}</dd></dl>`;
-        div.parentElement.insertBefore(note, div.parentElement.firstChild)
+        note.innerHTML = `<dl class="decompnote"><dt>Decompilation Note</dt><dd>${div.innerHTML || extendedText}</dd></dl>`;
+        div.parentElement.insertBefore(note, div.parentElement.firstChild);
     }
 
     // For enum fields
@@ -59,10 +60,10 @@ function createCustomBubble(div, labelContent, shortText, extendedText) {
         // If the detail text is empty, fill it with a placeholder
         if (!div.previousElementSibling) {
             const p = document.createElement('p');
-            p.textContent = shortText;
+            p.innerHTML = div.innerHTML || shortText;
             div.parentElement.appendChild(p);
         } else {
-            div.previousElementSibling.textContent += ' ' + shortText;
+            div.previousElementSibling.innerHTML += ' ' + (div.innerHTML || shortText);
         }
     }
 
@@ -263,6 +264,7 @@ if (tablePlaceholder) {
 // Create parameter table //
 ////////////////////////////
 
+const skipInheritedParams = document.getElementById('param-table-noinherit') != null;
 const paramDescInfo = new Map();
 const paramEntries = new Array(32).fill(null).map(() => ({
     name: "",
@@ -272,6 +274,13 @@ const paramEntries = new Array(32).fill(null).map(() => ({
 
 // Find member rows
 const memberRows = [...document.querySelectorAll('table.memberdecls tr[class^="memitem"]')];
+
+memberRows.sort((a, b) => {
+    const aInherited = a.closest('.inherit') != null;
+    const bInherited = b.closest('.inherit') != null;
+    return bInherited - aInherited;
+});
+
 memberRows.forEach(memItem => {
     const memRight = memItem.querySelector('.memItemRight');
     if (!memRight) {
@@ -286,6 +295,18 @@ memberRows.forEach(memItem => {
     const offset = parseInt(match[2]);
     const size = parseInt(match[3]);
     const isInherited = memItem.closest('.inherit') != null;
+
+    if (skipInheritedParams && isInherited) {
+
+        // Remove memitem + memdesc
+        const next = memItem.nextElementSibling;
+        memItem.remove();
+        if (next && next.className.startsWith('memdesc')) {
+            next.remove();
+        }
+
+        return;
+    }
 
     // Fill bit table
     for (let i = offset; i < offset + size; i++) {
@@ -408,26 +429,18 @@ if (paramTablePlaceholder != null && paramEntries.some(e => !e.empty)) {
     paramTablePlaceholder.innerHTML = '<em>No parameter fields available.</em>';
 }
 
-////////////////////////////////////////
-// Fix Inherited Types Ignoring Close //
-////////////////////////////////////////
-
-document.querySelectorAll('tr.inherit_header').forEach((header, index, headers) => {
-    const classList = Array.from(header.classList);
-    const pubTypesClass = classList.find(c => c.startsWith('pub_types_'));
-    if (!pubTypesClass) {
+// Remove detailed documentation of the parameters
+document.querySelectorAll('.memitem').forEach(memitem => {
+    const memname = memitem.querySelector('td.memname');
+    if (!memname?.textContent.trimEnd().endsWith('ACTOR_PARAM_CONFIG')) {
         return;
     }
 
-    // Try to find the next inherit_header after this one
-    for (let next = header.nextElementSibling; next; next = next.nextElementSibling) {
-        if (next.classList.contains('inherit_header')) {
-            break;
-        }
-
-        // Ensure classes are set
-        next.classList.add('inherit', pubTypesClass);
-    }
+    const h2 = memitem.previousElementSibling;
+    const anchor = h2.previousElementSibling;
+    memitem.remove();
+    h2.remove();
+    anchor.remove();
 });
 
 //////////////////////////////
@@ -604,3 +617,28 @@ document.querySelectorAll('tr.inherit_header').forEach((header, index, headers) 
         subtree: true,
     });
 })();
+
+////////////////////////////////////////////
+// Expand inheritance diagrams by default //
+////////////////////////////////////////////
+
+// Doxygen collapses "Inheritance diagram" dynamic sections by default. Expand
+// them immediately on load so the diagram is visible without an extra click.
+// Credits: Kinoko
+document.querySelectorAll('.dynheader').forEach(header => {
+    if (!header.textContent.trim().startsWith('Inheritance diagram')) {
+        return;
+    }
+
+    const content = document.getElementById(header.id + '-content');
+    if (!content) {
+        return;
+    }
+
+    header.classList.remove('closed');
+    content.classList.remove('hidden');
+    header.querySelectorAll('.arrowhead').forEach(arrow => {
+        arrow.classList.remove('closed');
+        arrow.classList.add('opened');
+    });
+});

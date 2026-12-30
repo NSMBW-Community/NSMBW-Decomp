@@ -14,7 +14,7 @@ int daWmDokan_c::create() {
 }
 
 int daWmDokan_c::execute() {
-    processCutsceneCommand(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
+    demoExecute(dCsSeqMng_c::ms_instance->GetCutName(), dCsSeqMng_c::ms_instance->m_164);
     daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
     return SUCCEEDED;
 }
@@ -27,8 +27,8 @@ int daWmDokan_c::doDelete() {
     return SUCCEEDED;
 }
 
-void daWmDokan_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId != dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void daWmDokan_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId != dWmDemo::CUTSCENE_CMD_NONE) {
         mIsCutEnd = true;
     }
 }

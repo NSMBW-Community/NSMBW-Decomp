@@ -7,11 +7,10 @@
 
 /**
  * @brief The base class for Toad House world map objects.
- * @details Derived classes must implement #setResNames() to configure #mpResFileName and #mpResAnimNames,
- * and #getNodeName() to supply the target node name for cutscene effects.
- *
- * Although this class registers an actor profile, it should not be instantiated directly because
- * #mpResFileName and @ref mpResAnimNames are not initialized in the base class, which will crash the game.
+ * @details Derived classes must implement #setResNames to configure #mpResFileName and #mpResAnimNames,
+ * and #getNodeName to supply the target node name for cutscene effects.
+ * @decompnote{Although this class registers an actor profile, it should not be instantiated directly because
+ * #mpResFileName and #mpResAnimNames are not initialized in the base class, which will crash the game.}
  * @ingroup bases
  * @paramtable
  */
@@ -28,14 +27,14 @@ public:
     daWmKinokoBase_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmKinokoBase_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
-    virtual void vf_78() {} ///< @unused Does nothing.
+    virtual void vf_78() {} ///< Does nothing. @unused
 
     /// @brief Optional per-frame hook called by execute().
     /// @decompnote{No functionality in the base game; available for derived classes to override.}
@@ -60,7 +59,7 @@ public:
     const char **mpResAnimNames; ///< The model animation names.
     const char *mpResFileName; ///< The name of the resource file to load assets from.
 
-    static const char *scResAnimNames[ANIM_COUNT]; ///< @unused The model animation names for the base class.
+    static const char *scResAnimNames[ANIM_COUNT]; ///< The model animation names for the base class. @hideinitializer @unused
 
     ACTOR_PARAM_CONFIG(CreateStartKinokoHouse, 0x10, 0x10); ///< Whether the start node Toad House can be created on the map.
 };

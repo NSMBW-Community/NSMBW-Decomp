@@ -9,8 +9,8 @@ u32 fBase_c::m_tmpCtParam;
 u8 fBase_c::m_tmpCtGroupType;
 fTrNdBa_c *fBase_c::m_tmpCtConnectParent;
 
-int (*fBase_c::sLoadAsyncCallback)();
-void (*fBase_c::sUnloadCallback)();
+int (*fBase_c::sLoadAsyncCallback)(fBase_c *);
+void (*fBase_c::sUnloadCallback)(fBase_c *);
 
 fBase_c::fBase_c() :
     mUniqueID(m_rootUniqueID),
@@ -22,7 +22,7 @@ fBase_c::fBase_c() :
     // Update the unique ID. If it maxes out the counter, stall the game
     m_rootUniqueID = (fBaseID_e) (m_rootUniqueID + 1);
     if (m_rootUniqueID == BASE_ID_MAX) {
-        while (true);
+        while (true) {}
     }
 
     // Add the base to the connect and search trees
@@ -109,8 +109,8 @@ void fBase_c::postCreate(MAIN_STATE_e state) {
             mLifecycleState = ACTIVE;
         }
 
-    // Something went wrong, the base must be discarded
     } else if (state == ERROR) {
+        // Something went wrong, the base must be discarded
         deleteRequest();
     }
 }
@@ -147,8 +147,8 @@ void fBase_c::postDelete(MAIN_STATE_e state) {
         fManager_c::m_deleteManage.removeLineNode(&mMng.mMainNode);
 
         // Delete the heap
-        if (mHeap != nullptr) {
-            mHeap->destroy();
+        if (mpHeap != nullptr) {
+            mpHeap->destroy();
         }
 
         // Unload arc list if it exists
@@ -268,8 +268,8 @@ int fBase_c::connectProc() {
                 fManager_c::m_drawManage.insertLineNodePriority(drawNode2);
             }
 
-        // Process deferred operation scheduling requests
         } else if (mLifecycleState != DELETING) {
+            // Process deferred operation scheduling requests
             if (mDeferRetryCreate) {
                 mDeferRetryCreate = false;
                 fManager_c::m_createManage.addLastLineNode(&mMng.mMainNode);
@@ -321,14 +321,14 @@ fBase_c *fBase_c::getConnectBrNext() const {
     return nullptr;
 }
 
-bool fBase_c::entryFrmHeap(unsigned long size, EGG::Heap *parentHeap) {
+bool fBase_c::entryFrmHeap(u32 size, EGG::Heap *parentHeap) {
 
     // Check if heap was already set
-    if (mHeap != nullptr) {
+    if (mpHeap != nullptr) {
         return true;
     }
 
-    unsigned long heapSize = 0;
+    u32 heapSize = 0;
     EGG::FrmHeap *newHeap = nullptr;
 
     // First, try to make a heap with the given size
@@ -345,7 +345,7 @@ bool fBase_c::entryFrmHeap(unsigned long size, EGG::Heap *parentHeap) {
             } else {
                 heapSize = mHeap::adjustFrmHeap(newHeap);
                 if (size == heapSize) {
-                    mHeap = newHeap;
+                    mpHeap = newHeap;
                     return true;
                 }
             }
@@ -384,7 +384,7 @@ bool fBase_c::entryFrmHeap(unsigned long size, EGG::Heap *parentHeap) {
                     mHeap::destroyFrmHeap(largerHeap);
                 } else {
                     mHeap::adjustFrmHeap(largerHeap);
-                    mHeap = largerHeap;
+                    mpHeap = largerHeap;
                     return true;
                 }
 
@@ -396,7 +396,7 @@ bool fBase_c::entryFrmHeap(unsigned long size, EGG::Heap *parentHeap) {
     }
 
     if (newHeap != nullptr) {
-        mHeap = newHeap;
+        mpHeap = newHeap;
         return true;
     }
 
@@ -405,10 +405,10 @@ bool fBase_c::entryFrmHeap(unsigned long size, EGG::Heap *parentHeap) {
     return false;
 }
 
-bool fBase_c::entryFrmHeapNonAdjust(unsigned long size, EGG::Heap *parentHeap) {
+bool fBase_c::entryFrmHeapNonAdjust(u32 size, EGG::Heap *parentHeap) {
 
     // Check if heap was already set
-    if (mHeap != nullptr) {
+    if (mpHeap != nullptr) {
         return true;
     }
 
@@ -421,7 +421,7 @@ bool fBase_c::entryFrmHeapNonAdjust(unsigned long size, EGG::Heap *parentHeap) {
         if (!createSuccess) {
             mHeap::destroyFrmHeap(newHeap);
         } else {
-            mHeap = newHeap;
+            mpHeap = newHeap;
             return true;
         }
     }
@@ -480,14 +480,14 @@ bool fBase_c::checkChildProcessCreateState() const {
     return getChildProcessCreateState() != nullptr;
 }
 
-void fBase_c::setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType) {
+void fBase_c::setTmpCtData(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType) {
     m_tmpCtParam = param;
     m_tmpCtProfName = profName;
     m_tmpCtGroupType = groupType;
     m_tmpCtConnectParent = connectParent;
 }
 
-fBase_c *fBase_c::fBase_make(ProfileName profName, fTrNdBa_c *connectParent, unsigned long param, u8 groupType) {
+fBase_c *fBase_c::fBase_make(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType) {
 
     // Check if the profile exists
     if ((*fProfListMg_c::m_data_p)[profName].mBaseProfile == nullptr) {
@@ -508,13 +508,13 @@ fBase_c *fBase_c::fBase_make(ProfileName profName, fTrNdBa_c *connectParent, uns
     return res;
 }
 
-fBase_c *fBase_c::createChild(ProfileName profName, fBase_c *connectParent, unsigned long param, u8 groupType) {
+fBase_c *fBase_c::createChild(ProfileName profName, fBase_c *connectParent, u32 param, u8 groupType) {
     if (connectParent == nullptr) {
         return nullptr;
     }
     return fBase_make(profName, &connectParent->mMng.mConnectNode, param, groupType);
 }
 
-fBase_c *fBase_c::createRoot(ProfileName profName, unsigned long param, u8 groupType) {
+fBase_c *fBase_c::createRoot(ProfileName profName, u32 param, u8 groupType) {
     return fBase_make(profName, nullptr, param, groupType);
 }

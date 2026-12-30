@@ -82,7 +82,7 @@ int daEnNoko_c::create() {
 }
 
 void daEnNoko_c::createModel() {
-    mNokoAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mNokoAllocator.createFrmHeap();
 
     mNokoResFile = dResMng_c::m_instance->getRes("nokonokoA", "g3d/nokonokoA.brres");
 
@@ -353,7 +353,7 @@ void daEnNoko_c::walkTurn() {
 
 bool daEnNoko_c::createIceActor() {
     static const int sc_iceMode[2] = { 0, 1 };
-    static const float cs_iceOffsetY[2] = { -2.0f, -4.0f };
+    static const float sc_iceOffsetY[2] = { -2.0f, -4.0f };
 
     int iceMode;
     mVec3_c icePos;
@@ -364,7 +364,7 @@ bool daEnNoko_c::createIceActor() {
         iceSize.set(1.05f, 1.0f, 1.75f);
     } else {
         iceMode = sc_iceMode[mShellMode];
-        icePos.set(mPos.x, mPos.y + cs_iceOffsetY[mShellMode], mPos.z);
+        icePos.set(mPos.x, mPos.y + sc_iceOffsetY[mShellMode], mPos.z);
         iceSize.set(1.05f, 1.0f, 1.05f);
     }
 
@@ -372,7 +372,7 @@ bool daEnNoko_c::createIceActor() {
         {
             iceMode,
             icePos,
-            iceSize
+            iceSize,
         }
     };
 
@@ -581,7 +581,7 @@ void daEnNoko_c::executeState_Turn() {
         mSpeed.y = 0.0f;
     }
 
-    WaterCheck(mPos, 1.0f);
+    BgCheck_1Point(mPos, 1.0f);
     if (turnProc()) {
         changeState(StateID_Walk);
     }
@@ -631,7 +631,7 @@ void daEnNoko_c::initializeState_SpitOut_Ready() {
     mNoHitPlayer.mTimer[ACTOR_PARAM(BlockHitPlayer)] = 16;
 }
 
-void daEnNoko_c::finalizeState_SpitOut_Ready() { }
+void daEnNoko_c::finalizeState_SpitOut_Ready() {}
 
 void daEnNoko_c::executeState_SpitOut_Ready() {
     if (mEatenByID == BASE_ID_NULL) {
@@ -713,7 +713,7 @@ void daEnNoko_c::executeState_BgmDanceEd() {
     }
 }
 
-void daEnNoko_c::nodeCallback_c::timingB(ulong nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl) {
+void daEnNoko_c::nodeCallback_c::timingB(u32 nodeId, nw4r::g3d::WorldMtxManip *manip, nw4r::g3d::ResMdl resMdl) {
     mMtx_c mtx;
     if (strcmp(resMdl.GetResNode(nodeId).GetName(), "head") == 0) {
         manip->GetMatrix(&mtx);

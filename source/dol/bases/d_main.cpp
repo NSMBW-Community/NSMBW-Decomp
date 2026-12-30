@@ -3,7 +3,7 @@
 #include <game/bases/d_system.hpp>
 
 extern "C" {
-void DVDDiskCheck(); ///< @unofficial
+void CallCheckDiskBcaIfEnabled();
 }
 
 OSThread dMain::mainThread;
@@ -30,7 +30,7 @@ void *dMain::main01(void *arg) {
 
 void main(int argc, char *argv[]) {
     u8 stack[STACK_SIZE] ALIGN(32);
-    DVDDiskCheck();
+    CallCheckDiskBcaIfEnabled();
     dMain::g_InitialTime = OSGetTime();
     dSystem::fixArena();
     OSThread *thread = OSGetCurrentThread();

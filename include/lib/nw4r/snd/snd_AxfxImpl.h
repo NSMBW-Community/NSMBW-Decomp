@@ -10,16 +10,16 @@ namespace detail {
 
 struct AxfxImpl {
     MEMiHeapHead *mHeap; // at 0x4
-    ulong mAllocCount;     // at 0x8
+    u32 mAllocCount;     // at 0x8
 
-    static const ulong HEAP_SIZE_MIN = MEM_FRM_HEAP_MIN_SIZE + 32;
+    static const u32 HEAP_SIZE_MIN = MEM_FRM_HEAP_MIN_SIZE + 32;
 
     AxfxImpl() : mHeap(NULL), mAllocCount(0) {}
 
-    bool CreateHeap(void *pBuffer, ulong size);
+    bool CreateHeap(void *pBuffer, u32 size);
     void DestroyHeap();
 
-    ulong GetHeapTotalSize() {
+    u32 GetHeapTotalSize() {
         if (mHeap == NULL) {
             return 0;
         }
@@ -28,13 +28,13 @@ struct AxfxImpl {
     }
 
     void HookAlloc(AXFXAllocHook *pAllocHook, AXFXFreeHook *pFreeHook);
-    ulong RestoreAlloc(AXFXAllocHook allocHook, AXFXFreeHook freeHook);
+    u32 RestoreAlloc(AXFXAllocHook allocHook, AXFXFreeHook freeHook);
 
-    static void *Alloc(ulong size);
+    static void *Alloc(u32 size);
     static void Free(void *pBlock);
 
     static AxfxImpl *mCurrentFx;
-    static ulong mAllocatedSize;
+    static u32 mAllocatedSize;
 };
 
 } // namespace detail

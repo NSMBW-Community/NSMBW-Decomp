@@ -28,18 +28,18 @@ namespace nw4r { namespace snd
 		McsFileStream();
 		virtual ut::detail::RuntimeTypeInfo const *GetRuntimeTypeInfo() const { return 0; }
 		virtual void Close() {}
-		virtual s32 Read(void *, ulong) { return 0; }
+		virtual s32 Read(void *, u32) { return 0; }
 		virtual bool IsBusy() const { return 0; }
 		virtual bool CanAsync() const { return 0; }
 		virtual bool CanRead() const { return 0; }
 		virtual bool CanWrite() const { return 0; }
-		virtual ulong GetSize() const { return 0; }
-		virtual void Seek(s32, ulong) {}
+		virtual u32 GetSize() const { return 0; }
+		virtual void Seek(s32, u32) {}
 		virtual void Cancel() {}
 		virtual bool CancelAsync(StreamCallback *, void *) { return 0; }
 		virtual bool CanSeek() const { return 0; }
 		virtual bool CanCancel() const { return 0; }
-		virtual ulong Tell() const { return 0; }
+		virtual u32 Tell() const { return 0; }
 		friend class McsSoundArchive;
 	};
 }} // namespace nw4r::snd

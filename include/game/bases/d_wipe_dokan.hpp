@@ -5,8 +5,8 @@
 
 /// @brief A fader that animates a wavy texture across the screen.
 /// @details Seen when entering a cloud area, for example.
-/// [This transition was used for the pipe transition earlier in development,
-/// which is why this class is called "dWipeDokan_c" (Dokan means "pipe")].
+/// @decompnote{This transition was used for the pipe transition earlier in development,
+/// which is why this class is called "dWipeDokan_c" (Dokan means "pipe").}
 /// @ingroup bases
 class dWipeDokan_c : public mFaderBase_c {
 public:
@@ -66,15 +66,15 @@ public:
     /// @brief Prepares the fade-in transition.
     void CloseSetup();
 
-    virtual int calc();
-    virtual void draw();
+    virtual int calc() override;
+    virtual void draw() override;
 
     /// @brief Sets the fader's status.
     /// @details The only allowed values are #OPAQUE and #HIDDEN.
-    virtual void setStatus(mFaderBase_c::EStatus status);
+    virtual void setStatus(mFaderBase_c::EStatus status) override;
 
-    virtual bool fadeIn();
-    virtual bool fadeOut();
+    virtual bool fadeIn() override;
+    virtual bool fadeOut() override;
 
     static dWipeDokan_c *m_instance; ///< The instance of the fader.
 
@@ -82,6 +82,6 @@ private:
     LytBase_c mLyt; ///< The layout for the fader.
     nw4r::lyt::Pane *mpRootPane; ///< The root pane of the fader layout.
     nw4r::lyt::Picture *mpPic[P_COUNT]; ///< The picture panes.
-    ACTION_e mAction; ///< The action to be performed in calc().
+    ACTION_e mAction; ///< The action to be performed in #calc.
     bool mIsCreated; ///< Whether the layout for the fader has been created.
 };

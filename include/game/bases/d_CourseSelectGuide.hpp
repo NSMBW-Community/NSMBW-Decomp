@@ -8,10 +8,22 @@
 #include <game/bases/d_s_world_map_static.hpp>
 #include <game/bases/d_game_key.hpp>
 #include <game/bases/d_info.hpp>
-#include <game/sLib/s_GlobalData.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+/// @brief The configuration for dCourseSelectGuide_c.
+/// @ingroup bases
+class dCSGAdjMembers_c {
+public:
+    short mDispWaitTimer; ///< @copydoc dCourseSelectGuide_c::c_DISP_WAIT_TIMER
+    short mUnk; ///< @unused
+};
 
 /// @brief The world map HUD.
+/// @ingroup bases
+/// @statetable
 class dCourseSelectGuide_c {
+public:
+    SET_GLOBAL_DATA(dCSGAdjMembers_c);
 
     /// @brief The text boxes used in the layout.
     /// @unofficial
@@ -80,12 +92,14 @@ class dCourseSelectGuide_c {
     /// @brief The animations used for the layout.
     /// @unofficial
     enum ANIM_e {
+        // clang-format off
         ANIM_IN_UNDER, ANIM_IN_ZANKI, ANIM_IN_COURSE_INFO,
         ANIM_LOOP_UNDER, ANIM_LOOP_ZANKI, ANIM_LOOP_COURSE_INFO,
         ANIM_OUT_UNDER, ANIM_OUT_ZANKI, ANIM_OUT_COURSE_INFO,
         ANIM_IN_ARROW_R, ANIM_IN_ARROW_L, ANIM_IN_ARROW_U, ANIM_IN_ARROW_D,
         ANIM_LOOP_ARROW_R, ANIM_LOOP_ARROW_L, ANIM_LOOP_ARROW_U, ANIM_LOOP_ARROW_D,
         ANIM_OUT_ARROW_R, ANIM_OUT_ARROW_L, ANIM_OUT_ARROW_U, ANIM_OUT_ARROW_D,
+        // clang-format on
         ANIM_IN_SHADOW,
         ANIM_OUT_SHADOW,
         ANIM_COUNT
@@ -101,11 +115,6 @@ class dCourseSelectGuide_c {
     };
 
 public:
-    /// @unofficial
-    struct GlobalData_t {
-        short mDispWaitTimer; ///< @copydoc dCourseSelectGuide_c::c_DISP_WAIT_TIMER
-        short mUnk; ///< @unused
-    };
 
     dCourseSelectGuide_c(); ///< Constructs a new course select guide instance.
     virtual ~dCourseSelectGuide_c(); ///< Destroys the instance.
@@ -159,7 +168,7 @@ private:
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrLeft;
     /// @brief The state manager for the right arrow for the map view.
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrRight;
-    /// @brief The state manager for darkening the course view. [Unused?]
+    /// @brief The state manager for darkening the course view. @unused
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrShadow;
     /// @brief The state manager for the button legends during the map view.
     sFStateMgr_c<dCourseSelectGuide_c, sStateMethodUsr_FI_c> mStateMgrScrollGuide;

@@ -3,6 +3,31 @@
 #include <game/bases/d_actor_state.hpp>
 #include <game/bases/d_circle_light_mask.hpp>
 #include <game/bases/d_heap_allocator.hpp>
+#include <game/mLib/m_adj_value.hpp>
+#include <constants/game_constants.h>
+
+/// @brief The configuration for daIceBall_c.
+/// @ingroup bases
+class daIceBallAdjMembers_c {
+public:
+    float calcExtraBoost(float speedDiff) const {
+        return speedDiff * mBoostExtraScale;
+    }
+
+    /// Up to this speed, the iceball's speed boost is calculated by multiplying
+    /// the player's speed by mMoveBoostScale.
+    float mMoveBoostThreshold;
+
+    /// Any speed between 0 and moveBoostThreshold is multiplied by this scale
+    /// to determine the iceball's speed boost on bounce.
+    float mMoveBoostScale;
+
+    /// If the player's speed on iceball bounce is over the boost threshold,
+    /// the extra speed is multiplied by this scale and added to the base speed boost.
+    float mBoostExtraScale;
+
+    float mLightRadius; ///< The radius of the iceball's light mask.
+};
 
 /// @brief An iceball, thrown by the player.
 /// @paramtable
@@ -10,41 +35,23 @@
 /// @ingroup bases
 class daIceBall_c : public dActorState_c {
 public:
+    SET_GLOBAL_DATA(daIceBallAdjMembers_c);
+
     enum CreateKind_e {
         CREATE_ALIVE, ///< Use #smc_MAX_ALIVE_ICEBALL_COUNT.
         CREATE_SPIN ///< Use #smc_MAX_ICEBALL_COUNT.
     };
 
-    struct GlobalData_t {
-        float calcExtraBoost(float speedDiff) const {
-            return speedDiff * mBoostExtraScale;
-        }
-
-        /// Up to this speed, the iceball's speed boost is calculated by multiplying
-        /// the player's speed by mMoveBoostScale.
-        float moveBoostThreshold;
-
-        /// Any speed between 0 and moveBoostThreshold is multiplied by this scale
-        /// to determine the iceball's speed boost on bounce.
-        float mMoveBoostScale;
-
-        /// If the player's speed on iceball bounce is over the boost threshold,
-        /// the extra speed is multiplied by this scale and added to the base speed boost.
-        float mBoostExtraScale;
-
-        float mLightRadius; ///< The radius of the iceball's light mask.
-    };
-
     daIceBall_c() {} ///< Creates a new iceball actor.
     virtual ~daIceBall_c() {} ///< Destroys the iceball actor.
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
-    virtual void deleteReady();
-    virtual void setEatTongue(dActor_c *eatingActor);
-    virtual void eatMove(dActor_c *eatingActor);
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual void deleteReady() override;
+    virtual void setEatTongue(dActor_c *eatingActor) override;
+    virtual void eatMove(dActor_c *eatingActor) override;
 
     STATE_FUNC_DECLARE(daIceBall_c, EatIn); ///< The iceball is being eaten.
     STATE_FUNC_DECLARE(daIceBall_c, EatNow); ///< The iceball has been eaten.
@@ -107,8 +114,8 @@ public:
     ACTOR_PARAM_CONFIG(AmiLine, 12, 2); ///< The chainlink fence layer for the iceball.
     ACTOR_PARAM_CONFIG(LimitMode, 16, 2); ///< The limit mode for the iceball. @see CheckIceballLimit()
 
-    static int sm_IceBallCount[4]; ///< The number of iceballs that currently exist for each player.
-    static int sm_IceBallAliveCount[4]; ///< The number of "alive" iceballs for each player. @see #mAliveTimer
+    static int sm_IceBallCount[PLAYER_COUNT]; ///< The number of iceballs that currently exist for each player.
+    static int sm_IceBallAliveCount[PLAYER_COUNT]; ///< The number of "alive" iceballs for each player. @see #mAliveTimer
 
     static const int smc_MAX_ICEBALL_COUNT = 6; ///< @unofficial
     static const int smc_MAX_ALIVE_ICEBALL_COUNT = 2; ///< @unofficial

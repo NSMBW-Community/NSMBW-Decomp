@@ -150,7 +150,7 @@ void m3d::mdl_c::mdlCallback_c::calcBlend() {
 m3d::mdl_c::mdl_c() {}
 m3d::mdl_c::~mdl_c() {}
 
-bool m3d::mdl_c::create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, ulong bufferOption, int viewCount, size_t *pSize) {
+bool m3d::mdl_c::create(nw4r::g3d::ResMdl resMdl, mAllocator_c *allocator, u32 bufferOption, int viewCount, size_t *pSize) {
     if (allocator == nullptr) {
         allocator = internal::l_allocator_p;
     }

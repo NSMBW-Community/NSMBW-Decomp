@@ -1,8 +1,6 @@
 #include <game/sLib/s_lib.hpp>
 #include <MSL/cstdio>
 
-vprintfFunc sLib::p_VPrintfFuncPtr = vprintf;
-
 float sLib::addCalc(float *value, float target, float smoothing, float maxStep, float minStep) {
     if (*value != target) {
         float dist = target - *value;
@@ -50,8 +48,7 @@ T sLib::addCalcAngleT(T *value, T target, T smoothing, T maxStep, T minStep) {
         if (step > minStep || step < -minStep) {
             if (step > maxStep) {
                 step = maxStep;
-            }
-            else if (step < -maxStep) {
+            } else if (step < -maxStep) {
                 step = -maxStep;
             }
 
@@ -127,8 +124,8 @@ BOOL sLib::chase(int *value, int target, int step) {
     return sLib::chaseT<int>(value, target, step);
 }
 
-BOOL sLib::chase(long *value, long target, long step) {
-    return sLib::chaseT<long>(value, target, step);
+BOOL sLib::chase(s32 *value, s32 target, s32 step) {
+    return sLib::chaseT<s32>(value, target, step);
 }
 
 BOOL sLib::chase(float *value, float target, float step) {
@@ -168,7 +165,7 @@ BOOL sLib::chaseAngleByRotDir(s16 *value, s16 target, s16 step) {
 
         // Get absolute step value, accounting for overflow
         if (step < 0) {
-            step = (step == 0x8000) ? 0x7fff : (s16)-step;
+            step = (step == 0x8000) ? 0x7fff : (s16) -step;
         }
 
         // If the distance to the target is negative, then negate step to move towards it

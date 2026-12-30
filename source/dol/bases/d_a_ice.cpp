@@ -30,7 +30,7 @@ const float l_attach_float_speed[daIce_c::ICE_WEIGHT_COUNT] = { 0.3f, 0.35f, 0.4
 const sCcDatNewF l_ice_cc = {
     {
         { 0.0f, 0.0f },
-        { 4.0f, 4.0f }
+        { 4.0f, 4.0f },
     },
     CC_KIND_ENEMY,
     CC_ATTACK_NONE,
@@ -129,7 +129,7 @@ int daIce_c::create() {
 
 void daIce_c::createMdl() {
     int iceType = ACTOR_PARAM(IceType);
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
 
     mResFileMdl = dResMng_c::m_instance->getRes("ice", "g3d/ice.brres");
     const static char *cs_ice_mdl_name[daIce_c::ICE_TYPE_COUNT] = {
@@ -208,7 +208,7 @@ int daIce_c::draw() {
 
 void daIce_c::deleteReady() {
     for (int i = 0; i < PLAYER_COUNT; i++) {
-       dAcPy_c *player = daPyMng_c::getPlayer(i);
+        dAcPy_c *player = daPyMng_c::getPlayer(i);
         if (player != nullptr && fManager_c::searchBaseByID(player->mCarryActorID) == this) {
             player->cancelCarry(this);
         }
@@ -238,7 +238,7 @@ void daIce_c::calcMdl() {
     mMdl.calc(false);
 }
 
-bool daIce_c::vf68(dBg_ctr_c *collider) {
+bool daIce_c::useObjBgRevDirCheck(dBg_ctr_c *collider) {
     if (collider != nullptr && collider->mFlags & 0x800 && collider->mpActor->checkCarried(nullptr)) {
         mBgCollFlags = COLL_NONE;
         return false;
@@ -247,9 +247,9 @@ bool daIce_c::vf68(dBg_ctr_c *collider) {
     return true;
 }
 
-bool daIce_c::checkFootBgcIsGround() {
+bool daIce_c::useRideRevDirCheck() {
     if (mBc.mpCtrFoot != nullptr) {
-        return daIce_c::vf68(mBc.mpCtrFoot);
+        return daIce_c::useObjBgRevDirCheck(mBc.mpCtrFoot);
     }
     return true;
 }
@@ -395,7 +395,12 @@ bool daIce_c::checkPlayerIn() {
             float plRight = playerColl->getRightPos();
             float plTop = playerColl->getLeftPos(); // [???]
             float plBottom = playerColl->getRightPos(); // [???]
-            if (plLeft > boundRight || plRight < boundLeft || plBottom > boundTop || plTop < boundBottom) {
+            if (
+                plLeft > boundRight ||
+                plRight < boundLeft ||
+                plBottom > boundTop ||
+                plTop < boundBottom
+            ) {
                 continue;
             }
             return true;
@@ -678,7 +683,7 @@ void daIce_c::setCarryBc() {
 
 void daIce_c::enlargeBgc() {
     const static EnlargeFunc cs_enlarge_f[] = {
-       &daIce_c::enlargeBgcLand, &daIce_c::enlargeBgcWater
+        &daIce_c::enlargeBgcLand, &daIce_c::enlargeBgcWater
     };
 
     (this->*cs_enlarge_f[mIsWater])();
@@ -789,7 +794,10 @@ bool daIce_c::checkPushSink(dActor_c *actor) {
                 result = true;
             }
         } else {
-            if (player->isStatus(daPlBase_c::STATUS_HIP_ATTACK_FALL) || player->isStatus(daPlBase_c::STATUS_SPIN_HIP_ATTACK_FALL)) {
+            if (
+                player->isStatus(daPlBase_c::STATUS_HIP_ATTACK_FALL) ||
+                player->isStatus(daPlBase_c::STATUS_SPIN_HIP_ATTACK_FALL)
+            ) {
                 mPushSinkType = PUSH_SINK_HIP_ATTACK;
                 result = true;
             } else if (player->mSpeed.y < -3.0f) {
@@ -1015,10 +1023,8 @@ void daIce_c::ccCallBack(dCc_c *self, dCc_c *other) {
 
     if (
         self->mCcData.mAttack == CC_ATTACK_SHELL &&
-        (
-            other->mCcData.mStatus & CC_STATUS_8 ||
-            other->mCcData.mKind == CC_KIND_BALLOON
-        )
+        (other->mCcData.mStatus & CC_STATUS_8 ||
+            other->mCcData.mKind == CC_KIND_BALLOON)
     ) {
         ice->breakReq(dir ^ 1, ice->getPlrNo());
         self->mInfo |= CC_NO_HIT;
@@ -1141,7 +1147,7 @@ void daIce_c::setCarry(dActor_c *actor) {
     mCarriedByPlrNo = mPlayerNo;
     mBgCtr.mpCarryActor = actor;
     carryFukidashiCancel(17, mCarriedByPlrNo);
-    dGameCom::hideFukidashiForSession(mCarriedByPlrNo, 17);
+    dGameCom::onFuKiDaShiFlag(mCarriedByPlrNo, 17);
     changeState(StateID_Carry);
 }
 
@@ -1168,7 +1174,10 @@ bool daIce_c::checkPlAttach_Head(BOOL *playerTouchingCeiling) {
 
     bool result = false;
     for (dBc_c *curr = mBgCtr.mpTriggeredHead; curr != nullptr; curr = curr->mTriggeredHeadSensor) {
-        if (curr->mpOwner != nullptr && !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)) {
+        if (
+            curr->mpOwner != nullptr &&
+            !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
+        ) {
             daPlBase_c *pl = (daPlBase_c *) curr->mpOwner;
             if (playerTouchingCeiling != nullptr && pl->isNowBgCross(daPlBase_c::BGC_HEAD)) {
                 *playerTouchingCeiling = TRUE;
@@ -1189,7 +1198,10 @@ bool daIce_c::checkPlAttach_Foot(BOOL *playerTouchingFloor, int *plrNo) {
 
     bool result = false;
     for (dBc_c *curr = mBgCtr.mpTriggeredFoot; curr != nullptr; curr = curr->mTriggeredFootSensor) {
-        if (curr->mpOwner != nullptr && !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)) {
+        if (
+            curr->mpOwner != nullptr &&
+            !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
+        ) {
             daPlBase_c *pl = (daPlBase_c *) curr->mpOwner;
             if (playerTouchingFloor != nullptr && pl->isNowBgCross(daPlBase_c::BGC_FOOT)) {
                 *playerTouchingFloor = TRUE;
@@ -1210,11 +1222,18 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
 
     bool result = false;
     for (dBc_c *curr = mBgCtr.mpTriggeredWall; curr != nullptr; curr = curr->getLinkW(&mBgCtr)) {
-        if (curr->mpOwner != nullptr && !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)) {
+        if (
+            curr->mpOwner != nullptr &&
+            !(curr->mpOwner->mKind != STAGE_ACTOR_PLAYER && curr->mpOwner->mKind != STAGE_ACTOR_YOSHI)
+        ) {
             daPlBase_c *pl = (daPlBase_c *) curr->mpOwner;
             if (dir == DIR_LR_R) {
                 if (pl->mPos.x >= mPos.x) {
-                    if (checkResult != nullptr && (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_R_2) || pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_R))) {
+                    if (
+                        checkResult != nullptr &&
+                        (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_R_2) ||
+                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_R))
+                    ) {
                         *checkResult = WALL_ATTACH_TOUCH;
                         if (checkPlHasami_Wall(pl, dir)) {
                             *checkResult = WALL_ATTACH_STUCK;
@@ -1224,7 +1243,11 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
                 }
             } else {
                 if (pl->mPos.x <= mPos.x) {
-                    if (checkResult != nullptr && (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_L_2) || pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_L))) {
+                    if (
+                        checkResult != nullptr &&
+                        (pl->isNowBgCross(daPlBase_c::BGC_WALL_TOUCH_L_2) ||
+                            pl->isNowBgCross(daPlBase_c::BGC_SIDE_LIMIT_L))
+                    ) {
                         *checkResult = WALL_ATTACH_TOUCH;
                         if (checkPlHasami_Wall(pl, dir)) {
                             *checkResult = WALL_ATTACH_STUCK;
@@ -1239,16 +1262,16 @@ bool daIce_c::checkPlAttach_Wall(int dir, int *checkResult) {
 }
 
 bool daIce_c::checkPlHasami_Wall(dActor_c *actor, int dir) {
-    const static float sc_dir[] = { 1.0f, -1.0f };
+    const static float cs_check_dir_prm[] = { 1.0f, -1.0f };
 
     daPlBase_c *pl = (daPlBase_c *) actor;
 
     bool result = false;
     float margin = -2.0f;
-    if (mPosDelta.x * sc_dir[dir] > 0.0f) {
+    if (mPosDelta.x * cs_check_dir_prm[dir] > 0.0f) {
         margin = 0.0f;
         result = true;
-    } else if (pl->m_d80[(u8) dir] * sc_dir[dir] < 0.0f) {
+    } else if (pl->m_d80[(u8) dir] * cs_check_dir_prm[dir] < 0.0f) {
         margin = -1.0f;
         result = true;
     }
@@ -1308,7 +1331,11 @@ void daIce_c::yoganEffect() {
     mVec3_c efPos(mPos.x, mPos.y, 6500.0f);
 
     bool cmn = false;
-    if (dScStage_c::m_instance != nullptr && dScStage_c::m_instance->mCurrWorld == WORLD_8 && dScStage_c::m_instance->mCurrCourse == STAGE_3) {
+    if (
+        dScStage_c::m_instance != nullptr &&
+        dScStage_c::m_instance->mCurrWorld == WORLD_8 &&
+        dScStage_c::m_instance->mCurrCourse == STAGE_3
+    ) {
         cmn = true;
     }
     if (cmn) {
@@ -1455,7 +1482,7 @@ void daIce_c::executeState_Land() {
     mBc.checkWallEnm(&dirs[dir ^ 1]);
 
     if (mBc.mFlags & dBc_c::FLAG_15 && mBgCollFlags & COLL_FOOT) {
-        if (!checkFootBgcIsGround()) {
+        if (!useRideRevDirCheck()) {
             mBgCollFlags &= ~COLL_FOOT;
         }
     }
@@ -2263,4 +2290,3 @@ void daIce_c::finalizeState_Melt_Normal() {}
 void daIce_c::executeState_Melt_Normal() {
     deleteRequest();
 }
-

@@ -49,7 +49,7 @@ d2d::ResAccMult_c::ResAccMult_c() {
 d2d::ResAccMult_c::~ResAccMult_c() {
 }
 
-void *d2d::ResAccMult_c::getResource(unsigned long type, const char *name) {
+void *d2d::ResAccMult_c::getResource(u32 type, const char *name) {
     return mInternalAccessor.GetResource(type, name, nullptr);
 }
 
@@ -57,7 +57,7 @@ void d2d::ResAccMult_c::creater() {
     setResAccessor(&mInternalAccessor);
 }
 
-void *d2d::ResAccMult_c::InternalAccessor::GetResource(ulong type, const char *name, size_t *size) {
+void *d2d::ResAccMult_c::InternalAccessor::GetResource(u32 type, const char *name, size_t *size) {
     if (type == RES_TYPE_FONT) {
         return dFontMng_c::getResFontData(name);
     }
@@ -97,7 +97,7 @@ bool d2d::ResAccMultLoader_c::remove() {
     return mLoader.remove();
 }
 
-bool d2d::ResAccMultLoader_c::create(EGG::Heap *parent, ulong size) {
+bool d2d::ResAccMultLoader_c::create(EGG::Heap *parent, u32 size) {
     EGG::Heap *heap = mHeap::createExpHeap(size, parent, D2D_HEAP_NAME, 0x20, mHeap::OPT_THREAD_SAFE);
     ms_res_allocator = new(heap, 4) mAllocator_c();
     ms_res_allocator->attach(heap, 0x20);
@@ -133,7 +133,7 @@ void d2d::Multi_c::calc() {
 }
 
 void d2d::Multi_c::calcBefore() {
-    ulong option = 0;
+    u32 option = 0;
     if (mFlags & 1) {
         option = 1;
     }

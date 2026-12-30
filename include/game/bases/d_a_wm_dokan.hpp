@@ -12,12 +12,12 @@ public:
     daWmDokan_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmDokan_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     dHeapAllocator_c mAllocator; ///< The allocator. @unused
     m3d::smdl_c mModel; ///< The model. @unused

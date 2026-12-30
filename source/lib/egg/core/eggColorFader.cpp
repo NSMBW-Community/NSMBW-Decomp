@@ -4,13 +4,12 @@
 
 namespace EGG {
 
-ColorFader::ColorFader(float x, float y, float w, float h, nw4r::ut::Color color,
-        Fader::EStatus initialStatus)
-    : mFlag(),
-      mFrameCount(20),
-      mFrame(0),
-      mCurrColor(),
-      mDims(x, y, x + w, y + h) {
+ColorFader::ColorFader(float x, float y, float w, float h, nw4r::ut::Color color, Fader::EStatus initialStatus) :
+    mFlag(),
+    mFrameCount(20),
+    mFrame(0),
+    mCurrColor(),
+    mDims(x, y, x + w, y + h) {
     setColor(color);
     setStatus(initialStatus);
     mFlag.setBit(ColorFader::SIGNAL_ON_FADE_OUT);

@@ -2,7 +2,7 @@
 #include <game/cLib/c_line.hpp>
 #include <game/mLib/m_vec.hpp>
 
-/// @brief A manager for saving and restoring rotation state of daObjCenter2_c actors.
+/// @brief A manager for saving and restoring the rotation state of daObjCenter2_c actors.
 /// @ingroup bases
 class dCenterSaveMng_c {
 private:
@@ -10,8 +10,7 @@ private:
     /// @unofficial
     class Entry_c : public cLineNd_c {
     public:
-        Entry_c() {
-            mpSelf = this;
+        Entry_c() : mpSelf(this) {
             ms_linkManager.addLastLineNode(this);
         }
 
@@ -22,7 +21,7 @@ private:
         float getX() const { return mPos.x; }
         float getY() const { return mPos.y; }
 
-        Entry_c *mpSelf; ///< A pointer to this entry. [Not sure why this is needed, always points to itself.]
+        Entry_c *mpSelf; ///< A pointer to this entry. @decompnote{Not sure why this is needed, always points to itself.}
         mVec3_c mPos; ///< The position of the related rotation controller.
         short mRotation; ///< The saved target rotation of the related rotation controller.
         u8 mRotationID; ///< The rotation ID of the related rotation controller.
@@ -37,13 +36,13 @@ public:
     /// @param id The ID to check.
     /// @param outRotation The output rotation value if a match is found.
     /// @return Whether a rotation was found and restored.
-    bool center_check(const mVec3_c* pos, u8 id, short *outRotation);
+    bool center_check(const mVec3_c *pos, u8 id, short *outRotation);
 
     /// @brief Saves the rotation state for a given position and ID.
     /// @param pos The position to save.
     /// @param id The ID to save.
     /// @param rotation The rotation value to save.
-    void center_entry(const mVec3_c* pos, u8 id, short rotation);
+    void center_entry(const mVec3_c *pos, u8 id, short rotation);
 
 private:
     static void allDoDelete(); ///< Clears all saved rotation states.

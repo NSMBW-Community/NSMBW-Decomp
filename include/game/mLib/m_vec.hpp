@@ -32,7 +32,10 @@ public:
     ~mVec2_c() {}
 
     /// @brief Constructs a vector from a float array.
-    mVec2_c(const f32 *p) { x = p[0]; y = p[1]; }
+    mVec2_c(const f32 *p) {
+        x = p[0];
+        y = p[1];
+    }
 
     /// @brief Constructs a vector from two floating point values.
     mVec2_c(f32 fx, f32 fy) { set(fx, fy); }
@@ -55,34 +58,50 @@ public:
     void incY(float y) { this->y += y; }
 
     // mVec2_c &operator=(const mVec2_c &v) { set(v.x, v.y); return *this; }
-    mVec2_c &operator=(const mVec2_c &v) { x = v.x; y = v.y; return *this; }
+    mVec2_c &operator=(const mVec2_c &v) {
+        x = v.x;
+        y = v.y;
+        return *this;
+    }
 
     /// @brief Float cast operator.
-    operator f32*() { return &x; }
+    operator f32 *() { return &x; }
 
     /// @brief Const float cast operator.
-    operator const f32*() const { return &x; }
+    operator const f32 *() const { return &x; }
 
     /// @brief Vec2 cast operator.
-    operator Vec2*() { return (Vec2*)&x; }
+    operator Vec2 *() { return (Vec2 *) &x; }
 
     /// @brief Const Vec2 cast operator.
-    operator const Vec2*() const { return (const Vec2*)&x; }
+    operator const Vec2 *() const { return (const Vec2 *) &x; }
 
     /// @brief nw4r::math::VEC2 cast operator.
-    operator nw4r::math::VEC2*() { return (nw4r::math::VEC2*)&x; }
+    operator nw4r::math::VEC2 *() { return (nw4r::math::VEC2 *) &x; }
 
     /// @brief Const nw4r::math::VEC2 cast operator.
-    operator const nw4r::math::VEC2*() const { return (const nw4r::math::VEC2*)&x; }
+    operator const nw4r::math::VEC2 *() const { return (const nw4r::math::VEC2 *) &x; }
 
     /// @brief Augmented addition operator.
-    mVec2_c &operator+=(const mVec2_c &v) { x += v.x; y += v.y; return *this; }
+    mVec2_c &operator+=(const mVec2_c &v) {
+        x += v.x;
+        y += v.y;
+        return *this;
+    }
 
     /// @brief Augmented subtraction operator.
-    mVec2_c &operator-=(const mVec2_c &v) { x -= v.x; y -= v.y; return *this; }
+    mVec2_c &operator-=(const mVec2_c &v) {
+        x -= v.x;
+        y -= v.y;
+        return *this;
+    }
 
     /// @brief Augmented scalar product operator.
-    mVec2_c &operator*=(f32 f) { x *= f; y *= f; return *this; }
+    mVec2_c &operator*=(f32 f) {
+        x *= f;
+        y *= f;
+        return *this;
+    }
 
     /// @brief Augmented scalar division operator.
     mVec2_c &operator/=(f32 f) { return operator*=(1.0f / f); }
@@ -103,7 +122,10 @@ public:
     mVec2_c operator*(f32 f) const { return mVec2_c(f * x, f * y); }
 
     /// @brief Scalar division operator.
-    mVec2_c operator/(f32 f) const { f32 r = 1.0f / f; return operator*(r); }
+    mVec2_c operator/(f32 f) const {
+        f32 r = 1.0f / f;
+        return operator*(r);
+    }
 
     /// @brief Equality operator.
     bool operator==(const mVec2_c &v) const { return x == v.x && y == v.y; }
@@ -128,13 +150,25 @@ public:
     ~mVec3_c() {}
 
     /// @brief Constructs a vector from a float array.
-    mVec3_c(const f32 *p) { x = p[0]; y = p[1]; z = p[2]; }
+    mVec3_c(const f32 *p) {
+        x = p[0];
+        y = p[1];
+        z = p[2];
+    }
 
     /// @brief Constructs a vector from three floating point values.
-    mVec3_c(f32 fx, f32 fy, f32 fz) { x = fx; y = fy; z = fz; }
+    mVec3_c(f32 fx, f32 fy, f32 fz) {
+        x = fx;
+        y = fy;
+        z = fz;
+    }
 
     /// @brief Constructs a new vector from an existing vector from the MTX library.
-    mVec3_c(const Vec &v) { x = v.x; y = v.y; z = v.z; }
+    mVec3_c(const Vec &v) {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+    }
 
     /// @brief Copy constructor.
     mVec3_c(const mVec3_c &v) { set(v.x, v.y, v.z); }
@@ -143,39 +177,78 @@ public:
     mVec3_c(const nw4r::math::VEC3 &v) { set(v.x, v.y, v.z); }
 
     /// @brief Copy constructor with a different Z value.
-    mVec3_c(const mVec3_c &v, float fz) { x = v.x; y = v.y; z = fz; }
-    mVec3_c(const mVec2_c &v, float fz) { x = v.x; y = v.y; z = fz; }
+    mVec3_c(const mVec3_c &v, float fz) {
+        x = v.x;
+        y = v.y;
+        z = fz;
+    }
+    mVec3_c(const mVec2_c &v, float fz) {
+        x = v.x;
+        y = v.y;
+        z = fz;
+    }
 
     /// @brief Assignment operator.
-    mVec3_c &operator=(const mVec3_c &v) { x = v.x; y = v.y; z = v.z; return *this; }
-    mVec3_c &operator=(const nw4r::math::VEC3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
+    mVec3_c &operator=(const mVec3_c &v) {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        return *this;
+    }
+    mVec3_c &operator=(const nw4r::math::VEC3 &v) {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        return *this;
+    }
 
     /// @brief Float cast operator.
-    operator f32*() { return &x; }
+    operator f32 *() { return &x; }
 
     /// @brief Const float cast operator.
-    operator const f32*() const { return &x; }
+    operator const f32 *() const { return &x; }
 
     /// @brief Vec cast operator.
-    operator Vec*() { return (Vec*)&x; }
+    operator Vec *() { return (Vec *) &x; }
 
     /// @brief Const Vec cast operator.
-    operator const Vec*() const { return (const Vec*)&x; }
+    operator const Vec *() const { return (const Vec *) &x; }
+
+    /// @brief Vec ref cast operator.
+    operator Vec &() { return *(Vec *) &x; }
+
+    /// @brief Const Vec ref cast operator.
+    operator const Vec &() const { return *(const Vec *) &x; }
 
     /// @brief nw4r::math::VEC3 cast operator.
-    operator nw4r::math::VEC3*() { return (nw4r::math::VEC3*)&x; }
+    operator nw4r::math::VEC3 *() { return (nw4r::math::VEC3 *) &x; }
 
     /// @brief Const nw4r::math::VEC3 cast operator.
-    operator const nw4r::math::VEC3*() const { return (const nw4r::math::VEC3*)&x; }
+    operator const nw4r::math::VEC3 *() const { return (const nw4r::math::VEC3 *) &x; }
 
     /// @brief Augmented addition operator.
-    mVec3_c &operator+=(const mVec3_c &v) { x += v.x; y += v.y; z += v.z; return *this; }
+    mVec3_c &operator+=(const mVec3_c &v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
 
     /// @brief Augmented subtraction operator.
-    mVec3_c &operator-=(const mVec3_c &v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    mVec3_c &operator-=(const mVec3_c &v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
 
     /// @brief Augmented scalar product operator.
-    mVec3_c &operator*=(f32 f) { x *= f; y *= f; z *= f; return *this; }
+    mVec3_c &operator*=(f32 f) {
+        x *= f;
+        y *= f;
+        z *= f;
+        return *this;
+    }
 
     /// @brief Augmented scalar division operator.
     mVec3_c &operator/=(f32 f) { return operator*=(1.0f / f); }
@@ -196,7 +269,10 @@ public:
     mVec3_c operator*(f32 f) const { return mVec3_c(f * x, f * y, f * z); }
 
     /// @brief Scalar division operator.
-    mVec3_c operator/(f32 f) const { f32 r = 1.0f / f; return mVec3_c(x * r, y * r, z * r); }
+    mVec3_c operator/(f32 f) const {
+        f32 r = 1.0f / f;
+        return mVec3_c(x * r, y * r, z * r);
+    }
 
     /// @brief Equality operator.
     bool operator==(const mVec3_c &v) const { return x == v.x && y == v.y && z == v.z; }
@@ -213,7 +289,7 @@ public:
     }
 
     float distTo(const mVec3_c &other) const {
-        return EGG::Mathf::sqrt(PSVECSquareDistance((const Vec*) this, (const Vec*) &other));
+        return EGG::Mathf::sqrt(PSVECSquareDistance((const Vec *) this, (const Vec *) &other));
     }
 
     friend mVec3_c operator*(f32 f, const mVec3_c &v) {

@@ -13,11 +13,11 @@ class dModelPlayGuide_c : public dBase_c {
 public:
     dModelPlayGuide_c(); ///< @copydoc dBase_c::dBase_c
     virtual ~dModelPlayGuide_c(); ///< @copydoc dBase_c::~dBase_c
-    virtual int create();
-    virtual int doDelete();
-    virtual int preExecute();
-    virtual int execute();
-    virtual int draw();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int preExecute() override;
+    virtual int execute() override;
+    virtual int draw() override;
 
     /// @brief Loads the resources and creates the layout for the base.
     /// @return If the creation was successful.

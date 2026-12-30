@@ -12,12 +12,12 @@ public:
     virtual void setHoriParam(float, float);
     virtual void setDistParam(float, float);
     virtual void setAccParam(float, float);
-    virtual bool down(ulong) const;
-    virtual bool up(ulong) const;
-    virtual bool downTrigger(ulong) const;
-    virtual bool upTrigger(ulong) const;
-    virtual bool downAll(ulong) const;
-    virtual bool upAll(ulong) const;
+    virtual bool down(u32) const;
+    virtual bool up(u32) const;
+    virtual bool downTrigger(u32) const;
+    virtual bool upTrigger(u32) const;
+    virtual bool downAll(u32) const;
+    virtual bool upAll(u32) const;
     virtual void beginFrame(PADStatus *);
     virtual void endFrame();
 

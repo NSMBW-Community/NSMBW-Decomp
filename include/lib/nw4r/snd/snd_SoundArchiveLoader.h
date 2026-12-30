@@ -43,9 +43,9 @@ public:
     explicit SoundArchiveLoader(const SoundArchive &rArchive);
     ~SoundArchiveLoader();
 
-    void *LoadGroup(ulong id, SoundMemoryAllocatable *pAllocatable, void **ppWaveBuffer, ulong blockSize);
-    s32 ReadFile(ulong, void *, s32, s32);
-    void *LoadFile(ulong id, SoundMemoryAllocatable* pAllocatable);
+    void *LoadGroup(u32 id, SoundMemoryAllocatable *pAllocatable, void **ppWaveBuffer, u32 blockSize);
+    s32 ReadFile(u32, void *, s32, s32);
+    void *LoadFile(u32 id, SoundMemoryAllocatable* pAllocatable);
 
 private:
     mutable OSMutex mMutex;   // at 0x0

@@ -22,7 +22,10 @@ public:
 
 class dIceSmokeEf_c : public dIceEfInf_c {
 public:
-    bool follow(const mVec3_c &pos) override { mEffect.createEffect("Wm_ob_icewait", 0, &pos, nullptr, &mScale); return true; }
+    bool follow(const mVec3_c &pos) override {
+        mEffect.createEffect("Wm_ob_icewait", 0, &pos, nullptr, &mScale);
+        return true;
+    }
     bool create(const mVec3_c &pos) override { return follow(pos); }
 
     mEf::levelEffect_c mEffect;

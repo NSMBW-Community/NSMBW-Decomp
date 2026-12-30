@@ -2,7 +2,7 @@
 #include <game/bases/d_audio.hpp>
 #include <game/bases/d_scene.hpp>
 #include <game/bases/d_quake.hpp>
-#include <game/sLib/s_Phase.hpp>
+#include <game/sLib/s_phase.hpp>
 
 class dScMovie_c : public dScene_c {
 public:

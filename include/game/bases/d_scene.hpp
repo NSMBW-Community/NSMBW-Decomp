@@ -1,7 +1,7 @@
 #pragma once
 #include <game/bases/d_base.hpp>
 #include <game/framework/f_profile.hpp>
-#include <game/sLib/s_Phase.hpp>
+#include <game/sLib/s_phase.hpp>
 
 /// @brief The minimum required implementation for a scene base.
 /// @ingroup bases
@@ -10,24 +10,24 @@ public:
     dScene_c(); ///< Creates a new scene.
     ~dScene_c(); ///< Destroys the scene.
 
-    virtual int preCreate();
+    virtual int preCreate() override;
 
     /// @copybrief fBase_c::postCreate
     /// @details Appends a LASTACTOR child base to this scene.
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDelete();
-    virtual void postDelete(fBase_c::MAIN_STATE_e status);
+    virtual int preDelete() override;
+    virtual void postDelete(fBase_c::MAIN_STATE_e status) override;
 
     /// @copybrief fBase_c::preExecute
     /// @details If #m_nextScene is set, prepares to transition to the next scene.
     /// Once all initial child bases have been added, the execute and draw operations are enabled on this base
     /// and its children.
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
 
-    virtual int preDraw();
-    virtual void postDraw(fBase_c::MAIN_STATE_e status);
+    virtual int preDraw() override;
+    virtual void postDraw(fBase_c::MAIN_STATE_e status) override;
 
     static void setStartScene(); ///< Sets up the scene to be shown when the game boots up.
     static void setResetScene(); ///< Sets up the scene to be shown after a game reset.
@@ -38,7 +38,7 @@ public:
     /// @param nextScene The next scene's profile name.
     /// @param param The next scene's parameters.
     /// @param forceChange If the transition should always be performed.
-    static void setNextScene(ProfileName nextScene, unsigned long param, bool forceChange);
+    static void setNextScene(ProfileName nextScene, u32 param, bool forceChange);
 
     /// @brief Sets the duration of the next fade-in transition to @p length.
     static void setFadeInFrame(unsigned short length);

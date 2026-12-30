@@ -8,8 +8,7 @@
 
 #define GROUP_ID(param) (param >> 24)
 
-/// @unofficial
-struct sMapActorCreateBounds {
+struct ActorSearchDat_s {
     enum BOUND_SCROLL_DIR_X_e {
         BOUND_SCROLL_X_RIGHT = -1,
         BOUND_SCROLL_X_LEFT,
@@ -59,42 +58,38 @@ public:
     void MapActorInital_next(); ///< Triggers actor creation on area reload.
 
     /// @brief Checks whether the profile associated to the map actor is allowed to ignore screen bounds on spawn.
-    /// @unofficial
     /// @returns @p true if the actor is in the "global" whitelist.
-    bool GlobalActorCheck(sMapActorData *data);
+    bool CouseInGoAheadCheck(ActorInitDat_s *data);
 
     /**
      * @brief Adds a group-based map actor to the group manager.
-     * @unofficial
      * @param data The map actor to be added.
      * @param file The course file the map actor is in.
      * @param mapActorIdx The index of the map actor in the level data.
      */
-    void processGroupId(sMapActorData *data, u8 file, u32 mapActorIdx);
+    void CouseInGroupIdSet(ActorInitDat_s *data, u8 file, u32 mapActorIdx);
 
     /// @brief Checks whether the provided actor parameters contain a group ID definition.
     /// @returns @p true if the actor does NOT use groups, @p false otherwise.
-    bool GroupIdCheck(ulong param);
+    bool GroupIdCheck(u32 param);
 
     /**
      * @brief Manages actor spawning when entering a level or area.
-     * @unofficial
      * @param levelData The map actor data for the file/area.
      * @param deleteVal A pointer to the delete value array for the file/area.
      * @param spawnFlags A pointer to the spawn flags array for the file/area.
      * @param mapActorCount The amount of map actors to process.
      * @param isAreaReload Whether the area is being reloaded (e.g. next goto that points to the same area).
      */
-    void MapActorInitialCreate(sMapActorData *levelData, u16 *deleteVal, u8 *spawnFlags, int mapActorCount, bool isAreaReload);
+    void ActorCreateInitCheck(ActorInitDat_s *levelData, u16 *deleteVal, u8 *spawnFlags, u32 mapActorCount, u8 isAreaReload);
 
     /// @brief Checks for screen scrolling and zoom changes to trigger spawning of nearby actors.
     void MapActorScroolCreateCheck();
 
     /// @brief Performs spawning of nearby actors as they enter the screen via scrolling or zoom changes.
-    /// @unofficial
     /// @param createBounds The boundary data required to perform the screen-based checks.
     /// @param isScreenScroll Whether the actor spawning is triggered by screen scrolling (1) or zoom changes (0).
-    void MapActorScrollCreate(sMapActorCreateBounds *createBounds, int isScreenScroll);
+    void MapActorDataSearchCheck(ActorSearchDat_s *createBounds, int isScreenScroll);
 
     void incZposCount(); ///< Updates the Z-position index for the next spawned actor.
     float addZposCount(); ///< Gets the Z position for the next spawned actor.
@@ -107,7 +102,6 @@ public:
 
     /**
      * @brief Spawns an actor from the corresponding map actor data.
-     * @unofficial
      * @param data The map actor data.
      * @param info The map actor info.
      * @param spawnFlags A pointer to the actor's spawn flags.
@@ -115,7 +109,7 @@ public:
      * @param areaNo The zone the actor will be linked to.
      * @returns The spawned actor, or @p nullptr if it's a dummy actor or the actor creation fails.
      */
-    dActor_c *mapActorSpawn(sMapActorData *data, dActorData_c *info, u8 *spawnFlags, u16 *deleteVal, u8 areaNo);
+    dActor_c *createActor(ActorInitDat_s *data, ActorData_s *info, u8 *spawnFlags, u16 *deleteVal, u8 areaNo);
 
     int mZPosCount; ///< The Z position index for the next spawned actor.
     int mZPosCountLayer2; ///< The Z position index for the next spawned actor on layer 2.

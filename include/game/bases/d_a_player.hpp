@@ -4,15 +4,40 @@
 #include <game/bases/d_player_orchestra.hpp>
 #include <game/bases/d_propel_parts.hpp>
 #include <game/bases/d_pc.hpp>
+#include <game/mLib/m_adj_value.hpp>
+
+/// @brief The configuration for dAcPy_c.
+/// @ingroup bases
+class dAcPy_HIO_c {
+public:
+    float f1, f2, mSandSinkRate, f4, f5, f6, f7, f8;
+    mVec3_c mPos[3];
+    float mThrowSpeed1;
+    float mThrowSpeed2;
+    float mThrowSpeedMax;
+    float mSpitRelated[4];
+    float mVineSpeedRelated[4];
+    float mKaniSpeedRelated[4];
+};
 
 class daYoshi_c;
 
-/**
- * @brief The player class for Mario, Luigi and the Toads.
- * @statetable
- */
+/// @brief The player class for Mario, Luigi and the Toads.
+/// @ingroup bases
+/// @statetable
+/// @paramtable
 class dAcPy_c : public daPlBase_c {
 public:
+    SET_GLOBAL_DATA(dAcPy_HIO_c);
+
+    enum BgPointKind_e {
+        BG_POINT_KIND_0,
+        BG_POINT_KIND_1,
+        BG_POINT_KIND_2,
+        BG_POINT_KIND_3,
+        BG_POINT_KIND_4
+    };
+
     /// @unofficial
     enum SpinHipAttackSubstate_e {
         SPIN_HIP_ATTACK_ACTION_0,
@@ -152,139 +177,147 @@ public:
         QUAKE_MODE_0
     };
 
-    struct GlobalData_t {
-        float f1, f2, mSandSinkRate, f4, f5, f6, f7, f8;
-        mVec3_c mPos[3];
-        float mThrowSpeed1;
-        float mThrowSpeed2;
-        float mThrowSpeedMax;
-        float mSpitRelated[4];
-        float mVineSpeedRelated[4];
-        float mKaniSpeedRelated[4];
+    enum DemoDokanType_e {
+        DEMO_DOKAN_TYPE_0,
+        DEMO_DOKAN_TYPE_1,
+        DEMO_DOKAN_TYPE_2
+    };
+
+    enum LiftUpOpt_e {
+        LIFT_UP_OPT_0,
+        LIFT_UP_OPT_1
     };
 
     dAcPy_c();
     virtual ~dAcPy_c();
 
-    virtual int create();
-    virtual int preExecute();
-    virtual void postExecute(MAIN_STATE_e status);
-    virtual int doDelete();
-    virtual int draw();
+    virtual int create() override;
+    virtual int preExecute() override;
+    virtual void postExecute(MAIN_STATE_e status) override;
+    virtual int doDelete() override;
+    virtual int draw() override;
 
-    virtual bool isSpinLiftUpEnable();
-    virtual void setSpinLiftUpActor(dActor_c *carryingActor);
+    virtual bool isSpinLiftUpEnable() override;
+    virtual void setSpinLiftUpActor(dActor_c *carryingActor) override;
 
-    virtual void setEatTongue(dActor_c *eatingActor);
-    virtual void setEatTongueOff(dActor_c *eatingActor);
-    virtual void setEatMouth(dActor_c *eatingActor);
-    virtual bool setEatSpitOut(dActor_c *eatingActor);
-    virtual void eatMove(dActor_c *eatingActor);
+    virtual void setEatTongue(dActor_c *eatingActor) override;
+    virtual void setEatTongueOff(dActor_c *eatingActor) override;
+    virtual void setEatMouth(dActor_c *eatingActor) override;
+    virtual bool setEatSpitOut(dActor_c *eatingActor) override;
+    virtual void eatMove(dActor_c *eatingActor) override;
 
-    virtual void executeMain();
-    virtual void executeLastPlayer();
-    virtual void executeLastAll();
-    virtual bool isItemKinopio() { return mIsRescueKinopio; }
-    virtual void setPowerup(PLAYER_POWERUP_e, int);
-    virtual u8 getTallType(s8);
-    virtual const sBcMany *getHeadBgPointData() { return &getBgPointData()->mHead; }
-    virtual const sBcMany *getWallBgPointData() { return &getBgPointData()->mWall; }
-    virtual const sBcMany *getFootBgPointData() { return &getBgPointData()->mFoot; }
-    virtual float getStandHeadBgPointY();
-    virtual void checkBgCrossSub();
-    virtual void postBgCross();
-    virtual float getSandSinkRate();
-    virtual bool setPressBgDamage(int, int);
-    virtual bool setBalloonInDispOut(int);
-    virtual bool isChange();
-    virtual bool isEnableDokanInStatus();
-    virtual bool setHideNotGoalPlayer();
-    virtual int setDemoGoal(mVec3_c &landPos, float goalCastleX, u8 goalType);
-    virtual bool setDemoCannonWarp(int, short, short);
+    virtual void executeMain() override;
+    virtual void executeLastPlayer() override;
+    virtual void executeLastAll() override;
+    virtual bool isItemKinopio() override { return mIsRescueKinopio; }
+    virtual void setMode(daPyLabel::Mode_e, int) override;
+    virtual u8 getTallType(s8) override;
+    virtual const sBcMany *getHeadBgPointData() override { return &getBgPointData()->mHead; }
+    virtual const sBcMany *getWallBgPointData() override { return &getBgPointData()->mWall; }
+    virtual const sBcMany *getFootBgPointData() override { return &getBgPointData()->mFoot; }
+    virtual float getStandHeadBgPointY() override;
+    virtual void checkBgCrossSub() override;
+    virtual void postBgCross() override;
+    virtual float getSandSinkRate() override;
+    virtual bool setPressBgDamage(int, int) override;
+    virtual bool setBalloonInDispOut(int) override;
+    virtual bool isChange() override;
+    virtual bool isEnableDokanInStatus() override;
+    virtual bool setHideNotGoalPlayer() override;
+    virtual int setDemoGoal(mVec3_c &landPos, float goalCastleX, u8 goalType) override;
+    virtual bool setDemoCannonWarp(int, short, short) override;
 
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, DemoStartWait);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, DemoDown);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, DemoStartWait);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, DemoDown);
 
-    virtual void initialDoor();
-    virtual void initialVine();
-    virtual void initialJumpRight();
-    virtual void initialJumpLeft();
-    virtual void initialSwim();
-    virtual void initialBlockJump();
-    virtual void initialBlockJumpBelow();
+    virtual void initialDoor() override;
+    virtual void initialVine() override;
+    virtual void initialJumpRight() override;
+    virtual void initialJumpLeft() override;
+    virtual void initialSwim() override;
+    virtual void initialBlockJump() override;
+    virtual void initialBlockJumpBelow() override;
 
-    virtual void setCreateAction(int);
-    virtual bool setTimeOverDemo();
-    virtual void setFallDownDemo();
-    virtual bool setDokanIn(DokanDir_e dir);
-    virtual void initDemoOutDokan();
-    virtual bool updateDemoKimePose(ClearType_e clearType);
-    virtual void initDemoGoalBase();
-    virtual void executeDemoGoal_Run();
-    virtual void initializeDemoControl();
+    virtual void setCreateAction(int) override;
+    virtual bool setTimeOverDemo() override;
+    virtual void setFallDownDemo() override;
+    virtual bool setDokanIn(DokanDir_e dir) override;
+    virtual void initDemoOutDokan() override;
+    virtual bool updateDemoKimePose(ClearType_e clearType) override;
+    virtual void initDemoGoalBase() override;
+    virtual void executeDemoGoal_Run() override;
+    virtual void initializeDemoControl() override;
 
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Walk);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Jump);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Fall);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Land);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Crouch);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, SitJump);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Slip);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Turn);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, HipAttack);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Swim);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Kani);
-    STATE_VIRTUAL_FUNC_DECLARE(dAcPy_c, Cloud);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Walk);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Jump);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Fall);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Land);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Crouch);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, SitJump);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Slip);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Turn);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, HipAttack);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Swim);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Kani);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(dAcPy_c, Cloud);
 
-    virtual bool isWaitFrameCountMax();
-    virtual bool checkWalkNextAction();
-    virtual void setWaitActionAnm(AnmBlend_e);
-    virtual void setWalkActionAnm(AnmBlend_e);
-    virtual void walkActionInit_Wait(AnmBlend_e);
-    virtual void walkAction_Wait();
-    virtual void walkActionInit_Move(AnmBlend_e);
-    virtual void walkAction_Move();
-    virtual bool checkCrouch();
-    virtual bool setCancelCrouch();
-    virtual void setSlipAction();
-    virtual void slipActionMove(int);
-    virtual void setHipAttack_AttackStart();
+    virtual bool isWaitFrameCountMax() override;
+    virtual bool checkWalkNextAction() override;
+    virtual void setWaitActionAnm(AnmBlend_e) override;
+    virtual void setWalkActionAnm(AnmBlend_e) override;
+    virtual void walkActionInit_Wait(AnmBlend_e) override;
+    virtual void walkAction_Wait() override;
+    virtual void walkActionInit_Move(AnmBlend_e) override;
+    virtual void walkAction_Move() override;
+    virtual bool checkCrouch() override;
+    virtual bool setCancelCrouch() override;
+    virtual void setSlipAction() override;
+    virtual void slipActionMove(int) override;
+    virtual void setHipAttack_AttackStart() override;
 
-    virtual float getCloudOffsetY();
-    virtual bool setRideJrCrown(const dActor_c *);
-    virtual bool isRideJrCrownOwn(const dActor_c *);
-    virtual void setRideJrCrownMtx(const mMtx_c *);
-    virtual void setRideJrCrownAnm(int);
+    virtual float getCloudOffsetY() override;
+    virtual bool setRideJrCrown(const dActor_c *) override;
+    virtual bool isRideJrCrownOwn(const dActor_c *) override;
+    virtual void setRideJrCrownMtx(const mMtx_c *) override;
+    virtual void setRideJrCrownAnm(int) override;
 
-    virtual const mVec3_c *getHeadTopPosP();
-    virtual const float *getGravityData();
-    virtual bool isCarry() const { return mCarryActorID != BASE_ID_NULL; }
-    virtual bool isLiftUp();
-    virtual bool isLiftUpExceptMame();
+    virtual const mVec3_c *getHeadTopPosP() override;
+    virtual const float *getGravityData() override;
+    virtual bool isCarry() const override { return mCarryActorID != BASE_ID_NULL; }
+    virtual bool isLiftUp() override;
+    virtual bool isLiftUpExceptMame() override;
 
-    virtual void setStar(daPlBase_c::StarSet_e, int);
-    virtual void endStar();
-    virtual void setVirusStar(daPlBase_c *);
+    virtual void setStar(daPlBase_c::StarSet_e, int) override;
+    virtual void endStar() override;
+    virtual void setVirusStar(daPlBase_c *) override;
 
-    virtual bool isNoDamage();
-    virtual bool setDamage(dActor_c *, DamageType_e);
-    virtual bool setForcedDamage(dActor_c *, DamageType_e);
-    virtual bool setJump(float jumpSpeed, float speedF, bool allowSteer, int keyMode, int jumpMode);
-    virtual bool _setJump(float jumpSpeed, float speedF, bool allowSteer, int keyMode, int jumpMode);
+    virtual bool isNoDamage() override;
+    virtual bool setDamage(dActor_c *, DamageType_e) override;
+    virtual bool setForcedDamage(dActor_c *, DamageType_e) override;
+    virtual bool setNormalJump(
+        float jumpSpeed, float speedF, bool allowSteer,
+        setJumpButton_e keyMode, setJumpSE_e jumpSE
+    ) override;
+    virtual bool setForcedJump(
+        float jumpSpeed, float speedF, bool allowSteer,
+        setJumpButton_e keyMode, setJumpSE_e jumpSE
+    ) override;
 
-    virtual bool setHipAttackOnEnemy(mVec3_c *hitPos);
+    virtual bool setHipAttackOnEnemy(mVec3_c *hitPos) override;
 
-    virtual void clearJumpActionInfo(int);
-    virtual bool setSwimSpeed(float speedY, float speedF);
+    virtual void clearJumpActionInfo(int) override;
+    virtual bool setSwimSpeed(float speedY, float speedF) override;
 
-    virtual void set1UpKinokoEffect();
-    virtual void setFlagGetEffect();
-    virtual void setHipAttackEffect();
+    virtual void set1UpKinokoEffect() override;
+    virtual void setFlagGetEffect() override;
+    virtual void setHipAttackEffect() override;
 
-    virtual void startQuakeShock(dQuake_c::TYPE_SHOCK_e);
-    virtual void startPatternRumble(const char *pattern);
+    virtual void maxFallSpeedSet() override;
 
-    virtual bool setDamage2(dActor_c *, daPlBase_c::DamageType_e);
+    virtual void startQuakeShock(dQuake_c::TYPE_SHOCK_e) override;
+    virtual void startPatternRumble(const char *pattern) override;
+
+    virtual bool setDamage2(dActor_c *, daPlBase_c::DamageType_e) override;
 
     virtual bool isCarryMamePlayer();
 
@@ -340,13 +373,13 @@ public:
     void calcJumpCount();
     float getJumpSpeed();
     void setJumpSpeed();
-    void fn_80127740(int jumpType, AnmBlend_e blendMode); ///< Jump animation set, some enum as first param @unofficial
-    void fn_80145fd0(int jumpType); ///< Jump voice, some enum as param @unofficial
+    void jumpSelect(setJumpSE_e jumpType, int blendMode);
+    void setJumpSE(setJumpSE_e jumpType);
     bool checkCarryThrow();
     void jumpExeTakeOff();
     void jumpExecAir();
-    void fn_801282d0(AnmBlend_e blendMode); ///< @unofficial
-    bool spinLiftUp(dActor_c *, bool); ///< @unofficial
+    void changeWalkFromJumpAction(AnmBlend_e blendMode);
+    bool checkCarry(dActor_c *, LiftUpOpt_e);
     void setJumpCommonBase();
     dAcPy_c *getCarryPlayer();
     bool isIceSlipAnmPlay();
@@ -403,7 +436,7 @@ public:
     void setBcData(int);
     void executeThrowCommon();
     void setWaterMoveSpeed();
-    void calcUzuSwimSpeed(float, float, float *); ///< @unofficial
+    void checkUzuAddPenSpeed(float *, float, float);
     void setUzuSpeedY(float f);
     void setUzuSpeedF(float f);
     bool setUzuSwimAction();
@@ -414,7 +447,7 @@ public:
     void setWaterSurfaceSwimEffect();
     void setFlutterKickEffect();
     void setInitSwimAction_FireBall();
-    const sBcPlayerPointData *getBgPointData_Powerup(PLAYER_POWERUP_e, int); ///< @unofficial
+    const sBcPlayerPointData *getBgPointData(daPyLabel::Mode_e, BgPointKind_e);
     bool setWaterSurfaceJump();
     void createFireBall(int);
     void SwimAction_Swim();
@@ -505,7 +538,7 @@ public:
 
     daYoshi_c *getRideYoshi();
     bool isNotBalloonCourse();
-    bool fn_801477c0(); ///< @unofficial
+    bool isNoClear1_1();
     void setSceneChangeInfo();
     bool updateRopeAngle();
     void setRopeSwingAnm(float, float);
@@ -554,8 +587,8 @@ public:
     void setShakeIce(float);
     mVec3_c getIceDrawPos();
 
-    void fn_801395a0(); ///< @unofficial
-    void fn_801416c0(PLAYER_POWERUP_e); ///< @unofficial
+    void setBeakIceJump();
+    void changePlayerType(daPyLabel::Mode_e);
 
     bool setRideOffYoshiJump(daPlBase_c *yoshi);
     void setRideOnYoshi(daYoshi_c *yoshi);
@@ -585,7 +618,7 @@ public:
     bool setFireBallAction();
     bool checkFireJump();
 
-    bool fn_80146e40(float, float, bool); ///< @unofficial
+    bool setSpinJump(float, float, setJumpButton_e keyMode);
     int getSpinActionMode();
 
     bool setPropelAction();
@@ -635,7 +668,7 @@ public:
     void exeDemoOutDoor_WaitClose();
     void exeDemoOutDoor_WaitEnter();
 
-    bool initDemoDokanCannon(mVec3_c &pos, int cannonMode); ///< @unofficial
+    bool setDemoDokanCannon(mVec3_c &pos, DemoDokanType_e cannonMode);
     void endDemoDokanCannon(mVec3_c &pos);
     bool isDokanCannonIn();
     bool setCannonJump(float speedY, float speedF, int jumpType);
@@ -643,12 +676,12 @@ public:
     void setOffYoshiInGoal(daPlBase_c *yoshi);
 
     bool isDrawingCarryFukidashi();
-    void getCcBounds(sRangeDataF *bounds); ///< @unofficial
+    void getSpinLiftUpCcDat(sCcSizeF *bounds);
     bool cancelCarry(dActor_c *carriedActor);
 
     void setFireBallDamage(u8 type);
 
-    bool fn_80145c00(PLAYER_POWERUP_e); ///< @unofficial
+    bool setPlayerChange(daPyLabel::Mode_e);
 
     mVec3_c getModelScaleBase();
     mVec3_c getModelScale();
@@ -665,7 +698,6 @@ public:
     void setChange(int);
     bool updateChange();
 
-    void maxFallSpeedSet();
     void setFollowEffect(int);
     void setItemGetEffect();
     void setChukanPowerUpEffect();
@@ -685,10 +717,10 @@ public:
     void setCcData();
     void setCcDataDirect();
 
-    void fn_80143060(sBcMany &data1, sBcMany &data2, bool); ///< @unofficial
-    bool fn_80143220(sBcMany &data1, sBcMany &data2); ///< @unofficial
-    void reviseBcDataCarryPlayer(sBcMany &data1, sBcMany &data2); ///< @unofficial
-    void reviseBcDataCarryHardBlock(sBcMany &data1, sBcMany &data2); ///< @unofficial
+    void setCarryPlayerBcSub(sBcMany &data1, sBcMany &data2, bool);
+    bool checkCarryUpPlayerHeadBG(sBcMany &data1, sBcMany &data2);
+    void setCarryPlayerBcData(sBcMany &data1, sBcMany &data2);
+    void setCarryBlockBcData(sBcMany &data1, sBcMany &data2);
 
     void setStarBase(StarSet_e, int);
 
@@ -712,22 +744,24 @@ public:
         mtx.concat(getModel()->getMtx());
         return mtx;
     }
-    PLAYER_POWERUP_e getPowerupCopy() { return mPowerupCopy; }
+
+    daPyLabel::Mode_e getPowerupCopy() { return mPowerupCopy; }
+
     bool isClimbing() {
-        return
-            isStatus(STATUS_TARZAN_ROPE) ||
-            isStatus(STATUS_VINE) ||
-            isStatus(STATUS_HANG) ||
-            isStatus(STATUS_KANI_HANG) ||
-            isStatus(STATUS_POLE);
+        return isStatus(STATUS_TARZAN_ROPE) ||
+               isStatus(STATUS_VINE) ||
+               isStatus(STATUS_HANG) ||
+               isStatus(STATUS_KANI_HANG) ||
+               isStatus(STATUS_POLE);
     }
+
     float getDirSpeed() const {
         return sc_DirSpeed[mDirection];
     }
 
     int mIsRescueKinopio;
-    PLAYER_POWERUP_e mPowerupCopy;
-    PLAYER_POWERUP_e mPowerupCopy2;
+    daPyLabel::Mode_e mPowerupCopy;
+    daPyLabel::Mode_e mPowerupCopy2;
     mVec2_c m_0c;
     sBcMany mVineBcData;
     dPc_c mPc;
@@ -736,7 +770,7 @@ public:
     s8 mChangeType;
     s8 mChangeTimer;
     s8 m_67;
-    int m_68;
+    DemoDokanType_e mDokanMode;
     float mAmiRelated2;
     int mDoorSize;
     int m_74;
@@ -850,8 +884,7 @@ public:
     fBaseID_e mCarryActorID;
     int mFastRunFrames; ///< How many frames the player has been running at over 1 unit/frame.
     int m_15a8;
-    /// Disables interaction with other players and enemies while the timer is non-zero.
-    short mNoInteractTimer;
+    short mNoInteractTimer; ///< Disables interaction with other players and enemies while the timer is non-zero.
     short m_15ae;
     short m_15b0;
     short m_15b2;

@@ -7,7 +7,7 @@ class sStateIDChk_c : public sStateIDChkIf_c {
 public:
     sStateIDChk_c() {}
     virtual ~sStateIDChk_c() {}
-    virtual bool isNormalID(const sStateIDIf_c &) const {
+    virtual bool isNormalID(const sStateIDIf_c &) const override {
         return true;
     }
 };

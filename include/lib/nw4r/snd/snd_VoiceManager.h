@@ -27,11 +27,11 @@ namespace nw4r { namespace snd { namespace detail
 		static VoiceManager &GetInstance();
 
 		// methods
-		void Setup(void *mem, ulong memSize);
+		void Setup(void *mem, u32 memSize);
 		void Shutdown();
 
 		Voice::LinkList const &GetVoiceList() const { return mPrioVoiceList; }
-		ulong GetRequiredMemSize(int voiceCount);
+		u32 GetRequiredMemSize(int voiceCount);
 
 		Voice *AllocVoice(int voiceChannelCount, int voiceOutCount,
 		                  int priority, Voice::Callback *callback,
@@ -43,7 +43,7 @@ namespace nw4r { namespace snd { namespace detail
 		void ChangeVoicePriority(Voice *voice);
 
 		void UpdateAllVoices();
-		void UpdateAllVoicesSync(ulong syncFlag);
+		void UpdateAllVoicesSync(u32 syncFlag);
 
 		void NotifyVoiceUpdate();
 

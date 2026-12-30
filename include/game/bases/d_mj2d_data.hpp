@@ -56,16 +56,16 @@ public:
 
     /// @brief The completion status of each level.
     enum COURSE_COMPLETION_e {
-        COIN1_COLLECTED         = BIT_FLAG(0), ///< The first Star Coin was obtained.
-        COIN2_COLLECTED         = BIT_FLAG(1), ///< The second Star Coin was obtained.
-        COIN3_COLLECTED         = BIT_FLAG(2), ///< The third Star Coin was obtained.
-        COIN_MASK               = COIN1_COLLECTED | COIN2_COLLECTED | COIN3_COLLECTED,
-        GOAL_NORMAL             = BIT_FLAG(4), ///< The regular exit was cleared.
-        GOAL_SECRET             = BIT_FLAG(5), ///< The secret exit was cleared.
-        GOAL_MASK               = GOAL_NORMAL | GOAL_SECRET,
+        COIN1_COLLECTED = BIT_FLAG(0), ///< The first Star Coin was obtained.
+        COIN2_COLLECTED = BIT_FLAG(1), ///< The second Star Coin was obtained.
+        COIN3_COLLECTED = BIT_FLAG(2), ///< The third Star Coin was obtained.
+        COIN_MASK = COIN1_COLLECTED | COIN2_COLLECTED | COIN3_COLLECTED,
+        GOAL_NORMAL = BIT_FLAG(4), ///< The regular exit was cleared.
+        GOAL_SECRET = BIT_FLAG(5), ///< The secret exit was cleared.
+        GOAL_MASK = GOAL_NORMAL | GOAL_SECRET,
         SUPER_GUIDE_GOAL_NORMAL = BIT_FLAG(7), ///< The regular exit was cleared with the Super Guide.
         SUPER_GUIDE_GOAL_SECRET = BIT_FLAG(8), ///< The secret exit was cleared with the Super Guide.
-        SUPER_GUIDE_GOAL_MASK   = SUPER_GUIDE_GOAL_NORMAL | SUPER_GUIDE_GOAL_SECRET
+        SUPER_GUIDE_GOAL_MASK = SUPER_GUIDE_GOAL_NORMAL | SUPER_GUIDE_GOAL_SECRET
     };
 
     /// @brief The completion status of each world.
@@ -75,12 +75,12 @@ public:
 
     /// @brief The overall completion status of the save slot.
     enum GAME_COMPLETION_e {
-        SAVE_EMPTY            = BIT_FLAG(0), ///< The slot is empty.
-        FINAL_BOSS_BEATEN     = BIT_FLAG(1), ///< The final boss was beaten.
-        GOAL_ALL              = BIT_FLAG(2), ///< All levels were completed.
-        COIN_ALL              = BIT_FLAG(3), ///< All the Star Coins in the regular worlds were obtained.
-        COIN_ALL_SPECIAL      = BIT_FLAG(4), ///< All the Star Coins in the special worlds were obtained.
-        GAME_COMPLETED        = BIT_FLAG(5), ///< All the above objectives were completed.
+        SAVE_EMPTY = BIT_FLAG(0), ///< The slot is empty.
+        FINAL_BOSS_BEATEN = BIT_FLAG(1), ///< The final boss was beaten.
+        GOAL_ALL = BIT_FLAG(2), ///< All levels were completed.
+        COIN_ALL = BIT_FLAG(3), ///< All the Star Coins in the regular worlds were obtained.
+        COIN_ALL_SPECIAL = BIT_FLAG(4), ///< All the Star Coins in the special worlds were obtained.
+        GAME_COMPLETED = BIT_FLAG(5), ///< All the above objectives were completed.
         SUPER_GUIDE_TRIGGERED = BIT_FLAG(6) ///< The player died at least ::SUPER_GUIDE_DEATH_COUNT times in a single stage.
     };
 
@@ -104,11 +104,11 @@ public:
 
     void initialize(); ///< Initializes the slot data.
 
-    void setPlrID(int player, int character); ///< Sets @p player 's character. See PLAYER_TYPE_e.
-    int getPlrID(int player) const; ///< Gets @p player 's character. See PLAYER_TYPE_e.
+    void setPlrID(int player, int character); ///< Sets @p player 's character. See daPyLabel::Type_e.
+    int getPlrID(int player) const; ///< Gets @p player 's character. See daPyLabel::Type_e.
 
-    void setPlrMode(int player, u8 powerup); ///< Sets @p player 's powerup. See PLAYER_POWERUP_e.
-    int getPlrMode(int player) const; ///< Gets @p player 's powerup. See PLAYER_POWERUP_e.
+    void setPlrMode(int player, u8 powerup); ///< Sets @p player 's powerup. See daPyLabel::Mode_e.
+    int getPlrMode(int player) const; ///< Gets @p player 's powerup. See daPyLabel::Mode_e.
 
     void setRest(int player, u8 lives); ///< Sets @p player 's life count.
     int getRest(int player) const; ///< Gets @p player 's life count.
@@ -124,7 +124,7 @@ public:
     void setCoin(int player, s8 coins); ///< Sets @p player 's coin count.
     s8 getCoin(int player) const; ///< Gets @p player 's coin count.
 
-    void setScore(ulong score); ///< Sets the score.
+    void setScore(u32 score); ///< Sets the score.
     int getScore() const; ///< Gets the score.
 
     void setStaffCreditHighScore(u16 score); ///< Sets the staff credit high score.
@@ -174,7 +174,7 @@ public:
     s8 getContinue(int player) const; ///< Gets @p player 's continue count.
 
     void setStockItem(int item, s8 count); ///< Sets the inventory amount for the given item.
-    inline s8 getStockItem(int item) { return mStockItemCount[item]; } // [why was this inlined?]
+    s8 getStockItem(int item) { return mStockItemCount[item]; } ///< Gets the inventory amount for the given item.
 
     /// @brief Checks if the completion flag(s) for the given world is set. See WORLD_COMPLETION_e.
     u8 isWorldDataFlag(int world, u8 flag) const;
@@ -186,13 +186,13 @@ public:
     void offWorldDataFlag(int world, u8 flag);
 
     /// @brief Checks if the completion flag for the given world/level is set. See COURSE_COMPLETION_e.
-    bool isCourseDataFlag(int world, int level, ulong flag) const;
+    bool isCourseDataFlag(int world, int level, u32 flag) const;
 
     /// @brief Sets the completion flag(s) for the given world/level. See COURSE_COMPLETION_e.
-    void onCourseDataFlag(int world, int level, ulong flag);
+    void onCourseDataFlag(int world, int level, u32 flag);
 
     /// @brief Unsets the completion flag(s) for the given world/level. See COURSE_COMPLETION_e.
-    void offCourseDataFlag(int world, int level, ulong flag);
+    void offCourseDataFlag(int world, int level, u32 flag);
 
     /// @brief Gets all the completion flags for the given world/level. See COURSE_COMPLETION_e.
     int getCourseDataFlag(int world, int level) const;
@@ -216,7 +216,7 @@ public:
     u8 getCSEnemyPosIndex(int world, int enemy) const;
 
     /// @brief Sets the path direction for the given map enemy.
-    /// @param direction The path direction. Value is a PATH_DIRECTION_e.
+    /// @param direction The path direction. Value is a dWmEnPath_c::PathDir_e.
     void setCSEnemyWalkDir(int world, int enemy, u8 direction);
 
     /// @brief Gets the path direction for the given map enemy.
@@ -234,12 +234,10 @@ private:
     void versionUpdate();
 
     /// @brief Sets the death count for World 3-4 for the worldmap switch-enabled variant.
-    /// @unofficial
-    void setSwitchDeathCount(u8 count);
+    void setDeathCountW3_4Ura(u8 count);
 
     /// @brief Gets the death count for World 3-4 for the worldmap switch-enabled variant.
-    /// @unofficial
-    int getSwitchDeathCount() const;
+    int getDeathCountW3_4Ura() const;
 
     u8 mRevision[2]; ///< The save data version and subversion. See ::SAVE_REVISION_MAJOR and ::SAVE_REVISION_MINOR.
 
@@ -250,7 +248,7 @@ private:
     u8 mCurrentPathNode; ///< The path node the player is currently on.
 
     /// @brief The worldmap vine reshuffle counter.
-    /// @details [Value decreases every time a level is played. If it reaches zero, the vines are moved].
+    /// @details Value decreases every time a level is played. If it reaches zero, the vines are moved.
     u8 mIbaraNow;
 
     u8 mSwitchOn; ///< The status of the worldmap switch.
@@ -265,8 +263,8 @@ private:
     s8 mPlayerCoin[PLAYER_COUNT]; ///< The coin count for each player.
     u8 mPlayerLife[PLAYER_COUNT]; ///< The life count for each player.
     u8 mPlayerCreateItem[PLAYER_COUNT]; ///< The Star Power flag for each player. See PLAYER_CREATE_ITEM_e.
-    u8 mPlayerCharacter[PLAYER_COUNT]; ///< The character for each player. See PLAYER_TYPE_e.
-    u8 mPlayerPowerup[PLAYER_COUNT]; ///< The powerup for each player. See PLAYER_POWERUP_e.
+    u8 mPlayerCharacter[PLAYER_COUNT]; ///< The character for each player. See daPyLabel::Type_e.
+    u8 mPlayerPowerup[PLAYER_COUNT]; ///< The powerup for each player. See daPyLabel::Mode_e.
 
     u8 mWorldCompletion[WORLD_COUNT]; ///< The completion flags for each world. See WORLD_COMPLETION_e.
     u8 mEnemyRevivalCount[WORLD_COUNT][AMBUSH_ENEMY_COUNT]; ///< The revival counter for each map enemy.
@@ -283,7 +281,7 @@ private:
     u8 mEnemySceneNo[WORLD_COUNT][AMBUSH_ENEMY_COUNT]; ///< The subworld number for each map enemy.
     u8 mEnemyPosIndex[WORLD_COUNT][AMBUSH_ENEMY_COUNT]; ///< The path node for each map enemy.
 
-    /// @brief The movement direction for each map enemy. Value is a PATH_DIRECTION_e.
+    /// @brief The movement direction for each map enemy. Value is a dWmEnPath_c::PathDir_e.
     u8 mEnemyWalkDir[WORLD_COUNT][AMBUSH_ENEMY_COUNT];
 
     /// @brief The death count for each level.
@@ -291,12 +289,8 @@ private:
     u8 mDeathCount[WORLD_COUNT][STAGE_COUNT];
     u8 mDeathCountSwitch; ///< The death count for the worldmap switch variant of World 3-4. See #mDeathCount.
 
-    u8 pad[0x13]; // [Aligns the data to 32]
+    u8 mPad[0x13]; ///< @decompnote{Aligns the data to 32 bits.}
     u32 mChecksum; ///< The CRC32 checksum of the above data.
-
-    /// @brief The default character for each player.
-    /// @unofficial
-    static const u32 sDefaultCharacters[4];
 
     friend class dSaveMng_c;
 };

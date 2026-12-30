@@ -102,23 +102,23 @@ public:
 
     // Base class overrides
 
-    virtual void postCreate(fBase_c::MAIN_STATE_e status);
-    virtual int preExecute();
-    virtual void postExecute(fBase_c::MAIN_STATE_e status);
-    virtual int preDraw();
+    virtual void postCreate(fBase_c::MAIN_STATE_e status) override;
+    virtual int preExecute() override;
+    virtual void postExecute(fBase_c::MAIN_STATE_e status) override;
+    virtual int preDraw() override;
 
-    virtual void block_hit_init();
+    virtual void block_hit_init() override;
 
-    virtual void setEatTongue(dActor_c*);
-    virtual void setEatTongueOff(dActor_c*);
-    virtual bool setEatSpitOut(dActor_c*);
+    virtual void setEatTongue(dActor_c *) override;
+    virtual void setEatTongueOff(dActor_c *) override;
+    virtual bool setEatSpitOut(dActor_c *) override;
 
-    virtual void calcEatInScale(dActor_c *);
+    virtual void calcEatInScale(dActor_c *) override;
 
-    virtual void yoganSplashEffect(const mVec3_c&, float);
-    virtual void poisonSplashEffect(const mVec3_c&, float);
+    virtual void yoganSplashEffect(const mVec3_c &, float) override;
+    virtual void poisonSplashEffect(const mVec3_c &, float) override;
 
-    virtual void changeState(const sStateIDIf_c &newState);
+    virtual void changeState(const sStateIDIf_c &newState) override;
 
     // New virtual functions
 
@@ -184,7 +184,7 @@ public:
     virtual void hipatkEffect(const mVec3_c &pos);
     virtual void fumidamageSE(const mVec3_c &pos, int);
 
-    virtual void quakeAction(); ///< @unofficial
+    virtual void EnHane_init();
 
     virtual bool checkDispIn();
     virtual void setWaterSpeed();
@@ -229,14 +229,14 @@ public:
 
     void hitdamageEffect(const mVec3_c &pos);
 
-    u32 checkWallAndBg(); ///< @unofficial
+    u32 PutThrow_InWallAction();
     int Enfumi_check(dCc_c *self, dCc_c *other, int step);
     u32 EnBgCheck();
     u32 EnBgCheckFoot();
     u32 EnBgCheckWall();
     bool LineBoundaryCheck(dActor_c *actor);
 
-    void WaterCheck(mVec3_c &pos, float h); ///< @unofficial
+    void BgCheck_1Point(mVec3_c &pos, float h);
     dBc_c::WATER_TYPE_e WaterLineProc(const mVec3_c &pos, float h);
     bool EnLavaCheck(const mVec3_c &pos);
     bool EnWaterCheck(const mVec3_c &pos);
@@ -289,8 +289,8 @@ public:
     float mAirSpeedMaxY; ///< The maximum Y speed before entering a liquid.
     float mAirMaxFallSpeed; ///< The maximum fall speed before entering a liquid.
     u32 mFlags; ///< Flags for this actor. See FLAGS_e.
-    u16 mTimer1; ///< [Used in EN_HATENA_BALLON, for example]
-    u16 mTimer2; ///< [Used in EN_HATENA_BALLON, for example]
+    u16 mTimer1; ///< @decompnote{Used in EN_HATENA_BALLON, for example.}
+    u16 mTimer2; ///< @decompnote{Used in EN_HATENA_BALLON, for example.}
 
     /// @brief Hit cooldown timers for each player.
     /// This is used to prevent, for example, a thrown shell from hitting

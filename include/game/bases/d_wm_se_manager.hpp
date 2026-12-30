@@ -1,5 +1,6 @@
 #pragma once
 
+#include <game/mLib/m_3d.hpp>
 #include <game/mLib/m_vec.hpp>
 
 class dWmSeManager_c {
@@ -24,10 +25,8 @@ public:
         WM_SE_INVALID = 121
     };
 
-    /// @unofficial
-    int playSound(int id, int, const mVec3_c &pos, int, int);
-
-    int sound(CourseSelectSeID_e id, const mVec3_c &pos, ulong);
+    int sound(CourseSelectSeID_e id, const mVec3_c &pos, u32);
+    int startSound(CourseSelectSeID_e id, const s16 *, const mVec3_c *pos, int, u32);
     void endSound(int id);
 
     static dWmSeManager_c *m_pInstance;

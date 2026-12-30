@@ -7,12 +7,12 @@ m3d::bmdl_c::~bmdl_c() {
     remove();
 }
 
-bool m3d::bmdl_c::getNodeWorldMtx(ulong idx, nw4r::math::MTX34 *mtx) const {
+bool m3d::bmdl_c::getNodeWorldMtx(u32 idx, nw4r::math::MTX34 *mtx) const {
     nw4r::g3d::ScnMdlSimple *scnMdl = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::ScnMdlSimple>(mpScn);
     return scnMdl->GetScnMtxPos(mtx, nw4r::g3d::ScnObj::MTX_WORLD, idx);
 }
 
-bool m3d::bmdl_c::getNodeWorldMtxMultVecZero(ulong idx, nw4r::math::VEC3 &vec) const {
+bool m3d::bmdl_c::getNodeWorldMtxMultVecZero(u32 idx, nw4r::math::VEC3 &vec) const {
     mMtx_c mtx;
 
     if (!getNodeWorldMtx(idx, &mtx)) {
@@ -65,7 +65,7 @@ void m3d::bmdl_c::removeAnm(nw4r::g3d::ScnMdlSimple::AnmObjType objType) {
     scnMdl->RemoveAnmObj(objType);
 }
 
-void m3d::bmdl_c::setTevColor(ulong idx, _GXTevRegID regID, _GXColor color, bool markDirty) {
+void m3d::bmdl_c::setTevColor(u32 idx, _GXTevRegID regID, _GXColor color, bool markDirty) {
     nw4r::g3d::ScnMdl *scnMdl = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::ScnMdl>(mpScn);
     if (scnMdl != nullptr) {
         nw4r::g3d::ScnMdl::CopiedMatAccess cma(scnMdl, idx);
@@ -86,7 +86,7 @@ void m3d::bmdl_c::setTevColorAll(_GXTevRegID regID, _GXColor color, bool markDir
     nw4r::g3d::ResMdl resMdl = getResMdl();
     nw4r::g3d::ScnMdl *scnMdl = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::ScnMdl>(mpScn);
     if (scnMdl != nullptr) {
-        for (ulong i = 0; i < resMdl.GetResMatNumEntries(); i++) {
+        for (u32 i = 0; i < resMdl.GetResMatNumEntries(); i++) {
             nw4r::g3d::ScnMdl::CopiedMatAccess cma(scnMdl, i);
             nw4r::g3d::ResMatTevColor tevColor = cma.GetResMatTevColor(markDirty);
 
@@ -104,7 +104,7 @@ void m3d::bmdl_c::setTevColorAll(_GXTevRegID regID, _GXColor color, bool markDir
     }
 }
 
-void m3d::bmdl_c::setTevKColor(ulong idx, _GXTevKColorID colID, _GXColor color, bool markDirty) {
+void m3d::bmdl_c::setTevKColor(u32 idx, _GXTevKColorID colID, _GXColor color, bool markDirty) {
     nw4r::g3d::ScnMdl *scnMdl = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::ScnMdl>(mpScn);
     if (scnMdl != nullptr) {
         nw4r::g3d::ScnMdl::CopiedMatAccess cma(scnMdl, idx);
@@ -125,7 +125,7 @@ void m3d::bmdl_c::setTevKColorAll(_GXTevKColorID colID, _GXColor color, bool mar
     nw4r::g3d::ResMdl resMdl = getResMdl();
     nw4r::g3d::ScnMdl *scnMdl = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::ScnMdl>(mpScn);
     if (scnMdl != nullptr) {
-        for (ulong i = 0; i < resMdl.GetResMatNumEntries(); i++) {
+        for (u32 i = 0; i < resMdl.GetResMatNumEntries(); i++) {
             nw4r::g3d::ScnMdl::CopiedMatAccess cma(scnMdl, i);
             nw4r::g3d::ResMatTevColor tevColor = cma.GetResMatTevColor(markDirty);
 

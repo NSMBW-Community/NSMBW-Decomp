@@ -6,11 +6,12 @@
 #include <nw4r/lyt.h>
 
 /// @brief A 2D layout.
+/// @ingroup bases
 class LytBase_c : public d2d::Multi_c {
 public:
     LytBase_c(); ///< Constructs a new layout.
     virtual ~LytBase_c(); ///< Destroys the layout.
-    virtual bool build(const char *name, d2d::ResAccMult_c *resAcc);
+    virtual bool build(const char *name, d2d::ResAccMult_c *resAcc) override;
 
     /// @brief Finds a text box by name.
     LytTextBox_c *findTextBox(const char *name);
@@ -120,7 +121,7 @@ public:
 
     bool isAllAnime(); ///< Returns whether any animation is currently playing.
 
-    void SetScissorMask(const nw4r::lyt::Pane *pane, d2d::ScissorMask &scissorMask); ///< @unofficial
+    void ScissorSetUp(const nw4r::lyt::Pane *pane, d2d::Multi_c::Scissor_s &scissorMask);
 
     /// @brief Cleans up all resources used by the layout.
     bool doDelete();

@@ -5,6 +5,7 @@
 #include <lib/egg/core/eggHeap.h>
 
 /// @brief Manager for scene changes triggered by entrances.
+/// @ingroup bases
 class dNext_c {
 public:
     /// @brief The different types of scene changes.
@@ -35,8 +36,7 @@ public:
     /// @param fileIdx The file index of the entrance to compare to.
     /// @param nextGoto The ID of the entrance to compare to.
     /// @return Whether the currently saved entrance is different from the given one.
-    /// @unofficial
-    bool isNextDifferent(u8 fileIdx, u8 nextGoto);
+    bool isDifferNextDataSet(u8 fileIdx, u8 nextGoto);
 
     /// @brief Search for a next entrance at the given coordinates in the given file.
     /// @param fileIdx The file to search in.

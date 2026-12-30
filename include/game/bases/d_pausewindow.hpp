@@ -14,6 +14,7 @@ public:
     /// @brief The text boxes used in the layout.
     /// @unofficial
     enum T_PANE_e {
+        // clang-format off
         T_tuzukeru_00, T_tuzukeru_01,
         T_modoru_00, T_modoru_01,
         T_worldNum_00,
@@ -21,6 +22,7 @@ public:
         T_corsePic_00,
         T_osusumeText_00,
         T_COUNT
+        // clang-format on
     };
 
     /// @brief The null panes used in the layout.
@@ -65,20 +67,22 @@ public:
     /// @brief The animations used for the layout.
     /// @unofficial
     enum ANIM_e {
+        // clang-format off
         ANIM_IN_WINDOW, ANIM_LOOP_WINDOW, ANIM_OUT_WINDOW,
         ANIM_ON_TUZUKU, ANIM_ON_MENU,
         ANIM_IDLE_TUZUKU, ANIM_IDLE_MENU,
         ANIM_OFF_TUZUKU, ANIM_OFF_MENU,
         ANIM_HIT_TUZUKU, ANIM_HIT_MENU,
         ANIM_COUNT
+        // clang-format on
     };
 
     Pausewindow_c();
     virtual ~Pausewindow_c();
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
 private:
     void setWorldCourseWrite(); ///< Sets the world number and course number / icon.
@@ -114,7 +118,7 @@ public:
     bool mClose; ///< Whether the window was closed via the back button.
     bool mButtonHit; ///< Whether one of the buttons was hit.
     bool mIsAnimating; ///< Whether an animation is currently playing.
-    bool mToTitle; ///< Whether to show "Title Screen" instead of "Exit". [This seems to never be set in-game].
+    bool mToTitle; ///< Whether to show "Title Screen" instead of "Exit". @decompnote{This seems to never be set in-game.}
 
     static Pausewindow_c *m_instance; ///< The static instance of the pause window.
 };

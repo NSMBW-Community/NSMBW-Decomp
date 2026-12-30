@@ -9,12 +9,11 @@ const mAng3_c *dBaseActor_c::m_tmpCtAngleP;
 fLiMgBa_c dBaseActor_c::m_actorManage;
 
 dBaseActor_c::dBaseActor_c() :
-mLinkActor(this),
-mPos(),
-mLastPos(),
-mAngle(),
-mAngle3D()
-{
+    mLinkActor(this),
+    mPos(),
+    mLastPos(),
+    mAngle(),
+    mAngle3D() {
     // Append the actor to the list
     m_actorManage.addLastLineNode(&mLinkActor);
 
@@ -73,10 +72,10 @@ int dBaseActor_c::preExecute() {
         dReset::Manage_c *manage = dReset::Manage_c::GetInstance();
         return !(
             (manage->mModeInit == dReset::Manage_c::SOFT_RESET ||
-            manage->mModeProc == dReset::Manage_c::SOFT_RESET) ||
+                manage->mModeProc == dReset::Manage_c::SOFT_RESET) ||
             (manage->mModeInit == dReset::Manage_c::SAFETY_WAIT ||
-            manage->mModeProc == dReset::Manage_c::SAFETY_WAIT)
-            );
+                manage->mModeProc == dReset::Manage_c::SAFETY_WAIT)
+        );
     }
 }
 
@@ -110,18 +109,18 @@ void dBaseActor_c::setTmpCtData(const mVec3_c *position, const mAng3_c *rotation
     m_tmpCtAngleP = rotation;
 }
 
-dBaseActor_c *dBaseActor_c::construct(ProfileName profName, unsigned long param, const mVec3_c *position, const mAng3_c *rotation) {
+dBaseActor_c *dBaseActor_c::construct(ProfileName profName, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     setTmpCtData(position, rotation);
 
     // Find the current scene actor and set it as parent
     dBase_c *parent = dBase_c::searchBaseByProfName(dScene_c::m_nowScene, nullptr);
-    return (dBaseActor_c *)dBase_c::createBase(profName, parent, param, ACTOR);
+    return (dBaseActor_c *) dBase_c::createBase(profName, parent, param, ACTOR);
 }
 
 void dBaseActor_c::draw2DActorOnLyt1() {
     dBaseActor_c *currActor = nullptr;
 
-    while (currActor = (dBaseActor_c *)fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
+    while (currActor = (dBaseActor_c *) fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
         currActor->draw2D();
     }
 }
@@ -129,14 +128,14 @@ void dBaseActor_c::draw2DActorOnLyt1() {
 void dBaseActor_c::draw2DActorOnLyt2() {
     dBaseActor_c *currActor = nullptr;
 
-    while (currActor = (dBaseActor_c *)fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
+    while (currActor = (dBaseActor_c *) fManager_c::searchBaseByGroupType(fBase_c::ACTOR, currActor), currActor != nullptr) {
         currActor->draw2D_lyt2();
     }
 }
 
-dBaseActor_c *dBaseActor_c::construct(ProfileName profName, dBase_c *parent, unsigned long param, const mVec3_c *position, const mAng3_c *rotation) {
+dBaseActor_c *dBaseActor_c::construct(ProfileName profName, dBase_c *parent, u32 param, const mVec3_c *position, const mAng3_c *rotation) {
     setTmpCtData(position, rotation);
-    return (dBaseActor_c *)dBase_c::createBase(profName, parent, param, ACTOR);
+    return (dBaseActor_c *) dBase_c::createBase(profName, parent, param, ACTOR);
 }
 
 void dBaseActor_c::calcSpeed() {

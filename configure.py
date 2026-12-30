@@ -3,6 +3,7 @@
 # configure.py
 # Generates the Ninja build file.
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -261,3 +262,7 @@ writer.default([BUILDDIR / slice.meta.fileName for slice in slices])
 
 # Flush the created file
 writer.flush(NINJA_BUILD_FILE)
+
+# Generate compile command database
+with open(COMPILE_COMMAND_FILE,'w') as f:
+    subprocess.run(['ninja', '-t', 'compdb', 'cw'], stdout=f, check=True)

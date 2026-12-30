@@ -14,11 +14,16 @@ struct dWmPathPoint_s {
 
 class dWmEnPath_c {
 public:
+    enum PathDir_e {
+        PATH_DIR_NORMAL,
+        PATH_DIR_REVERSE,
+        PATH_DIR_INITIAL
+    };
+
     dWmEnPath_c();
     virtual ~dWmEnPath_c();
 
-    /// @unofficial
-    bool init(const char **names, int count, dWmConnect_c *connect, bool cyclic, PATH_DIRECTION_e dir);
+    bool initialize(const char **names, int count, dWmConnect_c &connect, bool cyclic, PathDir_e dir);
 
     void SetStartPoint(int index);
     int GetNextPointIdx();
@@ -29,7 +34,7 @@ public:
 
     dWmPathPoint_s mPoints[WM_ENEMY_PATH_MAX_POINT_COUNT];
     dWmPathPoint_s *mpCurrentPoint;
-    PATH_DIRECTION_e mDir1;
-    PATH_DIRECTION_e mDir2;
+    PathDir_e mDir1;
+    PathDir_e mDir2;
     bool mAdvancePoint;
 };

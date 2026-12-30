@@ -7,7 +7,7 @@
 
 #define MAX_SNAKE_BLOCK_COUNT 20
 
-/// @brief A Snake Block which travels along a rail.
+/// @brief The Snake Block actor.
 /// @paramtable
 /// @statetable
 /// @ingroup bases
@@ -125,11 +125,11 @@ public:
     /// @brief Destroys the Snake Block.
     virtual ~daEnSnakeBlock_c() {}
 
-    virtual int create();
-    virtual int doDelete();
-    virtual int execute();
-    virtual int draw();
-    virtual void deleteReady();
+    virtual int create() override;
+    virtual int doDelete() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual void deleteReady() override;
 
     /// @brief Rasterizes the rail path into the @ref mpMoveSequence "sequence of movements".
     /// @details Diagonal steps are converted automatically to a staircase pattern.
@@ -161,7 +161,7 @@ public:
     dCtrlBlock_c mCtrlBlock[2]; ///< The head and tail blocks.
     dBlock_c mBlocks[MAX_SNAKE_BLOCK_COUNT]; ///< The blocks between the head and tail. Only the first #mBlockCount of these are used.
     int mBlockCount; ///< The number of blocks between the head and tail.
-    
+
     /// @brief The precalculated sequence of movements each block has to perform to reach the end of the rail.
     /// @details Each value is a MoveDir_e.
     s8 *mpMoveSequence;

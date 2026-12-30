@@ -6,7 +6,9 @@
 namespace EGG {
 
 namespace LightTexture {
-    void initialize(unsigned short, EGG::Heap*);
-}
+
+void initialize(unsigned short, EGG::Heap *);
+
+} // namespace LightTexture
 
 } // namespace EGG

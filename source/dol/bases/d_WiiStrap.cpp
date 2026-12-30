@@ -58,17 +58,23 @@ bool dWiiStrap_c::createLayout() {
     strncat(filename, "wiiStrap_", ARRAY_MAX_STRLEN(filename));
     switch (dGameCom::GetLanguageHBM()) {
         default:
-            strncat(filename, "EngEU_00", ARRAY_MAX_STRLEN(filename)); break;
+            strncat(filename, "EngEU_00", ARRAY_MAX_STRLEN(filename));
+            break;
         case SC_LANG_FR:
-            strncat(filename, "FraEU_00", ARRAY_MAX_STRLEN(filename)); break;
+            strncat(filename, "FraEU_00", ARRAY_MAX_STRLEN(filename));
+            break;
         case SC_LANG_DE:
-            strncat(filename, "GerEU_00", ARRAY_MAX_STRLEN(filename)); break;
+            strncat(filename, "GerEU_00", ARRAY_MAX_STRLEN(filename));
+            break;
         case SC_LANG_IT:
-            strncat(filename, "ItaEU_00", ARRAY_MAX_STRLEN(filename)); break;
+            strncat(filename, "ItaEU_00", ARRAY_MAX_STRLEN(filename));
+            break;
         case SC_LANG_SP:
-            strncat(filename, "SpaEU_00", ARRAY_MAX_STRLEN(filename)); break;
+            strncat(filename, "SpaEU_00", ARRAY_MAX_STRLEN(filename));
+            break;
         case SC_LANG_NL:
-            strncat(filename, "NedEU_00", ARRAY_MAX_STRLEN(filename)); break;
+            strncat(filename, "NedEU_00", ARRAY_MAX_STRLEN(filename));
+            break;
     }
     strncat(filename, ".brlyt", ARRAY_MAX_STRLEN(filename));
 
@@ -76,17 +82,23 @@ bool dWiiStrap_c::createLayout() {
 
     switch (dGameCom::GetLanguageHBM()) {
         default:
-            mLayout.AnimeResRegister(AnmNameTblEng, ANIM_NAME_COUNT); break;
+            mLayout.AnimeResRegister(AnmNameTblEng, ANIM_NAME_COUNT);
+            break;
         case SC_LANG_FR:
-            mLayout.AnimeResRegister(AnmNameTblFra, ANIM_NAME_COUNT); break;
+            mLayout.AnimeResRegister(AnmNameTblFra, ANIM_NAME_COUNT);
+            break;
         case SC_LANG_DE:
-            mLayout.AnimeResRegister(AnmNameTblGer, ANIM_NAME_COUNT); break;
+            mLayout.AnimeResRegister(AnmNameTblGer, ANIM_NAME_COUNT);
+            break;
         case SC_LANG_IT:
-            mLayout.AnimeResRegister(AnmNameTblIta, ANIM_NAME_COUNT); break;
+            mLayout.AnimeResRegister(AnmNameTblIta, ANIM_NAME_COUNT);
+            break;
         case SC_LANG_SP:
-            mLayout.AnimeResRegister(AnmNameTblSpa, ANIM_NAME_COUNT); break;
+            mLayout.AnimeResRegister(AnmNameTblSpa, ANIM_NAME_COUNT);
+            break;
         case SC_LANG_NL:
-            mLayout.AnimeResRegister(AnmNameTblNed, ANIM_NAME_COUNT); break;
+            mLayout.AnimeResRegister(AnmNameTblNed, ANIM_NAME_COUNT);
+            break;
     }
     mLayout.GroupRegister(GROUP_NAME_DT, ANIME_INDEX_TBL, ANIM_COUNT);
     mLayout.LoopAnimeStartSetup(ANIM_STRAP);

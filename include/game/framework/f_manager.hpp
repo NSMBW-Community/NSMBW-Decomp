@@ -17,17 +17,22 @@ private:
 
     /// @brief The operation types.
     enum LOOP_PROC_e {
-        NONE, CONNECT, CREATE, EXECUTE, DELETE, DRAW
+        NONE,
+        CONNECT,
+        CREATE,
+        EXECUTE,
+        DELETE,
+        DRAW
     };
 
     /// @brief The operation disable flags, induced from LOOP_PROC_e.
     enum PROC_FLAGS_e {
-        PROC_FLAG_NONE    = GET_PROC_FLAG(NONE),
+        PROC_FLAG_NONE = GET_PROC_FLAG(NONE),
         PROC_FLAG_CONNECT = GET_PROC_FLAG(CONNECT),
-        PROC_FLAG_CREATE  = GET_PROC_FLAG(CREATE),
+        PROC_FLAG_CREATE = GET_PROC_FLAG(CREATE),
         PROC_FLAG_EXECUTE = GET_PROC_FLAG(EXECUTE),
-        PROC_FLAG_DELETE  = GET_PROC_FLAG(DELETE),
-        PROC_FLAG_DRAW    = GET_PROC_FLAG(DRAW)
+        PROC_FLAG_DELETE = GET_PROC_FLAG(DELETE),
+        PROC_FLAG_DRAW = GET_PROC_FLAG(DRAW)
     };
 
     /// @brief Constructs a new manager.
@@ -48,15 +53,15 @@ public:
     static void mainLoop();
 
     /// @brief Searches for a base with the given ID.
-    /// @details [This calls fLiMgBa_c::searchNodeByID internally].
+    /// @decompnote{This calls fLiMgBa_c::searchNodeByID internally.}
     static fBase_c *searchBaseByID(fBaseID_e id);
 
     /// @brief Searches for a base with a given profile name, optionally under a given parent.
-    /// @details [This calls fTrMgBa_c::searchNodeByProfName internally].
+    /// @decompnote{This calls fTrMgBa_c::searchNodeByProfName internally.}
     static fBase_c *searchBaseByProfName(ProfileName profID, const fBase_c *parent);
 
     /// @brief Searches for a base with a given group type, optionally under a given parent.
-    /// @details [This calls fTrMgBa_c::searchNodeByGroupType internally].
+    /// @decompnote{This calls fTrMgBa_c::searchNodeByGroupType internally.}
     static fBase_c *searchBaseByGroupType(unsigned char groupType, const fBase_c *parent);
 
 private:

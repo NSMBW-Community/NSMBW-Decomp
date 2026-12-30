@@ -19,7 +19,7 @@ public:
     * @param far The distance to the far clipping plane.
     * @param cameraMtx The matrix defining the camera's transform in world space.
     */
-    void set(f32 fovy, f32 aspect, f32 n, f32 f, const mMtx_c &cameraMtx);
+    void set(f32 fovy, f32 aspect, f32 near, f32 far, const mMtx_c &cameraMtx);
 
     /**
     * @brief Builds an arbitrary perspective or orthographic frustum.

@@ -4,14 +4,13 @@
 
 class dWmConnect_c {
 public:
-    /// @unofficial
-    struct Point_s {
+    struct Pnt_s {
         u32 m_00;
         char name[8];
         nw4r::math::VEC3 pos;
     };
 
-    Point_s *GetPointFromIndex(int);
+    Pnt_s *GetPointFromIndex(int);
 
     u8 mPad[0x3f08];
 };

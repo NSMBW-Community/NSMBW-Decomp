@@ -7,6 +7,7 @@
 #include <game/bases/d_ice_param.hpp>
 
 /// @brief Ice blocks for enemies.
+/// @ingroup bases
 /// @statetable
 /// @paramtable
 class daIce_c : public dActorState_c {
@@ -103,11 +104,10 @@ public:
     void block_hit_init() override;
     bool isSpinLiftUpEnable() override { return canCarry(); }
     void setSpinLiftUpActor(dActor_c *carryingActor) override { setCarry(carryingActor); }
-    bool vf68(dBg_ctr_c *collider) override;
+    bool useObjBgRevDirCheck(dBg_ctr_c *collider) override;
 
     /// @brief Returns whether touching the collider beneath the ice block counts as touching the ground.
-    /// @unofficial
-    virtual bool checkFootBgcIsGround();
+    virtual bool useRideRevDirCheck();
 
     void createMdl(); ///< Creates the model and texture animation according to the ice type.
     void calcMdl(); ///< Updates the model matrix.
@@ -171,7 +171,7 @@ public:
     dIceMng_c *getManager(); ///< Gets the ice manager of the parent enemy.
 
     bool checkUnderBreak(dActor_c *actor); ///< Checks whether a falling block hits a player / Yoshi from above and causes daPlBase_c::DAMAGE_HEAD_BONK.
-    bool checkUpperBreak(dActor_c *actor); ///< Checks whether an actor landing on the block breaks it. [Always false].
+    bool checkUpperBreak(dActor_c *actor); ///< Checks whether an actor landing on the block breaks it. @decompnote{Always returns @p false.}
     bool checkSideBreak(dActor_c *actor, int direction); ///< Checks whether a thrown block hits a player / Yoshi from the side and causes daPlBase_c::DAMAGE_HIP_ATTACK.
 
     void breakEffect(); ///< Plays the break effect.
@@ -211,8 +211,8 @@ public:
     fBaseID_e getParentID(); ///< Gets the ID of the parent enemy.
 
     STATE_FUNC_DECLARE(daIce_c, Freeze); ///< Frozen in place.
-    STATE_FUNC_DECLARE(daIce_c, Cover); ///< Following the parent enemy. [Used for Fuzzies].
-    STATE_FUNC_DECLARE(daIce_c, Hop); ///< Being launched with the parent enemy's speed. [Used for the Pokey segments].
+    STATE_FUNC_DECLARE(daIce_c, Cover); ///< Following the parent enemy. @decompnote{Used for Fuzzies.}
+    STATE_FUNC_DECLARE(daIce_c, Hop); ///< Being launched with the parent enemy's speed. @decompnote{Used for the Pokey segments.}
     STATE_FUNC_DECLARE(daIce_c, Sink); ///< Slowing down after being created underwater.
     STATE_FUNC_DECLARE(daIce_c, PushSink); ///< Being pushed under the water surface.
     STATE_FUNC_DECLARE(daIce_c, Float); ///< Floating up to the water surface while tilting back and forth.
@@ -291,8 +291,8 @@ private:
     BOOL mBreakRequested; ///< Whether the ice block should break.
     float mPrevPosX; ///< The X position before running execute().
 
-    InitType_e mInitType; ///< The initial behavior. @see InitType_e
-    IceWeight_e mWeightType; ///< The weight class. @see IceWeight_e
+    InitType_e mInitType; ///< The initial behavior.
+    IceWeight_e mWeightType; ///< The weight class.
 
     dIceMng_c *mpIceMng; ///< The ice manager.
     dIceEfMaker_c mIceEfMaker; ///< The ice effect maker.

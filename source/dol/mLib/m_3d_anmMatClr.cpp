@@ -57,7 +57,7 @@ void m3d::anmMatClr_c::child_c::setFrmCtrlDefault(nw4r::g3d::ResAnmClr &anmClr, 
     fanm_c::set(anmClr.GetNumFrame(), playMode, 1.0f, -1.0f);
 }
 
-size_t m3d::anmMatClr_c::heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr anmClr, long count, bool calcAligned) {
+size_t m3d::anmMatClr_c::heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr anmClr, s32 count, bool calcAligned) {
     size_t size = 0;
     nw4r::g3d::AnmObjMatClrOverride::Construct(nullptr, &size, mdl, count);
     size += nw4r::ut::RoundUp(count * sizeof(child_c), 0x20);
@@ -68,7 +68,7 @@ size_t m3d::anmMatClr_c::heapCost(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr an
     return size;
 }
 
-bool m3d::anmMatClr_c::create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr anmClr, mAllocator_c *allocator, size_t *objSize, long count) {
+bool m3d::anmMatClr_c::create(nw4r::g3d::ResMdl mdl, nw4r::g3d::ResAnmClr anmClr, mAllocator_c *allocator, size_t *objSize, s32 count) {
     if (allocator == nullptr) {
         allocator = m3d::internal::l_allocator_p;
     }
@@ -122,7 +122,7 @@ void m3d::anmMatClr_c::remove() {
     banm_c::remove();
 }
 
-void m3d::anmMatClr_c::setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmClr clr, long idx, m3d::playMode_e playMode) {
+void m3d::anmMatClr_c::setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmClr clr, s32 idx, m3d::playMode_e playMode) {
     nw4r::g3d::AnmObjMatClrOverride *matClr = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::AnmObjMatClrOverride>(mpObj);
     matClr->Detach(idx);
     mpChildren[idx].setAnm(mdl, clr, playMode);
@@ -130,7 +130,7 @@ void m3d::anmMatClr_c::setAnm(m3d::bmdl_c &mdl, nw4r::g3d::ResAnmClr clr, long i
     matClr->Attach(idx, clrRes);
 }
 
-void m3d::anmMatClr_c::releaseAnm(long idx) {
+void m3d::anmMatClr_c::releaseAnm(s32 idx) {
     nw4r::g3d::AnmObjMatClrOverride *matClr = nw4r::g3d::G3dObj::DynamicCast<nw4r::g3d::AnmObjMatClrOverride>(mpObj);
     matClr->Detach(idx);
     mpChildren[idx].releaseAnm();
@@ -144,44 +144,44 @@ void m3d::anmMatClr_c::play() {
     }
 }
 
-void m3d::anmMatClr_c::play(long idx) {
+void m3d::anmMatClr_c::play(s32 idx) {
     if (mpChildren[idx].IsBound()) {
         mpChildren[idx].play();
     }
 }
 
-float m3d::anmMatClr_c::getFrame(long idx) const {
+float m3d::anmMatClr_c::getFrame(s32 idx) const {
     return mpChildren[idx].getFrame();
 }
 
-void m3d::anmMatClr_c::setFrame(float frame, long idx) {
+void m3d::anmMatClr_c::setFrame(float frame, s32 idx) {
     mpChildren[idx].setFrame(frame);
 }
 
-float m3d::anmMatClr_c::getRate(long idx) const {
+float m3d::anmMatClr_c::getRate(s32 idx) const {
     return mpChildren[idx].getRate();
 }
 
-void m3d::anmMatClr_c::setRate(float rate, long idx) {
+void m3d::anmMatClr_c::setRate(float rate, s32 idx) {
     mpChildren[idx].setRate(rate);
 }
 
-bool m3d::anmMatClr_c::isStop(long idx) const {
+bool m3d::anmMatClr_c::isStop(s32 idx) const {
     return mpChildren[idx].isStop();
 }
 
-bool m3d::anmMatClr_c::checkFrame(float frame, long idx) const {
+bool m3d::anmMatClr_c::checkFrame(float frame, s32 idx) const {
     return mpChildren[idx].checkFrame(frame);
 }
 
-void m3d::anmMatClr_c::setPlayMode(m3d::playMode_e playMode, long idx) {
+void m3d::anmMatClr_c::setPlayMode(m3d::playMode_e playMode, s32 idx) {
     mpChildren[idx].mPlayMode = playMode;
 }
 
-float m3d::anmMatClr_c::getFrameMax(long idx) const {
+float m3d::anmMatClr_c::getFrameMax(s32 idx) const {
     return mpChildren[idx].mFrameMax;
 }
 
-float m3d::anmMatClr_c::getFrameStart(long idx) const {
+float m3d::anmMatClr_c::getFrameStart(s32 idx) const {
     return mpChildren[idx].mFrameStart;
 }

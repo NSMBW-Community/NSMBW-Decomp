@@ -39,10 +39,10 @@ namespace nw4r { namespace snd { namespace detail
 	// methods
 	public:
 		// methods
-		void Setup(void *buffer, ulong size, int blockCount);
+		void Setup(void *buffer, u32 size, int blockCount);
 		void Shutdown();
 
-		ulong GetBlockSize() const { return mBlockSize; }
+		u32 GetBlockSize() const { return mBlockSize; }
 
 		void *Alloc();
 		void Free(void *p);
@@ -55,8 +55,8 @@ namespace nw4r { namespace snd { namespace detail
 	// members
 	private:
 		void	*mBuffer;														// size 0x04, offset 0x00
-		ulong		mBufferSize;													// size 0x04, offset 0x04
-		ulong		mBlockSize;														// size 0x04, offset 0x08
+		u32		mBufferSize;													// size 0x04, offset 0x04
+		u32		mBlockSize;														// size 0x04, offset 0x08
 		int		mBlockCount;													// size 0x04, offset 0x0c
 		int		mAllocCount;													// size 0x04, offset 0x10
 		byte_t	mAllocFlags[ROUND_UP(BLOCK_MAX, BIT_PER_BYTE) / BIT_PER_BYTE];	// size 0x04, offset 0x14

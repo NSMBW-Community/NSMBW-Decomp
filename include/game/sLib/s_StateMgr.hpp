@@ -7,15 +7,15 @@
 class sStateMgrIf_c {
 public:
     virtual ~sStateMgrIf_c() {}
-    virtual void initializeState() = 0; ///<  Initializes the current state.
-    virtual void executeState() = 0; ///<  Executes the current state.
-    virtual void finalizeState() = 0; ///<  Prepares the current state for termination.
-    virtual void changeState(const sStateIDIf_c &newStateID) = 0; ///<  Transitions to a new state ID.
-    virtual void refreshState() = 0; ///<  Marks the current state to be executed again.
-    virtual sStateIf_c *getState() const = 0; ///<  Gets the state holder.
-    virtual const sStateIDIf_c *getNewStateID() const = 0; ///<  Gets the next state ID.
-    virtual const sStateIDIf_c *getStateID() const = 0; ///<  Gets the current state ID.
-    virtual const sStateIDIf_c *getOldStateID() const = 0; ///<  Gets the previous state ID.
+    virtual void initializeState() = 0; ///< Initializes the current state.
+    virtual void executeState() = 0; ///< Executes the current state.
+    virtual void finalizeState() = 0; ///< Prepares the current state for termination.
+    virtual void changeState(const sStateIDIf_c &newStateID) = 0; ///< Transitions to a new state ID.
+    virtual void refreshState() = 0; ///< Marks the current state to be executed again.
+    virtual sStateIf_c *getState() const = 0; ///< Gets the state holder.
+    virtual const sStateIDIf_c *getNewStateID() const = 0; ///< Gets the next state ID.
+    virtual const sStateIDIf_c *getStateID() const = 0; ///< Gets the current state ID.
+    virtual const sStateIDIf_c *getOldStateID() const = 0; ///< Gets the previous state ID.
 };
 
 /**
@@ -34,18 +34,18 @@ public:
         mFactory(owner),
         mMethod(mCheck, mFactory, initialState) {}
 
-    virtual void initializeState() { mMethod.initializeStateMethod(); }
-    virtual void executeState() { mMethod.executeStateMethod(); }
-    virtual void finalizeState() { mMethod.finalizeStateMethod(); }
+    virtual void initializeState() override { mMethod.initializeStateMethod(); }
+    virtual void executeState() override { mMethod.executeStateMethod(); }
+    virtual void finalizeState() override { mMethod.finalizeStateMethod(); }
 
-    virtual void changeState(const sStateIDIf_c &newState) { mMethod.changeStateMethod(newState); }
+    virtual void changeState(const sStateIDIf_c &newState) override { mMethod.changeStateMethod(newState); }
 
-    virtual void refreshState() { mMethod.refreshStateMethod(); }
+    virtual void refreshState() override { mMethod.refreshStateMethod(); }
 
-    virtual sStateIf_c *getState() const { return mMethod.getState(); }
-    virtual const sStateIDIf_c *getNewStateID() const { return mMethod.getNewStateID(); }
-    virtual const sStateIDIf_c *getStateID() const { return mMethod.getStateID(); }
-    virtual const sStateIDIf_c *getOldStateID() const { return mMethod.getOldStateID(); }
+    virtual sStateIf_c *getState() const override { return mMethod.getState(); }
+    virtual const sStateIDIf_c *getNewStateID() const override { return mMethod.getNewStateID(); }
+    virtual const sStateIDIf_c *getStateID() const override { return mMethod.getStateID(); }
+    virtual const sStateIDIf_c *getOldStateID() const override { return mMethod.getOldStateID(); }
 
 private:
     Check mCheck;

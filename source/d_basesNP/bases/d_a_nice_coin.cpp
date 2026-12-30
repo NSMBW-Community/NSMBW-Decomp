@@ -33,7 +33,7 @@ int daNiceCoin_c::create() {
         mCollectType = TYPE_BLUE;
     }
 
-    mStateMgr.changeState(StateID_Search);
+    changeState(StateID_Search);
     return SUCCEEDED;
 }
 
@@ -58,14 +58,18 @@ void daNiceCoin_c::executeState_Search() {
     if ((mCollectType == TYPE_NORMAL || mCollectType == TYPE_BOTH) && mCollectedCoinNum < mReqCoinNum) {
         notCompleted = true;
     }
-    if (!notCompleted && (mCollectType == TYPE_BLUE || mCollectType == TYPE_BOTH) && mCollectedBlueCoinNum < mReqBlueCoinNum) {
+    if (
+        !notCompleted &&
+        (mCollectType == TYPE_BLUE || mCollectType == TYPE_BOTH) &&
+        mCollectedBlueCoinNum < mReqBlueCoinNum
+    ) {
         notCompleted = true;
     }
 
     if (!notCompleted) {
         dMultiMng_c::mspInstance->setClapSE();
         dBg_c::m_bg_p->CoinGetBitSet(mPos.x, -mPos.y, mLayer);
-        mStateMgr.changeState(StateID_EndWait);
+        changeState(StateID_EndWait);
     }
 }
 

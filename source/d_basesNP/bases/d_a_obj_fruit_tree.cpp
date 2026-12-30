@@ -11,7 +11,7 @@ int daObjFruitTree_c::create() {
     nw4r::g3d::ResMdl model;
     nw4r::g3d::ResAnmChr anim;
     nw4r::g3d::ResFile res;
-    mHeapAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mHeapAllocator.createFrmHeap();
 
     int style = ACTOR_PARAM_LOCAL(param, Style);
     if (style == STYLE_REGULAR) {
@@ -104,7 +104,7 @@ int daObjFruitTree_c::create() {
     mBushAnim.create(model, anim, &mHeapAllocator);
     mBushAnim.setAnm(mBushModel, anim, m3d::FORWARD_LOOP);
     mBushModel.setAnm(mBushAnim, 1.0f);
-    mBushAnim.setFrame(dScStage_c::m_exeFrame % (u32)mBushAnim.mFrameMax);
+    mBushAnim.setFrame(dScStage_c::m_exeFrame % (u32) mBushAnim.mFrameMax);
     mHeapAllocator.adjustFrmHeap();
     execute();
 

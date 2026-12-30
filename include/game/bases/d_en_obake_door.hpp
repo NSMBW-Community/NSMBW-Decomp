@@ -4,6 +4,8 @@
 
 /// @brief A ghost house door.
 /// @ingroup bases
+/// @paramtable
+/// @statetable
 /// @unofficial
 class dEnObakeDoor_c : public daEnDoor_c {
 public:

@@ -26,11 +26,11 @@ public:
     dWiiStrap_c();
     virtual ~dWiiStrap_c();
 
-    virtual int create();
-    virtual int preExecute();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int preExecute() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
     bool createLayout();
 

@@ -4,13 +4,12 @@
 #include <game/bases/d_res_mng.hpp>
 #include <game/bases/d_s_world_map_static.hpp>
 #include <game/bases/d_wm_lib.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 #include <MSL/cstdio>
 
 ACTOR_PROFILE(WM_SMALLCLOUD, daWmSmallCloud_c, 0);
 
 template <>
-const daWmSmallCloud_c::GlobalData_t sGlobalData_c<daWmSmallCloud_c>::mData = {
+const daWmSmallCloudAdjMembers_c mADJValue_c<daWmSmallCloudAdjMembers_c>::m_member = {
     .mBgmParamW6 = { 8, 0 },
     .mBgmParam = { 8, 0 }
 };
@@ -54,7 +53,7 @@ int daWmSmallCloud_c::execute() {
 
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
     if (csSeqMng->FUN_80915600()) {
-        processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+        demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
     } else {
         (this->*Proc_tbl[mCurrProc])();
     }
@@ -76,7 +75,7 @@ int daWmSmallCloud_c::doDelete() {
 }
 
 void daWmSmallCloud_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
 
     char buffer[10];
     sprintf(buffer, "CS_W%d", dScWMap_c::m_WorldNo + 1);
@@ -149,8 +148,8 @@ void daWmSmallCloud_c::init_exec() {
 
 void daWmSmallCloud_c::mode_exec() {}
 
-void daWmSmallCloud_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId != dCsSeqMng_c::CUTSCENE_CMD_NONE && !isStaff()) {
+void daWmSmallCloud_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId != dWmDemo::CUTSCENE_CMD_NONE && !isStaff()) {
         mIsCutEnd = true;
     }
 }

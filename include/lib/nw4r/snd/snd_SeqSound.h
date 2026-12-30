@@ -97,7 +97,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		// methods
 		SeqPlayer::SetupResult Setup(SeqTrackAllocator *trackAllocator,
-		                             ulong allocTracks,
+		                             u32 allocTracks,
 		                             NoteOnCallback *callback);
 		void Prepare(void const *seqBase, s32 seqOffset,
 		             SeqPlayer::OffsetType startOffsetType, int startOffset);
@@ -121,14 +121,14 @@ namespace nw4r { namespace snd { namespace detail
 		static void NotifyLoadAsyncEndSeqData(bool result, void const *seqBase,
 		                                      void *userData);
 
-		void SetTrackMute(ulong trackFlags, SeqMute mute);
-		void SetTrackSilence(ulong trackFlags, bool silence, int fadeFrames);
-		void SetTrackVolume(ulong trackFlags, f32 volume);
+		void SetTrackMute(u32 trackFlags, SeqMute mute);
+		void SetTrackSilence(u32 trackFlags, bool silence, int fadeFrames);
+		void SetTrackVolume(u32 trackFlags, f32 volume);
 		bool ReadVariable(int varNo, s16 *value) const;
 		bool WriteVariable(int varNo, s16 value);
 		static bool WriteGlobalVariable(int varNo, s16 value);
 		bool WriteTrackVariable(int trackNo, int varNo, s16 value);
-		ulong GetTick() const;
+		u32 GetTick() const;
 
 		static DebugSoundType GetSoundType()
 		{

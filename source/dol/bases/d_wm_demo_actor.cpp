@@ -10,10 +10,10 @@
 
 dWmDemoActor_c::dWmDemoActor_c() {}
 
-dWmDemoActor_c *dWmDemoActor_c::GetChildDemoActor(dBaseActor_c *prev, dWmDemoActor_c *&next) {
+dWmDemoActor_c *dWmDemoActor_c::searchDemoActorAll(dWmActor_c *prev, dWmDemoActor_c **next) {
     dBaseActor_c *actor = (dBaseActor_c *) fManager_c::searchBaseByGroupType(fBase_c::ACTOR, prev);
     if (actor == nullptr) {
-        next = nullptr;
+        *next = nullptr;
         return nullptr;
     }
     switch (actor->GetActorType()) {
@@ -21,17 +21,17 @@ dWmDemoActor_c *dWmDemoActor_c::GetChildDemoActor(dBaseActor_c *prev, dWmDemoAct
         case dBaseActor_c::ACTOR_MAP_OBJECT:
         case dBaseActor_c::ACTOR_MAP_ENEMY:
         case dBaseActor_c::ACTOR_MAP_PLAYER:
-            next = (dWmDemoActor_c *) actor;
+            *next = (dWmDemoActor_c *) actor;
             break;
         default:
-            next = nullptr;
+            *next = nullptr;
             break;
     }
-    return (dWmDemoActor_c *)actor;
+    return (dWmDemoActor_c *) actor;
 }
 
-void dWmDemoActor_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId == dCsSeqMng_c::CUTSCENE_CMD_NONE) {
+void dWmDemoActor_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
     dWmDemoActor_c::setCutEnd();
@@ -46,8 +46,10 @@ bool dWmDemoActor_c::isStaff() {
     return false;
 }
 
-void dWmDemoActor_c::InitJumpParam(const mVec3_c &startPos, const mVec3_c &targetPos,
-                                   int numFrames, float jumpSpeed, float maxYSpeed) {
+void dWmDemoActor_c::InitJumpParam(
+    const mVec3_c &startPos, const mVec3_c &targetPos,
+    int numFrames, float jumpSpeed, float maxYSpeed
+) {
     if (startPos.y == targetPos.y) {
         __initJumpParam1(startPos, targetPos, numFrames, jumpSpeed, maxYSpeed);
     } else {
@@ -55,9 +57,10 @@ void dWmDemoActor_c::InitJumpParam(const mVec3_c &startPos, const mVec3_c &targe
     }
 }
 
-void dWmDemoActor_c::__initJumpParam1(const mVec3_c &startPos, const mVec3_c &targetPos,
-                                      int numFrames, float jumpSpeed, float maxYSpeed) {
-
+void dWmDemoActor_c::__initJumpParam1(
+    const mVec3_c &startPos, const mVec3_c &targetPos,
+    int numFrames, float jumpSpeed, float maxYSpeed
+) {
     // The formula is derived from s = v₀ * t + ½ * a * t².
     // In this case, we land at the same height we started, so we have
     // 0 = v₀ * t + ½ * a * t², where
@@ -78,8 +81,10 @@ void dWmDemoActor_c::__initJumpParam1(const mVec3_c &startPos, const mVec3_c &ta
     mSpeed.y = jumpSpeed;
 }
 
-void dWmDemoActor_c::__initJumpParam2(const mVec3_c &startPos, const mVec3_c &targetPos,
-                                      int numFrames, float jumpSpeed, float maxYSpeed) {
+void dWmDemoActor_c::__initJumpParam2(
+    const mVec3_c &startPos, const mVec3_c &targetPos,
+    int numFrames, float jumpSpeed, float maxYSpeed
+) {
     // The formula is derived from s = v₀ * t + ½ * a * t², where:
     // s  = targetPos.y - startPos.y
     // t  = numFrames
@@ -194,8 +199,10 @@ void dWmDemoActor_c::DrawShadow(bool param1) {
     }
 }
 
-void dWmDemoActor_c::_initDemoJumpBaseCore(const mVec3_c &pos, int delay, int frames, float jumpSpeed,
-                                           float scaleStart, float scaleTarget, const short &angY) {
+void dWmDemoActor_c::_initDemoJumpBaseCore(
+    const mVec3_c &pos, int delay, int frames, float jumpSpeed,
+    float scaleStart, float scaleTarget, const short &angY
+) {
     mScaleCurr = scaleStart;
     mScale.x = scaleStart * 1.0;
     mScale.y = scaleStart * 1.0;
@@ -207,8 +214,10 @@ void dWmDemoActor_c::_initDemoJumpBaseCore(const mVec3_c &pos, int delay, int fr
     mAngle.y = angY;
 }
 
-void dWmDemoActor_c::_initDemoJumpBase(const mVec3_c &pos, int delay, int frames, float jumpSpeed,
-                                       float scaleStart, float scaleTarget, const mVec3_c &dir) {
+void dWmDemoActor_c::_initDemoJumpBase(
+    const mVec3_c &pos, int delay, int frames, float jumpSpeed,
+    float scaleStart, float scaleTarget, const mVec3_c &dir
+) {
     short ang = cM::atan2s(dir.x, dir.z);
     _initDemoJumpBaseCore(pos, delay, frames, jumpSpeed, scaleStart, scaleTarget, ang);
 }
@@ -274,7 +283,7 @@ float dWmDemoActor_c::GetBgPosY(const mVec3_c &startPos, const mVec3_c &targetPo
     return yPos;
 }
 
-void dWmDemoActor_c::CsSPosSimple(int directionType, float yTarget) {
+void dWmDemoActor_c::CrrPosSimple(int directionType, float yTarget) {
     switch (directionType) {
         case dWmLib::DIR3D_FRONT:
         case dWmLib::DIR3D_BACK:
@@ -308,11 +317,11 @@ void dWmDemoActor_c::adjustHeightBase(const mVec3_c &startPos, const mVec3_c &ta
     if (directionType < 0) {
         directionType = dWmLib::getPointDir(startPos, targetPos);
     }
-    CsSPosSimple(directionType, GetBgPosY(startPos, targetPos, directionType));
+    CrrPosSimple(directionType, GetBgPosY(startPos, targetPos, directionType));
 }
 
-bool dWmDemoActor_c::isCutsceneCommandPlaying(const int *cmdList, int cmdCount) {
-    int currCmd = dCsSeqMng_c::ms_instance->GetCutName();
+bool dWmDemoActor_c::isDemoCurrent(const dWmDemo::Cut_e *cmdList, int cmdCount) {
+    dWmDemo::Cut_e currCmd = dCsSeqMng_c::ms_instance->GetCutName();
     bool found = false;
     for (int i = 0; i < cmdCount; i++) {
         if (cmdList[i] == currCmd) {

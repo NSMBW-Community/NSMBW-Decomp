@@ -1,10 +1,28 @@
 #pragma once
 #include <types.h>
 #include <game/mLib/m_vec.hpp>
+#include <game/mLib/m_adj_value.hpp>
+/// @file
+
+/// @unofficial
+class U32Holder {
+public:
+    U32Holder(u32 value) : mValue(value) {}
+
+    u32 mValue;
+};
+
+class dCc_ADJ_c {
+public:
+    u32 a;
+    U32Holder b;
+    U32Holder c;
+    bool d, e;
+};
 
 class dActor_c;
 
-///< @unofficial
+/// @unofficial
 enum CC_SHAPE_e {
     CC_SHAPE_BOX, ///< Rectangular collider
     CC_SHAPE_CIRCLE, ///< Circular / elliptical collider
@@ -12,7 +30,7 @@ enum CC_SHAPE_e {
     CC_SHAPE_DAIKEI_LR, ///< Trapezoid-shaped collider (top/bottom sides are parallel)
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_STATUS_FLAG_e {
     CC_STATUS_NONE = 0,
     CC_STATUS_NO_REVISION = BIT_FLAG(0), ///< Don't set the collision offset if a collision occurs
@@ -26,12 +44,12 @@ enum CC_STATUS_FLAG_e {
     CC_STATUS_9 = BIT_FLAG(9),
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_INFO_e {
     CC_NO_HIT = BIT_FLAG(1), ///< Disables all collisions with this collider
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_KIND_e {
     CC_KIND_PLAYER,
     /**
@@ -49,7 +67,7 @@ enum CC_KIND_e {
     CC_KIND_COUNT = CC_KIND_GOAL_POLE // Goal pole is special and doesn't count
 };
 
-///< @unofficial
+/// @unofficial
 enum CC_ATTACK_e {
     CC_ATTACK_NONE,
     CC_ATTACK_FIREBALL,
@@ -78,26 +96,22 @@ enum CC_ATTACK_e {
 
 class dCc_c;
 
-/// @unofficial
-struct sCcDatNew {
+struct sCcSizeF {
     mVec2_POD_c mOffset; ///< The offset of the collider.
 
     ///< @brief The size of the collider.
     ///< Note: This is the distance from the center to the edge, so half the actual size.
     mVec2_POD_c mSize;
 
-    void set(const sCcDatNew &other) {
+    void set(const sCcSizeF &other) {
         mOffset = other.mOffset;
         mSize = other.mSize;
     }
 };
 
-/**
-* @brief A structure that contains information about a collider.
-* @unofficial
-*/
+/// @brief A structure that contains information about a collider.
 struct sCcDatNewF {
-    sCcDatNew mBase; ///< Base collider data.
+    sCcSizeF mBase; ///< Base collider data.
 
     u8 mKind; ///< The type of this collider. See CC_KIND_e.
     u8 mAttack; ///< The attack type of this collider. See CC_ATTACK_e.
@@ -130,26 +144,12 @@ struct sCcDatNewF {
  *
  * It also includes logic that handles collisions
  * within a horizontally looping stage (like 2-C).
+ * @ingroup bases
  */
 class dCc_c {
 public:
-    ///< @unofficial
-    class U32Holder {
-    public:
-        U32Holder(u32 value) : mValue(value) {}
+    SET_GLOBAL_DATA(dCc_ADJ_c);
 
-        u32 mValue;
-    };
-
-    ///< @unofficial
-    struct GlobalData_t {
-        u32 a;
-        U32Holder b;
-        U32Holder c;
-        bool d, e;
-    };
-
-public:
     dCc_c(); ///< Constructs a new collider.
     virtual ~dCc_c(); ///< Destroys the collider.
 
@@ -201,7 +201,7 @@ public:
     float getCenterPosX(); ///< Gets the X position of the center of the collider.
 
     /// Gets the center of the collider as a vector.
-    inline mVec2_c getCenterVec() {
+    mVec2_c getCenterVec() {
         return mVec2_c(getCenterPosX(), getCenterPosY());
     }
 
@@ -280,12 +280,12 @@ public:
     dActor_c *mpOwner; ///< The actor this collider belongs to.
     dActor_c *mpFriendActor; ///< A second actor that this collider will not collide with.
 
-    u32 unk2; ///< [Unused (?)].
+    u32 mUnk; ///< @unused
 
     dCc_c *mpNext; ///< The next collider in the list.
     dCc_c *mpPrev; ///< The previous collider in the list.
 
-    u32 mCanBounce; ///< [used by Giant Wigglers to allow jumping].
+    u32 mCanBounce; ///< @decompnote{Used by Giant Wigglers to allow jumping.}
 
     sCcDatNewF mCcData; ///< The collision data of this collider.
 
@@ -319,7 +319,7 @@ public:
     u16 mAttSent; ///< The attack types sent by this collider in the previous collisions.
     u16 mAttReceived; ///< The attack types received by this collider in the previous collisions.
 
-    u8 mShape; ///< The shape of the collider. See @ref CC_SHAPE_e .
+    u8 mShape; ///< The shape of the collider. See CC_SHAPE_e.
 
     /**
      * @brief The non-collide mask for this collider.

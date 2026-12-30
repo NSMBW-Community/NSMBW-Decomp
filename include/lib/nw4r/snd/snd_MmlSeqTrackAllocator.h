@@ -38,8 +38,8 @@ namespace nw4r { namespace snd { namespace detail
 		}
 
 		// methods
-		ulong Create(void *buffer, ulong size);
-		void Destroy(void *buffer, ulong size);
+		u32 Create(void *buffer, u32 size);
+		void Destroy(void *buffer, u32 size);
 
 	// members
 	private:

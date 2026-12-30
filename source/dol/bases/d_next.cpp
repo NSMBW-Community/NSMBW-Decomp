@@ -60,7 +60,7 @@ void dNext_c::setOwnNextData(u8 fileIdx, u8 nextGoto) {
     }
 }
 
-bool dNext_c::isNextDifferent(u8 fileIdx, u8 nextGoto) {
+bool dNext_c::isDifferNextDataSet(u8 fileIdx, u8 nextGoto) {
     if (mNextDataSet) {
         dCdFile_c *file = dCd_c::m_instance->getFileP(fileIdx);
         sNextGotoData *data = file->getNextGotoP(nextGoto);
@@ -192,7 +192,12 @@ void dNext_c::changeScene() {
 }
 
 void dNext_c::execute() {
-    if (dScStage_c::m_isCourseOut || !mNextDataSet || !mStartSceneChange || mSceneChangeDone) {
+    if (
+        dScStage_c::m_isCourseOut ||
+        !mNextDataSet ||
+        !mStartSceneChange ||
+        mSceneChangeDone
+    ) {
         return;
     }
 

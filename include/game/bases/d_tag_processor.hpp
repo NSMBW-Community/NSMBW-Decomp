@@ -14,8 +14,8 @@ public:
 
     void preProcess(
         const wchar_t *text, wchar_t *buf,
-        unsigned long bufLen, int *writeLen,
-        long param, va_list *vargs,
+        u32 bufLen, int *writeLen,
+        s32 param, va_list *vargs,
         MsgRes_c *bmg
     );
 

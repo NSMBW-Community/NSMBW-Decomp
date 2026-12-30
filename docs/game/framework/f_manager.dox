@@ -27,7 +27,7 @@ list is dedicated to a specific operation, and contains all the bases for which 
 is scheduled for the current frame.
 
 The mainLoop() function goes through each list and carries out the associated operation
-on every base contained within, by calling the list's @ref fLiMgPTMF_c::walkPack "walkPack" method.
+on every base contained within, by calling the list's @ref fLiMgBaFu_c::lineListProc "lineListProc" method.
 The execution order is as follows:
 - @p delete
 - @p create

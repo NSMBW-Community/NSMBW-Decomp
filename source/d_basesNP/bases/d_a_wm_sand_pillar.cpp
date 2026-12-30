@@ -1,4 +1,3 @@
-#include <game/sLib/s_GlobalData.hpp>
 #include <game/bases/d_a_wm_sand_pillar.hpp>
 #include <game/bases/d_wm_lib.hpp>
 #include <game/bases/d_cs_seq_manager.hpp>
@@ -18,7 +17,7 @@ STATE_DEFINE(daWmSandPillar_c, TopWaitFromTheStart);
 ACTOR_PROFILE(WM_SANDPILLAR, daWmSandPillar_c, 0);
 
 template <>
-const daWmSandPillar_c::GlobalData_t sGlobalData_c<daWmSandPillar_c>::mData = {
+const daWmSandPillarAdjMembers_c mADJValue_c<daWmSandPillarAdjMembers_c>::m_member = {
     .mStepInitialScale = { 0.01f, 0.01f, 0.01f },
     .mStepAccel = { 0.001f, 0.003f, 0.003f },
     .mStepMaxScale = { 0.03f, 0.05f, 0.05f },
@@ -53,7 +52,7 @@ int daWmSandPillar_c::execute() {
 
     mStateMgr.executeState();
     if (csSeqMng->FUN_80915600()) {
-        processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+        demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
     }
 
     mSrtAnim.play();
@@ -82,7 +81,7 @@ int daWmSandPillar_c::draw() {
 }
 
 void daWmSandPillar_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mResFile = dResMng_c::m_instance->getRes("cobSandpillar", "g3d/model.brres");
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobSandpillar");
@@ -360,15 +359,15 @@ void daWmSandPillar_c::executeState_TopWaitFromTheStart() {
 
 void daWmSandPillar_c::finalizeState_TopWaitFromTheStart() {}
 
-void daWmSandPillar_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId != dCsSeqMng_c::CUTSCENE_CMD_NONE && !isStaff()) {
+void daWmSandPillar_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId != dWmDemo::CUTSCENE_CMD_NONE && !isStaff()) {
         mIsCutEnd = true;
     }
 }
 
 void daWmSandPillar_c::createEffect() {
     mVec3_c efPos;
-    ulong nodeId = m3d::getNodeID(mModel.getResMdl(), "ef_cobSandpillar");
+    u32 nodeId = m3d::getNodeID(mModel.getResMdl(), "ef_cobSandpillar");
     mModel.getNodeWorldMtxMultVecZero(nodeId, efPos);
 
     mEffect1.createEffect("Wm_cs_sandpillar01", 0, &efPos, nullptr, nullptr);

@@ -11,7 +11,7 @@ public:
 
     bool attach(void *resource, const char *rootDir);
     void detach();
-    void *getResource(ulong type, const char *name);
+    void *getResource(u32 type, const char *name);
 
     void setResAccessor(nw4r::lyt::ArcResourceAccessor *resAccessor) { mpResAccessor = resAccessor; }
     nw4r::lyt::ArcResourceAccessor *getResAccessor() const { return mpResAccessor; }

@@ -149,7 +149,7 @@ void dSmallScore_c::chgColor() {
     int type = mPlayerColor;
 
     while (true) {
-        if (++type >= 4) {
+        if (++type >= PLAYER_COUNT) {
             type = 0;
             break;
         }
@@ -184,7 +184,7 @@ void dSmallScore_c::setNormalOrBlueColor() {
 }
 
 void dSmallScore_c::ScissorMaskSet() {
-    d2d::ScissorMask scissorMask;
+    d2d::Multi_c::Scissor_s scissorMask;
     scissorMask.mPos.x = 0.0f;
     scissorMask.mPos.y = 0.0f;
     scissorMask.mSize.x = 0.0f;
@@ -314,7 +314,7 @@ void dSmallScore_c::DispWait() {
     chgColor();
 
     mDispWaitCounter++;
-    if (mPlayerType == 4) {
+    if (mPlayerType == PLAYER_COUNT) {
         if (mDispWaitCounter < 60) {
             return;
         }
@@ -369,8 +369,9 @@ void dSmallScore_c::PositionSet() {
 void dSmallScore_c::CreateSmallScore(const mVec3_c &pos, int popupType, int playerType) {
     mpRootPane->SetVisible(false);
 
-    if ((dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE) && popupType <= POPUP_TYPE_8000)
+    if ((dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE) && popupType <= POPUP_TYPE_8000) {
         return;
+    }
 
     mPopupType = popupType;
     mPlayerType = playerType;

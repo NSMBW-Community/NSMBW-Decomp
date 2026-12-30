@@ -160,7 +160,7 @@ namespace nw4r { namespace snd { namespace detail
 		void						*mAuxCallbackContext[AUX_BUS_NUM];		// size 0x0c, offset 0xe4
 		u8							mAuxCallbackWaitCounter[AUX_BUS_NUM];	// size 0x03, offset 0xf0
 		/* 1 byte padding */
-		ulong							mEffectProcessTick[AUX_BUS_NUM];		// size 0x0c, offset 0xf4
+		u32							mEffectProcessTick[AUX_BUS_NUM];		// size 0x0c, offset 0xf4
 		AxVoice::SrcType			mSrcType;
 	}; // size 0x104
 }}} // namespace nw4r::snd::detail

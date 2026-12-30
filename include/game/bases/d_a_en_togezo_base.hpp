@@ -1,7 +1,8 @@
 #include <game/bases/d_a_en_shell.hpp>
 #include <game/bases/d_effect.hpp>
 
-/// @brief Base class for spinys.
+/// @brief The base class for Spinys.
+/// @ingroup bases
 /// @statetable
 /// @paramtable
 class daEnTogezoBase_c : public daEnShell_c {
@@ -9,37 +10,38 @@ public:
     daEnTogezoBase_c() {}
     virtual ~daEnTogezoBase_c() {}
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
-    virtual void deleteReady();
-    virtual void block_hit_init();
-    virtual bool setEatSpitOut(dActor_c *eatingActor);
-    virtual bool hitCallback_Slip(dCc_c *self, dCc_c *other) { return false; }
-    virtual bool createIceActor();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
+    virtual void deleteReady() override;
+    virtual void block_hit_init() override;
+    virtual bool setEatSpitOut(dActor_c *eatingActor) override;
+    virtual bool hitCallback_Slip(dCc_c *self, dCc_c *other) override { return false; }
+    virtual bool createIceActor() override;
 
-    virtual void finalUpdate() { calcMdl(); }
+    virtual void finalUpdate() override { calcMdl(); }
 
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(daEnTogezoBase_c, DieFall);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(daEnTogezoBase_c, Wakeup);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(daEnTogezoBase_c, WakeupReverse);
+    STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(daEnTogezoBase_c, WakeupTurn);
     STATE_FUNC_DECLARE(daEnTogezoBase_c, Walk); ///< Walking on the ground.
     STATE_FUNC_DECLARE(daEnTogezoBase_c, Pipo); ///< Rolled up in a ball.
     STATE_FUNC_DECLARE(daEnTogezoBase_c, Change_Pipo); ///< Transforming into a ball.
     STATE_FUNC_DECLARE(daEnTogezoBase_c, Change_Togezo); ///< Transforming into a regular spiny.
     STATE_FUNC_DECLARE(daEnTogezoBase_c, Turn); ///< Turning around while walking.
-    STATE_VIRTUAL_FUNC_DECLARE(daEnTogezoBase_c, DieFall);
-    STATE_VIRTUAL_FUNC_DECLARE(daEnTogezoBase_c, Wakeup);
-    STATE_VIRTUAL_FUNC_DECLARE(daEnTogezoBase_c, WakeupReverse);
-    STATE_VIRTUAL_FUNC_DECLARE(daEnTogezoBase_c, WakeupTurn);
 
-    virtual bool setPlayerDamage(dActor_c *actor);
-    virtual bool specialFumiProc(dActor_c *actor);
-    virtual bool specialFumiProc_Yoshi(dActor_c *actor);
-    virtual bool isFumiInvalid() const { return !mIsFlipped; }
-    virtual void setAfterSleepState();
-    virtual bool turnProc();
-    virtual bool isDieShell();
+    virtual bool setPlayerDamage(dActor_c *actor) override;
+    virtual bool specialFumiProc(dActor_c *actor) override;
+    virtual bool specialFumiProc_Yoshi(dActor_c *actor) override;
+    virtual bool isFumiInvalid() const override { return !mIsFlipped; }
+    virtual void setAfterSleepState() override;
+    virtual bool turnProc() override;
+    virtual bool isDieShell() override;
+    virtual bool isBlockHitDeath() const override;
 
-    virtual void setEnemyTurn() {
+    virtual void setEnemyTurn() override {
         if (isState(StateID_Walk)) {
             changeState(StateID_Turn);
         }
@@ -59,7 +61,6 @@ public:
     void ryusaEffect();
     void pipoRolling();
     void pipoWallBound();
-    bool isBlockHitDeath() const;
     void landonEffect(float height);
 
     u8 mPad1[0x4];

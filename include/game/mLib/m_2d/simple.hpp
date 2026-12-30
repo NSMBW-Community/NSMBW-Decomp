@@ -20,7 +20,7 @@ public:
 
     Simple_c();
     virtual ~Simple_c() {}
-    virtual void draw();
+    virtual void draw() override;
     virtual void calc();
     virtual bool build(const char *lytName, m2d::ResAccIf_c *resAcc);
 

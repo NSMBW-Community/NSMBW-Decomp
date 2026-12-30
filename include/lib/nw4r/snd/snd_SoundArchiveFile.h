@@ -27,12 +27,12 @@ namespace nw4r { namespace snd { namespace detail
 		struct Header
 		{
 			ut::BinaryFileHeader	fileHeader;			// size 0x10, offset 0x00
-			ulong						symbolDataOffset;	// size 0x04, offset 0x10
-			ulong						symbolDataSize;		// size 0x04, offset 0x14
-			ulong						infoOffset;			// size 0x04, offset 0x18
-			ulong						infoSize;			// size 0x04, offset 0x1c
-			ulong						fileImageOffset;	// size 0x04, offset 0x20
-			ulong						fileImageSize;		// size 0x04, offset 0x24
+			u32						symbolDataOffset;	// size 0x04, offset 0x10
+			u32						symbolDataSize;		// size 0x04, offset 0x14
+			u32						infoOffset;			// size 0x04, offset 0x18
+			u32						infoSize;			// size 0x04, offset 0x1c
+			u32						fileImageOffset;	// size 0x04, offset 0x20
+			u32						fileImageSize;		// size 0x04, offset 0x24
 		}; // size 0x28
 
 		static const int HEADER_AREA_SIZE = ROUND_UP(sizeof(Header), 32) + 40;
@@ -44,32 +44,32 @@ namespace nw4r { namespace snd { namespace detail
 		{
 			u16	flags;		// size 0x02, offset 0x00
 			u16	bit;		// size 0x02, offset 0x02
-			ulong		leftIdx;	// size 0x04, offset 0x04
-			ulong		rightIdx;	// size 0x04, offset 0x08
-			ulong		strIdx;		// size 0x04, offset 0x0c
-			ulong		id;			// size 0x04, offset 0x10
+			u32		leftIdx;	// size 0x04, offset 0x04
+			u32		rightIdx;	// size 0x04, offset 0x08
+			u32		strIdx;		// size 0x04, offset 0x0c
+			u32		id;			// size 0x04, offset 0x10
 		}; // size 0x14
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x24a2e
 		struct StringTree
 		{
-			ulong							rootIdx;	// size 0x04, offset 0x00
+			u32							rootIdx;	// size 0x04, offset 0x00
 			Util::Table<StringTreeNode>	nodeTable;	// size 0x18, offset 0x04
 		}; // size 0x1c
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x24830
 		struct StringTable
 		{
-			Util::Table<ulong>	offsetTable;	// size 0x08, offset 0x00
+			Util::Table<u32>	offsetTable;	// size 0x08, offset 0x00
 		}; // size 0x08
 
 		struct StringChunk
 		{
-			ulong	tableOffset;		// size 0x04, offset 0x00
-			ulong	soundTreeOffset;	// size 0x04, offset 0x04
-			ulong	playerTreeOffset;	// size 0x04, offset 0x08
-			ulong	groupTreeOffset;	// size 0x04, offset 0x0c
-			ulong	bankTreeOffset;		// size 0x04, offset 0x10
+			u32	tableOffset;		// size 0x04, offset 0x00
+			u32	soundTreeOffset;	// size 0x04, offset 0x04
+			u32	playerTreeOffset;	// size 0x04, offset 0x08
+			u32	groupTreeOffset;	// size 0x04, offset 0x0c
+			u32	bankTreeOffset;		// size 0x04, offset 0x10
 		}; // size 0x14
 
 		union StringBlock
@@ -78,7 +78,7 @@ namespace nw4r { namespace snd { namespace detail
 			StringChunk	stringChunk;	// size 0x14
 		}; // size 0x14
 
-		static ulong const SIGNATURE_SYMB_BLOCK =
+		static u32 const SIGNATURE_SYMB_BLOCK =
 			NW4R_FOUR_BYTE('S', 'Y', 'M', 'B');
 
 		struct SymbolBlock
@@ -100,7 +100,7 @@ namespace nw4r { namespace snd { namespace detail
 		};
 
 		struct Sound3DParam {
-			ulong flags;
+			u32 flags;
 			u8 decayCurve;
 			u8 decayRatio;
 			u8 field_0x06;
@@ -109,33 +109,33 @@ namespace nw4r { namespace snd { namespace detail
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x25183
 		struct SeqSoundInfo
 		{
-			ulong		dataOffset;			// size 0x04, offset 0x00
-			ulong		bankId;				// size 0x04, offset 0x04
-			ulong		allocTrack;			// size 0x04, offset 0x08
+			u32		dataOffset;			// size 0x04, offset 0x00
+			u32		bankId;				// size 0x04, offset 0x04
+			u32		allocTrack;			// size 0x04, offset 0x08
 			u8		channelPriority;	// size 0x01, offset 0x0c
 			u8		releasePriorityFix;	// size 0x01, offset 0x0d
 			u8	padding[2];
-			ulong	reserved;
+			u32	reserved;
 		}; // size 0x14
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x25089
 		struct StrmSoundInfo
 		{
-			ulong		startPosition;		// size 0x04, offset 0x00
+			u32		startPosition;		// size 0x04, offset 0x00
 			u16		allocChannelCount;	// size 0x02, offset 0x04
 			u16	allocTrackFlag;		// size 0x02, offset 0x06
-			ulong	reserved;
+			u32	reserved;
 		}; // size 0x0c
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x24f62
 		struct WaveSoundInfo
 		{
 			s32		subNo;				// size 0x04, offset 0x00
-			ulong		allocTrack;			// size 0x04, offset 0x04
+			u32		allocTrack;			// size 0x04, offset 0x04
 			u8		channelPriority;	// size 0x01, offset 0x08
 			u8		releasePriorityFix;	// size 0x01, offset 0x09
 			u8	padding[2];
-			ulong	reserved;
+			u32	reserved;
 		}; // size 0x10
 
 		typedef Util::DataRef<void, SeqSoundInfo, StrmSoundInfo, WaveSoundInfo>
@@ -144,16 +144,16 @@ namespace nw4r { namespace snd { namespace detail
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2546c
 		struct SoundCommonInfo
 		{
-			ulong							stringId;		// size 0x04, offset 0x00
-			ulong							fileId;			// size 0x04, offset 0x04
-			ulong							playerId;		// size 0x04, offset 0x08
+			u32							stringId;		// size 0x04, offset 0x00
+			u32							fileId;			// size 0x04, offset 0x04
+			u32							playerId;		// size 0x04, offset 0x08
 			Util::DataRef<Sound3DParam>	param3dRef;		// size 0x08, offset 0x0c
 			u8							volume;			// size 0x01, offset 0x14
 			u8							playerPriority;	// size 0x01, offset 0x15
 			u8							soundType;		// size 0x01, offset 0x16
 			u8							remoteFilter;	// size 0x01, offset 0x17
 			SoundInfoRef				soundInfoRef;	// size 0x08, offset 0x18
-			ulong					userParam[2];	// size 0x08, offset 0x20
+			u32					userParam[2];	// size 0x08, offset 0x20
 			u8							panMode;		// size 0x01, offset 0x28
 			u8							panCurve;		// size 0x01, offset 0x29
 			u8							actorPlayerId;	// size 0x01, offset 0x2a
@@ -174,15 +174,15 @@ namespace nw4r { namespace snd { namespace detail
 			u16		waveSoundCount;		// size 0x02, offset 0x0a
 			u16		waveTrackCount;		// size 0x02, offset 0x0c
 			u16	padding;
-			ulong	reserved;
+			u32	reserved;
 		}; // size 0x14
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x24eab
 		struct BankInfo
 		{
-			ulong		stringId;	// size 0x04, offset 0x00
-			ulong		fileId;		// size 0x04, offset 0x04
-			ulong	reserved;
+			u32		stringId;	// size 0x04, offset 0x00
+			u32		fileId;		// size 0x04, offset 0x04
+			u32	reserved;
 		}; // size 0x0c
 
 		typedef Util::Table<Util::DataRef<BankInfo> > BankInfoTable;
@@ -190,12 +190,12 @@ namespace nw4r { namespace snd { namespace detail
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x24d8f
 		struct PlayerInfo
 		{
-			ulong		stringId;			// size 0x04, offset 0x00
+			u32		stringId;			// size 0x04, offset 0x00
 			u8		playableSoundCount;	// size 0x01, offset 0x04
 			u8	padding;
 			u16	padding2;
-			ulong		heapSize;			// size 0x04, offset 0x08
-			ulong	reserved;
+			u32		heapSize;			// size 0x04, offset 0x08
+			u32	reserved;
 		}; // size 0x10
 
 		typedef Util::Table<Util::DataRef<PlayerInfo> > PlayerInfoTable;
@@ -203,12 +203,12 @@ namespace nw4r { namespace snd { namespace detail
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2db6e3
 		struct GroupItemInfo
 		{
-			ulong		fileId;			// size 0x04, offset 0x00
-			ulong		offset;			// size 0x04, offset 0x04
-			ulong		size;			// size 0x04, offset 0x08
-			ulong		waveDataOffset;	// size 0x04, offset 0x0c
-			ulong		waveDataSize;	// size 0x04, offset 0x10
-			ulong	reserved;
+			u32		fileId;			// size 0x04, offset 0x00
+			u32		offset;			// size 0x04, offset 0x04
+			u32		size;			// size 0x04, offset 0x08
+			u32		waveDataOffset;	// size 0x04, offset 0x0c
+			u32		waveDataSize;	// size 0x04, offset 0x10
+			u32	reserved;
 		}; // size 0x18
 
 		typedef Util::Table<Util::DataRef<GroupItemInfo> > GroupItemInfoTable;
@@ -216,13 +216,13 @@ namespace nw4r { namespace snd { namespace detail
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x24c1b
 		struct GroupInfo
 		{
-			ulong									stringId;		// size 0x04, offset 0x00
+			u32									stringId;		// size 0x04, offset 0x00
 			s32									entryNum;		// size 0x04, offset 0x04
 			Util::DataRef<char>					extFilePathRef;	// size 0x08, offset 0x08
-			ulong									offset;			// size 0x04, offset 0x10
-			ulong									size;			// size 0x04, offset 0x14
-			ulong									waveDataOffset;	// size 0x04, offset 0x18
-			ulong									waveDataSize;	// size 0x04, offset 0x1c
+			u32									offset;			// size 0x04, offset 0x10
+			u32									size;			// size 0x04, offset 0x14
+			u32									waveDataOffset;	// size 0x04, offset 0x18
+			u32									waveDataSize;	// size 0x04, offset 0x1c
 			Util::DataRef<GroupItemInfoTable>	itemTableRef;	// size 0x08, offset 0x20
 		}; // size 0x28
 
@@ -233,8 +233,8 @@ namespace nw4r { namespace snd { namespace detail
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2dc40b
 		struct FileInfo
 		{
-			ulong							fileSize;			// size 0x04, offset 0x00
-			ulong							waveDataFileSize;	// size 0x04, offset 0x04
+			u32							fileSize;			// size 0x04, offset 0x00
+			u32							waveDataFileSize;	// size 0x04, offset 0x04
 			s32							entryNum;			// size 0x04, offset 0x08
 			Util::DataRef<char>			extFilePathRef;		// size 0x08, offset 0x0c
 			Util::DataRef<FilePosTable>	filePosTableRef;	// size 0x08, offset 0x14
@@ -253,7 +253,7 @@ namespace nw4r { namespace snd { namespace detail
 			Util::DataRef<SoundArchivePlayerInfo>	soundArchivePlayerInfoRef;	// size 0x08, offset 0x28
 		}; // size 0x30
 
-		static ulong const SIGNATURE_INFO_BLOCK =
+		static u32 const SIGNATURE_INFO_BLOCK =
 			NW4R_FOUR_BYTE('I', 'N', 'F', 'O');
 
 		// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2da76d
@@ -265,7 +265,7 @@ namespace nw4r { namespace snd { namespace detail
 
 		/* SoundArchiveFile */
 
-		static ulong const SIGNATURE_FILE =
+		static u32 const SIGNATURE_FILE =
 			NW4R_FOUR_BYTE('R', 'S', 'A', 'R');
 		static int const FILE_VERSION = NW4R_FILE_VERSION(1, 4);
 	}; // "namespace" SoundArchiveFile
@@ -290,22 +290,22 @@ namespace nw4r { namespace snd { namespace detail
 		void Init(void const *soundArchiveData);
 
 		u16 GetVersion() const { return mHeader.fileHeader.version; }
-		ulong GetLabelStringChunkOffset() const
+		u32 GetLabelStringChunkOffset() const
 		{
 			return mHeader.symbolDataOffset;
 		}
-		ulong GetLabelStringChunkSize() const { return mHeader.symbolDataSize; }
-		ulong GetInfoChunkOffset() const { return mHeader.infoOffset; }
-		ulong GetInfoChunkSize() const { return mHeader.infoSize; }
+		u32 GetLabelStringChunkSize() const { return mHeader.symbolDataSize; }
+		u32 GetInfoChunkOffset() const { return mHeader.infoOffset; }
+		u32 GetInfoChunkSize() const { return mHeader.infoSize; }
 
-		char const *GetString(ulong id) const;
-		SoundArchive::SoundType GetSoundType(ulong soundId) const;
-		ulong GetSoundStringId(ulong id) const;
-		ulong GetBankCount() const;
-		ulong GetPlayerCount() const;
-		ulong GetGroupCount() const;
-		ulong GetFileCount() const;
-		void const *GetPtrConst(void const *base, ulong offset) const
+		char const *GetString(u32 id) const;
+		SoundArchive::SoundType GetSoundType(u32 soundId) const;
+		u32 GetSoundStringId(u32 id) const;
+		u32 GetBankCount() const;
+		u32 GetPlayerCount() const;
+		u32 GetGroupCount() const;
+		u32 GetFileCount() const;
+		void const *GetPtrConst(void const *base, u32 offset) const
 		{
 			if (offset == 0)
 				return nullptr;
@@ -313,47 +313,47 @@ namespace nw4r { namespace snd { namespace detail
 			return ut::AddOffsetToPtr(base, offset);
 		}
 
-		void SetStringChunk(void const *stringChunk, ulong stringChunkSize);
-		void SetInfoChunk(void const *infoChunk, ulong infoChunkSize);
+		void SetStringChunk(void const *stringChunk, u32 stringChunkSize);
+		void SetInfoChunk(void const *infoChunk, u32 infoChunkSize);
 
-		bool ReadSeqSoundInfo(ulong soundId,
+		bool ReadSeqSoundInfo(u32 soundId,
 		                      SoundArchive::SeqSoundInfo *info) const;
-		bool ReadStrmSoundInfo(ulong soundId,
+		bool ReadStrmSoundInfo(u32 soundId,
 		                       SoundArchive::StrmSoundInfo *info) const;
-		bool ReadWaveSoundInfo(ulong soundId,
+		bool ReadWaveSoundInfo(u32 soundId,
 		                       SoundArchive::WaveSoundInfo *info) const;
 		bool ReadSoundArchivePlayerInfo(
 			SoundArchive::SoundArchivePlayerInfo *info) const;
-		bool ReadSoundInfo(ulong soundId, SoundArchive::SoundInfo *info) const;
+		bool ReadSoundInfo(u32 soundId, SoundArchive::SoundInfo *info) const;
 
-		bool ReadBankInfo(ulong bankId, SoundArchive::BankInfo *info) const;
+		bool ReadBankInfo(u32 bankId, SoundArchive::BankInfo *info) const;
 
-		bool ReadPlayerInfo(ulong playerId, SoundArchive::PlayerInfo *info) const;
-		bool ReadSound3DParam(ulong soundId, nw4r::snd::SoundArchive::Sound3DParam* info) const;
+		bool ReadPlayerInfo(u32 playerId, SoundArchive::PlayerInfo *info) const;
+		bool ReadSound3DParam(u32 soundId, nw4r::snd::SoundArchive::Sound3DParam* info) const;
 
-		bool ReadGroupItemInfo(ulong groupId, ulong index,
+		bool ReadGroupItemInfo(u32 groupId, u32 index,
 		                       SoundArchive::GroupItemInfo *info) const;
-		bool ReadGroupInfo(ulong groupId, SoundArchive::GroupInfo *info) const;
+		bool ReadGroupInfo(u32 groupId, SoundArchive::GroupInfo *info) const;
 
-		bool ReadFileInfo(ulong fileId, SoundArchive::FileInfo *info) const;
-		bool ReadFilePos(ulong fileId, ulong index,
+		bool ReadFileInfo(u32 fileId, SoundArchive::FileInfo *info) const;
+		bool ReadFilePos(u32 fileId, u32 index,
 		                 SoundArchive::FilePos *filePos) const;
 
-		ulong ConvertLabelStringToId(SoundArchiveFile::StringTree const *tree,
+		u32 ConvertLabelStringToId(SoundArchiveFile::StringTree const *tree,
 		                           char const *str) const;
-		const char* GetSoundLabelString(ulong id) const;
-		ulong GetSoundUserParam(ulong id) const;
+		const char* GetSoundLabelString(u32 id) const;
+		u32 GetSoundUserParam(u32 id) const;
 
-		ulong ConvertLabelStringToSoundId(const char* pLabel) const {
+		u32 ConvertLabelStringToSoundId(const char* pLabel) const {
 			return ConvertLabelStringToId(mStringTreeSound, pLabel);
 		}
-		ulong ConvertLabelStringToPlayerId(const char* pLabel) const {
+		u32 ConvertLabelStringToPlayerId(const char* pLabel) const {
 			return ConvertLabelStringToId(mStringTreePlayer, pLabel);
 		}
-		ulong ConvertLabelStringToGroupId(const char* pLabel) const {
+		u32 ConvertLabelStringToGroupId(const char* pLabel) const {
 			return ConvertLabelStringToId(mStringTreeGroup, pLabel);
 		}
-		ulong ConvertLabelStringToBankId(const char* pLabel) const {
+		u32 ConvertLabelStringToBankId(const char* pLabel) const {
 			return ConvertLabelStringToId(mStringTreeBank, pLabel);
 		}
 
@@ -361,23 +361,23 @@ namespace nw4r { namespace snd { namespace detail
 		static bool IsValidFileHeader(void const *soundArchiveData);
 
 		SoundArchiveFile::SeqSoundInfo const *impl_GetSeqSoundInfo(
-			ulong soundId) const;
+			u32 soundId) const;
 		SoundArchiveFile::StrmSoundInfo const *impl_GetStrmSoundInfo(
-			ulong soundId) const;
+			u32 soundId) const;
 		SoundArchiveFile::WaveSoundInfo const *impl_GetWaveSoundInfo(
-			ulong soundId) const;
+			u32 soundId) const;
 		SoundArchiveFile::SoundCommonInfo const *impl_GetSoundInfo(
-			ulong soundId) const;
+			u32 soundId) const;
 
 		bool impl_GetSoundInfoOffset(
-			ulong soundId, SoundArchiveFile::SoundInfoRef *soundInfoRef) const;
+			u32 soundId, SoundArchiveFile::SoundInfoRef *soundInfoRef) const;
 
-		SoundArchiveFile::BankInfo const *impl_GetBankInfo(ulong bankId) const;
+		SoundArchiveFile::BankInfo const *impl_GetBankInfo(u32 bankId) const;
 
 		SoundArchiveFile::PlayerInfo const *impl_GetPlayerInfo(
-			ulong playerId) const;
+			u32 playerId) const;
 
-		SoundArchiveFile::GroupInfo const *impl_GetGroupInfo(ulong groupId) const;
+		SoundArchiveFile::GroupInfo const *impl_GetGroupInfo(u32 groupId) const;
 
 	// static members
 	public:

@@ -11,7 +11,7 @@ public:
     static void SetIceBallEffect(mVec3_c *);
     static void calcGroupForWm();
     static void calcGroup();
-    static void SetVsHitEffect(mVec3_c *); ///< @unofficial
+    static void SetSyncroHipDieEffect(mVec3_c *);
 
     static bool m_firstCalc;
 };

@@ -3,7 +3,6 @@
 #include <game/bases/d_w_camera.hpp>
 #include <game/bases/d_wm_lib.hpp>
 #include <game/bases/d_a_wm_cloud.hpp>
-#include <game/sLib/s_GlobalData.hpp>
 
 const char *daWmCloud_c::sGroupNodeNames[] = {
     "group01",
@@ -30,13 +29,13 @@ const char *daWmCloud_c::sGroupNodeNames[] = {
 };
 
 void DUMMY_UNUSED() {
-    static const float UNUSED[] = { 200.0f, 0.0f };
+    static const float scUnused[] = { 200.0f, 0.0f };
 }
 
 template <>
-const daWmCloud_c::GlobalData_t sGlobalData_c<daWmCloud_c>::mData = {
-    0.0f,
-    {
+const daWmCloudAdjMembers_c mADJValue_c<daWmCloudAdjMembers_c>::m_member = {
+    .mUnk = 0.0f,
+    .mGroupNodeRadii = {
         300.0f,
         300.0f,
         500.0f,
@@ -56,9 +55,9 @@ const daWmCloud_c::GlobalData_t sGlobalData_c<daWmCloud_c>::mData = {
         100.0f,
         100.0f,
         100.0f,
-        100.0f
+        100.0f,
     },
-    { 8, 0 }
+    .mBgmSyncParam = { 8, 0 }
 };
 
 ACTOR_PROFILE(WM_CLOUD, daWmCloud_c, 0);
@@ -98,7 +97,7 @@ int daWmCloud_c::execute() {
 
     dCsSeqMng_c *csSeqMng = dCsSeqMng_c::ms_instance;
     if (csSeqMng->FUN_80915600()) {
-        processCutsceneCommand(csSeqMng->GetCutName(), csSeqMng->m_164);
+        demoExecute(csSeqMng->GetCutName(), csSeqMng->m_164);
     } else {
         (this->*Proc_tbl[mCurrProc])();
     }
@@ -120,24 +119,24 @@ int daWmCloud_c::doDelete() {
 }
 
 void daWmCloud_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mResFile = dResMng_c::m_instance->getRes("CS_W7", "g3d/model.brres");
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("CS_W7_Cloud");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);
 
-    static const char *resAnmNames[ANIM_COUNT] = {
+    static const char *scResAnmNames[ANIM_COUNT] = {
         "CS_W7_Cloud"
     };
 
-    static const m3d::playMode_e playModes[ANIM_COUNT] = {
+    static const m3d::playMode_e scPlayModes[ANIM_COUNT] = {
         m3d::FORWARD_LOOP
     };
 
     for (int i = 0; i < ANIM_COUNT; i++) {
-        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(resAnmNames[i]);
+        nw4r::g3d::ResAnmChr resAnmChr = mResFile.GetResAnmChr(scResAnmNames[i]);
         mChrAnim[i].create(resMdl, resAnmChr, &mAllocator, nullptr);
-        mChrAnim[i].mPlayMode = playModes[i];
+        mChrAnim[i].mPlayMode = scPlayModes[i];
         mChrAnim[i].setRate(0.0f);
         mChrAnim[i].setFrame(0.0f);
         mModel.setAnm(mChrAnim[i]);
@@ -173,8 +172,8 @@ void daWmCloud_c::init_exec() {
 
 void daWmCloud_c::mode_exec() {}
 
-void daWmCloud_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
-    if (cutsceneCommandId != dCsSeqMng_c::CUTSCENE_CMD_NONE && !isStaff()) {
+void daWmCloud_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
+    if (cutsceneCommandId != dWmDemo::CUTSCENE_CMD_NONE && !isStaff()) {
         mIsCutEnd = true;
     }
 }

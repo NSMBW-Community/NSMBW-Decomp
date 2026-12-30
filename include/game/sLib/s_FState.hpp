@@ -5,7 +5,7 @@
 /// @brief A state holder for a given class.
 /// @tparam T The class that this state belongs to.
 /// @ingroup state
-template<class T>
+template <class T>
 class sFState_c : public sStateIf_c {
 public:
     sFState_c(T &owner) : mpOwner(owner), mpID(nullptr) {}
@@ -17,7 +17,7 @@ public:
     };
 
     /// @brief Performs a state action.
-    /// @details [Gets inlined, needed for function order to match].
+    /// @decompnote{Gets inlined, needed for function order to match.}
     /// @param action The action to perform.
     void performAction(STATE_ACTION_e action) {
         if (action == FINALIZE) {
@@ -29,9 +29,9 @@ public:
         }
     }
 
-    virtual void initialize() { performAction(INITIALIZE); }
-    virtual void execute() { performAction(EXECUTE); }
-    virtual void finalize() { performAction(FINALIZE); }
+    virtual void initialize() override { performAction(INITIALIZE); }
+    virtual void execute() override { performAction(EXECUTE); }
+    virtual void finalize() override { performAction(FINALIZE); }
 
     void setID(const sFStateID_c<T> *id) { mpID = id; }
 

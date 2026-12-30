@@ -1,9 +1,6 @@
 #pragma once
 #include <types.h>
 
-/// @brief The signature of the function used to print formatted output.
-typedef int (*vprintfFunc)(const char *format, va_list *args);
-
 /**
  * @brief A collection of motion and interpolation utilities.
  * @details Provides utilities for timer management, proportional smoothing and fixed step movement
@@ -78,7 +75,7 @@ template <typename T>
 BOOL chaseT(T *value, T target, T step);
 BOOL chase(s16 *value, s16 target, s16 step); ///< @copydoc sLib::chaseT
 BOOL chase(int *value, int target, int step); ///< @copydoc sLib::chaseT
-BOOL chase(long *value, long target, long step); ///< @copydoc sLib::chaseT
+BOOL chase(s32 *value, s32 target, s32 step); ///< @copydoc sLib::chaseT
 BOOL chase(float *value, float target, float step); ///< @copydoc sLib::chaseT
 
 /** @brief Moves @p value towards @p target by a fixed @p step amount.
@@ -104,7 +101,5 @@ BOOL chaseAngle(s16 *value, s16 target, s16 step);
  * @return @p TRUE if the value reached the target, @p FALSE otherwise.
  */
 BOOL chaseAngleByRotDir(s16 *value, s16 target, s16 step);
-
-extern vprintfFunc p_VPrintfFuncPtr; ///< Pointer to std::printf. @unofficial
 
 } // namespace sLib

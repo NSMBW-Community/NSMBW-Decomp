@@ -23,7 +23,7 @@ namespace nw4r { namespace snd
 
 		// virtual function ordering
 		// vtable SoundMemoryAllocatable
-		virtual void *Alloc(ulong size) = 0;
+		virtual void *Alloc(u32 size) = 0;
 
 	// members
 	private:
