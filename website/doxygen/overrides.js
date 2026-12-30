@@ -297,6 +297,14 @@ memberRows.forEach(memItem => {
     const isInherited = memItem.closest('.inherit') != null;
 
     if (skipInheritedParams && isInherited) {
+
+        // Remove memitem + memdesc
+        const next = memItem.nextElementSibling;
+        memItem.remove();
+        if (next && next.className.startsWith('memdesc')) {
+            next.remove();
+        }
+
         return;
     }
 
@@ -420,6 +428,20 @@ if (paramTablePlaceholder != null && paramEntries.some(e => !e.empty)) {
 } else if (paramTablePlaceholder) {
     paramTablePlaceholder.innerHTML = '<em>No parameter fields available.</em>';
 }
+
+// Remove detailed documentation of the parameters
+document.querySelectorAll('.memitem').forEach(memitem => {
+    const memname = memitem.querySelector('td.memname');
+    if (!memname?.textContent.trimEnd().endsWith('ACTOR_PARAM_CONFIG')) {
+        return;
+    }
+
+    const h2 = memitem.previousElementSibling;
+    const anchor = h2.previousElementSibling;
+    memitem.remove();
+    h2.remove();
+    anchor.remove();
+});
 
 //////////////////////////////
 // Generate TOC Dynamically //

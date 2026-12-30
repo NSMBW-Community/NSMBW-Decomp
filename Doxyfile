@@ -93,6 +93,26 @@ ALIASES                += paramtablenoinherit="<div id=\"param-table-noinherit\"
 
 MARKDOWN_ID_STYLE      = GITHUB
 
+# Determines how tag-less (anonymous) structs and unions used as members are
+# named in the documentation and the XML output. This concerns anonymous
+# compounds contained in classes, namespaces or at file scope; the container
+# scope is used as a prefix. <ul> <li> marker: the anonymous type is referred to
+# via its anonymous-scope marker and the member name, e.g.
+# Struct::[struct].member or Struct::[union].member. This is the default as used
+# since release 1.18.</li> <li> flat: the anonymous type is referred to via its
+# flattened scope and the member name, e.g. Struct.member. This matches the
+# naming used before release 1.18 and is friendlier for consumers of the XML
+# output (e.g. documentation generators) that cannot handle type names starting
+# with a '[' character.</li> </ul> Anonymous enums are not affected: they always
+# keep the anchor-style naming used for enum members.
+# Possible values are: marker reference the anonymous type by its anonymous-
+# scope marker and the member name, e.g. Struct::[struct].member and flat
+# reference the anonymous type by its flattened scope and the member name, e.g.
+# Struct.member; avoids names starting with a '[' character.
+# The default value is: marker.
+
+TAGLESS_NAMESTYLE      = flat
+
 # The NUM_PROC_THREADS specifies the number of threads Doxygen is allowed to use
 # during processing. When set to 0 Doxygen will based this on the number of
 # cores available in the system. You can set it explicitly to a value larger
@@ -200,6 +220,14 @@ INPUT_FILE_ENCODING    = sjis_constants.h=SHIFT_JIS
 # The default value is: NO.
 
 RECURSIVE              = YES
+
+# The EXCLUDE_SYMBOLS tag can be used to specify one or more symbol names
+# (namespaces, classes, functions, etc.) that should be excluded from the
+# output. The symbol name can be a fully qualified name, a word, or if the
+# wildcard * is used, a substring. Examples: ANamespace, AClass,
+# ANamespace::AClass, ANamespace::*Test
+
+EXCLUDE_SYMBOLS        = int, float, Method, Method1, Method2, initializeState_*, executeState_*, finalizeState_*
 
 # The IMAGE_PATH tag can be used to specify one or more files or directories
 # that contain images that are to be included in the documentation (see the
@@ -447,6 +475,7 @@ MACRO_EXPANSION        = YES
 # recursively expanded use the := operator instead of the = operator.
 # This tag requires that the tag ENABLE_PREPROCESSING is set to YES.
 
+PREDEFINED             += "STATE_VIRTUAL_FUNC_DECLARE_OVERRIDE(class,name)=static sFStateVirtualID_c<class> StateID_##name"
 PREDEFINED             += "STATE_VIRTUAL_FUNC_DECLARE(class,name)=static sFStateVirtualID_c<class> StateID_##name"
 PREDEFINED             += "STATE_FUNC_DECLARE(class, name)=static sFStateID_c<class> StateID_##name"
 PREDEFINED             += "SET_GLOBAL_DATA(type)="
