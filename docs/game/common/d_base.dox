@@ -26,7 +26,7 @@ with the profile name.
 The preExecute() function gets the kind string every frame and discards the result immediately.
 
 ### Random Seed
-The global variable #g_basesRandomSeed stores the current random seed. Every base updates it every
+The global variable @ref g_basesRandomSeed stores the current random seed. Every base updates it every
 frame when its preDraw() method is called, but no other code accesses it.
 
 ### Callbacks

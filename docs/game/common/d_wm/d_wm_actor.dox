@@ -16,7 +16,7 @@ be provided.
 The following operation changes have been made:
 - The execute operation is not performed if the game @ref dGameCom::isGameStop "is stopped" for
 @ref dGameCom::GAME_STOP_e::GAME_STOP_ANY "any reason".
-- The draw operation is not performed if the actor is outside the camera view. See [here](#bounding-sphere)
+- The draw operation is not performed if the actor is outside the camera view. See @ref bounding-sphere "below"
 for details.
 - The execute and draw operations are also skipped if the World Select Menu is open.
 - This is done to ensure the blurring effect behind the menu works as intended: the game captures a screenshot of

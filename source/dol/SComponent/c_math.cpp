@@ -5,7 +5,7 @@
 #include <game/SComponent/c_random.hpp>
 /// @file
 
-static cRandom_c s_rnd = cRandom_c(100); ///< [Used for tile randomization, eye animations and a few more things].
+static cRandom_c s_rnd = cRandom_c(100); ///< @decompnote{Used for tile randomization, eye animations and a few more things.}
 static cRandom_c s_rnd2 = cRandom_c(101); ///< @unused
 
 // Pre-calculated arctangent table for angles 0-45°

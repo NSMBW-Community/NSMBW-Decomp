@@ -1,5 +1,5 @@
 /*!
-@defgroup sframework Framework
+@defgroup sframework SFramework
 @ingroup game
 @brief Manages processes across the game, forming the core of the game engine.
 @details
@@ -30,8 +30,8 @@ complex behaviour relatively easily whilst avoiding duplicate code.
 reimplementations.}
 
 The lifecycle of a base consists of multiple operations, whose behaviour can be overridden at any
-point in the class hierarchy. Each operation has an @xlink{./classfManager__c.html#implementation,
-associated linked list}, containing all bases for which said operation is scheduled for the current
+point in the class hierarchy. Each operation has an @ref fManager_c-implementation "associated linked list",
+containing all bases for which said operation is scheduled for the current
 frame.
 
 fBase_c defines four core operations:

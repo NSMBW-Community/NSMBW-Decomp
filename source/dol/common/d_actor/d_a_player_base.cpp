@@ -929,12 +929,12 @@ void daPlBase_c::HipAction_StandNormal() {
                 setHipAttack_StandNormalEnd();
             } else {
                 setHipBlockBreak();
-                if (!wasStaffCreditGroundHipAttack) {
+                if (!mWasStaffCreditGroundHipAttack) {
                     if (isNowBgCross(BGC_COIN_BLOCK_HIT)) {
                         mSubstateTimer = 15;
                     }
                     if (dScStage_c::m_isStaffCredit && isNowBgCross(BGC_FOOT) && !isNowBgCross(BGC_LIFT)) {
-                        wasStaffCreditGroundHipAttack = 1;
+                        mWasStaffCreditGroundHipAttack = 1;
                     }
                 }
                 if (mSubstateTimer == 0) {
@@ -1004,7 +1004,7 @@ void daPlBase_c::finalizeState_HipAttack() {
     offStatus(STATUS_HIP_ATTACK);
     offStatus(STATUS_7F);
     offStatus(STATUS_7A);
-    wasStaffCreditGroundHipAttack = 0;
+    mWasStaffCreditGroundHipAttack = 0;
 }
 
 void daPlBase_c::executeState_HipAttack() {

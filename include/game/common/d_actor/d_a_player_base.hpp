@@ -1149,7 +1149,7 @@ public:
     int mGoalDemoIndex; ///< Indicates where the player is in the order of players which have touched the goal pole, 0 being the first.
     int mGoalTouchOrder;
     float mGoalPoleEndY;
-    int mTimer_a8; ///< [Seems unused - set to 0 when leaving a rolling hill].
+    int mTimer_a8; ///< @decompnote{Seems unused - set to 0 when leaving a rolling hill.}
     mVec3_c mGoalJumpTarget;
     int mGoalJumpFrameCount;
 
@@ -1170,7 +1170,7 @@ public:
     int mTurnGroundType;
     u8 mTurnEffectFade;
     mEf::levelEffect_c mHitAttackDropEffect; ///< The wind effect when doing a ground pound.
-    int wasStaffCreditGroundHipAttack; ///< Whether the floor was ground pounded during the staff credits. [Used to allow for the coin block ground pounding].
+    int mWasStaffCreditGroundHipAttack; ///< Whether the floor was ground pounded during the staff credits. @decompnote{Used to allow for the coin block ground pounding.}
     mVec3_c mJumpDaiOffset; ///< The difference vector between this player and the player being jumped on.
     float mJumpDaiSpeedF; ///< The forward speed before doing a big jump.
     /// Timer for disabling another big jump after being unable to do a big jump

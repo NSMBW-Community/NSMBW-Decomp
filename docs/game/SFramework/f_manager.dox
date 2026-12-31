@@ -5,7 +5,7 @@
 fManager_c manages the execution of base operations (called "processes" by Nintendo) both at a local
 and a global scale. It also offers a small base search API.
 
-## Global Base Searching
+## Global Base Searching ## {#fManager_c-global-base-searching}
 Bases can be searched globally based on various criteria:
 - Use searchBaseByID() to find a base by its @ref fBase_c::mUniqueID "unique identifier".
 - Use searchBaseByProfName() to find bases using a certain @ref fProf::PROFILE_NAME_e
@@ -15,12 +15,10 @@ Bases can be searched globally based on various criteria:
 - The last two functions allow specifying a base to start the search from, in order to narrow
 down its scope.
 
-For iterating the base tree manually, please refer to @xlink{./classfBase__c.html#iterating-bases,
-fBase_c}.
+For iterating the base tree manually, please refer to @ref fBase_c-iterating-bases "fBase_c".
 
 ## Operation Management
-<i>For further details regarding operations, see @xlink{./classfBase__c.html#base-lifecycle,
-fBase_c}.</i>
+<i>For further details regarding operations, see @ref fBase_c-base-lifecycle "fBase_c".</i>
 
 At a global scale, fManager_c handles operation execution through multiple linked lists. Each
 list is dedicated to a specific operation, and contains all the bases for which the operation
@@ -38,7 +36,7 @@ The execution order is as follows:
 Finally, an operation can be disabled globally by setting the #m_StopProcInf flag. Disabling all
 operations effectively halts the game, which can be useful for debugging.
 
-## Implementation
+## Implementation {#fManager_c-implementation}
 Every instance of fManager_c is embedded inside a base, also known as its owner. The class
 contains various list/tree nodes that link the owner base to the respective list/trees:
 - #mConnectNode connects the base to the @ref m_connectManage "connect tree", which allows it to

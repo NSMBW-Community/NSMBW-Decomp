@@ -539,3 +539,8 @@ div.toc li {
 .sm-dox ul a {
     line-height: 36px !important;
 }
+
+/* Remove bold font from image captions */
+.caption {
+    font-weight: inherit;
+}

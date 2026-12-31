@@ -28,7 +28,7 @@ include:
 - Loading additional resources (such as @ref dRes_c "archives", @ref LytBase_c "layouts" or effects) not
 linked to a specific base (e.g. the worldmap model in the @ref dScWMap_c "worldmap scene"). Checks must be
 added to ensure these resources have finished loading before initialization ends.
-- Loading additional sound objects (see [below](#audio-initialization)).
+- Loading additional sound objects (see @ref audio-initialization "below").
 - Creating specific bases necessary for the scene's functionality (e.g. the game interface for the scene).
 @note The LASTACTOR base is created automatically.
 - Setting the scene's paint function, which must always be the final step in initialization.

@@ -21,9 +21,8 @@ void *__register_global_object(void *pObj, dtorPtr pDtor, objectRef *pLastRef) {
     return pObj;
 }
 
-
 /// @brief Destroys all constructed global objects.
-/// @details [Since the game's main loop never exits, this is unused].
+/// @unused{Since the game's main loop never exits, this is unused.}
 void __destroy_global_chain() {
     objectRef *pRef;
     while ((pRef = __global_destructor_chain) != nullptr) {

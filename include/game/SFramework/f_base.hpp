@@ -106,8 +106,8 @@ protected:
 
     fManager_c mMng; ///< The base's process manager.
 
-    fArcLoad_c *mpArcList; ///< See [Unused Content](#unused-content). @unused
-    fLiMgBa_c mBaseLinks; ///< See [Unused Content](#unused-content). @unused
+    fArcLoad_c *mpArcList; ///< See @ref fBase_c-unused-content. @unused
+    fLiMgBa_c mBaseLinks; ///< See @ref fBase_c-unused-content. @unused
 
     EGG::FrmHeap *mpHeap; ///< The base's dedicated heap. @unused
 
@@ -289,8 +289,8 @@ private:
     static fBase_c *fBase_make(ProfileName profName, fTrNdBa_c *connectParent, u32 param, u8 groupType);
 
 protected:
-    static int (*sLoadAsyncCallback)(fBase_c *); ///< See [Unused Content](#unused-content). @unused
-    static void (*sUnloadCallback)(fBase_c *); ///< See [Unused Content](#unused-content). @unused
+    static int (*sLoadAsyncCallback)(fBase_c *); ///< See @ref fBase_c-unused-content. @unused
+    static void (*sUnloadCallback)(fBase_c *); ///< See @ref fBase_c-unused-content. @unused
 
 private:
     static fBaseID_e m_rootUniqueID; ///< Unique ID counter for base construction. See #mUniqueID.

@@ -11,7 +11,7 @@ field is equivalent to nybbles 5 to 12 of Reggie' sprite data. Classes that don'
 profile should avoid using this value to determine their behaviour.
 - #mProfName, an identifier for the base's profile.
 - #mGroupType, which specifies the base's group type (see
-[Inheritance and Group Types](#inheritance-and-group-types) for more details).
+@ref inheritance-and-group-types for more details).
 - The class embeds @ref mMng "an instance of fManager_c", which manages most of the base's lifecycle.
 - The remaining fields are also related to the base's lifecycle or are entirely unused.
 
@@ -29,14 +29,14 @@ Bases can be deleted by calling deleteRequest() on them. A base will be informed
 deletion when its deleteReady() method is called. Please note that deleting a base will delete all
 its children as well.
 
-## Iterating Bases
+## Iterating Bases {#fBase_c-iterating-bases}
 A small iteration API is provided:
 - Use getConnectParent() to get a base's parent.
 - Use getConnectChild() to get a base's first child.
 - Use getConnectBrNext() to get a base's next sibling.
 
 For conducting searches across the entire base tree, please refer to
-@xlink{./classfManager__c.html#global-base-searching, fManager_c}.
+@ref fManager_c-global-base-searching "fManager_c".
 
 ## Inheritance and Group Types
 The #mGroupType field offers basic type information about a base:
@@ -46,13 +46,13 @@ The #mGroupType field offers basic type information about a base:
 
 No base inherits fBase_c directly.
 
-## Base Lifecycle
+## Base Lifecycle {#fBase_c-base-lifecycle}
 The lifecycle of a base consists of multiple operations, whose behaviour can be overridden by any of the
-subclasses. Each operation has an @xlink{./classfManager__c.html#implementation, associated linked list},
+subclasses. Each operation has an @ref fManager_c-implementation "associated linked list",
 containing all bases for which said operation is scheduled for the current frame. fBase_c (and
 fManager_c) manage operation scheduling internally, therefore developer interaction is not required.
 
-### Operation Flow
+### Operation Flow {#fBase_c-operation-flow}
 Every operation is composed by three steps: @p pre , @p do and @p post (each with their own methods).
 While the @p do method is generally reserved for profile-specific behaviour, the @p pre and @p post
 methods are commonly used to supply shared behaviour in base classes.
@@ -91,7 +91,7 @@ links to other bases. This operation will not proceed until all the base's child
 aforementioned four; bases should not override it. See connectProc() for more information on the tasks
 carried out in this operation.
 
-## Unused Content
+## Unused Content {#fBase_c-unused-content}
 - #sLoadAsyncCallback and #sUnloadCallback are presumably related to the scrapped relocatable
 profile system (more details here). These callbacks are set to empty placeholder functions (which belong
 to dBase_c) by dBase_c::initLoader. Judging by their names, they were supposed to be called after a
