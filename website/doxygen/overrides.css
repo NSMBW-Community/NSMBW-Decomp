@@ -113,10 +113,12 @@ div.memtemplate {
     display: none;
 }
 
-/* Remove padding above paragraphs */
+/* Remove padding above paragraphs and fix line not drawing */
 h2.groupheader {
     margin-top: 0px !important;
     margin-bottom: var(--spacing-medium) !important;
+    border-bottom: 1px var(--separator-color) solid;
+    box-shadow: none;
 }
 
 /* Remove "Definition at line XXX" */
@@ -142,6 +144,10 @@ html.dark-mode .folder-icon {
 /* Fix padding on inherit dropdowns */
 table.memberdecls .inherit_header td {
     padding: var(--spacing-medium) 0px 0px var(--spacing-medium);
+}
+
+.dyn-inherit:has(.arrowhead.opened) {
+    padding-bottom: var(--spacing-medium);
 }
 
 /* Remove padding at the start of lists */
@@ -543,4 +549,10 @@ div.toc li {
 /* Remove bold font from image captions */
 .caption {
     font-weight: inherit;
+}
+
+/* Fix hidden table rows from messing up border rendering */
+tr.inherit {
+    visibility: collapse;
+    display: table-row;
 }

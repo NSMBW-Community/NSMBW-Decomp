@@ -642,3 +642,38 @@ document.querySelectorAll('.dynheader').forEach(header => {
         arrow.classList.add('opened');
     });
 });
+
+////////////////////////////////////////////////////////////
+// Fix hidden table rows from messing up border rendering //
+////////////////////////////////////////////////////////////
+
+// Replaces original function in dynsection.js
+dynsection.toggleInherit = function(id) {
+    const rows = document.querySelectorAll('tr.inherit.' + id);
+    const header = document.querySelector('tr.inherit_header.' + id);
+    const isOpen = header.querySelector('.arrowhead.opened');
+
+    if (isOpen) {
+        rows.forEach(row => {
+            row.style.display = 'table-row';
+            row.style.visibility = 'collapse';
+            row.classList.add('hidden');
+        });
+
+        header.querySelectorAll('.arrowhead').forEach(el => {
+            el.classList.add('closed');
+            el.classList.remove('opened');
+        });
+    } else {
+        rows.forEach(row => {
+            row.style.display = 'table-row';
+            row.style.visibility = 'visible';
+            row.classList.remove('hidden');
+        });
+
+        header.querySelectorAll('.arrowhead').forEach(el => {
+            el.classList.remove('closed');
+            el.classList.add('opened');
+        });
+    }
+};
