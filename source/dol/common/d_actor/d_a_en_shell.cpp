@@ -49,7 +49,7 @@ daEnShell_c::~daEnShell_c() {
 void daEnShell_c::createShell(const char *arcName, const char *resPath, const char *modelName, const char *anmTexName, float animFrame) {
     mAllocator.createFrmHeap();
 
-    mResFile = dResMng_c::m_instance->getRes(arcName, resPath);
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes(arcName, resPath));
     nw4r::g3d::ResMdl mdl = mResFile.GetResMdl(modelName);
     mModel.create(mdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC | nw4r::g3d::ScnMdl::ANM_TEXPAT);
 

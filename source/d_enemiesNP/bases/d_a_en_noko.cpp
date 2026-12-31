@@ -84,7 +84,7 @@ int daEnNoko_c::create() {
 void daEnNoko_c::createModel() {
     mNokoAllocator.createFrmHeap();
 
-    mNokoResFile = dResMng_c::m_instance->getRes("nokonokoA", "g3d/nokonokoA.brres");
+    mNokoResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("nokonokoA", "g3d/nokonokoA.brres"));
 
     nw4r::g3d::ResMdl mdl = mNokoResFile.GetResMdl("nokonokoA");
     mNokoModel.create(mdl, &mNokoAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC | nw4r::g3d::ScnMdl::BUFFER_RESTEXOBJ | nw4r::g3d::ScnMdl::BUFFER_RESTLUTOBJ, 1, nullptr);

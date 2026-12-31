@@ -223,16 +223,16 @@ bool dRes_c::deleteRes(const char *arcName) {
     return true;
 }
 
-nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath) const {
+void *dRes_c::getRes(const char *arcName, const char *resPath) const {
     void *data = nullptr;
     info_c *info = getResInfoLoaded(arcName);
     if (info != nullptr && info->getArchive() != nullptr) {
         data = info->getArchive()->getFile(resPath, nullptr);
     }
-    return nw4r::g3d::ResFile(data);
+    return data;
 }
 
-nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, u32 *size) const {
+void *dRes_c::getRes(const char *arcName, const char *resPath, u32 *size) const {
     void *data = nullptr;
     int newSize = 0;
     info_c *info = getResInfoLoaded(arcName);
@@ -243,10 +243,10 @@ nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, u32 
         newSize = fi.mFileSize;
     }
     *size = newSize;
-    return nw4r::g3d::ResFile(data);
+    return data;
 }
 
-nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, u32 *size, int *compressionType) const {
+void *dRes_c::getRes(const char *arcName, const char *resPath, u32 *size, int *compressionType) const {
     void *data = nullptr;
     int newSize = 0;
     info_c *info = getResInfoLoaded(arcName);
@@ -286,7 +286,7 @@ nw4r::g3d::ResFile dRes_c::getRes(const char *arcName, const char *resPath, u32 
             }
         }
     }
-    return nw4r::g3d::ResFile(data);
+    return data;
 }
 
 void dRes_c::copyRes(const void *from, void *to, int size) {
@@ -301,7 +301,7 @@ void dRes_c::copyRes(const void *from, void *to, int size, int compressionType) 
     }
 }
 
-nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPath) const {
+void *dRes_c::getResSilently(const char *arcName, const char *resPath) const {
     void *data = nullptr;
 
     info_c *info = getResInfoLoaded(arcName);
@@ -315,10 +315,10 @@ nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPa
         }
     }
 
-    return nw4r::g3d::ResFile(data);
+    return data;
 }
 
-nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPath, u32 *size) const {
+void *dRes_c::getResSilently(const char *arcName, const char *resPath, u32 *size) const {
     void *data = nullptr;
     int newSize = 0;
 
@@ -337,7 +337,7 @@ nw4r::g3d::ResFile dRes_c::getResSilently(const char *arcName, const char *resPa
 
     *size = newSize;
 
-    return nw4r::g3d::ResFile(data);
+    return data;
 }
 
 bool dRes_c::syncAllRes() {

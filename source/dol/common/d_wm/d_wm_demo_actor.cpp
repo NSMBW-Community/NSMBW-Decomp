@@ -169,7 +169,7 @@ bool dWmDemoActor_c::checkArriveTargetXZ(const mVec3_c &startPos, const mVec3_c 
 void dWmDemoActor_c::CreateShadowModel(const char *arc, const char *path, const char *mdlName, bool param4) {
     mHeapAllocator.createFrmHeapToCurrent(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20, mHeap::OPT_NONE);
 
-    nw4r::g3d::ResFile resFile = dResMng_c::m_instance->getRes(arc, path);
+    nw4r::g3d::ResFile resFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes(arc, path));
     mModel.create(resFile.GetResMdl(mdlName), &mHeapAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1, nullptr);
 
     mSvMdl = new dWmSVMdl_c();

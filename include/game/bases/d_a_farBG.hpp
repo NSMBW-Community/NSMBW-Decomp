@@ -24,7 +24,7 @@ class mAABB_c : public nw4r::math::AABB {
 
 class mFrustum_c : public nw4r::math::FRUSTUM {
 public:
-    bool intersectAABB(mAABB_c *);
+    bool intersectAABB(const mAABB_c *) const;
     bool set(float, float, float, float, float, float, const mMtx_c &, bool);
 };
 
@@ -211,16 +211,14 @@ public:
     void CreateHeap();
     void CalcModelBasePos();
     bool checkResource();
-    nw4r::g3d::ResFile GetRes(unsigned short bg_id, char *arcName, char *resPath, char *out_arcName);
+    void *GetRes(unsigned short bg_id, char *arcName, char *resPath, char *out_arcName);
     void CreateModel(unsigned short, daFarBG_c::mdlData_t *, bool);
     bool GetModelNumXY(int &, int &);
-    float getXScrollRate(int);
-    float getYScrollRate(int);
     void CalcScale();
     float GetZoomMagnif();
     mVec2_c GetScreenCenterPos();
     mVec3_c GetScrollDiff(int);
-    bool GetModelNodePos(m3d::bmdl_c &mdl, s32 idx, mVec3_c &vec);
+    bool GetModelNodePos(m3d::mdl_c &mdl, s32 idx, mVec3_c &vec);
     mVec3_c GetCameraPos();
 
     static float c_PIC_WIDTH;

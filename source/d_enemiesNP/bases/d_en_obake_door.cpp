@@ -17,7 +17,7 @@ const sCcDatNewF l_odoor_cc_data = {
 };
 
 void dEnObakeDoor_c::createMdl() {
-    mResFile = dResMng_c::m_instance->getRes("obj_door_obake", "g3d/obj_door_obake.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("obj_door_obake", "g3d/obj_door_obake.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("obj_obake_door");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1, nullptr);

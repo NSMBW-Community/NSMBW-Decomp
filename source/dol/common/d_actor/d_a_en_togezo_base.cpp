@@ -66,7 +66,7 @@ int daEnTogezoBase_c::create() {
 void daEnTogezoBase_c::createModel() {
     mAllocator.createFrmHeap();
 
-    mTogezoResFile = dResMng_c::m_instance->getRes("togezo", "g3d/togezo.brres");
+    mTogezoResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("togezo", "g3d/togezo.brres"));
     nw4r::g3d::ResMdl mdl = mTogezoResFile.GetResMdl("togezo");
     mTogezoModel.create(mdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC);
 
@@ -75,7 +75,7 @@ void daEnTogezoBase_c::createModel() {
     nw4r::g3d::ResAnmChr anim = mTogezoResFile.GetResAnmChr("walk");
     mTogezoAnim.create(mdl, anim, &mAllocator);
 
-    mPaipoResFile = dResMng_c::m_instance->getRes("paipo", "g3d/paipo.brres");
+    mPaipoResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("paipo", "g3d/paipo.brres"));
     nw4r::g3d::ResMdl paipoMdl = mPaipoResFile.GetResMdl("paipo");
     mPaipoMdl.create(paipoMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC);
 

@@ -34,7 +34,7 @@ float l_scaleXY = 1.0f;
 
 float daFarBG_c::c_PIC_WIDTH = l_TestScale * 480.0f;
 float daFarBG_c::c_PIC_WIDTH_HALF = c_PIC_WIDTH / 2.0f;
-float daFarBG_c::c_PIC_HEIGHT = l_TestScale * 320.0f;
+float daFarBG_c::c_PIC_HEIGHT = l_TestScale * 256.0f;
 float daFarBG_c::c_PIC_HEIGHT_HALF = c_PIC_HEIGHT / 2.0f;
 
 daFarBG_HIO_c daFarBG_c::m_HIO[2];
@@ -225,7 +225,7 @@ bool daFarBG_c::initialize() {
     return true;
 }
 
-nw4r::g3d::ResFile daFarBG_c::GetRes(unsigned short bg_id, char *arcName, char *resPath, char *out_arcName) {
+void *daFarBG_c::GetRes(unsigned short bg_id, char *arcName, char *resPath, char *out_arcName) {
     dResMng_c *inst = dResMng_c::m_instance;
 
     if (mIsBgB == 0) {
@@ -247,7 +247,8 @@ void daFarBG_c::CreateModel(unsigned short bg_id, daFarBG_c::mdlData_t *mdl_data
     char resPath[64];
     char arcName_out[64];
 
-    nw4r::g3d::ResFile res = GetRes(bg_id, arcName, resPath, arcName_out);
+    void *resData = GetRes(bg_id, arcName, resPath, arcName_out);
+    nw4r::g3d::ResFile res(resData);
     nw4r::g3d::ResMdl resMdl = res.GetResMdl(arcName_out);
 
     if (fn_80081BE0(1, 0x2a, 1)) {
@@ -255,8 +256,8 @@ void daFarBG_c::CreateModel(unsigned short bg_id, daFarBG_c::mdlData_t *mdl_data
         d3d::SetResTevColorAll(resMdl, GX_TEVREG1, m_HIO[mIsBgB].m_38);
     }
 
-    nw4r::g3d::ResAnmClr resAnmClr = res.GetResAnmClr(resPath);
     nw4r::g3d::ResAnmChr resAnmChr = res.GetResAnmChr(resPath);
+    nw4r::g3d::ResAnmClr resAnmClr = res.GetResAnmClr(resPath);
 
     mdl_data->mModel = new m3d::mdl_c();
     mdl_data->mModel->create(resMdl, &mAllocator, 0x60, 1, nullptr);
@@ -280,7 +281,7 @@ void daFarBG_c::CreateModel(unsigned short bg_id, daFarBG_c::mdlData_t *mdl_data
             mdl_data->m_11 = true;
 
             int j = 0;
-            for (int i = 0; i < resMdl.GetResMatNumEntries(); i++) {
+            for (u32 i = 0; i < resMdl.GetResMatNumEntries(); i++) {
                 nw4r::g3d::ResNode resNode = resMdl.GetResNode(i);
 
                 const char *name = resNode.GetName();
@@ -723,12 +724,11 @@ bool daFarBG_c::GetModelNumXY(int &a, int &b) {
 
 
 void daFarBG_c::InitBgData() {
-    mpBgData = (typeof(mpBgData)) new bgData_t[66][34];
+    mpBgData = (bgData_t *) new bgData_t[66][34];
 
-    bgData_t *curr = (bgData_t *) mpBgData;
-
-    for (u32 y = 0; y < 34; y++) {
-        for (u32 x = 0; x < 66; x++) {
+    bgData_t *curr = mpBgData;
+    for (u16 y = 0; y < 34; y++) {
+        for (u16 x = 0; x < 66; x++) {
             if (mIsBgB == 0) {
                 curr->m_0.set(0.0f, 0.0f, -7000.0f);
             } else if (mIsBgB == 1) {
@@ -867,8 +867,8 @@ void daFarBG_c::CreateHeap() {
     m_438[5].y = 0.0f;
     m_438[5].x = 0.0f;
 
-    float f9 = getXScrollRate(0);
-    float f10 = getYScrollRate(0);
+    float f9 = GetHScrollSpdRatio(0);
+    float f10 = GetVScrollSpdRatio(0);
 
     m_438[0].x = f9;
     m_438[0].y = f10;
@@ -880,8 +880,8 @@ void daFarBG_c::CreateHeap() {
             m_438[i].y = f10;
         }
     } else {
-        float f11 = std::fabs((f9 - getXScrollRate(1)) / (float) m_5e4);
-        float f12 = std::fabs((f10 - getYScrollRate(1)) / (float) m_5e4);
+        float f11 = std::fabs((f9 - GetHScrollSpdRatio(1)) / (float) m_5e4);
+        float f12 = std::fabs((f10 - GetVScrollSpdRatio(1)) / (float) m_5e4);
 
         if ((m_438[0].x - f11 * (float) m_5e4 <= 0.0f) || (m_438[0].y - f12 * (float) (int) m_5e4 <= 0.0f)) {
             f11 = (m_438[0].x * 0.5f) / (float) m_5e4;
@@ -1018,8 +1018,9 @@ void daFarBG_c::SetCullingInfo(m3d::smdl_c &model) {
 
         nw4r::g3d::ScnMdl *mdl = nw4r::g3d::ScnMdl::DynamicCast<nw4r::g3d::ScnMdl>(model.getScn());
 
-        nw4r::math::MTX34 *worldMtx = &mdl->GetWldMtxArray()[resNode.GetMtxID()];
-        aabb.Set(&volume, worldMtx);
+        nw4r::math::MTX34 *nodeMtx = mdl->GetWldMtxArray();
+        nodeMtx += resNode.GetMtxID();
+        aabb.Set(&volume, nodeMtx);
 
         if (mFrustum.intersectAABB(&aabb)) {
             d3d::setNodeVisibility(&model, i, 1);
@@ -1041,19 +1042,19 @@ void daFarBG_c::nodeCallback_c::timingB(unsigned long nodeIdx, nw4r::g3d::WorldM
     if (!memcmp(rotateName, "Rotate", 6)) {
         b->GetMatrix(&mtx);
 
-        float f2 = dBgParameter_c::ms_Instance_p->xSize() * 0.5f;
-        float f3 = f2 + dBgParameter_c::ms_Instance_p->xStart();
+        float centerX = dBgParameter_c::ms_Instance_p->xStart() + dBgParameter_c::ms_Instance_p->xSize() * 0.5f;
+        float halfWidth = dBgParameter_c::ms_Instance_p->xSize() * 0.5f;
 
-        float tx = mtx.getTranslation().x;
-        float ty = mtx.getTranslation().y;
+        mVec3_c pos;
+        pos = mtx.getTranslation2();
 
         float f5 = 5000.0f;
         float f4 = 0.0f;
         if (nodeIdx < 100) {
-            if (tx < f3) {
-                f4 = -((f3 - tx) / f2);
+            if (pos.x < centerX) {
+                f4 = -((centerX - pos.x) / halfWidth);
             } else {
-                f4 = (tx - f3) / f2;
+                f4 = (pos.x - centerX) / halfWidth;
             }
         }
 
@@ -1101,7 +1102,7 @@ void daFarBG_c::nodeCallback_c::timingB(unsigned long nodeIdx, nw4r::g3d::WorldM
         b->GetMatrix(&mtx);
 
         mVec3_c scroll(0.0f, 0.0f, 0.0f);
-        switch (scrollName[6]) {
+        switch (rotateName[6]) { // [Bug: this should probably be scrollName[6], not rotateName[6]]
             case 'A':
                 scroll = mpParent->GetScrollDiff(0);
                 break;
@@ -1231,17 +1232,17 @@ bool daFarBG_c::checkResource() {
 
     bool ret = true;
 
-    nw4r::g3d::ResFile file1 = GetRes(bg_data->mFile1, arcName[0], resPath, fullArcName);
-    nw4r::g3d::ResFile file2 = GetRes(bg_data->mFile2, arcName[1], resPath, fullArcName);
-    nw4r::g3d::ResFile file3 = GetRes(bg_data->mFile3, arcName[2], resPath, fullArcName);
+    void *file1 = GetRes(bg_data->mFile1, arcName[0], resPath, fullArcName);
+    void *file2 = GetRes(bg_data->mFile2, arcName[1], resPath, fullArcName);
+    void *file3 = GetRes(bg_data->mFile3, arcName[2], resPath, fullArcName);
 
-    if ((bg_data->mFile1 != 0) && (!file1.IsValid())) {
+    if ((bg_data->mFile1 != 0) && (file1 == nullptr)) {
         ret = false;
     }
-    if ((bg_data->mFile2 != 0) && (!file2.IsValid())) {
+    if ((bg_data->mFile2 != 0) && (file2 == nullptr)) {
         ret = false;
     }
-    if ((bg_data->mFile3 != 0) && (!file3.IsValid())) {
+    if ((bg_data->mFile3 != 0) && (file3 == nullptr)) {
         ret = false;
     }
 
@@ -1268,7 +1269,7 @@ bool daFarBG_c::mdlData_t::updateKazanEffect(mVec3_c param_2, int i) {
     return m_12[i];
 }
 
-bool daFarBG_c::GetModelNodePos(m3d::bmdl_c &mdl, s32 idx, mVec3_c &vec) {
+bool daFarBG_c::GetModelNodePos(m3d::mdl_c &mdl, s32 idx, mVec3_c &vec) {
     return mdl.getNodeWorldMtxMultVecZero(idx, vec);
 }
 
@@ -1418,7 +1419,7 @@ void daFarBG_c::ReserveModel() {
     Vec local_10c;
 
     local_100.x = bgParam->xStart();
-    local_100.y = bgParam->yEnd();
+    local_100.y = bgParam->yStart() - bgParam->ySize();
     local_100.z = 0.0f;
     local_10c.x = local_100.x + bgParam->xSize();
     local_10c.y = bgParam->yStart();
@@ -1428,8 +1429,9 @@ void daFarBG_c::ReserveModel() {
     Vec local_124;
     int local_130[3] = { 0, 0, 0 };
 
-
+    mdlData_t *model;
     daFarBG_c::bgData_t *bg = mpBgData;
+    bool b3;
     for (u16 y = 0; y < 34; y++) {
         for (u16 x = 0; x < 66; x++, bg++) {
             float someScale = 1.0000012f;
@@ -1439,15 +1441,15 @@ void daFarBG_c::ReserveModel() {
                 continue;
             }
 
-            bool b3 = false;
-            daFarBG_c::mdlData_t *model = mpBackgrounds[bg->m_c][0];
+            b3 = false;
+            model = mpBackgrounds[u7][0];
             if ((u7 == mStaticBGIdx) && (x == 1)) {
                 model = mpStaticBackground;
             }
 
             local_c0 = m_5fc;
-            local_c0.m[0][3] += (x - m_5f8) * mScale.x * c_PIC_WIDTH;
-            local_c0.m[1][3] -= (y - m_5fa) * mScale.y * c_PIC_HEIGHT;
+            local_c0.m[0][3] += (x - m_5f8) * c_PIC_WIDTH * mScale.x;
+            local_c0.m[1][3] -= (y - m_5fa) * c_PIC_HEIGHT * mScale.y;
 
             for (int u6 = 0; u6 < 6; u6++) {
                 if ((m_5e8[u7] & (1 << u6)) != 0) {
@@ -1478,11 +1480,10 @@ void daFarBG_c::ReserveModel() {
                 if (model == mpStaticBackground) {
                     mpStaticBackground->mIsEnabled = true;
                 } else {
-                    int i4 = local_130[u7];
-                    if (i4 < 9) {
-                        local_130[u7] = i4 + 1;
-                        mpBackgrounds[u7][i4]->mIsEnabled = true;
-                        model = mpBackgrounds[u7][i4];
+                    if (local_130[u7] < 9) {
+                        mpBackgrounds[u7][local_130[u7]]->mIsEnabled = true;
+                        model = mpBackgrounds[u7][local_130[u7]];
+                        local_130[u7]++;
                     } else {
                         b3 = false;
                     }

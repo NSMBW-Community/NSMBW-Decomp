@@ -60,8 +60,8 @@ void daWmKinokoBase_c::createModel() {
     setResNames();
 
     mAllocator.createFrmHeap();
-    mResFile = dResMng_c::m_instance->getRes(mpResFileName, "g3d/model.brres");
-    mAnimResFile = dResMng_c::m_instance->getRes("cobKinokoRed", "g3d/model.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes(mpResFileName, "g3d/model.brres"));
+    mAnimResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("cobKinokoRed", "g3d/model.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl(mpResFileName);
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC | nw4r::g3d::ScnMdl::ANM_VIS);

@@ -39,7 +39,7 @@ int daWmSinkShip_c::doDelete() {
 
 void daWmSinkShip_c::createModel() {
     mAllocator.createFrmHeap();
-    nw4r::g3d::ResFile resFile = dResMng_c::m_instance->getRes("cobSunkenShip", "g3d/model.brres");
+    nw4r::g3d::ResFile resFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("cobSunkenShip", "g3d/model.brres"));
 
     nw4r::g3d::ResMdl resMdl = resFile.GetResMdl("cobSunkenShip");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC);

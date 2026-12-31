@@ -79,7 +79,7 @@ void daWmSmallCloud_c::createModel() {
 
     char buffer[10];
     sprintf(buffer, "CS_W%d", dScWMap_c::m_WorldNo + 1);
-    mResFile = dResMng_c::m_instance->getRes(buffer, "g3d/model.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes(buffer, "g3d/model.brres"));
 
     static const char *scResMdlNames[MODEL_TYPE_COUNT] = {
         "CS_W7_MoveCloud01",

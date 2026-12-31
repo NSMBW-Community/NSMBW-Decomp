@@ -120,7 +120,7 @@ int daWmCloud_c::doDelete() {
 
 void daWmCloud_c::createModel() {
     mAllocator.createFrmHeap();
-    mResFile = dResMng_c::m_instance->getRes("CS_W7", "g3d/model.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("CS_W7", "g3d/model.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("CS_W7_Cloud");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);

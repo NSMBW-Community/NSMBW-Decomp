@@ -49,6 +49,10 @@ public:
         return mVec3_c(x, y, z);
     }
 
+    mVec3_c getTranslation2() const {
+        return getTranslation();
+    }
+
     static mMtx_c createTrans(const mVec3_c &v) {
         mMtx_c mtx;
         PSMTXTrans(mtx, v.x, v.y, v.z);

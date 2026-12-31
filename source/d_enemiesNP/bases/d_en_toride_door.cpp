@@ -19,7 +19,7 @@ const sCcDatNewF l_tdoor_cc_data = {
 };
 
 void dEnTorideDoor_c::createMdl() {
-    mResFile = dResMng_c::m_instance->getRes("obj_door_torideboss", "g3d/obj_door_torideboss.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("obj_door_torideboss", "g3d/obj_door_torideboss.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("obj_door_torideboss");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1, nullptr);

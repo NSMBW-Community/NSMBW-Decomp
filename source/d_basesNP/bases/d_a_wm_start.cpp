@@ -197,7 +197,7 @@ int daWmStart_c::doDelete() {
 
 void daWmStart_c::createModel() {
     mAllocator.createFrmHeap();
-    mResFile = dResMng_c::m_instance->getRes("cobStart", "g3d/model.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("cobStart", "g3d/model.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobStart");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC);

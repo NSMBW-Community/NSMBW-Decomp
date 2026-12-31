@@ -82,7 +82,7 @@ int daWmSandPillar_c::draw() {
 
 void daWmSandPillar_c::createModel() {
     mAllocator.createFrmHeap();
-    mResFile = dResMng_c::m_instance->getRes("cobSandpillar", "g3d/model.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("cobSandpillar", "g3d/model.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobSandpillar");
     mModel.create(resMdl, &mAllocator,

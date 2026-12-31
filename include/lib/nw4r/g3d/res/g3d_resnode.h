@@ -96,13 +96,7 @@ public:
     }
 
     const char *GetName() const {
-        const ResNodeData& r = ref();
-
-        if (r.name != 0) {
-            return NW4R_G3D_OFS_TO_RESNAME(&r, r.name).GetName();
-        }
-
-        return nullptr;
+        return ofs_to_ptr<char>(ref().name);
     }
 
     u32 GetID() const {

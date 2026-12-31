@@ -131,7 +131,7 @@ void daIce_c::createMdl() {
     int iceType = ACTOR_PARAM(IceType);
     mAllocator.createFrmHeap();
 
-    mResFileMdl = dResMng_c::m_instance->getRes("ice", "g3d/ice.brres");
+    mResFileMdl = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("ice", "g3d/ice.brres"));
     const static char *cs_ice_mdl_name[daIce_c::ICE_TYPE_COUNT] = {
         "ice_A1", "ice_B1", "ice_C1",
         "ice_A2", "ice_B2", "ice_C2"

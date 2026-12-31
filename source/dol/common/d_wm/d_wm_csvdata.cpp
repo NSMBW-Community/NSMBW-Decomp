@@ -123,18 +123,18 @@ void dCsvData_c::ReadCsvData() {
 
     char fileName[0x20];
     size_t fileSize;
-    nw4r::g3d::ResFile res;
+    void *res;
     char *csv;
 
     // Load the point CSV file
     snprintf(fileName, sizeof(fileName), "W%X/pointW%X.csv", mWorld + 1, mWorld + 1);
     res = resMng->getResSilently(l_routeInfoArcName, fileName, &fileSize);
-    if (!res.IsValid()) {
+    if (res == nullptr) {
         snprintf(fileName, sizeof(fileName), "W%X/pointW%Xa.csv", mWorld + 1, mWorld + 1);
         fileName[SUBWORLD_CHAR_OFFSET] += mSubworld;
         res = resMng->getRes(l_routeInfoArcName, fileName, &fileSize);
     }
-    csv = (char *) res.ptr();
+    csv = (char *) res;
 
     int pos = 0;
     do {
@@ -220,12 +220,12 @@ void dCsvData_c::ReadCsvData() {
     // Now load the route CSV file
     snprintf(fileName, sizeof(fileName), "W%X/routeW%X.csv", mWorld + 1, mWorld + 1);
     res = resMng->getResSilently(l_routeInfoArcName, fileName, &fileSize);
-    if (!res.IsValid()) {
+    if (res == nullptr) {
         snprintf(fileName, sizeof(fileName), "W%X/routeW%Xa.csv", mWorld + 1, mWorld + 1);
         fileName[SUBWORLD_CHAR_OFFSET] += mSubworld;
         res = resMng->getRes(l_routeInfoArcName, fileName, &fileSize);
     }
-    csv = (char *) res.ptr();
+    csv = (char *) res;
 
     pos = 0;
     do {

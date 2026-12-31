@@ -17,7 +17,7 @@ const sCcDatNewF l_cdoor_cc_data = {
 };
 
 void dEnCastleDoor_c::createMdl() {
-    mResFile = dResMng_c::m_instance->getRes("obj_door_shiroboss", "g3d/obj_door_shiroboss.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("obj_door_shiroboss", "g3d/obj_door_shiroboss.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("obj_door_shiroboss");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1, nullptr);

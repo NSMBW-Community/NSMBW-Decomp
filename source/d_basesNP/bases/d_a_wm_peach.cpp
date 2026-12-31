@@ -52,7 +52,7 @@ int daWmPeach_c::doDelete() {
 
 void daWmPeach_c::createModel() {
     mAllocator.createFrmHeap();
-    mResFile = dResMng_c::m_instance->getRes("peach", "g3d/peach.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("peach", "g3d/peach.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("peach");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1);

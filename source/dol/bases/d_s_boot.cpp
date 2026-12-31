@@ -735,7 +735,8 @@ void dScBoot_c::executeState_NandSpaceCheck() {
     } else {
         const char *save_icon = "save_icon.bti";
         const char *save_banner = "save_banner";
-        if (dResMng_c::m_instance->getRes(save_banner, save_icon).IsValid()) {
+        nw4r::g3d::ResFile res = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes(save_banner, save_icon));
+        if (res.IsValid()) {
             mStateMgr.changeState(StateID_CreateFile);
         }
     }

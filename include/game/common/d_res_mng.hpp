@@ -39,22 +39,22 @@ public:
     bool setRes(const char *path, const char *name, EGG::Heap *heap);
 
     /// @copydoc dRes_c::getRes(const char *, const char*) const
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath) const {
+    void *getRes(const char *arcName, const char *resPath) const {
         return mRes.getRes(arcName, resPath);
     }
 
     /// @copydoc dRes_c::getRes(const char *, const char*, u32 *) const
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, u32 *size) const {
+    void *getRes(const char *arcName, const char *resPath, u32 *size) const {
         return mRes.getRes(arcName, resPath, size);
     }
 
     /// @copydoc dRes_c::getResSilently(const char *, const char*) const
-    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath) const {
+    void *getResSilently(const char *arcName, const char *resPath) const {
         return mRes.getResSilently(arcName, resPath);
     }
 
     /// @copydoc dRes_c::getResSilently(const char *, const char*, u32 *) const
-    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath, u32 *size) const {
+    void *getResSilently(const char *arcName, const char *resPath, u32 *size) const {
         return mRes.getResSilently(arcName, resPath, size);
     }
 

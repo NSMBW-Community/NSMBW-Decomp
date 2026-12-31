@@ -14,7 +14,7 @@ const float daEnSnakeBlock_c::sc_FallAccel = -0.1875f;
 const float daEnSnakeBlock_c::sc_FallMaxSpeed = -4.0f;
 
 void daEnSnakeBlock_c::dBlock_c::createMdl(mAllocator_c *allocator) {
-    mResFile = dResMng_c::m_instance->getRes("block_snake_ice", "g3d/block_snake_ice.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("block_snake_ice", "g3d/block_snake_ice.brres"));
 
     nw4r::g3d::ResMdl mdl = mResFile.GetResMdl("block_snake_ice");
     mModel.create(

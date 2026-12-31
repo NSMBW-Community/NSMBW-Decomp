@@ -17,7 +17,7 @@ const sCcDatNewF l_door_cc_data = {
 };
 
 void dEnDoor_c::createMdl() {
-    mResFile = dResMng_c::m_instance->getRes("obj_door", "g3d/obj_door.brres");
+    mResFile = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("obj_door", "g3d/obj_door.brres"));
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("obj_doorA");
     mModel.create(resMdl, &mAllocator, nw4r::g3d::ScnMdl::BUFFER_RESMATMISC, 1, nullptr);

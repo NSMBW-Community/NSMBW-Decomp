@@ -15,9 +15,9 @@ int daObjFruitTree_c::create() {
 
     int style = ACTOR_PARAM_LOCAL(param, Style);
     if (style == STYLE_REGULAR) {
-        res = dResMng_c::m_instance->getRes("fruits_kusa", "g3d/fruits_kusa.brres");
+        res = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("fruits_kusa", "g3d/fruits_kusa.brres"));
     } else {
-        res = dResMng_c::m_instance->getRes("fruits_kusa_gake", "g3d/fruits_kusa_gake.brres");
+        res = nw4r::g3d::ResFile(dResMng_c::m_instance->getRes("fruits_kusa_gake", "g3d/fruits_kusa_gake.brres"));
     }
 
     mResFile = res;

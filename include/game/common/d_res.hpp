@@ -142,7 +142,7 @@ public:
      * @param resPath The path to the resource within the archive. See the [path notes](#path-notes).
      * @return The resource file.
      */
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath) const;
+    void *getRes(const char *arcName, const char *resPath) const;
 
     /**
      * @brief Gets a resource.
@@ -152,7 +152,7 @@ public:
      * @param size A pointer where the size of the resource will be written to.
      * @return The resource file.
      */
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, u32 *size) const;
+    void *getRes(const char *arcName, const char *resPath, u32 *size) const;
 
     /**
      * @brief Gets a resource which may optionally be compressed.
@@ -167,15 +167,15 @@ public:
      * @p nullptr . See CXCompressionType.
      * @return The compressed resource file.
      */
-    nw4r::g3d::ResFile getRes(const char *arcName, const char *resPath, u32 *size, int *compressionType) const;
+    void *getRes(const char *arcName, const char *resPath, u32 *size, int *compressionType) const;
 
     /// @brief Gets a resource without logging a message if the resource is not found.
     /// @see getRes(const char*, const char*) const
-    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath) const;
+    void *getResSilently(const char *arcName, const char *resPath) const;
 
     /// @brief Gets a resource without logging a message if the resource is not found.
     /// @see getRes(const char*, const char*, u32*) const
-    nw4r::g3d::ResFile getResSilently(const char *arcName, const char *resPath, u32 *size) const;
+    void *getResSilently(const char *arcName, const char *resPath, u32 *size) const;
 
     /// @brief Attempts to load the resources of an archive that has finished loading since the last call to this function. The callback is executed on all files and folders.
     /// @return Whether such an archive was found.
