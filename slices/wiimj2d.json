@@ -722,7 +722,6 @@
         },
         {
             "source": "dol/bases/d_gamedisplay.cpp",
-            "nonMatching": true,
             "memoryRanges": {
                 ".text": "0x1510a0-0x153d00",
                 ".ctors": "0x1f4-0x1f8",
@@ -731,7 +730,7 @@
                 ".rodata": "0x7c48-0x7d00",
                 ".sdata": "0x1d28-0x1d50",
                 ".sbss": "0x768-0x778",
-                ".sdata2": "0x2b30-0x2b48",
+                ".sdata2": "0x2b30-0x2b58",
                 ".bss": "0x259e8-0x25ae8"
             }
         },

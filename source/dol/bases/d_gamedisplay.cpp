@@ -22,21 +22,21 @@ STATE_DEFINE(dGameDisplay_c, ProcGoalSettleUp);
 STATE_DEFINE(dGameDisplay_c, ProcGoalEnd);
 
 dGameDisplay_c *dGameDisplay_c::m_instance;
-const int dGameDisplay_c::c_COINNUM_DIGIT = 2;
+
 const int dGameDisplay_c::c_PLAYNUM_DIGIT = 2;
+const int dGameDisplay_c::c_COINNUM_DIGIT = 2;
 const int dGameDisplay_c::c_TIME_DIGIT = 3;
 const int dGameDisplay_c::c_SCORE_DIGIT = 8;
 
+dGameDisplay_c::dGameDisplay_c() :
+    mStateMgr(*this, StateID_ProcMainGame),
+    m_452(true),
+    mHasLoadedLayout(false) {
+    m_instance = this;
+}
 
 dGameDisplay_c::~dGameDisplay_c() {
     m_instance = nullptr;
-}
-
-dGameDisplay_c::dGameDisplay_c() :
-    mStateMgr(*this, StateID_ProcMainGame),
-    m_452(1),
-    mHasLoadedLayout(false) {
-    m_instance = this;
 }
 
 int dGameDisplay_c::create() {
@@ -48,64 +48,69 @@ int dGameDisplay_c::create() {
         return 0;
     }
 
-    mLayout.mDrawOrder = 0x11;
+    mLayout.mDrawOrder = m2d::DRAW_ORDER_GAME_DISPLAY;
 
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        mPlayNum[i] = -1;
-        m_424[i] = 0;
-        m_454[i] = 0;
+        mPrevRemLives[i] = -1;
+        m1UpEffectCooldown[i] = 0;
+        mIsGray[i] = false;
     }
 
-    m_454[3] = 0;
-    mScore = 1;
-    m_3E4 = 1;
-    mCoins = 1;
-    mTimer = -1;
-    m_434 = 2;
+    mPrevScore = 1;
+    m_3e4 = 1;
+    mPrevCoins = 1;
+    mPrevTime = -1;
+    mScoreUpdateTimer = 2;
 
-    setPlayNum(mPlayNum);
+    setPlayNum(mPrevRemLives);
     setCoinNum(0);
     setTime(0);
     setScore(0);
 
     m_438 = 0;
     m_440 = 0;
-    m_3FC = -1;
-    m_3F8 = -1;
+    m_3fc = -1;
+    m_3f8 = -1;
     m_444 = 0;
-    m_453 = 0;
-    m_400 = 0;
-    m_404 = 0x1e;
-    m_408 = 0x1e;
-    m_40C = 0;
-    m_43C = 0;
+    m_453 = false;
+    mTimer = 0;
+    m_404 = 30;
+    m_408 = 30;
+    m_40c = 0;
+    m_43c = 0;
     m_540 = 0;
-    m_53C = 0;
+    m_53c = 0;
     m_538 = 0;
 
     RestDispSetup();
     AlphaLaybySetup();
     mLayout.AllAnimeEndSetup();
 
-    if ((dScStage_c::m_gameMode == 2) || (dScStage_c::m_gameMode == 3) || dScStage_c::m_miniGame || (dInfo_c::m_startGameInfo.mLevel1 == STAGE_PEACH_CASTLE) || dScStage_c::m_isStaffCredit) {
+    if (
+        dScStage_c::m_gameMode == dInfo_c::GAME_MODE_TITLE ||
+        dScStage_c::m_gameMode == dInfo_c::GAME_MODE_TITLE_REPLAY ||
+        dScStage_c::m_miniGame ||
+        dInfo_c::m_startGameInfo.mLevel1 == STAGE_PEACH_CASTLE ||
+        dScStage_c::m_isStaffCredit
+    ) {
         mpRootPane->SetVisible(false);
     } else {
         mpRootPane->SetVisible(true);
     }
 
-    if (dScStage_c::m_gameMode == 1) {
+    if (dScStage_c::m_gameMode == dInfo_c::GAME_MODE_SUPER_GUIDE) {
         mpNullPanes[N_otasukeInfo_00]->SetVisible(true);
     } else {
         mpNullPanes[N_otasukeInfo_00]->SetVisible(false);
     }
 
     if (PauseManager_c::m_OtasukeAfter) {
-        m_448 = 1;
+        mIsOtasuke = true;
         mpNullPanes[N_otasukeChu_00]->SetVisible(true);
         mpNullPanes[N_left_00]->SetVisible(false);
         mLayout.ReverseAnimeStartSetup(0, false);
     } else {
-        m_448 = 0;
+        mIsOtasuke = false;
         mpNullPanes[N_otasukeChu_00]->SetVisible(false);
         mpNullPanes[N_left_00]->SetVisible(true);
     }
@@ -120,7 +125,7 @@ int dGameDisplay_c::create() {
         mpNullPanes[N_time_00]->SetVisible(true);
     }
 
-    if (dInfo_c::mGameFlag & 0x40) {
+    if (dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_IS_COIN_BATTLE) {
         mpNullPanes[N_score_00]->SetVisible(false);
     }
 
@@ -135,16 +140,20 @@ int dGameDisplay_c::create() {
         l = STAGE_1;
     }
 
-    if (!(dInfo_c::mGameFlag & 0x10) && !(dInfo_c::mGameFlag & 0x80000000) && !dScWMap_c::IsCourseType(w, l, dScWMap_c::COURSE_TYPE_NO_STAR_COINS)) {
+    if (
+        !(dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_MULTIPLAYER_MODE) &&
+        !(dInfo_c::mGameFlag & dInfo_c::GAME_FLAG_31) &&
+        !dScWMap_c::IsCourseType(w, l, dScWMap_c::COURSE_TYPE_NO_STAR_COINS)
+    ) {
         mpNullPanes[N_collection_00]->SetVisible(false);
     }
 
-    for (u32 i = 0; i < 3; i++) {
-        m_3EC[i] = 3;
-        if ((dScStage_c::mCollectionCoin[i] != 4) || save->isCollectCoin(w, l, i)) {
+    for (uint i = 0; i < STAR_COIN_COUNT; i++) {
+        m_3ec[i] = 3;
+        if (dScStage_c::mCollectionCoin[i] != daPyLabel::TYPE_COUNT || save->isCollectCoin(w, l, i)) {
             mpPicturePanes[P_collectOff_00 + 2 * i]->SetVisible(false);
             mpPicturePanes[P_collection_00 + 2 * i]->SetVisible(true);
-            m_3EC[i] = 2;
+            m_3ec[i] = 2;
         }
     }
 
@@ -153,27 +162,27 @@ int dGameDisplay_c::create() {
     mpNullPanes[N_proportionL_00]->SetScale(disp_scale);
     mpNullPanes[N_proportionR_00]->SetScale(disp_scale);
 
-    m_544 = mpNullPanes[N_proportionL_00]->GetTranslate();
-    m_550 = mpNullPanes[N_proportionR_00]->GetTranslate();
-    m_55C = mpNullPanes[N_otasukeChu_00]->GetTranslate();
-    m_568 = mpNullPanes[N_areaZanki_00]->GetTranslate();
-    m_574 = mpNullPanes[N_otasukeInfo_00]->GetTranslate();
-    m_580 = mpNullPanes[N_areaCoin_00]->GetTranslate();
-    m_58C = mpNullPanes[N_areaScore_00]->GetTranslate();
-    m_598 = mpNullPanes[N_time_00]->GetTranslate();
+    mOffsetProportionL = mpNullPanes[N_proportionL_00]->GetTranslate();
+    mOffsetProportionR = mpNullPanes[N_proportionR_00]->GetTranslate();
+    mOffsetOtasukeChu = mpNullPanes[N_otasukeChu_00]->GetTranslate();
+    mOffsetAreaZanki = mpNullPanes[N_areaZanki_00]->GetTranslate();
+    mOffsetOtasukeInfo = mpNullPanes[N_otasukeInfo_00]->GetTranslate();
+    mOffsetAreaCoin = mpNullPanes[N_areaCoin_00]->GetTranslate();
+    mOffsetAreaScore = mpNullPanes[N_areaScore_00]->GetTranslate();
+    mOffsetTime = mpNullPanes[N_time_00]->GetTranslate();
 
     OtehonPosChange();
 
-    m_449 = 0;
-    m_44A = 0;
+    m_449 = false;
+    m_44a = false;
     mHasLoadedLayout = true;
-    m_44C = 0;
-    for (int i = 0; i < 3; i++) {
-        mAreaAlpha[i] = 0xFF;
-        m_44D[i] = 0;
+    m_44c = false;
+    for (int i = 0; i < LAYBY_AREA_COUNT; i++) {
+        mAreaAlpha[i] = 255;
+        mLaybyAreaActive[i] = false;
     }
-    m_450 = 0;
-    m_451 = 0;
+    m_450 = false;
+    m_451 = false;
 
     mLayout.calc();
 
@@ -182,7 +191,6 @@ int dGameDisplay_c::create() {
 
 int dGameDisplay_c::execute() {
     if (mHasLoadedLayout) {
-
         RestCoinAnimeCheck();
         mStateMgr.executeState();
 
@@ -195,8 +203,8 @@ int dGameDisplay_c::execute() {
         AlphaEnterAndExit();
 
         for (int i = 0; i < PLAYER_COUNT; i++) {
-            if (m_424[i]) {
-                m_424[i]--;
+            if (m1UpEffectCooldown[i]) {
+                m1UpEffectCooldown[i]--;
             }
         }
     }
@@ -206,7 +214,7 @@ int dGameDisplay_c::execute() {
 
 int dGameDisplay_c::draw() {
     if (!m_452) {
-        return 1;
+        return SUCCEEDED;
     }
 
     if (mHasLoadedLayout) {
@@ -220,46 +228,50 @@ int dGameDisplay_c::doDelete() {
     return mLayout.doDelete();
 }
 
-// Doesn't match - weird float trickery
 void dGameDisplay_c::OtehonPosChange() {
-    if (dScStage_c::m_gameMode != 4) {
+    if (dScStage_c::m_gameMode != dInfo_c::GAME_MODE_HINT_MOVIE) {
         return;
     }
 
-    float a = 0.0f;
-    float offs1 = 16.0f;
-    float offs2 = 23.0f;
-
-    float x = a + offs1; // 16.0f
-    float e = a - offs1; // -16.0f
-
-    float d = a - offs2; // -23.0f
-    float f = a + offs2; // 23.0f
-
     mVec3_c v;
-
-    v.setToShifted(m_544, x, 0.0f, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.x += 16.0f;
+    v += mOffsetProportionL;
     mpNullPanes[N_proportionL_00]->SetTranslate(v);
 
-    v.setToShifted(m_550, e, 0.0f, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.x -= 16.0f;
+    v += mOffsetProportionR;
     mpNullPanes[N_proportionR_00]->SetTranslate(v);
 
-    v.setToShifted(m_55C, 0.0f, d, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.y -= 23.0f;
+    v += mOffsetOtasukeChu;
     mpNullPanes[N_otasukeChu_00]->SetTranslate(v);
 
-    v.setToShifted(m_568, 0.0f, d, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.y -= 23.0f;
+    v += mOffsetAreaZanki;
     mpNullPanes[N_areaZanki_00]->SetTranslate(v);
 
-    v.setToShifted(m_574, 0.0f, f, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.y += 23.0f;
+    v += mOffsetOtasukeInfo;
     mpNullPanes[N_otasukeInfo_00]->SetTranslate(v);
 
-    v.setToShifted(m_580, 0.0f, d, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.y -= 23.0f;
+    v += mOffsetAreaCoin;
     mpNullPanes[N_areaCoin_00]->SetTranslate(v);
 
-    v.setToShifted(m_58C, 0.0f, d, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.y -= 23.0f;
+    v += mOffsetAreaScore;
     mpNullPanes[N_areaScore_00]->SetTranslate(v);
 
-    v.setToShifted(m_598, 0.0f, d, 0.0f);
+    v.set(0.0f, 0.0f, 0.0f);
+    v.y -= 23.0f;
+    v += mOffsetTime;
     mpNullPanes[N_time_00]->SetTranslate(v);
 
     mLayout.calc();
@@ -267,46 +279,46 @@ void dGameDisplay_c::OtehonPosChange() {
 
 void dGameDisplay_c::AreaSetup(int a, int areaPane) {
     nw4r::math::MTX34 mtx = mpNullPanes[areaPane]->GetGlobalMtx();
-    m_458[a].right = mtx._03;
-    m_458[a].bottom = mtx._03;
-    m_458[a].left = mtx._13;
-    m_458[a].top = mtx._13;
+    mLaybyAreas[a].mLeft = mtx._03;
+    mLaybyAreas[a].mRight = mtx._03;
+    mLaybyAreas[a].mTop = mtx._13;
+    mLaybyAreas[a].mBottom = mtx._13;
     nw4r::lyt::Size size = mpNullPanes[areaPane]->GetSize();
 
     float w = size.width;
     switch (mpNullPanes[areaPane]->GetBasePositionH()) {
         case 0:
-            m_458[a].bottom += w;
+            mLaybyAreas[a].mRight += w;
             break;
         case 1:
             w /= 2;
-            m_458[a].right -= w;
-            m_458[a].bottom += w;
+            mLaybyAreas[a].mLeft -= w;
+            mLaybyAreas[a].mRight += w;
             break;
         case 2:
-            m_458[a].right -= w;
+            mLaybyAreas[a].mLeft -= w;
             break;
     }
 
     float h = size.height;
     switch (mpNullPanes[areaPane]->GetBasePositionV()) {
         case 0:
-            m_458[a].top -= h;
+            mLaybyAreas[a].mBottom -= h;
             break;
         case 1:
             h /= 2;
-            m_458[a].left += h;
-            m_458[a].top -= h;
+            mLaybyAreas[a].mTop += h;
+            mLaybyAreas[a].mBottom -= h;
             break;
         case 2:
-            m_458[a].left += h;
+            mLaybyAreas[a].mTop += h;
             break;
     }
 }
 
 
 void dGameDisplay_c::AlphaLaybySetup() {
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < LAYBY_AREA_COUNT; i++) {
         AreaSetup(i, N_areaZanki_00 + i);
     }
 
@@ -317,7 +329,7 @@ void dGameDisplay_c::AlphaLaybySetup() {
 
         float f = mtx._03 + size.width * 0.5f;
         f += 60.0f;
-        m_458[0].bottom = f;
+        mLaybyAreas[0].mRight = f;
     }
 }
 
@@ -325,7 +337,7 @@ void dGameDisplay_c::AlphaLaybySetup() {
 void dGameDisplay_c::RestDispSetup() {
     mVec3_c iconPos[4];
 
-    static const u32 lbl_802F5C38[PLAYER_COUNT] = {
+    static const u32 P_PANE_TBL[PLAYER_COUNT] = {
         P_marioIcon_00,
         P_luijiIcon_00,
         P_kinoY_00,
@@ -348,8 +360,8 @@ void dGameDisplay_c::RestDispSetup() {
             continue;
         }
 
-        mpPicturePanes[lbl_802F5C38[i]]->SetVisible(true);
-        mpPicturePanes[lbl_802F5C38[i]]->SetTranslate(iconPos[iconPosIdx]);
+        mpPicturePanes[P_PANE_TBL[i]]->SetVisible(true);
+        mpPicturePanes[P_PANE_TBL[i]]->SetTranslate(iconPos[iconPosIdx]);
         iconPosIdx++;
         m_414 = P_marioIcon_00 + i;
     }
@@ -365,10 +377,6 @@ bool dGameDisplay_c::createLayout() {
     };
     static const int ANIME_INDEX_TBL[] = {
         0
-    };
-
-    static const int MESSAGE_DATA_TBL[] = {
-        0x14, 0x14, 0x13, 0x13
     };
 
     static const char *NPANE_NAME_DT[] = {
@@ -393,7 +401,7 @@ bool dGameDisplay_c::createLayout() {
         "P_kinoB_00", "P_kinoY_00"
     };
 
-    static const char *T_PANE_NAME_DT[] = {
+    static const char *TPANE_NAME_DT[] = {
         "T_left_00", "T_x_01",
         "T_left_01", "T_x_02",
         "T_left_02", "T_x_03",
@@ -406,6 +414,10 @@ bool dGameDisplay_c::createLayout() {
     static const char *T_PANE_NAME_TBL[] = {
         "T_otaChuS_00", "T_otaChu_01",
         "T_InfoS_00", "T_Info_00"
+    };
+
+    static const int MESSAGE_DATA_TBL[] = {
+        0x14, 0x14, 0x13, 0x13
     };
 
     if (!mLayout.ReadResource("gameScene/gameScene.arc", false)) {
@@ -431,7 +443,7 @@ bool dGameDisplay_c::createLayout() {
 
     mpPicturePanes[P_marioIcon_00]->SetVisible(false);
 
-    mLayout.TPaneRegister(T_PANE_NAME_DT, mpTextBoxes, T_COUNT);
+    mLayout.TPaneRegister(TPANE_NAME_DT, mpTextBoxes, T_COUNT);
     mLayout.TPaneNameRegister(T_PANE_NAME_TBL, MESSAGE_DATA_TBL, 1, 4);
 
     return true;
@@ -439,15 +451,15 @@ bool dGameDisplay_c::createLayout() {
 
 
 void dGameDisplay_c::RestCoinAnimeCheck() {
-    if (m_44A) {
-        m_449 = 0;
+    if (m_44a) {
+        m_449 = false;
     }
     if (!m_449) {
         return;
     }
 
-    m_449 = 0;
-    m_44A = 1;
+    m_449 = false;
+    m_44a = true;
     mLayout.AnimeStartSetup(0, false);
 
     if (dActorCreateMng_c::m_instance->mIsGoalPoleDemo) {
@@ -474,10 +486,16 @@ void dGameDisplay_c::AreaCheck() {
         mVec3_c pos = player->getCenterPos();
         dGameCom::getGlbPosToLyt(pos);
 
-        for (int i = 0; i < 3; i++) {
-            if (!m_44D[i] && m_458[i].right < pos.x && m_458[i].bottom > pos.x && m_458[i].left > pos.y && m_458[i].top < pos.y) {
-                m_44D[i] = 1;
-                m_450 = 1;
+        for (int i = 0; i < LAYBY_AREA_COUNT; i++) {
+            if (
+                !mLaybyAreaActive[i] &&
+                mLaybyAreas[i].mLeft < pos.x &&
+                mLaybyAreas[i].mRight > pos.x &&
+                mLaybyAreas[i].mTop > pos.y &&
+                mLaybyAreas[i].mBottom < pos.y
+            ) {
+                mLaybyAreaActive[i] = true;
+                m_450 = true;
             }
         }
     }
@@ -490,30 +508,30 @@ void dGameDisplay_c::AlphaEnterAndExit() {
     }
 
     int x = 0;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < LAYBY_AREA_COUNT; i++) {
         int a = mpNullPanes[N_areaZanki_00 + i]->GetAlpha();
-        if (m_44D[i]) {
+        if (mLaybyAreaActive[i]) {
             if (a <= 70) {
                 x++;
             }
-        } else if (a >= 0xFF) {
+        } else if (a >= 255) {
             x++;
         }
     }
 
-    if (x >= 3) {
-        m_450 = 0;
+    if (x >= LAYBY_AREA_COUNT) {
+        m_450 = false;
     } else {
-        m_450 = 1;
+        m_450 = true;
     }
 
     int max_alpha = 0xFF;
     int min_alpha = 70;
     int step = 12;
 
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < LAYBY_AREA_COUNT; i++) {
         int d = step;
-        if (m_44D[i]) {
+        if (mLaybyAreaActive[i]) {
             d *= -1;
         }
         mAreaAlpha[i] += d;
@@ -525,26 +543,26 @@ void dGameDisplay_c::AlphaEnterAndExit() {
         }
 
         mpNullPanes[N_areaZanki_00 + i]->SetAlpha(mAreaAlpha[i]);
-        m_44D[i] = 0;
+        mLaybyAreaActive[i] = false;
     }
 }
 
 bool dGameDisplay_c::NormalSettle() {
-    short t = dStageTimer_c::m_instance->convertToIGT();
+    dStageTimer_c *timer = dStageTimer_c::m_instance;
+
+    s16 timerVal = timer->convertToIGT();
     bool ret;
-    if (t > 0) {
-        int x = m_40C;
+    if (timerVal > 0) {
         int score = 0;
-        while (x > 0) {
-            t--;
+        for (int x = m_40c; x > 0; x--) {
+            timerVal--;
             score += m_410;
-            if (t <= 0) {
+            if (timerVal <= 0) {
                 break;
             }
-            x--;
         }
 
-        dStageTimer_c::m_instance->setTimer((short) t);
+        timer->setTimer(timerVal);
 
         if (!(dInfo_c::mGameFlag & 0x40)) {
             SndAudioMgr::sInstance->holdSystemSe(SE_SYS_SCORE_COUNT, 1);
@@ -561,32 +579,32 @@ bool dGameDisplay_c::NormalSettle() {
 
 bool dGameDisplay_c::OtasukeSettle() {
     dStageTimer_c *timer = dStageTimer_c::m_instance;
-    short t = timer->convertToIGT();
+    s16 timerVal = timer->convertToIGT();
     int score = daPyMng_c::getScore();
 
-    if (!t && !score && !mCoins) {
+    if (timerVal == 0 && score == 0 && mPrevCoins == 0) {
         return true;
     }
 
-    if (mCoins) {
-        mCoins += -3;
-        if (mCoins < 0) {
-            mCoins = 0;
+    if (mPrevCoins != 0) {
+        mPrevCoins -= 3;
+        if (mPrevCoins < 0) {
+            mPrevCoins = 0;
         }
     }
 
-    dGameCom::LayoutDispNumber(mCoins, c_COINNUM_DIGIT, mpTextBoxes[N_areaScore_00], false);
+    dGameCom::LayoutDispNumber(mPrevCoins, c_COINNUM_DIGIT, mpTextBoxes[N_areaScore_00], false);
 
-    if (t) {
-        t -= m_40C;
-        if (t < 0) {
-            t = 0;
+    if (timerVal) {
+        timerVal -= m_40c;
+        if (timerVal < 0) {
+            timerVal = 0;
         }
     }
-    timer->setTimer(t);
+    timer->setTimer(timerVal);
 
     if (score) {
-        score -= m_410 * m_40C;
+        score -= m_410 * m_40c;
         if (score < 0) {
             score = 0;
         }
@@ -603,14 +621,14 @@ bool dGameDisplay_c::OtasukeSettle() {
 // ----------------
 
 void dGameDisplay_c::initializeState_ProcMainGame() {
-    m_43C = 0;
-    m_451 = 0;
-    m_453 = 0;
+    m_43c = 0;
+    m_451 = false;
+    m_453 = false;
 }
 
 void dGameDisplay_c::executeState_ProcMainGame() {
     if (m_438 != 1) {
-        if (m_44C) {
+        if (m_44c) {
             mStateMgr.changeState(StateID_ProcGoalSettleUp);
         }
         return;
@@ -621,7 +639,7 @@ void dGameDisplay_c::executeState_ProcMainGame() {
 }
 
 void dGameDisplay_c::finalizeState_ProcMainGame() {
-    m_451 = 1;
+    m_451 = true;
 }
 
 // ----------------
@@ -629,7 +647,7 @@ void dGameDisplay_c::finalizeState_ProcMainGame() {
 // ----------------
 
 void dGameDisplay_c::initializeState_ProcMainPause() {
-    m_43C = 1;
+    m_43c = 1;
     m_438 = 0;
 }
 
@@ -647,11 +665,11 @@ void dGameDisplay_c::finalizeState_ProcMainPause() {
 // ----------------
 
 void dGameDisplay_c::initializeState_ProcGoalSettleUp() {
-    m_40C = 10;
-    m_410 = 0x32;
+    m_40c = 10;
+    m_410 = 50;
     m_444 = 1;
-    m_453 = 1;
-    m_400 = 0;
+    m_453 = true;
+    mTimer = 0;
 
     dMultiMng_c::mspInstance->m_04 = dStageTimer_c::m_instance->convertToIGT();
 
@@ -661,17 +679,19 @@ void dGameDisplay_c::initializeState_ProcGoalSettleUp() {
 }
 
 void dGameDisplay_c::executeState_ProcGoalSettleUp() {
-    if (m_400 < m_404) {
-        m_400++;
-    } else if (PauseManager_c::m_OtasukeAfter) {
+    if (mTimer < m_404) {
+        mTimer++;
+        return;
+    }
+    if (PauseManager_c::m_OtasukeAfter) {
         if (OtasukeSettle()) {
-            m_400 = 0;
+            mTimer = 0;
             SndAudioMgr::sInstance->startSystemSe(SE_SYS_SCORE_COUNT_FINISH, 1);
             mStateMgr.changeState(StateID_ProcGoalEnd);
         }
     } else {
         if (NormalSettle()) {
-            m_400 = 0;
+            mTimer = 0;
             if (!(dInfo_c::mGameFlag & 0x40)) {
                 SndAudioMgr::sInstance->startSystemSe(SE_SYS_SCORE_COUNT_FINISH, 1);
             }
@@ -689,8 +709,8 @@ void dGameDisplay_c::finalizeState_ProcGoalSettleUp() {}
 void dGameDisplay_c::initializeState_ProcGoalEnd() {}
 
 void dGameDisplay_c::executeState_ProcGoalEnd() {
-    if (m_400 < m_408) {
-        m_400++;
+    if (mTimer < m_408) {
+        mTimer++;
     } else {
         m_444 = 0;
     }
@@ -699,7 +719,7 @@ void dGameDisplay_c::executeState_ProcGoalEnd() {
 void dGameDisplay_c::finalizeState_ProcGoalEnd() {}
 
 
-void dGameDisplay_c::Effect1UP(int a) {
+void dGameDisplay_c::Effect1UP(int player) {
     if (
         !mFader_c::mFader->isHidden() ||
         PauseManager_c::m_OtasukeAfter ||
@@ -708,10 +728,10 @@ void dGameDisplay_c::Effect1UP(int a) {
     ) {
         return;
     }
-    if (m_424[a] == 0) {
-        m_424[a] = 0xF;
+    if (m1UpEffectCooldown[player] == 0) {
+        m1UpEffectCooldown[player] = 15;
 
-        nw4r::lyt::Pane *icon = mpNullPanes[N_marioIcon_00 + a];
+        nw4r::lyt::Pane *icon = mpNullPanes[N_marioIcon_00 + player];
 
         nw4r::math::MTX34 mtx = icon->GetGlobalMtx();
 
@@ -731,8 +751,8 @@ void dGameDisplay_c::Effect1UP(int a) {
 }
 
 void dGameDisplay_c::GrayColorSet(int player) {
-    if (m_454[player] == 0) {
-        static nw4r::ut::Color GrayColor(160, 160, 160, 255);
+    if (!mIsGray[player]) {
+        static nw4r::ut::Color GrayColor(160, 160, 160, 255); // #A0A0A0
         static const int TPANE_IDX_TBL[] = {
             T_left_00, T_x_01,
             T_left_01, T_x_02,
@@ -741,24 +761,27 @@ void dGameDisplay_c::GrayColorSet(int player) {
         };
         static const int PPANE_IDX_TBL[] = { P_marioIcon_00, P_luijiIcon_00, P_kinoB_00, P_kinoY_00 };
 
-        m_454[player] = true;
+        mIsGray[player] = true;
+
         nw4r::lyt::Pane *icon1 = mpPicturePanes[PPANE_IDX_TBL[player]];
         nw4r::lyt::Material *mat1 = icon1->GetMaterial();
-        mColorBackup[0][player] = mat1->GetTevColor(1);
+        mColorBackupIcon[player] = mat1->GetTevColor(1);
         mat1->SetTevColor(1, nw4r::g3d::detail::GetRGBAS10(GrayColor));
-        nw4r::lyt::Pane *icon2 = mpTextBoxes[TPANE_IDX_TBL[player * 2]];
+
+        nw4r::lyt::Pane *icon2 = mpTextBoxes[TPANE_IDX_TBL[player * 2 + 0]];
         nw4r::lyt::Material *mat2 = icon2->GetMaterial();
-        mColorBackup[1][player] = mat2->GetTevColor(1);
+        mColorBackupNum[player] = mat2->GetTevColor(1);
         mat2->SetTevColor(1, nw4r::g3d::detail::GetRGBAS10(GrayColor));
+
         nw4r::lyt::Pane *icon3 = mpTextBoxes[TPANE_IDX_TBL[player * 2 + 1]];
         nw4r::lyt::Material *mat3 = icon3->GetMaterial();
-        mColorBackup[2][player] = mat3->GetTevColor(1);
+        mColorBackupX[player] = mat3->GetTevColor(1);
         mat3->SetTevColor(1, nw4r::g3d::detail::GetRGBAS10(GrayColor));
     }
 }
 
 void dGameDisplay_c::ReturnGrayColorSet(int player) {
-    if (m_454[player] != 0) {
+    if (mIsGray[player]) {
         static const int TPANE_IDX_TBL[] = {
             T_left_00, T_x_01,
             T_left_01, T_x_02,
@@ -767,23 +790,26 @@ void dGameDisplay_c::ReturnGrayColorSet(int player) {
         };
         static const int PPANE_IDX_TBL[] = { P_marioIcon_00, P_luijiIcon_00, P_kinoB_00, P_kinoY_00 };
 
-        m_454[player] = 0;
+        mIsGray[player] = false;
+
         nw4r::lyt::Pane *icon1 = mpPicturePanes[PPANE_IDX_TBL[player]];
-        icon1->GetMaterial()->SetTevColor(1, mColorBackup[0][player]);
+        icon1->GetMaterial()->SetTevColor(1, mColorBackupIcon[player]);
+
         nw4r::lyt::Pane *icon2 = mpTextBoxes[TPANE_IDX_TBL[player * 2]];
-        icon2->GetMaterial()->SetTevColor(1, mColorBackup[1][player]);
+        icon2->GetMaterial()->SetTevColor(1, mColorBackupNum[player]);
+
         nw4r::lyt::Pane *icon3 = mpTextBoxes[TPANE_IDX_TBL[player * 2 + 1]];
-        icon3->GetMaterial()->SetTevColor(1, mColorBackup[2][player]);
+        icon3->GetMaterial()->SetTevColor(1, mColorBackupX[player]);
     }
 }
 
 void dGameDisplay_c::EffectCollectionCoinClear() {
-    static const int lbl_802f5cb8[] = { 0, 2, 4 };
-    static const int lbl_802f5cc4[] = { 1, 3, 5 };
+    static const int PPANE_OFF_TBL[] = { 0, 2, 4 };
+    static const int PPANE_ON_TBL[] = { 1, 3, 5 };
 
-    for (int i = 0; i < 3; i++) {
-        mpPicturePanes[lbl_802f5cb8[i]]->SetVisible(true);
-        if (mpPicturePanes[lbl_802f5cc4[i]]->IsVisible()) {
+    for (int i = 0; i < STAR_COIN_COUNT; i++) {
+        mpPicturePanes[PPANE_OFF_TBL[i]]->SetVisible(true);
+        if (mpPicturePanes[PPANE_ON_TBL[i]]->IsVisible()) {
             nw4r::lyt::Pane *icon = mpNullPanes[N_coin1st_00 + i];
 
             nw4r::math::MTX34 mtx = icon->GetGlobalMtx();
@@ -795,7 +821,7 @@ void dGameDisplay_c::EffectCollectionCoinClear() {
             dGameCom::getLytTo2DEff(tmp, false);
             mEf::createEffect("Wm_2d_starcoinvanish", 0, &tmp, nullptr, nullptr);
         }
-        mpPicturePanes[lbl_802f5cc4[i]]->SetVisible(false);
+        mpPicturePanes[PPANE_ON_TBL[i]]->SetVisible(false);
     }
 }
 
@@ -812,36 +838,37 @@ void dGameDisplay_c::EffectCollectionCoinGet(int i) {
     mEf::createEffect("Wm_2d_starcoinget", 0, &tmp, nullptr, nullptr);
 }
 
-void dGameDisplay_c::setPlayNum(int *life_nums) {
+void dGameDisplay_c::setPlayNum(int *remLives) {
     static const int PANE_INDEX_TBL[PLAYER_COUNT] = {
         T_left_00, T_left_01, T_left_02, T_left_03
     };
 
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (mPlayNum[i] == life_nums[i]) {
+        if (mPrevRemLives[i] == remLives[i]) {
             continue;
         }
 
-        if (mPlayNum[i] < life_nums[i]) {
+        if (mPrevRemLives[i] < remLives[i]) {
             Effect1UP(i);
         }
-        if (life_nums[i] == 0) {
+
+        if (remLives[i] == 0) {
             GrayColorSet(i);
-        } else if (mPlayNum[i] == 0) {
+        } else if (mPrevRemLives[i] == 0) {
             ReturnGrayColorSet(i);
         }
 
-        mPlayNum[i] = life_nums[i];
-        dGameCom::LayoutDispNumber(mPlayNum[i], c_PLAYNUM_DIGIT, mpTextBoxes[PANE_INDEX_TBL[i]], false);
+        mPrevRemLives[i] = remLives[i];
+        dGameCom::LayoutDispNumber(mPrevRemLives[i], c_PLAYNUM_DIGIT, mpTextBoxes[PANE_INDEX_TBL[i]], false);
     }
 }
 
-void dGameDisplay_c::setCoinNum(int num_coins) {
-    if (!m_453 && (mCoins != num_coins)) {
-        mCoins = num_coins;
-        dGameCom::LayoutDispNumber(mCoins, c_COINNUM_DIGIT, mpTextBoxes[T_coin_00], false);
+void dGameDisplay_c::setCoinNum(int numCoins) {
+    if (!m_453 && mPrevCoins != numCoins) {
+        mPrevCoins = numCoins;
+        dGameCom::LayoutDispNumber(mPrevCoins, c_COINNUM_DIGIT, mpTextBoxes[T_coin_00], false);
 
-        if (num_coins || m_444 || !mFader_c::mFader->isHidden()) {
+        if (numCoins || m_444 || !mFader_c::mFader->isHidden()) {
             return;
         }
         if (
@@ -855,23 +882,23 @@ void dGameDisplay_c::setCoinNum(int num_coins) {
 
         nw4r::math::MTX34 mtx = pane->GetGlobalMtx();
 
-        mVec3_c tmp;
-        tmp.x = mtx._03;
-        tmp.y = mtx._13;
-        tmp.z = 0.0f;
+        mVec3_c efPos;
+        efPos.x = mtx._03;
+        efPos.y = mtx._13;
+        efPos.z = 0.0f;
 
-        dGameCom::getLytTo2DEff(tmp, false);
-        mEf::createEffect("Wm_2d_coin100", 0, &tmp, nullptr, nullptr);
+        dGameCom::getLytTo2DEff(efPos, false);
+        mEf::createEffect("Wm_2d_coin100", 0, &efPos, nullptr, nullptr);
     }
 }
 
 void dGameDisplay_c::setTime(int time) {
-    if (mTimer == time) {
+    if (mPrevTime == time) {
         return;
     }
 
-    mTimer = time;
-    dGameCom::LayoutDispNumber(mTimer, c_TIME_DIGIT, mpTextBoxes[9], true);
+    mPrevTime = time;
+    dGameCom::LayoutDispNumber(mPrevTime, c_TIME_DIGIT, mpTextBoxes[9], true);
 }
 
 void dGameDisplay_c::setCollect() {
@@ -893,25 +920,25 @@ void dGameDisplay_c::setCollect() {
         return;
     }
 
-    for (u32 coinIdx = 0; coinIdx < 3; coinIdx++) {
+    for (uint coinIdx = 0; coinIdx < STAR_COIN_COUNT; coinIdx++) {
         if (save->isCollectCoin(w, l, coinIdx) && (dInfo_c::m_startGameInfo.mGameMode == dInfo_c::GAME_MODE_NORMAL)) {
             mpPicturePanes[P_collectOff_00 + 2 * coinIdx]->SetVisible(false);
             mpPicturePanes[P_collection_00 + 2 * coinIdx]->SetVisible(true);
-            if (m_3EC[coinIdx] != 2) {
-                m_3EC[coinIdx] = 2;
+            if (m_3ec[coinIdx] != 2) {
+                m_3ec[coinIdx] = 2;
             }
         } else if (dScStage_c::mCollectionCoin[coinIdx] != 4) {
             mpPicturePanes[P_collectOff_00 + 2 * coinIdx]->SetVisible(false);
             mpPicturePanes[P_collection_00 + 2 * coinIdx]->SetVisible(true);
-            if (m_3EC[coinIdx] != 2) {
-                m_3EC[coinIdx] = 2;
+            if (m_3ec[coinIdx] != 2) {
+                m_3ec[coinIdx] = 2;
                 EffectCollectionCoinGet(coinIdx);
             }
         } else {
             mpPicturePanes[P_collectOff_00 + 2 * coinIdx]->SetVisible(true);
             mpPicturePanes[P_collection_00 + 2 * coinIdx]->SetVisible(false);
-            if (m_3EC[coinIdx] != 0) {
-                m_3EC[coinIdx] = 0;
+            if (m_3ec[coinIdx] != 0) {
+                m_3ec[coinIdx] = 0;
             }
         }
     }
@@ -919,26 +946,26 @@ void dGameDisplay_c::setCollect() {
 }
 
 void dGameDisplay_c::setScore(int score) {
-    if ((mScore == score) || (mScore >= MAX_DISPLAY_SCORE)) {
+    if (mPrevScore == score || mPrevScore >= MAX_DISPLAY_SCORE) {
         return;
     }
 
     // Only let 1 in 3 calls to 'setScore' actually update the scrore.
-    if (++m_434 < 2) {
+    if (++mScoreUpdateTimer < 2) {
         return;
     }
 
-    m_434 = 0;
-    mScore = score;
+    mScoreUpdateTimer = 0;
+    mPrevScore = score;
     if (score >= MAX_DISPLAY_SCORE) {
-        mScore = MAX_DISPLAY_SCORE;
+        mPrevScore = MAX_DISPLAY_SCORE;
     }
 
-    dGameCom::LayoutDispNumber(mScore, c_SCORE_DIGIT, mpTextBoxes[T_score_00], true);
+    dGameCom::LayoutDispNumber(mPrevScore, c_SCORE_DIGIT, mpTextBoxes[T_score_00], true);
 }
 
 void dGameDisplay_c::RestCoinAnimeSetup() {
     if (PauseManager_c::m_OtasukeAfter) {
-        m_449 = 1;
+        m_449 = true;
     }
 }

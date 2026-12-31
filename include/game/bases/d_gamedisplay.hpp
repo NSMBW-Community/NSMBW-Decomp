@@ -8,14 +8,12 @@
 #include <constants/game_constants.h>
 #include <lib/nw4r/lyt.h>
 
-struct mRect_c {
-    float left, top, right, bottom;
+struct mArea_c {
+    float mTop, mBottom, mLeft, mRight;
 };
 
 class dGameDisplay_c : public dBase_c {
-
     /// @brief The picture panes used in the layout.
-    /// @unofficial
     enum P_PANE_e {
         P_collectOff_00,
         P_collection_00,
@@ -31,7 +29,6 @@ class dGameDisplay_c : public dBase_c {
     };
 
     /// @brief The text boxes used in the layout.
-    /// @unofficial
     enum T_PANE_e {
         T_left_00,
         T_x_01,
@@ -48,7 +45,6 @@ class dGameDisplay_c : public dBase_c {
     };
 
     /// @brief The null panes used in the layout.
-    /// @unofficial
     enum N_PANE_e {
         N_otasukeInfo_00,
         N_otasukeChu_00,
@@ -71,6 +67,13 @@ class dGameDisplay_c : public dBase_c {
         N_coin2nd_00,
         N_coin3rd_00,
         N_COUNT
+    };
+
+    enum LaybyArea_e {
+        LAYBY_AREA_ZANKI,
+        LAYBY_AREA_COIN,
+        LAYBY_AREA_SCORE,
+        LAYBY_AREA_COUNT
     };
 
 public:
@@ -106,9 +109,14 @@ private:
     void ReturnGrayColorSet(int);
     void AlphaLaybySetup();
 
+    const sStateIDIf_c *getState() { return mStateMgr.getStateID(); }
+
     LytBase_c mLayout;
     mEf::levelEffect_c mEffect;
-    GXColorS10 mColorBackup[3][PLAYER_COUNT];
+
+    GXColorS10 mColorBackupIcon[PLAYER_COUNT];
+    GXColorS10 mColorBackupNum[PLAYER_COUNT];
+    GXColorS10 mColorBackupX[PLAYER_COUNT];
 
     sFStateMgr_c<dGameDisplay_c, sStateMethodUsr_FI_c> mStateMgr;
 
@@ -117,44 +125,43 @@ private:
     STATE_FUNC_DECLARE(dGameDisplay_c, ProcMainGame);
     STATE_FUNC_DECLARE(dGameDisplay_c, ProcMainPause);
 
-    int mPlayNum[PLAYER_COUNT];
-    int mCoins;
+    int mPrevRemLives[PLAYER_COUNT];
+    int mPrevCoins;
+    int mPrevTime;
+    u32 m_3e4;
+    int mPrevScore;
+    int m_3ec[STAR_COIN_COUNT];
+    u32 m_3f8;
+    u32 m_3fc;
     int mTimer;
-    u32 m_3E4;
-    int mScore;
-    int m_3EC[3];  // one for each star coin
-    u32 m_3F8;
-    u32 m_3FC;
-    int m_400;
     int m_404;
     int m_408;
-    u32 m_40C;
+    u32 m_40c;
     u32 m_410;
     int m_414;
-    int mAreaAlpha[3];
+    int mAreaAlpha[LAYBY_AREA_COUNT];
 
-    u32 m_424[PLAYER_COUNT];
+    u32 m1UpEffectCooldown[PLAYER_COUNT];
 
-    int m_434;
+    int mScoreUpdateTimer;
     int m_438;
-    u32 m_43C;
+    u32 m_43c;
     int m_440;
     u32 m_444;
 
-    u8 m_448;
-    u8 m_449;
-    u8 m_44A;
+    bool mIsOtasuke;
+    bool m_449;
+    bool m_44a;
     bool mHasLoadedLayout;
-    u8 m_44C;
-    u8 m_44D[3];
-    u8 m_450;
-    u8 m_451;
-    u8 m_452;
-    u8 m_453;
-    u8 m_454[PLAYER_COUNT];
-    mRect_c m_458[3];
-    u32 m_488;
-    u32 m_48C;
+    bool m_44c;
+    bool mLaybyAreaActive[3];
+    bool m_450;
+    bool m_451;
+    bool m_452;
+    bool m_453;
+    bool mIsGray[PLAYER_COUNT];
+    mArea_c mLaybyAreas[LAYBY_AREA_COUNT];
+    u8 mPad[0x8];
 
     nw4r::lyt::Pane *mpRootPane; ///< The root pane of the view.
 
@@ -163,17 +170,17 @@ private:
     nw4r::lyt::Pane *mpNullPanes[N_COUNT]; ///< The null panes of the view.
 
     float m_538;
-    float m_53C;
+    float m_53c;
     float m_540;
 
-    mVec3_c m_544;
-    mVec3_c m_550;
-    mVec3_c m_55C;
-    mVec3_c m_568;
-    mVec3_c m_574;
-    mVec3_c m_580;
-    mVec3_c m_58C;
-    mVec3_c m_598;
+    mVec3_c mOffsetProportionL;
+    mVec3_c mOffsetProportionR;
+    mVec3_c mOffsetOtasukeChu;
+    mVec3_c mOffsetAreaZanki;
+    mVec3_c mOffsetOtasukeInfo;
+    mVec3_c mOffsetAreaCoin;
+    mVec3_c mOffsetAreaScore;
+    mVec3_c mOffsetTime;
 
 public:
     static dGameDisplay_c *m_instance;
