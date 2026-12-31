@@ -97,12 +97,12 @@ public:
     virtual void damageProc() {}
     virtual void deadProc() {}
 
-    virtual bool isFumiInvalid() const { return false; }
-    virtual bool isFumiDmgInvalid() const { return false; }
-    virtual bool isFireInvalid() const { return false; }
-    virtual bool isSlideInvalid() const { return true; }
-    virtual bool isShellInvalid() const { return false; }
-    virtual bool isStarInvalid() const { return false; }
+    virtual BOOL isFumiInvalid() const { return false; }
+    virtual BOOL isFumiDmgInvalid() const { return false; }
+    virtual BOOL isFireInvalid() const { return false; }
+    virtual BOOL isSlideInvalid() const { return true; }
+    virtual BOOL isShellInvalid() const { return false; }
+    virtual BOOL isStarInvalid() const { return false; }
 
     virtual void fumideadEffect() {}
     virtual void fumidmgEffect() {}

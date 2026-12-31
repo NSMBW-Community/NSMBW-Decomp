@@ -8,6 +8,7 @@ public:
         GAME_STATE_2 = BIT_FLAG(2),
         GAME_STATE_9 = BIT_FLAG(9),
         GAME_STATE_10 = BIT_FLAG(10),
+        GAME_STATE_11 = BIT_FLAG(11),
     };
 
     enum ESnd_GameFx {};
