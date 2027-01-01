@@ -223,6 +223,8 @@ public:
     static int getCoin(daPyLabel::Type_e plrType) { return mCoin[plrType]; }
     static void setCoin(daPyLabel::Type_e plrType, int coin) { mCoin[plrType] = coin; }
     static void incCoin(daPyLabel::Type_e plrType) { mCoin[plrType]++; }
+    static int getScore() { return mScore; }
+    static void setScore(int score) { mScore = score; }
 
     static int getNum() { return mNum; }
     static u32 getCtrlPlrNo() { return mCtrlPlrNo; }

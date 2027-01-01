@@ -6,6 +6,7 @@ class SndAudioMgr {
 public:
     void startSystemSe(u32 soundID, u32 remotePlayer);
     void startSystemSe(uint soundID, u32 remotePlayer);
+    void holdSystemSe(uint soundID, u32 remotePlayer);
 
     // Inline to resolve ambiguity if a SOUND_e value is passed
     void startSystemSe(int soundID, u32 remotePlayer) {

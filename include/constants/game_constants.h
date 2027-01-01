@@ -26,6 +26,8 @@
 
 #define MAX_SCORE 999999999 ///< The maximum possible score in the regular game mode.
 
+#define MAX_DISPLAY_SCORE 99999950 ///< The maximum possible score that can be displayed on the HUD.
+
 #define MAX_STOCK_ITEM 99 ///< The maximum inventory amount per item.
 
 #define MAX_EXTRA_MODE_SCORE 1000000 ///< The maximum possible score in Free Mode and Coin Battle.

@@ -5,6 +5,8 @@ class dStageTimer_c {
 public:
     virtual ~dStageTimer_c() {}
 
+    void setTimer(short time);
+
     int mTimeValue;
     u16 mStartTime;
     bool mIsAmbush;

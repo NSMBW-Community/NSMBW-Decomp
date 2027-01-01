@@ -93,6 +93,7 @@ u8 GetAspectRatio();
 bool PlayerEnterCheck(int);
 void Player1upColor(LytTextBox_c *, int);
 void getGlbPosToLyt(mVec3_c &);
+void getLytTo2DEff(mVec3_c &, bool);
 
 bool isCrossSquare(Vec &min1, Vec &max1, Vec &min2, Vec &max2, float); ///< Returns whether two rectangles overlap.
 
