@@ -57,12 +57,6 @@ public:
     };
 
     /// @unofficial
-    enum LandSubstate_e {
-        LAND_ACTION_0,
-        LAND_ACTION_1
-    };
-
-    /// @unofficial
     enum SpinJumpSubstate_e {
         SPIN_JUMP_ACTION_0,
         SPIN_JUMP_ACTION_1
@@ -745,6 +739,7 @@ public:
         return mtx;
     }
 
+    daPyLabel::Type_e getPlayerType() const { return mPlayerType; }
     daPyLabel::Mode_e getPowerupCopy() { return mPowerupCopy; }
 
     bool isClimbing() {
@@ -759,6 +754,7 @@ public:
         return sc_DirSpeed[mDirection];
     }
 
+    daPyLabel::Type_e mPlayerType;
     int mIsRescueKinopio;
     daPyLabel::Mode_e mPowerupCopy;
     daPyLabel::Mode_e mPowerupCopy2;
@@ -860,7 +856,7 @@ public:
     u32 mAllBalloonFadeTimer;
     mMtx_c mRideJrClownMtx;
     int mSpinCooldown; ///< Timer to disable another spin action while active.
-    u8 m_12f4;
+    u8 mFireDirection;
     float m_12f8;
     fBaseID_e m_12fc;
     float m_1300;
@@ -878,9 +874,9 @@ public:
     int m_1580;
     int m_1584;
     dPyMdlMng_c mPyMdlMng;
-    float m_1594;
-    float m_1598;
-    float m_159c;
+    float mModelOffsetX;
+    float mModelOffsetY;
+    float mModelOffsetY2;
     fBaseID_e mCarryActorID;
     int mFastRunFrames; ///< How many frames the player has been running at over 1 unit/frame.
     int m_15a8;
@@ -896,7 +892,6 @@ public:
     dPropelParts_c mPropelParts;
     dPlayerOrchestra_c mPlayerOrchestra;
 
-    ACTOR_PARAM_CONFIG(PlayerNo, 0, 4);
     ACTOR_PARAM_CONFIG(CreateAction, 16, 8);
 
     static const float data_802f5a0c[];

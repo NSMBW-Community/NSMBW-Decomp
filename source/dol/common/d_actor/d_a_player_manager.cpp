@@ -401,14 +401,14 @@ void daPyMng_c::update() {
         }
     }
 
-    if (dQuake_c::m_instance->mFlags & (dQuake_c::FLAG_3 | dQuake_c::FLAG_4 | dQuake_c::FLAG_5)) {
+    if (dQuake_c::getInstance()->mFlags & (dQuake_c::FLAG_3 | dQuake_c::FLAG_4 | dQuake_c::FLAG_5)) {
         if (mQuakeTrigger == FALSE) {
             for (int i = 0; i < PLAYER_COUNT; i++) {
                 daPlBase_c *player = getCtrlPlayer(i);
                 if (player != nullptr) {
-                    if (dQuake_c::m_instance->mFlags & dQuake_c::FLAG_5) {
+                    if (dQuake_c::getInstance()->mFlags & dQuake_c::FLAG_5) {
                         player->onStatus(daPlBase_c::STATUS_QUAKE_BIG);
-                    } else if (dQuake_c::m_instance->mFlags & dQuake_c::FLAG_3) {
+                    } else if (dQuake_c::getInstance()->mFlags & dQuake_c::FLAG_3) {
                         player->onStatus(daPlBase_c::STATUS_QUAKE_SMALL);
                     } else if (m_quakeEffectFlag[i] == 0) {
                         player->onStatus(daPlBase_c::STATUS_QUAKE_SMALL);
@@ -951,7 +951,7 @@ void daPyMng_c::setHipAttackQuake(int quakeType, u8 plrNo) {
     }
 
     if (quakeType == 2) {
-        dQuake_c::m_instance->shockMotor(plrNo, dQuake_c::TYPE_7, 0, 0);
+        dQuake_c::getInstance()->shockMotor(plrNo, dQuake_c::TYPE_7, 0, 0);
     } else {
         m_quakeTimer[plrNo] = 5;
         m_quakeEffectFlag[plrNo] = 0;
@@ -977,9 +977,9 @@ void daPyMng_c::setHipAttackQuake(int quakeType, u8 plrNo) {
             setCombiHipAttackEffect();
         } else {
             if (quakeType == 1) {
-                dQuake_c::m_instance->startShock(plrNo, dQuake_c::TYPE_3, 3, 0, false);
+                dQuake_c::getInstance()->startShock(plrNo, dQuake_c::TYPE_3, 3, 0, false);
             } else {
-                dQuake_c::m_instance->shockMotor(plrNo, dQuake_c::TYPE_4, 0, 0);
+                dQuake_c::getInstance()->shockMotor(plrNo, dQuake_c::TYPE_4, 0, 0);
             }
         }
     }
@@ -1003,7 +1003,7 @@ void daPyMng_c::setCombiHipAttackEffect() {
                     mEf::createEffect("Wm_mr_vshipattack", 0, &efPos, 0, 0);
                     efPos.z = 3800.0f;
                     mEf::createEffect("Wm_mr_vshipattack_ind", 0, &efPos, 0, 0);
-                    dQuake_c::m_instance->startShock(i, dQuake_c::TYPE_3, 3, 18, false);
+                    dQuake_c::getInstance()->startShock(i, dQuake_c::TYPE_3, 3, 18, false);
                 }
             }
         }

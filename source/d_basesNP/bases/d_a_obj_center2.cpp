@@ -118,7 +118,7 @@ void daObjCenter2_c::executeState_ReturnHome() {
         if (abs(mAngle.z.mAngle - target) < deltaAbs) {
             mAngle.z = target;
             if (ACTOR_PARAM(RotateShock)) {
-                dQuake_c::m_instance->startShockAll(dQuake_c::TYPE_0, 3, 0, false);
+                dQuake_c::getInstance()->startShockAll(dQuake_c::TYPE_0, 3, 0, false);
             }
         }
     }
@@ -159,7 +159,7 @@ void daObjCenter2_c::executeState_GoAim() {
             mAngle.z = target;
             dCenterSaveMng_c::m_instance->center_entry(&mPos, mRotationID, mTargetRotation);
             if (ACTOR_PARAM(RotateShock)) {
-                dQuake_c::m_instance->startShockAll(dQuake_c::TYPE_0, 3, 0, false);
+                dQuake_c::getInstance()->startShockAll(dQuake_c::TYPE_0, 3, 0, false);
             }
         }
     }

@@ -38,6 +38,16 @@ public:
     sBcMany mVine;
 };
 
+/// @unofficial
+class sBcYoshiPointData {
+public:
+    sBcMany mFoot;
+    sBcMany mHead;
+    sBcMany mWall;
+};
+
+class dBg_ctr_c;
+
 class dBc_c {
 public:
     enum Flag_e {
