@@ -65,6 +65,16 @@
             }
         },
         {
+            "source": "d_basesNP/bases/d_the_end.cpp",
+            "memoryRanges": {
+                ".text": "0x44dd0-0x45b60",
+                ".ctors": "0x90-0x94",
+                ".data": "0x121a8-0x124e8",
+                ".rodata": "0x1e18-0x1e28",
+                ".bss": "0x5200-0x5300"
+            }
+        },
+        {
             "source": "d_basesNP/bases/d_awa.cpp",
             "memoryRanges": {
                 ".text": "0x4b0d0-0x4b730",

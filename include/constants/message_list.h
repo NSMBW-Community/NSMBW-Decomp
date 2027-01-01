@@ -14,7 +14,8 @@ enum BMG_GROUPS_e {
     BMG_CATEGORY_MAIN_MENU = 0x32,
     BMG_CATEGORY_SMALL_SCORE = 0x67,
     BMG_CATEGORY_CONTROLLER_INFORMATION = 0x68,
-    BMG_CATEGORY_HINT_MOVIES = 0x12e
+    BMG_CATEGORY_HINT_MOVIES = 0x12e,
+    BMG_CATEGORY_THE_END = 0x12f
 };
 
 /// @brief The identifiers for each text message.
@@ -208,6 +209,9 @@ enum MESSAGE_e {
     // Group 0x12e [ BMG_CATEGORY_HINT_MOVIES ]
     MSG_STAR_COINS_REQUIRED = 7,
     MSG_STAR_COINS_REQUIRED_X = 8,
+
+    // Group 0x12f [ BMG_CATEGORY_THE_END ]
+    MSG_THE_END = 0,
 };
 
 /// @}

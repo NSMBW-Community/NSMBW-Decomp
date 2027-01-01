@@ -84,7 +84,6 @@ R_2_5_109c0  = g_profile_SEQUENCE_BG
 R_2_5_10e58  = g_profile_STAFF_CREDIT_SCORE
 R_2_5_11508  = g_profile_STOCK_ITEM
 R_2_5_11f30  = g_profile_STOCK_ITEM_SHADOW
-R_2_5_121a8  = g_profile_THE_END
 R_2_5_124e8  = g_profile_TIME_UP
 R_2_5_12880  = g_profile_AC_BG_WATER
 R_2_5_1288c  = g_profile_AC_BG_LAVA
