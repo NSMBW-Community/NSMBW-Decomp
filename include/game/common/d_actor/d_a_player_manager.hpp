@@ -224,6 +224,8 @@ public:
     static void setCoin(daPyLabel::Type_e plrType, int coin) { mCoin[plrType] = coin; }
     static void incCoin(daPyLabel::Type_e plrType) { mCoin[plrType]++; }
 
+    static BOOL getBonusNoCap() { return mBonusNoCap; }
+
     static int getNum() { return mNum; }
     static u32 getCtrlPlrNo() { return mCtrlPlrNo; }
 

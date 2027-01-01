@@ -1,6 +1,6 @@
 #pragma once
 #include <game/common/d_actor/d_a_player_base.hpp>
-#include <game/common/d_yoshi_mdl.hpp>
+#include <game/common/d_yoshi_model.hpp>
 
 class daYoshi_c : public daPlBase_c {
 public:
@@ -30,4 +30,5 @@ public:
     bool setRideOnPlayer(daPlBase_c *player, RideType_e rideType);
     void getMouthMtx(mMtx_c *mtx);
     daPlBase_c *getPlayerRideOn() const;
+    void setTongueHitEffect(mVec3_c &pos);
 };

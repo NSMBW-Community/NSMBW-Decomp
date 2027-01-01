@@ -41,6 +41,7 @@ public:
     }
 
     s32 GetIndex(const ResName name) const;
+    s32 GetIndex(const char *name) const;
 
     u32 GetNumData() const {
         if (IsValid()) {

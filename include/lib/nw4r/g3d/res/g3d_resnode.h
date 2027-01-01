@@ -64,11 +64,11 @@ struct ResNodeData : ResNodeDataTypedef {
     u32 flags;                // at 0x14
     Billboard bbmode;         // at 0x18
     u32 bbref_nodeid;         // at 0x1C
-    math::_VEC3 scale;        // at 0x20
-    math::_VEC3 rot;          // at 0x2C
-    math::_VEC3 translate;    // at 0x38
-    math::_VEC3 volume_min;   // at 0x44
-    math::_VEC3 volume_max;   // at 0x50
+    math::VEC3 scale;         // at 0x20
+    math::VEC3 rot;           // at 0x2C
+    math::VEC3 translate;     // at 0x38
+    math::VEC3 volume_min;    // at 0x44
+    math::VEC3 volume_max;    // at 0x50
     s32 toParentNode;         // at 0x5C
     s32 toChildNode;          // at 0x60
     s32 toNextSibling;        // at 0x64
@@ -82,11 +82,11 @@ class ResNode : public ResCommon<ResNodeData>, public ResNodeDataTypedef {
 public:
     NW4R_G3D_RESOURCE_FUNC_DEF(ResNode);
 
-    void PatchChrAnmResult(ChrAnmResult* pResult) const;
-    void CalcChrAnmResult(ChrAnmResult* pResult) const;
+    void PatchChrAnmResult(ChrAnmResult *pResult) const;
+    void CalcChrAnmResult(ChrAnmResult *pResult) const;
 
     ResName GetResName() const {
-        const ResNodeData& r = ref();
+        const ResNodeData &r = ref();
 
         if (r.name != 0) {
             return NW4R_G3D_OFS_TO_RESNAME(&r, r.name);
@@ -96,7 +96,7 @@ public:
     }
 
     const char *GetName() const {
-        const ResNodeData& r = ref();
+        const ResNodeData &r = ref();
 
         if (r.name != 0) {
             return NW4R_G3D_OFS_TO_RESNAME(&r, r.name).GetName();
@@ -149,7 +149,15 @@ public:
         return BILLBOARD_OFF;
     }
 
-    const math::VEC3& GetTranslate() const {
+    const math::VEC3 &GetRot() const {
+        return ref().rot;
+    }
+
+    const math::VEC3 &GetScale() const {
+        return ref().scale;
+    }
+
+    const math::VEC3 &GetTranslate() const {
         return ref().translate;
     }
 
