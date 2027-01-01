@@ -31,7 +31,9 @@
         "setAnim__11daWmPeach_cFifff",
         "coinSE__14daObjCenter2_cFv",
         "getAngle__14daObjCenter2_cFv",
-        "tryPlayCoinSE__14daObjCenter2_cFv"
+        "tryPlayCoinSE__14daObjCenter2_cFv",
+        "FUN_808cd060__12daWmCastle_cFff",
+        "FUN_808cd210__12daWmCastle_cFv"
     ],
     "slices": [
         {
@@ -121,7 +123,6 @@
         },
         {
             "source": "d_basesNP/bases/d_a_wm_castle.cpp",
-            "nonMatching": true,
             "memoryRanges": {
                 ".text": "0x15ecc0-0x15fbe0",
                 ".ctors": "0x3c8-0x3cc",

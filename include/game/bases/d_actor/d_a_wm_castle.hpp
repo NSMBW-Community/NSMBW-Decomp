@@ -5,12 +5,24 @@
 #include <game/SMachine/m_3d/smdl.hpp>
 #include <game/wm_support/d_cs_seq_mng.hpp>
 #include <game/common/d_wm/d_wm_obj_actor.hpp>
+#include <game/SMachine/m_adj_value.hpp>
+
+class daWmCastleAdjMembers_c {
+public:
+    float mValue;
+    float mValue2;
+    mVec3_c mOffset;
+    float mValue3;
+    float mValue4;
+};
 
 /// @brief TBD
 /// @ingroup
 /// @paramtable
 class daWmCastle_c : public dWmObjActor_c {
 public:
+    SET_GLOBAL_DATA(daWmCastleAdjMembers_c);
+
     /// @brief The available animations for this actor.
     enum Anim_e {
         cobCastleOpen,
@@ -58,6 +70,4 @@ public:
     mVec3_c mSurrenderPos;
     bool mHasSurrender;
     int mCutsceneTimer;
-
-    static mVec3_c sUnkOffset;
 };

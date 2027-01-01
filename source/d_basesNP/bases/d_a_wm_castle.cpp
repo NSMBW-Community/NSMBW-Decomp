@@ -6,13 +6,16 @@
 #include <game/common/d_wm/d_wm_lib.hpp>
 #include <game/wm_support/d_wm_seManager.hpp>
 
-mVec3_c daWmCastle_c::sUnkOffset = mVec3_c(0.0f, 100.0f, 50.0f);
-
 ACTOR_PROFILE(WM_CASTLE, daWmCastle_c, 0);
 
-void DUMMY_UNUSED2() {
-    static float UNUSED[] = { 100.0f, 0.4f, 0.0f, 0.0f, 0.0f, 10.0f, 0.0f };
-}
+template <>
+const daWmCastleAdjMembers_c mADJValue_c<daWmCastleAdjMembers_c>::m_member = {
+    .mValue = 100.0f,
+    .mValue2 = 0.4f,
+    .mOffset = mVec3_c(0.0f, 100.0f, 50.0f),
+    .mValue3 = 10.0f,
+    .mValue4 = 0.0f
+};
 
 daWmCastle_c::daWmCastle_c() : mCutsceneTimer(0) {}
 daWmCastle_c::~daWmCastle_c() {}
@@ -350,5 +353,5 @@ int daWmCastle_c::FUN_808cd1b0(mVec3_c &nodePos) {
 }
 
 mVec3_c daWmCastle_c::FUN_808cd210() {
-    return mPos + sUnkOffset;
+    return mPos + GLOBAL_DATA.mOffset;
 }
