@@ -11,9 +11,8 @@
 /// @paramtable
 class daWmCastle_c : public dWmObjActor_c {
 public:
-
     /// @brief The available animations for this actor.
-    enum ANIM_e {
+    enum Anim_e {
         cobCastleOpen,
         cobCastleClose,
         cobCastleOut,
@@ -26,12 +25,12 @@ public:
     daWmCastle_c(); ///< @copydoc dWmObjActor_c::dWmObjActor_c
     ~daWmCastle_c(); ///< @copydoc dWmObjActor_c::~dWmObjActor_c
 
-    virtual int create();
-    virtual int execute();
-    virtual int draw();
-    virtual int doDelete();
+    virtual int create() override;
+    virtual int execute() override;
+    virtual int draw() override;
+    virtual int doDelete() override;
 
-    virtual void processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame);
+    virtual void demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) override;
 
     void createModel(); ///< Initializes the resources for the actor.
     void initState(); ///< Sets up the actor's initial state.

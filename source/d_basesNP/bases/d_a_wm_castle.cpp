@@ -33,7 +33,7 @@ int daWmCastle_c::execute() {
         &daWmCastle_c::mode_exec
     };
 
-    processCutsceneCommand(dCsSeqMng_c::getInstance()->GetCutName(), dCsSeqMng_c::getInstance()->m_164);
+    demoExecute(dCsSeqMng_c::getInstance()->GetCutName(), dCsSeqMng_c::getInstance()->m_164);
     (this->*Proc_tbl[mCurrProc])();
 
     daWmMap_c::m_instance->GetNodePos(mResNodeIdx, mPos);
@@ -53,7 +53,7 @@ int daWmCastle_c::doDelete() {
 }
 
 void daWmCastle_c::createModel() {
-    mAllocator.createFrmHeap(-1, mHeap::g_gameHeaps[mHeap::GAME_HEAP_DEFAULT], nullptr, 0x20);
+    mAllocator.createFrmHeap();
     mResFile = dResMng_c::m_instance->getRes("cobCastle", "g3d/model.brres");
 
     nw4r::g3d::ResMdl resMdl = mResFile.GetResMdl("cobCastle");
@@ -165,7 +165,7 @@ void daWmCastle_c::initState() {
         mCutsceneId = dCsSeqMng_c::SMC_DEMO_CASTLE_FAIL;
     }
 
-    if (mCutsceneId > dCsSeqMng_c::SMC_NONE) {
+    if (mCutsceneId >= 0) {
         csSeqMng->OrderDemo(mCutsceneId, this, wmPlayer, dCsSeqMng_c::PRIORITY_HIGH);
     }
 
@@ -196,7 +196,7 @@ void daWmCastle_c::init_exec() {
 
 void daWmCastle_c::mode_exec() {}
 
-void daWmCastle_c::processCutsceneCommand(int cutsceneCommandId, bool isFirstFrame) {
+void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFrame) {
     if (cutsceneCommandId == dWmDemo::CUTSCENE_CMD_NONE) {
         return;
     }
