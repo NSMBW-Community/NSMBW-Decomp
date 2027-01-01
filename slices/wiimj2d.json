@@ -26,6 +26,7 @@
     "deadstrip": [
         "__dt__Q23EGG8Vector2fFv",
         "__dt__Q23EGG8Vector3fFv",
+        "__dt__7mVec3_cFv",
         "getPlrNo__8dActor_cFv",
         "funsuiMoveX__8dActor_cFv",
         "setCarryFall__8dActor_cFP8dActor_ci",
@@ -678,9 +679,9 @@
         },
         {
             "source": "dol/bases/d_actor/d_a_farBG.cpp",
-            "nonMatching": true,
             "memoryRanges": {
                 ".text": "0x10f450-0x113e30",
+                ".ctors": "0x1d8-0x1dc",
                 ".sdata2": "0x23e0-0x2460",
                 ".sbss": "0x738-0x748",
                 ".bss": "0x23db0-0x23ec0",

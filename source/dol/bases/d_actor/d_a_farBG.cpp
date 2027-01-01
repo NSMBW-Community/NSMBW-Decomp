@@ -1,6 +1,8 @@
 #include <game/bases/d_a_farBG.hpp>
 #include <game/SMachine/m_allocator_dummy_heap.hpp>
 #include <game/common/d_bg.hpp>
+#include <game/common/d_bg_lib.hpp>
+#include <game/common/d_capture_mng.hpp>
 #include <game/SFramework/f_profile_name.hpp>
 #include <game/SFramework/f_manager.hpp>
 #include <game/common/d_res_mng.hpp>
@@ -251,7 +253,7 @@ void daFarBG_c::CreateModel(unsigned short bg_id, daFarBG_c::mdlData_t *mdl_data
     nw4r::g3d::ResFile res(resData);
     nw4r::g3d::ResMdl resMdl = res.GetResMdl(arcName_out);
 
-    if (fn_80081BE0(1, 0x2a, 1)) {
+    if (dBgLib::checkCurrentCourse(1, 0x2a, 1)) {
         d3d::SetResTevColorAll(resMdl, GX_TEVREG0, m_HIO[mIsBgB].m_34);
         d3d::SetResTevColorAll(resMdl, GX_TEVREG1, m_HIO[mIsBgB].m_38);
     }
@@ -325,7 +327,7 @@ void daFarBG_c::CreateModel(unsigned short bg_id, daFarBG_c::mdlData_t *mdl_data
         }
     }
 
-    if (fn_80089030() == 0) {
+    if (dCaptureMng::GetDofType() == 0) {
         if (mIsBgB == 0) {
             mdl_data->mModel->setPriorityDraw(0x15, 1);
         } else {
@@ -375,8 +377,8 @@ daFarBG_c::RepeatType_e daFarBG_c::GetRepeatType(u16 idA, u16 idB, u16 idC) {
 }
 
 void daFarBG_c::SetBgDataP() {
-    mpBgEntries[0] = fn_80081C40(0);
-    mpBgEntries[1] = fn_80081C40(1);
+    mpBgEntries[0] = dBgLib::GetCurrentBgDataP(0);
+    mpBgEntries[1] = dBgLib::GetCurrentBgDataP(1);
 }
 
 float daFarBG_c::GetHScrollSpdRatio(int arg) {
@@ -822,7 +824,7 @@ void daFarBG_c::CreateHeap() {
         SetScrollFlag(i, mpBackgrounds[i][0]->mModel->getResMdl());
     }
 
-    if (fn_80081BE0(1, 1, 1)) {
+    if (dBgLib::checkCurrentCourse(1, 1, 1)) {
         mStaticBGIdx = 1;
     } else {
         mStaticBGIdx = 3;
@@ -1428,6 +1430,8 @@ void daFarBG_c::ReserveModel() {
     Vec local_118;
     Vec local_124;
     int local_130[3] = { 0, 0, 0 };
+
+    float tmp = 8.0f;
 
     mdlData_t *model;
     daFarBG_c::bgData_t *bg = mpBgData;

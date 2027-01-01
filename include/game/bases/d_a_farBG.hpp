@@ -6,12 +6,6 @@
 #include <game/common/d_effect.hpp>
 #include <lib/egg/util/eggEffect.hpp>
 
-/// @unofficial
-bool fn_80081BE0(int, int, int);
-
-/// @unofficial
-int fn_80089030();
-
 namespace d3d {
 
 void SetResTevColorAll(nw4r::g3d::ResMdl, GXTevRegID, GXColor);
@@ -228,7 +222,3 @@ public:
 
     static daFarBG_HIO_c m_HIO[2];
 };
-
-/// Probably belongs in a different TU
-/// @unofficial
-sBgData *fn_80081C40(int);
