@@ -7,11 +7,12 @@
  * @brief "THE END" text overlay
  * @ingroup bases
  * @details This is the overlay that appears on screen when the credits have ended.
+ * @statetable
  */
 class dTheEnd_c : public dBase_c {
 public:
     /// @brief The animations used for the overlay.
-    enum ANIMS_e {
+    enum Anim_e {
         ANIM_IN_DRAW,
         ANIM_OUT_DRAW,
         ANIM_COUNT

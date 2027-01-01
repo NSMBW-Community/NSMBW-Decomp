@@ -33,24 +33,24 @@ int dTheEnd_c::create() {
 }
 
 bool dTheEnd_c::createLayout() {
-    static const char *AnmNameTbl[] = {
+    static const char *AnmNameTbl[ANIM_COUNT] = {
         "TheEnd_00_inDraw.brlan",
         "TheEnd_00_outDraw.brlan"
     };
 
-    static const char *GROUP_NAME_DT[] = {
+    static const char *GROUP_NAME_DT[ANIM_COUNT] = {
         "A00_draw", "A00_draw"
     };
 
-    static const int ANIME_INDEX_TBL[] = {
-        0, 1
+    static const int ANIME_INDEX_TBL[ANIM_COUNT] = {
+        ANIM_IN_DRAW, ANIM_OUT_DRAW
     };
 
     static const char *T_PANE_FIXED_NAME_TBL[] = {
         "T_TheEnd_00",
     };
 
-    static const int MESSAGE_DATA_TBL[] = {
+    static const int MESSAGE_DATA_TBL[ARRAY_SIZE(T_PANE_FIXED_NAME_TBL)] = {
         MSG_THE_END,
     };
 
