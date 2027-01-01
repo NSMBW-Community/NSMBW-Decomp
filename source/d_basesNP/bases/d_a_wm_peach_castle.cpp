@@ -1,13 +1,13 @@
-#include <game/bases/d_a_wm_peach_castle.hpp>
-#include <game/bases/d_a_wm_player.hpp>
-#include <game/bases/d_a_wm_map.hpp>
-#include <game/bases/d_cs_seq_manager.hpp>
-#include <game/bases/d_info.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/bases/d_s_chr_lib.hpp>
-#include <game/bases/d_save_mng.hpp>
-#include <game/bases/d_wm_lib.hpp>
-#include <game/bases/d_wm_se_manager.hpp>
+#include <game/bases/d_actor/d_a_wm_peach_castle.hpp>
+#include <game/bases/d_actor/d_a_wm_player.hpp>
+#include <game/bases/d_actor/d_a_wm_map.hpp>
+#include <game/wm_support/d_cs_seq_mng.hpp>
+#include <game/common/d_info.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/common/d_s_chr_lib.hpp>
+#include <game/common/d_save_mng.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
+#include <game/wm_support/d_wm_seManager.hpp>
 
 ACTOR_PROFILE(WM_PEACH_CASTLE, daWmPeachCastle_c, 0);
 

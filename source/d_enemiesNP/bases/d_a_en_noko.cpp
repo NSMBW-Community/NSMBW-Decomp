@@ -1,10 +1,10 @@
-#include <game/bases/d_a_en_noko.hpp>
-#include <game/bases/d_actor_manager.hpp>
-#include <game/bases/d_a_tag_wind.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/mLib/m_allocator_dummy_heap.hpp>
-#include <game/bases/d_a_player_base.hpp>
-#include <game/bases/d_audio.hpp>
+#include <game/bases/d_enemy/d_a_en_noko.hpp>
+#include <game/common/d_actor/d_actor_manager.hpp>
+#include <game/bases/d_actor/d_a_tag_wind.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/SMachine/m_allocator_dummy_heap.hpp>
+#include <game/common/d_actor/d_a_player_base.hpp>
+#include <game/common/d_audio.hpp>
 
 const sBcOne l_noko_head = { SENSOR_IS_ONE, 0, 0xc000 };
 const sBcMany l_noko_foot = { SENSOR_IS_MANY, -0x4000, 0x4000, 0x0 };

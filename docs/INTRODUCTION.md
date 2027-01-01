@@ -33,13 +33,13 @@ The game code can be logically divided into five major components, each comprisi
 - The @ref rvl, a framework providing a set of tools, libraries and APIs that game developers can use to interface with the Wii's hardware in a controlled manner. It is written in C and is used in every Wii game.
 - @ref nw4r (NintendoWare 4 Revolution), a middleware library providing utilities for graphics, audio and text rendering, disc reading, debugging and more. It includes several proprietary file formats and associated export tools. NW4R is written in C++ and could be used by third-party developers upon request.
 - @ref egg, another middleware library providing higher-level utilities on top of the @ref rvl. It is written in C++ and was not available to third-party developers.
-- Anything else not falling into the categories mentioned above constitutes [game-specific code](#game-specific-code-structure), although there are indications that parts of it belong to a makeshift game engine, extensively reused by Nintendo during that time period.
+- Anything else not falling into the categories mentioned above constitutes @ref game-specific-code-structure "game-specific code", although there are indications that parts of it belong to a makeshift game engine, extensively reused by Nintendo during that time period.
 
 #### Game-Specific Code Structure
-Thanks to the [symbols we have recovered](https://rootcubed.dev/nsmbw-symbols/), we can divide the @ref game "game-specific code" into several parts as follows:
-- @ref framework "The base game framework" (classes prefixed with `f`) is the core of the game engine. *For a general introduction, start here.*
-- The @ref slib "s" library is comprised of various math utilities and, most importantly, the state system.
-- The @ref mlib "m" library wraps the functionality of @ref egg, @ref nw4r and the @ref rvl to provide even higher level APIs.
+Thanks to the [symbols we have recovered](https://rootcubed.dev/nsmbw-symbols/) and debug information extracted from other games, we can identify several distinct subsystems within the @ref game "game-specific code":
+- The @ref sframework library (components prefixed with `f`) is the core of the game engine. _For a general introduction, start here._
+- The @ref smachine library (components prefixed with `m`) wraps the functionality of @ref egg, @ref nw4r and the @ref rvl to provide even higher level APIs.
+- The @ref sstandard library (components prefixed with `s`) is comprised of various utilities and, most importantly, the state system.
+- The @ref scomponent library (components prefixed with `c`) also contains various utilities.
 - The @ref snd library provides an application layer sound API.
-- @ref clib "Various utility classes" can be found under the `c` prefix.
-- @ref game "Anything else left" (mostly classes prefixed with `d`) is truly game-specific code.
+- Finally, @ref bases (components primarily prefixed with `d`) encompasses the remaining game-specific code, which implements the actual gameplay logic and other features specific to New Super Mario Bros. Wii.

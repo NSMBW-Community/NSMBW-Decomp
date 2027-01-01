@@ -1,10 +1,10 @@
 #include <game/bases/d_pausewindow.hpp>
-#include <game/bases/d_game_com.hpp>
-#include <game/bases/d_scene.hpp>
+#include <game/common/d_game_com.hpp>
+#include <game/common/d_scene.hpp>
 #include <game/bases/d_SelectCursor.hpp>
-#include <game/bases/d_info.hpp>
-#include <game/bases/d_s_world_map_static.hpp>
-#include <game/bases/d_wm_lib.hpp>
+#include <game/common/d_info.hpp>
+#include <game/bases/d_s_world_map.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
 #include <game/snd/snd_audio_mgr.hpp>
 #include <constants/game_constants.h>
 #include <constants/sound_list.h>

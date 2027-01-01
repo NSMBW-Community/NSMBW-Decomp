@@ -1,10 +1,10 @@
-#include <game/bases/d_res_mng.hpp>
-#include <game/bases/d_cs_seq_manager.hpp>
-#include <game/bases/d_a_wm_dokan_route.hpp>
-#include <game/bases/d_s_world_map_static.hpp>
-#include <game/bases/d_wm_lib.hpp>
-#include <game/bases/d_info.hpp>
-#include <game/bases/d_wm_se_manager.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/wm_support/d_cs_seq_mng.hpp>
+#include <game/bases/d_actor/d_a_wm_dokan_route.hpp>
+#include <game/bases/d_s_world_map.hpp>
+#include <game/common/d_wm/d_wm_lib.hpp>
+#include <game/common/d_info.hpp>
+#include <game/wm_support/d_wm_seManager.hpp>
 
 const char *daWmDokanRoute_c::sPointNames[] = {
     "W601",
@@ -21,54 +21,43 @@ template <>
 const daWmDokanRouteAdjMembers_c mADJValue_c<daWmDokanRouteAdjMembers_c>::m_member = {
     .mScaleMultiplier = 1.0f,
     .mNodeConfigs = {
-        {
-            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+        { .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
             .mAnmRate = 1.0f,
             .mInitialDelay = 60,
             .mAnimDuration = 98,
             .mDecelDuration = 30,
-            .mDirection = daWmDokanRoute_c::EAST
-        },
-        {
-            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mDirection = daWmDokanRoute_c::EAST },
+        { .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
             .mAnmRate = 1.0f,
             .mInitialDelay = 30,
             .mAnimDuration = 75,
             .mDecelDuration = 15,
-            .mDirection = daWmDokanRoute_c::SOUTH
-        },
-        {
-            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mDirection = daWmDokanRoute_c::SOUTH },
+        { .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
             .mAnmRate = 1.0f,
             .mInitialDelay = 90,
             .mAnimDuration = 160,
             .mDecelDuration = 15,
-            .mDirection = daWmDokanRoute_c::WEST
-        },
-        {
-            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mDirection = daWmDokanRoute_c::WEST },
+        { .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
             .mAnmRate = 1.0f,
             .mInitialDelay = 120,
             .mAnimDuration = 155,
             .mDecelDuration = 15,
-            .mDirection = daWmDokanRoute_c::SOUTH
-        },
+            .mDirection = daWmDokanRoute_c::SOUTH },
         {   // [unused entry]
             .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
             .mAnmRate = 1.0f,
             .mInitialDelay = 110,
             .mAnimDuration = 150,
             .mDecelDuration = 15,
-            .mDirection = daWmDokanRoute_c::SOUTH
-        },
-        {
-            .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
+            .mDirection = daWmDokanRoute_c::SOUTH },
+        { .mPosOffset = mVec3_c(0.0f, 0.0f, 0.0f),
             .mAnmRate = 1.0f,
             .mInitialDelay = 155,
             .mAnimDuration = 175,
             .mDecelDuration = 15,
-            .mDirection = daWmDokanRoute_c::SOUTH
-        },
+            .mDirection = daWmDokanRoute_c::SOUTH },
     }
 };
 

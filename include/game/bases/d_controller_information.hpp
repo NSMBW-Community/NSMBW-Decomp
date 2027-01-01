@@ -1,6 +1,6 @@
 #pragma once
-#include <game/bases/d_base.hpp>
-#include <game/bases/d_lytbase.hpp>
+#include <game/common/d_base.hpp>
+#include <game/common/d_lytbase.hpp>
 
 /**
  * @brief Displays the controller information screen.

@@ -1,8 +1,8 @@
-#include <game/bases/d_a_remo_door.hpp>
-#include <game/bases/d_a_player_manager.hpp>
-#include <game/bases/d_game_key.hpp>
-#include <game/bases/d_res_mng.hpp>
-#include <game/mLib/m_heap.hpp>
+#include <game/bases/d_actor/d_a_remo_door.hpp>
+#include <game/common/d_actor/d_a_player_manager.hpp>
+#include <game/common/d_game_key.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/SMachine/m_heap.hpp>
 #include <constants/sound_list.h>
 
 ACTOR_PROFILE(REMO_DOOR, daRemoDoor_c, 2);

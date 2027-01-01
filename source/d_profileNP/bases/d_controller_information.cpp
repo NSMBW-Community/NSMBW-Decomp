@@ -1,8 +1,8 @@
 #include <game/bases/d_controller_information.hpp>
 #include <constants/message_list.h>
 #include <constants/sound_list.h>
-#include <game/framework/f_profile.hpp>
-#include <game/framework/f_profile_name.hpp>
+#include <game/SFramework/f_profile.hpp>
+#include <game/SFramework/f_profile_name.hpp>
 #include <game/snd/snd_audio_mgr.hpp>
 
 BASE_PROFILE(CONTROLLER_INFORMATION, dControllerInformation_c);

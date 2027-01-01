@@ -1,5 +1,5 @@
 #pragma once
-#include <game/bases/d_scene.hpp>
+#include <game/common/d_scene.hpp>
 
 /// @brief An empty scene that does nothing.
 /// @details Presumably, it was used as a debug level selection scene.

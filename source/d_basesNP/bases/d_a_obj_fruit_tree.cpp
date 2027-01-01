@@ -1,6 +1,6 @@
-#include <game/bases/d_a_obj_fruit_tree.hpp>
-#include <game/mLib/m_allocator_dummy_heap.hpp>
-#include <game/bases/d_res_mng.hpp>
+#include <game/bases/d_actor/d_a_obj_fruit_tree.hpp>
+#include <game/SMachine/m_allocator_dummy_heap.hpp>
+#include <game/common/d_res_mng.hpp>
 #include <game/bases/d_s_stage.hpp>
 
 ACTOR_PROFILE(OBJ_FRUITTREE, daObjFruitTree_c, 0);

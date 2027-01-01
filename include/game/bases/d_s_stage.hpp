@@ -1,11 +1,11 @@
 #pragma once
-#include <game/bases/d_scene.hpp>
-#include <game/bases/d_cd.hpp>
-#include <game/bases/d_game_display.hpp>
-#include <game/bases/d_info.hpp>
-#include <game/bases/d_fader.hpp>
-#include <game/bases/d_otehon_clear.hpp>
-#include <game/mLib/m_vec.hpp>
+#include <game/common/d_scene.hpp>
+#include <game/common/d_course_data.hpp>
+#include <game/bases/d_gamedisplay.hpp>
+#include <game/common/d_info.hpp>
+#include <game/common/d_fader.hpp>
+#include <game/common/d_otehon_clear.hpp>
+#include <game/SMachine/m_vec.hpp>
 #include <constants/game_constants.h>
 
 class dScStage_c : public dScene_c {

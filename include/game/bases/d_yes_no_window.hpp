@@ -1,7 +1,7 @@
 #pragma once
-#include <game/bases/d_base.hpp>
-#include <game/bases/d_lytbase.hpp>
-#include <game/sLib/s_State.hpp>
+#include <game/common/d_base.hpp>
+#include <game/common/d_lytbase.hpp>
+#include <game/SStandard/state/s_State.hpp>
 
 /// @brief Displays a confirmation prompt.
 /// @details This appears, for example, when the game asks the player if their progress should be saved.

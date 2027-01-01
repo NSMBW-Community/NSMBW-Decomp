@@ -1,7 +1,7 @@
 #pragma once
-#include <game/bases/d_base.hpp>
-#include <game/bases/d_lytbase.hpp>
-#include <game/bases/d_collection_coin_date.hpp>
+#include <game/common/d_base.hpp>
+#include <game/common/d_lytbase.hpp>
+#include <game/common/d_collection_coin_date.hpp>
 #include <constants/game_constants.h>
 
 /**

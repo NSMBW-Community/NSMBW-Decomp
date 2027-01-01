@@ -1,8 +1,8 @@
 #pragma inline_max_size(256)
 
-#include <game/bases/d_en_toride_door.hpp>
-#include <game/bases/d_audio.hpp>
-#include <game/bases/d_res_mng.hpp>
+#include <game/bases/d_enemy/d_en_toride_door.hpp>
+#include <game/common/d_audio.hpp>
+#include <game/common/d_res_mng.hpp>
 #include <constants/sound_list.h>
 
 ACTOR_PROFILE(EN_TORIDEDOOR, dEnTorideDoor_c, 2);

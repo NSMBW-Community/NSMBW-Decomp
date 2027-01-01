@@ -1,7 +1,7 @@
 #include <game/bases/d_model_play_guide.hpp>
-#include <game/bases/d_game_com.hpp>
-#include <game/framework/f_profile.hpp>
-#include <game/framework/f_profile_name.hpp>
+#include <game/common/d_game_com.hpp>
+#include <game/SFramework/f_profile.hpp>
+#include <game/SFramework/f_profile_name.hpp>
 #include <game/bases/d_WarningManager.hpp>
 
 BASE_PROFILE(MODEL_PLAY_GUIDE, dModelPlayGuide_c);

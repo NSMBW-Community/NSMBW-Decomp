@@ -1,7 +1,7 @@
 #pragma once
-#include <game/bases/d_base.hpp>
-#include <game/bases/d_lytbase.hpp>
-#include <game/sLib/s_State.hpp>
+#include <game/common/d_base.hpp>
+#include <game/common/d_lytbase.hpp>
+#include <game/SStandard/state/s_State.hpp>
 
 /// @brief Display a menu that appears when the game is paused inside a course.
 /// @details Note that this is not responsible for the confirmation menu,

@@ -1,6 +1,6 @@
 #pragma once
 #include <types.h>
-#include <game/bases/d_a_player_label.hpp>
+#include <game/common/d_actor/d_a_player_label.hpp>
 
 /// @file
 // Please place the defines/enums in alphabetical order!

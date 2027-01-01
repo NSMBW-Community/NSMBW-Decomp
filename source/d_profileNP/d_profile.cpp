@@ -1,4 +1,4 @@
-#include <game/bases/d_profile.hpp>
+#include <game/common/d_profile.hpp>
 
 fProfListMg_c::fProfilePtr_c profileList[] = {
     { .mBaseProfile = &g_profile_BOOT },

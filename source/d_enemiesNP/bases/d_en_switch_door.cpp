@@ -1,5 +1,5 @@
-#include <game/bases/d_en_switch_door.hpp>
-#include <game/bases/d_switch_flag_mng.hpp>
+#include <game/bases/d_enemy/d_en_switch_door.hpp>
+#include <game/common/d_switch_flag_mng.hpp>
 
 ACTOR_PROFILE(EN_SWITCHDOOR, dEnSwitchDoor_c, 2);
 

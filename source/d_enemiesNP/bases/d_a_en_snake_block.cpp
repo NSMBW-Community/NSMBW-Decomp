@@ -1,12 +1,12 @@
-#include <game/bases/d_a_en_snake_block.hpp>
-#include <game/bases/d_rail.hpp>
+#include <game/bases/d_enemy/d_a_en_snake_block.hpp>
+#include <game/common/d_rail.hpp>
 #include <game/bases/d_s_stage.hpp>
 
-#include <game/mLib/m_allocator_dummy_heap.hpp>
-#include <game/bases/d_bg_parameter.hpp>
+#include <game/SMachine/m_allocator_dummy_heap.hpp>
+#include <game/common/d_bg_parameter.hpp>
 #include <constants/sound_list.h>
-#include <game/bases/d_res_mng.hpp>
-#include <game/bases/d_audio.hpp>
+#include <game/common/d_res_mng.hpp>
+#include <game/common/d_audio.hpp>
 
 ACTOR_PROFILE(EN_SNAKEBLOCK, daEnSnakeBlock_c, 0);
 
