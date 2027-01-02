@@ -92,10 +92,6 @@ void dWipeCircle_c::draw() {
     }
 }
 
-// [Fakematch]
-#pragma push
-#pragma ppc_iro_level 2
-
 void dWipeCircle_c::CenterPosSet() {
     mVec2_c centerPos(0.0f, 0.0f);
     mpRootPane->SetTranslate(mVec3_c(0.0f, 0.0f, 0.0f));
@@ -175,8 +171,6 @@ void dWipeCircle_c::CenterPosSet() {
 
     mpRootPane->SetTranslate(mVec3_c(centerPos, 0.0f));
 }
-
-#pragma pop
 
 void dWipeCircle_c::OpenSetup() {
     mLyt.AllAnimeEndSetup();
