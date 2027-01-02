@@ -132,6 +132,7 @@ public:
     short getHeadSakaMoveAngle(u8 direction);
     void clearBgcSaveAll();
     dBc_c *getLinkW(dBg_ctr_c *bgCtr);
+    void checkBombBreak(mVec2_c, mVec2_c);
 
     bool getSakaUpDown(u8 direction);
     short getSakaAngleBySpeed(float);

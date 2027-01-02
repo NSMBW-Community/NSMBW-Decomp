@@ -760,7 +760,7 @@ void daIce_c::calcFloatAngle() {
     const static short cs_angle_dir[] = { -0x200, 0x200 };
 
     dEn_c *parent = (dEn_c *) getConnectParent();
-    mFloatAngle += cs_angle_dir[parent->mBoyoMng.mDirection & 1];
+    mFloatAngle += cs_angle_dir[parent->mIceDirection & 1];
     mAngle.z = mAng(mFloatAngle).sin() * 0x300;
 }
 

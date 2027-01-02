@@ -5,7 +5,7 @@
 #include <game/common/d_movie.hpp>
 #include <game/common/d_effectmanager.hpp>
 #include <game/SFramework/f_profile.hpp>
-#include <lib/egg/util/eggEffectManager.hpp>
+#include <lib/egg/util/eggEffectManager.h>
 
 BASE_PROFILE(LASTACTOR, dLastActor_c);
 

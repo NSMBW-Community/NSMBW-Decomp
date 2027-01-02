@@ -46,6 +46,7 @@ public:
     void setWaterInWave(float x, float y, u8 type);
     float getLeftLimit();
     float getRightLimit();
+    void BgUnitChange(u16, u16, int, u16);
 
     bool CoinGetBitCheck(u16 x, u16 y, int layer);
     void CoinGetBitSet(u16 x, u16 y, int layer);
