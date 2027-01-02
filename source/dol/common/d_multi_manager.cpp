@@ -2,7 +2,7 @@
 #include <game/common/d_audio.hpp>
 #include <game/common/d_actor/d_a_player_manager.hpp>
 #include <game/common/d_bg_parameter.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_info.hpp>
 #include <game/common/d_mj2d_data.hpp>
 #include <game/bases/d_s_stage.hpp>

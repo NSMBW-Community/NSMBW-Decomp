@@ -2,7 +2,7 @@
 #include <game/SFramework/f_profile.hpp>
 #include <game/SFramework/f_profile_name.hpp>
 #include <game/common/d_audio.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/bases/d_SelectCursor.hpp>
 #include <game/snd/snd_audio_mgr.hpp>
 #include <game/common/d_info.hpp>

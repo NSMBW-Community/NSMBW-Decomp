@@ -4,7 +4,7 @@
 #include <game/common/d_bg_parameter.hpp>
 #include <game/common/d_enemy/d_enemy.hpp>
 #include <game/common/d_enemy/d_enemy_manager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_multi_manager.hpp>
 #include <game/common/d_quake.hpp>
 #include <game/bases/d_s_stage.hpp>

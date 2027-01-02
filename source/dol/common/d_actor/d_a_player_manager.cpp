@@ -2,7 +2,7 @@
 #include <game/common/d_actor/d_a_player_label.hpp>
 #include <game/common/d_bg_parameter.hpp>
 #include <game/common/d_course_data.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_next.hpp>
 #include <game/common/d_pause_manager.hpp>
 #include <game/bases/d_s_stage.hpp>

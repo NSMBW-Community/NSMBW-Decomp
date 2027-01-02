@@ -1,6 +1,6 @@
 #include <game/bases/d_s_restart_crsin.hpp>
 #include <game/bases/d_WarningManager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_fader.hpp>
 #include <game/common/d_system.hpp>
 

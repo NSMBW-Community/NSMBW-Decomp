@@ -1,5 +1,5 @@
 #include <game/bases/d_actor/d_a_last_actor.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_actor/d_actor.hpp>
 #include <game/common/d_scene.hpp>
 #include <game/common/d_movie.hpp>

@@ -1,5 +1,5 @@
 #include <game/bases/d_WiiStrap.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_lytbase.hpp>
 #include <game/SMachine/m_fader.hpp>
 #include <lib/revolution/SC.h>

@@ -7,7 +7,7 @@
 #include <game/common/d_course_data.hpp>
 #include <game/common/d_eff_actor_manager.hpp>
 #include <game/bases/d_fukidashiManager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_info.hpp>
 #include <game/common/d_multi_manager.hpp>
 #include <game/bases/d_s_stage.hpp>

@@ -1,7 +1,7 @@
 #include <game/common/d_cyuukan.hpp>
 #include <game/common/d_actor/d_a_player_manager.hpp>
 #include <game/bases/d_s_stage.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_info.hpp>
 
 dCyuukan_c::dCyuukan_c() {

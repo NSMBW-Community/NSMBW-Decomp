@@ -1,7 +1,7 @@
 #include <game/common/d_SmallScore.hpp>
 #include <constants/message_list.h>
 #include <game/common/d_info.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <nw4r/ut.h>
 #include <game/SMachine/m_video.hpp>
 #include <game/SMachine/m_vec.hpp>

@@ -1,5 +1,5 @@
 #include <game/bases/d_model_play_guide.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/SFramework/f_profile.hpp>
 #include <game/SFramework/f_profile_name.hpp>
 #include <game/bases/d_WarningManager.hpp>

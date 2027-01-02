@@ -5,7 +5,7 @@
 #include <game/bases/d_actor/d_a_wm_player.hpp>
 #include <game/bases/d_s_world_map.hpp>
 #include <game/wm_support/d_cs_seq_mng.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_info.hpp>
 
 const char *dWmEnemy_c::smc_PathPointA[WORLD_USED_COUNT] = {

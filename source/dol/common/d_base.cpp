@@ -1,5 +1,5 @@
 #include <game/common/d_base.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/SFramework/f_profile.hpp>
 #include <constants/sjis_constants.h>
 /// @file

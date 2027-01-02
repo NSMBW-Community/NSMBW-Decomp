@@ -1,5 +1,5 @@
 #include <game/common/d_message.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <egg/core/eggArchive.h>
 #include <wchar.h>
 

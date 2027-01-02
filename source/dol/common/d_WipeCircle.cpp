@@ -2,7 +2,7 @@
 #include <game/common/d_actor/d_a_player_manager.hpp>
 #include <game/common/d_actor/d_a_player_demo_manager.hpp>
 #include <game/bases/d_fukidashiManager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/bases/d_s_stage.hpp>
 
 dWipeCircle_c *dWipeCircle_c::m_instance;

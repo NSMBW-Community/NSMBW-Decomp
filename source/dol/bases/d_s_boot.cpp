@@ -1,6 +1,6 @@
 #include <game/bases/d_s_boot.hpp>
 #include <game/common/d_system.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_graph.hpp>
 #include <game/common/d_res_mng.hpp>
 #include <game/common/d_info.hpp>

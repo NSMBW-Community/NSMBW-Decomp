@@ -1,5 +1,5 @@
 #include <game/common/d_2d.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_font_manager.hpp>
 #include <game/SMachine/m_allocator.hpp>
 #include <game/SMachine/m_heap.hpp>

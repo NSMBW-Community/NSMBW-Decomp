@@ -2,7 +2,7 @@
 #include <game/common/d_actor/d_a_player_label.hpp>
 #include <game/common/d_actor/d_a_player_manager.hpp>
 #include <game/bases/d_gamedisplay.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_game_key.hpp>
 #include <game/common/d_save_mng.hpp>
 #include <game/SMachine/m_video.hpp>

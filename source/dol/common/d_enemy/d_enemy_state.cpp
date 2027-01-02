@@ -5,7 +5,7 @@
 #include <game/common/d_actor/d_actor_manager.hpp>
 #include <game/common/d_effectmanager.hpp>
 #include <game/common/d_enemy/d_enemy_manager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_multi_manager.hpp>
 #include <game/common/d_score_manager.hpp>
 #include <game/SMachine/m_effect.hpp>

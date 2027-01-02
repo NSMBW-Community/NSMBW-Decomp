@@ -2,7 +2,7 @@
 #include <game/common/d_actor/d_a_player_manager.hpp>
 #include <game/common/d_actor/d_a_player_demo_manager.hpp>
 #include <game/common/d_actor/d_actor_manager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_multi_manager.hpp>
 #include <game/bases/d_s_stage.hpp>
 #include <game/common/d_wm/d_wm_lib.hpp>

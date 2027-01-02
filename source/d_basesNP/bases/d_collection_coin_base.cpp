@@ -1,7 +1,7 @@
 #include <game/bases/d_collection_coin_base.hpp>
 #include <game/SFramework/f_profile.hpp>
 #include <game/SFramework/f_profile_name.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 
 BASE_PROFILE(COLLECTION_COIN_BASE, dCollectionCoinBase_c);
 

@@ -1,5 +1,5 @@
 #include <game/common/d_wm/d_wm_actor.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/wm_support/d_world_camera.hpp>
 #include <game/common/d_info.hpp>
 

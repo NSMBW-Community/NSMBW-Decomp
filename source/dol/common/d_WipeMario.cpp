@@ -1,6 +1,6 @@
 #include <game/common/d_WipeMario.hpp>
 #include <game/common/d_base_actor.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_actor/d_a_player_manager.hpp>
 #include <game/common/d_actor/d_a_player_demo_manager.hpp>
 

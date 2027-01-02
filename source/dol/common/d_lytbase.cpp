@@ -1,5 +1,5 @@
 #include <game/common/d_lytbase.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_lyttextbox.hpp>
 #include <game/SMachine/m_mtx.hpp>
 #include <game/SMachine/m_video.hpp>

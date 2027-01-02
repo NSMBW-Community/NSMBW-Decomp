@@ -1,5 +1,5 @@
 #include <game/bases/d_SmallScoreManager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/SFramework/f_profile.hpp>
 
 ACTOR_PROFILE(SMALL_SCORE_MANAGER, dSmallScoreManager_c, 0);

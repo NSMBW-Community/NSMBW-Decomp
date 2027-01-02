@@ -4,7 +4,7 @@
 #include <game/common/d_bg.hpp>
 #include <game/common/d_bg_parameter.hpp>
 #include <game/common/d_course_data.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_game_key.hpp>
 #include <game/common/d_info.hpp>
 #include <game/common/d_next.hpp>

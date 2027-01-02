@@ -9,7 +9,7 @@
 #include <game/common/d_bg.hpp>
 #include <game/common/d_bg_parameter.hpp>
 #include <game/common/d_enemy/d_enemy_manager.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_info.hpp>
 #include <game/common/d_next.hpp>
 #include <game/common/d_mask_manager.hpp>

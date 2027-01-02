@@ -1,5 +1,5 @@
 #include <game/bases/d_pausewindow.hpp>
-#include <game/common/d_game_com.hpp>
+#include <game/common/d_game_common.hpp>
 #include <game/common/d_scene.hpp>
 #include <game/bases/d_SelectCursor.hpp>
 #include <game/common/d_info.hpp>
