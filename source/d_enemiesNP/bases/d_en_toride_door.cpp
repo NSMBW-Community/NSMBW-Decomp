@@ -1,5 +1,3 @@
-#pragma inline_max_size(256)
-
 #include <game/bases/d_enemy/d_en_toride_door.hpp>
 #include <game/common/d_audio.hpp>
 #include <game/common/d_res_mng.hpp>
