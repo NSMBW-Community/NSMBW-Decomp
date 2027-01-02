@@ -2,6 +2,7 @@
 #include <constants/game_constants.h>
 #include <game/SMachine/m_vec.hpp>
 #include <game/SMachine/m_3d/bmdl.hpp>
+#include <game/common/d_wm/d_wm_lib_enums.hpp>
 #include <game/common/d_wm/d_wm_csvdata.hpp>
 
 namespace dWmLib {
@@ -12,40 +13,6 @@ struct JumpDemo_Param_t {
     short mFrames;
     float mStartScale;
     float mEndScale;
-};
-
-/// @unofficial
-enum Direction3D_e {
-    DIR3D_UP,
-    DIR3D_DOWN,
-    DIR3D_FRONT,
-    DIR3D_BACK,
-    DIR3D_LEFT,
-    DIR3D_RIGHT
-};
-
-/// @unofficial
-enum CourseType_e {
-    COURSE_TYPE_NORMAL,
-    COURSE_TYPE_GHOST,
-    COURSE_TYPE_TOWER,
-    COURSE_TYPE_CASTLE,
-    COURSE_TYPE_KINOKO,
-    COURSE_TYPE_JUNCTION,
-    COURSE_TYPE_CANNON,
-    COURSE_TYPE_STAGE_37,
-    COURSE_TYPE_KOOPA_SHIP,
-    COURSE_TYPE_KINOKO_START,
-    COURSE_TYPE_PEACH_CASTLE,
-    COURSE_TYPE_INVALID
-};
-
-enum TypePoint_e {
-    POINT_TYPE_INTERSECTION,
-    POINT_TYPE_PATH,
-    POINT_TYPE_START_NODE,
-    POINT_TYPE_REGULAR_COURSE,
-    POINT_TYPE_OTHER
 };
 
 struct ForceInCourseList_t {
@@ -79,9 +46,9 @@ void GetStartPointNameFromRouteName(const char *routeName, char *pointName);
 void GetEndPointNameFromRouteName(const char *routeName, char *pointName);
 
 int GetOpenStatus(int world, int course);
-int GetClearStatus(int world, int course);
-int GetCurrentPlayResultStatus();
-int GetCurrentPlayResultStatus(int world, int course, int pathNode);
+dWmLib::SttsClear_e GetClearStatus(int world, int course);
+dWmLib::PlayResultStatus_e GetCurrentPlayResultStatus();
+dWmLib::PlayResultStatus_e GetCurrentPlayResultStatus(int world, int course, int pathNode);
 
 bool IsCourseOmoteClear(int world, int course);
 bool IsCourseUraClear(int world, int course);

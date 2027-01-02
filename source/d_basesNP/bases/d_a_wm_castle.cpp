@@ -10,11 +10,11 @@ ACTOR_PROFILE(WM_CASTLE, daWmCastle_c, 0);
 
 template <>
 const daWmCastleAdjMembers_c mADJValue_c<daWmCastleAdjMembers_c>::m_member = {
-    .mValue = 100.0f,
-    .mValue2 = 0.4f,
+    .mUnk00 = 100.0f,
+    .mUnk04 = 0.4f,
     .mOffset = mVec3_c(0.0f, 100.0f, 50.0f),
-    .mValue3 = 10.0f,
-    .mValue4 = 0.0f
+    .mUnk14 = 10.0f,
+    .mUnk18 = 0.0f
 };
 
 daWmCastle_c::daWmCastle_c() : mCutsceneTimer(0) {}
@@ -105,23 +105,23 @@ void daWmCastle_c::initState() {
     daWmPlayer_c *wmPlayer = daWmPlayer_c::ms_instance;
 
     mCutsceneId = dCsSeqMng_c::SMC_NONE;
-    mUnk2A0 = false;
+    mIsOpen = false;
 
     if (IsCourseClear()) {
         switch (GetCurrentPlayResultStatus()) {
-            case 6:
+            case dWmLib::PLAY_RESULT_FAILED:
                 if (!IsCourseOtasukeClear()) {
                     mCutsceneId = dCsSeqMng_c::SMC_DEMO_CASTLE_FAIL2;
                 } else {
                     mCutsceneId = dCsSeqMng_c::SMC_DEMO_CASTLE_FAIL;
                 }
 
-                FUN_808cd000();
+                createSurrender();
                 break;
 
-            case 2:
-            case 3:
-            case 4:
+            case dWmLib::PLAY_RESULT_COMPLETED_NORMAL_FIRST:
+            case dWmLib::PLAY_RESULT_COMPLETED_SECRET_FIRST:
+            case dWmLib::PLAY_RESULT_COMPLETED_NORMAL_FIRST_SUPER_GUIDE:
                 mModel.setAnm(mChrAnim[cobCastleOpen]);
                 mChrAnim[cobCastleOpen].setFrame(0.0f);
 
@@ -139,24 +139,24 @@ void daWmCastle_c::initState() {
                     mCutsceneId = dCsSeqMng_c::SMC_DEMO_CASTLE_CLR;
                 }
 
-                FUN_808cd000();
+                createSurrender();
                 break;
 
-            case 5:
-            case 7:
+            case dWmLib::PLAY_RESULT_COMPLETED_ALREADY_CLEARED:
+            case dWmLib::PLAY_RESULT_COMPLETED_ALREADY_CLEARED_SUPER_GUIDE:
                 mModel.setAnm(mChrAnim[cobCastleOpen]);
                 mChrAnim[cobCastleOpen].setFrame(0.0f);
                 mCutsceneId = dCsSeqMng_c::SMC_DEMO_CASTLE_CLR;
-                FUN_808cd000();
+                createSurrender();
                 break;
 
-            case 0:
-            case 8:
+            case dWmLib::PLAY_RESULT_ABANDONED:
+            case dWmLib::PLAY_RESULT_NOT_CURRENT_COURSE:
                 if (!IsCourseOtasukeClear()) {
-                    mUnk2A0 = true;
+                    mIsOpen = true;
                     mModel.setAnm(mChrAnim[cobCastleOpen]);
                     mChrAnim[cobCastleOpen].setFrame(mChrAnim[cobCastleOpen].mFrameMax - 1.0f);
-                    FUN_808cd000();
+                    createSurrender();
                 }
 
                 break;
@@ -164,7 +164,7 @@ void daWmCastle_c::initState() {
             default:
                 break;
         }
-    } else if (GetCurrentPlayResultStatus() == 1) {
+    } else if (GetCurrentPlayResultStatus() == dWmLib::PLAY_RESULT_UNK_FAILED) {
         mCutsceneId = dCsSeqMng_c::SMC_DEMO_CASTLE_FAIL;
     }
 
@@ -175,6 +175,7 @@ void daWmCastle_c::initState() {
     if (!dWmLib::isSpecialWorld() && dWmLib::isKoopaShipOnCurrentWorld()) {
         mVec3_c koopaShipPos;
 
+        // [TODO: Fill in params for WM_KOOPASHIP (and WM_KOOPAJR if applicable)]
         if (mCutsceneId == dCsSeqMng_c::SMC_DEMO_W1_CASTLE_CLR || mCutsceneId == dCsSeqMng_c::SMC_DEMO_W3_CASTLE_CLR) {
             dWmActor_c::construct(fProf::WM_KOOPASHIP, this, 2, &koopaShipPos, nullptr);
             if (mCutsceneId == dCsSeqMng_c::SMC_DEMO_W3_CASTLE_CLR) {
@@ -213,9 +214,12 @@ void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFra
         switch (cutsceneCommandId) {
 
             case dWmDemo::CUTSCENE_CMD_95:
-                if (GetClearStatus() == 4) {
-                    if (GetCurrentPlayResultStatus() == 4 || GetCurrentPlayResultStatus() == 7) {
-                        mUnk2A0 = false;
+                if (GetClearStatus() == dWmLib::CLEAR_STATUS_SUPER_GUIDE) {
+                    if (
+                        GetCurrentPlayResultStatus() == dWmLib::PLAY_RESULT_COMPLETED_NORMAL_FIRST_SUPER_GUIDE ||
+                        GetCurrentPlayResultStatus() == dWmLib::PLAY_RESULT_COMPLETED_ALREADY_CLEARED_SUPER_GUIDE
+                    ) {
+                        mIsOpen = false;
                         mModel.removeAnm(nw4r::g3d::ScnMdlSimple::ANMOBJTYPE_CHR);
                         mModel.setAnm(mChrAnim[cobCastleClose]);
                         mChrAnim[cobCastleClose].setFrame(0.0f);
@@ -240,7 +244,7 @@ void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFra
                 break;
 
             case dWmDemo::CUTSCENE_CMD_19:
-                if (!mUnk2A0) {
+                if (!mIsOpen) {
                     mModel.removeAnm(nw4r::g3d::ScnMdlSimple::ANMOBJTYPE_CHR);
                     mModel.setAnm(mChrAnim[cobCastleOpen]);
                     mChrAnim[cobCastleOpen].setFrame(0.0f);
@@ -274,7 +278,7 @@ void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFra
     switch (cutsceneCommandId) {
         case dWmDemo::CUTSCENE_CMD_17:
             if (mCutsceneTimer == 1) {
-                if (!mUnk2A0) {
+                if (!mIsOpen) {
                     mModel.removeAnm(nw4r::g3d::ScnMdlSimple::ANMOBJTYPE_CHR);
                     mModel.setAnm(mChrAnim[cobCastleOpen]);
                     mChrAnim[cobCastleOpen].setFrame(0.0f);
@@ -286,8 +290,8 @@ void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFra
             } else if (mCutsceneTimer > 0) {
                 mCutsceneTimer--;
             } else {
-                if (mChrAnim[cobCastleOpen].isStop() || mUnk2A0) {
-                    mUnk2A0 = true;
+                if (mChrAnim[cobCastleOpen].isStop() || mIsOpen) {
+                    mIsOpen = true;
                     mIsCutEnd = true;
                 }
             }
@@ -295,8 +299,8 @@ void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFra
             break;
 
         case dWmDemo::CUTSCENE_CMD_19:
-            if (mChrAnim[cobCastleOpen].isStop() || mUnk2A0) {
-                mUnk2A0 = true;
+            if (mChrAnim[cobCastleOpen].isStop() || mIsOpen) {
+                mIsOpen = true;
                 mIsCutEnd = true;
             }
 
@@ -304,14 +308,14 @@ void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFra
 
         case dWmDemo::CUTSCENE_CMD_20:
             if (mChrAnim[cobCastleClose].isStop()) {
-                mUnk2A0 = false;
+                mIsOpen = false;
                 mIsCutEnd = true;
             }
 
             break;
 
         case dWmDemo::CUTSCENE_CMD_18:
-            mUnk2A0 = true;
+            mIsOpen = true;
             mIsCutEnd = true;
             break;
 
@@ -321,22 +325,22 @@ void daWmCastle_c::demoExecute(dWmDemo::Cut_e cutsceneCommandId, bool isFirstFra
     }
 }
 
-void daWmCastle_c::FUN_808cd000() {
+void daWmCastle_c::createSurrender() {
     if (!mHasSurrender) {
         mHasSurrender = true;
-        FUN_808cd1b0(mSurrenderPos);
+        getSurrenderPos(mSurrenderPos);
         dWmActor_c::construct(fProf::WM_SURRENDER, this, mParam, &mSurrenderPos, nullptr);
     }
 }
 
-void daWmCastle_c::FUN_808cd060(float rate, float frame) {
+void daWmCastle_c::startShake(float rate, float frame) {
     daWmCastle_c *castle = (daWmCastle_c *) fManager_c::searchBaseByProfName(fProf::WM_CASTLE, nullptr);
     if (castle != nullptr) {
-        castle->FUN_808cd0c0(rate, frame);
+        castle->_startShake(rate, frame);
     }
 }
 
-void daWmCastle_c::FUN_808cd0c0(float rate, float frame) {
+void daWmCastle_c::_startShake(float rate, float frame) {
     if (mChrAnim[cobCastleShake].isStop() || mChrAnim[cobCastleShake].getRate() == 0.0f) {
         mModel.removeAnm(nw4r::g3d::ScnMdlSimple::ANMOBJTYPE_CHR);
         mModel.setAnm(mChrAnim[cobCastleShake]);
@@ -347,11 +351,11 @@ void daWmCastle_c::FUN_808cd0c0(float rate, float frame) {
     }
 }
 
-int daWmCastle_c::FUN_808cd1b0(mVec3_c &nodePos) {
-    nodePos = dWmLib::getModelNodePos(&mModel, "Koopa");
+int daWmCastle_c::getSurrenderPos(mVec3_c &surrenderPos) {
+    surrenderPos = dWmLib::getModelNodePos(&mModel, "Koopa");
     return 1;
 }
 
-mVec3_c daWmCastle_c::FUN_808cd210() {
+mVec3_c daWmCastle_c::getUnkPos() {
     return mPos + GLOBAL_DATA.mOffset;
 }

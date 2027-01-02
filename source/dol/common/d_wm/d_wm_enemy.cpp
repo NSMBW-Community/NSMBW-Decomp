@@ -36,8 +36,8 @@ bool isEnemyWalk() {
     if (
         dScWMap_c::m_WorldNo == dScWMap_c::m_PrevWorldNo &&
         dScWMap_c::m_SceneNo == dScWMap_c::m_PrevSceneNo &&
-        dWmLib::GetCurrentPlayResultStatus() != 0 &&
-        dWmLib::GetCurrentPlayResultStatus() != 9 &&
+        dWmLib::GetCurrentPlayResultStatus() != dWmLib::PLAY_RESULT_ABANDONED &&
+        dWmLib::GetCurrentPlayResultStatus() != dWmLib::PLAY_RESULT_UNINITIALIZED &&
         courseType != dWmLib::COURSE_TYPE_KINOKO_START &&
         courseType != dWmLib::COURSE_TYPE_PEACH_CASTLE &&
         courseType != dWmLib::COURSE_TYPE_INVALID &&

@@ -7,17 +7,19 @@
 #include <game/common/d_wm/d_wm_obj_actor.hpp>
 #include <game/SMachine/m_adj_value.hpp>
 
+/// @brief The configuration for daWmCastle_c.
+/// @ingroup bases
 class daWmCastleAdjMembers_c {
 public:
-    float mValue;
-    float mValue2;
-    mVec3_c mOffset;
-    float mValue3;
-    float mValue4;
+    float mUnk00; ///< @unused
+    float mUnk04; ///< @unused
+    mVec3_c mOffset; ///< @todo Figure out what this offset is used for.
+    float mUnk14; ///< @unused
+    float mUnk18; ///< @unused
 };
 
-/// @brief TBD
-/// @ingroup
+/// @brief The world map castle actor.
+/// @ingroup bases
 /// @paramtable
 class daWmCastle_c : public dWmObjActor_c {
 public:
@@ -25,10 +27,10 @@ public:
 
     /// @brief The available animations for this actor.
     enum Anim_e {
-        cobCastleOpen,
-        cobCastleClose,
-        cobCastleOut,
-        cobCastleShake,
+        cobCastleOpen, ///< The door open animation.
+        cobCastleClose, ///< The door close animation.
+        cobCastleOut, ///< The shake animation for when the player is kicked out of the castle.
+        cobCastleShake, ///< The shake animation for when the world map boss jumps into the castle.
         ANIM_COUNT
     };
 
@@ -52,22 +54,30 @@ public:
     void init_exec(); ///< Process initialization function for the @ref dWmObjActor_c::PROC_TYPE_EXEC "exec" process type.
     void mode_exec(); ///< Process function for the @ref dWmObjActor_c::PROC_TYPE_EXEC "exec" process type.
 
-    void FUN_808cd000();
-    void FUN_808cd0c0(float rate, float frame);
-    int FUN_808cd1b0(mVec3_c &nodePos);
-    mVec3_c FUN_808cd210();
-    static void FUN_808cd060(float rate, float frame);
+    /// @brief Gets the position the WM_SURRENDER actor should be created at.
+    /// @param surrenderPos The vector where the position the WM_SURRENDER actor will be written to.
+    /// @return Always returns <tt>1</tt>.
+    int getSurrenderPos(mVec3_c &surrenderPos);
+    void createSurrender(); ///< Creates the WM_SURRENDER actor, unless already created.
+
+    mVec3_c getUnkPos(); ///< @todo Figure out what this position is used for.
+
+    /// @brief Plays the castle shake animation and related effects, unless already playing.
+    /// @param rate The animation speed.
+    /// @param frame The animation's starting frame.
+    void _startShake(float rate, float frame);
+    static void startShake(float rate, float frame); ///< @copydoc _startShake
 
     u32 mUnk188; ///< @unused
     dHeapAllocator_c mAllocator; ///< The allocator.
     nw4r::g3d::ResFile mResFile; ///< The resource file.
     m3d::smdl_c mModel; ///< The model.
     m3d::anmChr_c mChrAnim[ANIM_COUNT]; ///< The model animations.
-    dCsSeqMng_c::CUTSCENE_e mCutsceneId;
+    dCsSeqMng_c::CUTSCENE_e mCutsceneId; ///< The cutscene to play.
     PROC_TYPE_e mCurrProc; ///< The current process type.
 
-    bool mUnk2A0;
-    mVec3_c mSurrenderPos;
-    bool mHasSurrender;
-    int mCutsceneTimer;
+    bool mIsOpen; ///< Whether the castle doors are open.
+    mVec3_c mSurrenderPos; ///< The position of the WM_SURRENDER actor.
+    bool mHasSurrender; ///< Whether the WM_SURRENDER actor has been created.
+    int mCutsceneTimer; ///< The countdown timer for active cutscene commands.
 };

@@ -1,5 +1,6 @@
 #pragma once
 #include <game/common/d_wm/d_wm_demo_actor.hpp>
+#include <game/common/d_wm/d_wm_lib_enums.hpp>
 
 /**
  * @brief The minimum required implementation for world map objects.
@@ -30,8 +31,8 @@ public:
     u32 GetCourseNo() { return ACTOR_PARAM(CourseNo); } ///< Gets the level number associated to the object.
 
     int GetOpenStatus(); ///< @copybrief dWmLib::GetOpenStatus
-    int GetClearStatus(); ///< @copybrief dWmLib::GetClearStatus
-    int GetCurrentPlayResultStatus(); ///< @copybrief dWmLib::GetCurrentPlayResultStatus
+    dWmLib::SttsClear_e GetClearStatus(); ///< @copybrief dWmLib::GetClearStatus
+    dWmLib::PlayResultStatus_e GetCurrentPlayResultStatus(); ///< @copybrief dWmLib::GetCurrentPlayResultStatus
 
     bool IsCourseOmoteClear(); ///< @copybrief dWmLib::IsCourseOmoteClear
     bool IsCourseUraClear(); ///< @copybrief dWmLib::IsCourseUraClear

@@ -6,11 +6,11 @@ int dWmObjActor_c::GetOpenStatus() {
     return dWmLib::GetOpenStatus(dScWMap_c::m_WorldNo, GetCourseNo());
 }
 
-int dWmObjActor_c::GetClearStatus() {
+dWmLib::SttsClear_e dWmObjActor_c::GetClearStatus() {
     return dWmLib::GetClearStatus(dScWMap_c::m_WorldNo, GetCourseNo());
 }
 
-int dWmObjActor_c::GetCurrentPlayResultStatus() {
+dWmLib::PlayResultStatus_e dWmObjActor_c::GetCurrentPlayResultStatus() {
     return dWmLib::GetCurrentPlayResultStatus(dScWMap_c::m_WorldNo, GetCourseNo(), ACTOR_PARAM(PathNode));
 }
 

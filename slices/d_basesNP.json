@@ -32,8 +32,8 @@
         "coinSE__14daObjCenter2_cFv",
         "getAngle__14daObjCenter2_cFv",
         "tryPlayCoinSE__14daObjCenter2_cFv",
-        "FUN_808cd060__12daWmCastle_cFff",
-        "FUN_808cd210__12daWmCastle_cFv"
+        "startShake__12daWmCastle_cFff",
+        "getUnkPos__12daWmCastle_cFv"
     ],
     "slices": [
         {

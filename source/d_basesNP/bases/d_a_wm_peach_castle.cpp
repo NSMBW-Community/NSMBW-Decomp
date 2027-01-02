@@ -47,7 +47,7 @@ void daWmPeachCastle_c::initState() {
     initFlagAnim();
     mModel.setAnm(mChrBlendAnim);
     initUnk();
-    if (dWmObjActor_c::GetCurrentPlayResultStatus() != 8) {
+    if (GetCurrentPlayResultStatus() != dWmLib::PLAY_RESULT_NOT_CURRENT_COURSE) {
         dCsSeqMng_c::ms_instance->OrderDemo(dCsSeqMng_c::SMC_DEMO_CASTLE_CLR, this, daWmPlayer_c::ms_instance, dCsSeqMng_c::PRIORITY_HIGH);
     }
 }
